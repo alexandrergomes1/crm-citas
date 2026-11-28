@@ -2,14 +2,20 @@
 
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
-## Onde estamos (28/11, noite, depois do merge do 4b)
+## Onde estamos (28/11, 21:14, conversa fechada pelo dono)
 - **E70 respondida** (28/11): ficha visual T7 da Agenda com E70·1·A, E70·2·A, E70·3·A (ícone `users` no botão
   Equipe, exceção decidida pelo dono; responde à E63) e E70·4·A. Falas em
   [`docs/decisoes/`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/decisoes/2026-11-27-fundacao.md).
-- **Pacote da madrugada 28→29/11: em curso** (pedido do dono, como o da E22·B): (a) construir a Agenda em PR de
-  rascunho, com revisões e QA, até o pedido de merge, sem juntar; (b) se sobrar tempo, spec e plano do Agendamento
-  atualizados com as respostas já dadas até a 5b, sem construir. Travas: nada se junta, nada se publica, banco só
-  local; o que for do dono vai para o relatório da manhã.
+- **Pacote da madrugada 28→29/11: parado** (ordem do dono, 21:14, "Pare."): o dono mandou seguir ("ok, siga com
+  o pacote") e logo mandou parar para trocar de conversa. Não houve construção da Agenda nem trabalho no
+  Agendamento. Nada a relatar de manhã.
+- **Portão 7b da Agenda: não passou.** Falta, nesta ordem: (a) etapa 5 (spec, plano e tarefas atuais) pelo Analista
+  de requisitos; (b) etapa 5b pelo Gerente de projeto; (c) revisão dos ADRs 0006 e 0021; (d) revisão da ficha v4
+  inteira pelo Revisor de design, incluindo a diferença do canto 10 do horário vazio nas imagens; (e) "sim" do dono
+  à ficha v4; (f) novo portão 7b. Até lá, não se constrói ([fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), item 5).
+- **Regra nova pedida (28/11, 21:14):** conversa grande → o Gerente avisa e propõe conversa nova, com revisão do que
+  foi gravado e prompt pronto. A aplicar por PR de processo (fila, seção sem ordem). Revisão desta conversa:
+  [parte 2](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md).
 - **Na `previas`:** PRs #1 a #4, o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
   E69·A, "E69 juntar"), e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
   (E49·A, "E49a juntar"). Os PRs #5 (trava por estúdio no banco) e #6 (design system no código) entraram dentro
@@ -44,9 +50,8 @@
   for trabalhada.
 
 ## Esperando o dono
-0. **De manhã (29/11):** o relatório do pacote da madrugada, numa mensagem só no molde, com o bloco
-   "▶ PRECISA DE VOCÊ": o pedido de merge da Agenda (se chegar lá), o que ficou para o dono decidir (tela fora do
-   `DESIGN.md`, acesso, dado, dinheiro, produção, ordem da fila) e a 5b do Agendamento, se feita.
+0. **"Sim" à ficha v4 da Agenda**, depois da revisão da ficha inteira pelo Revisor de design (passo d do portão).
+   Chega ao dono numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
 1. **E38·A1:** travas em `.claude/` agora que o Entrar entrou, numa conversa nova, num PR só para elas.
    **D2:** PRs do Dependabot e a `main`.
 2. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
@@ -135,5 +140,5 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 **Prompt pronto para o dono colar**
 
 ```
-Leia AGENTS.md do repositório alexandrergomes1/crm-citas (branch previas, e feat/agenda para a Agenda). Estado: docs/STATUS.md. Fila: docs/BACKLOG.md. Decisões: docs/decisoes/2026-11-27-fundacao.md. Use os papéis de .claude/agents e as skills de .claude/skills em tudo, declarando papel e norma. Grave as minhas respostas e aprovações nos arquivos no mesmo turno, depois siga a fila (a Agenda pela feat/agenda, com os passos do item 5). Nada se copia do projeto antigo sem a minha autorização item por item.
+Repositório alexandrergomes1/crm-citas, branch feat/agenda. Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md e docs/BACKLOG.md. Use os papéis de .claude/agents e as skills de .claude/skills em tudo, e cada entrega diz qual papel fala e qual norma seguiu. Valem as regras do item 4b (revisão do processo, já na previas): molde docs/moldes/pergunta.md com o bloco "▶ PRECISA DE VOCÊ", toda resposta minha e toda proposta futura gravadas no arquivo certo no mesmo turno, travas E65. Cada agente trabalha na sua própria pasta de trabalho (ADR 0023) e faz commit só dos seus arquivos. Próximo passo: os passos a–f do portão 7b da Agenda (item 5 da fila): (a) etapa 5 pelo Analista de requisitos; (b) etapa 5b pelo Gerente de projeto; (c) revisão dos ADRs 0006 e 0021; (d) revisão da ficha v4 inteira pelo Revisor de design, incluindo o canto 10 do horário vazio nas imagens; (e) meu "sim" à ficha v4; (f) novo portão. Depois, a construção da Agenda, com revisões e QA, até o pedido de merge. O que é meu vai numa mensagem só, no molde. Nada se copia do projeto antigo sem a minha autorização item por item. Nada se junta, nada se publica, banco só local.
 ```
