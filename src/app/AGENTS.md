@@ -19,4 +19,4 @@ As telas e os componentes (`ARCHITECTURE.md` §3). Toda ação da tela vai para 
 - Dado pessoal ou de saúde no endereço (URL) ou em notificação; segredo no código (`ARCHITECTURE.md` §7; `SECURITY.md` §2; `DESIGN.md` §8b).
 
 ## Prova exigida
-Tela: teste de ponta a ponta nas larguras do `DESIGN.md` e conferência do dono na prévia (`AGENTS.md` §9). Larguras ainda não definidas (`docs/guias/processo-sdd.md` §6).
+Tela: teste de ponta a ponta nas larguras do `DESIGN.md` e conferência do dono na prévia (`AGENTS.md` §9). Larguras: 390 px (celular) e 1440 px (computador) (`DESIGN.md` §9, E15·1).

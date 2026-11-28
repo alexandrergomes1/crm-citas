@@ -120,7 +120,7 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
 - Desempenho: limite de idas ao banco por tela; listas longas paginadas.
 - Monitoramento: erros, sistema fora do ar e custo por estúdio, sem dado pessoal nos registros.
 - Testes: regras com teste de unidade; banco com teste de isolamento; telas com teste de ponta a ponta nas duas
-  larguras que o `DESIGN.md` vai definir.
+  larguras do `DESIGN.md` §9: 390 px (celular) e 1440 px (computador) (E15·1).
 
 ## 12. Stack e ferramentas
 - **Stack (código):** TypeScript, React com TanStack Start, Supabase (Postgres), Cloudflare Workers, pnpm,
