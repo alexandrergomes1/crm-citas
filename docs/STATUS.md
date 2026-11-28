@@ -3,6 +3,13 @@
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
 ## Onde estamos (28/11, noite, depois do merge do 4b)
+- **E70 respondida** (28/11): ficha visual T7 da Agenda com E70·1·A, E70·2·A, E70·3·A (ícone `users` no botão
+  Equipe, exceção decidida pelo dono; responde à E63) e E70·4·A. Falas em
+  [`docs/decisoes/`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/decisoes/2026-11-27-fundacao.md).
+- **Pacote da madrugada 28→29/11: em curso** (pedido do dono, como o da E22·B): (a) construir a Agenda em PR de
+  rascunho, com revisões e QA, até o pedido de merge, sem juntar; (b) se sobrar tempo, spec e plano do Agendamento
+  atualizados com as respostas já dadas até a 5b, sem construir. Travas: nada se junta, nada se publica, banco só
+  local; o que for do dono vai para o relatório da manhã.
 - **Na `previas`:** PRs #1 a #4, o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
   E69·A, "E69 juntar"), e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
   (E49·A, "E49a juntar"). Os PRs #5 (trava por estúdio no banco) e #6 (design system no código) entraram dentro
@@ -37,6 +44,9 @@
   for trabalhada.
 
 ## Esperando o dono
+0. **De manhã (29/11):** o relatório do pacote da madrugada, numa mensagem só no molde, com o bloco
+   "▶ PRECISA DE VOCÊ": o pedido de merge da Agenda (se chegar lá), o que ficou para o dono decidir (tela fora do
+   `DESIGN.md`, acesso, dado, dinheiro, produção, ordem da fila) e a 5b do Agendamento, se feita.
 1. **E38·A1:** travas em `.claude/` agora que o Entrar entrou, numa conversa nova, num PR só para elas.
    **D2:** PRs do Dependabot e a `main`.
 2. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
@@ -87,6 +97,7 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 | E49·A | merge do PR #7 (item 4a) na `previas`, commit `2dad348` |
 | E54–E58 | ajustes da spec da Agenda; E57·B: visões da Agenda em spec própria, logo depois |
 | E65 | as 8 travas T1 a T8 da auditoria do processo da Agenda, a aplicar pelo fluxo (item 4b) |
+| E70·1·A a E70·4·A | ficha visual T7 da Agenda: vazio "Novo agendamento" e 4 acertos; botão do meio × "+ Adicionar"; `users` no Equipe (exceção, responde à E63); profissional sem o botão Equipe |
 | E69·A | merge do PR #8 (item 4b) na `previas`, commit `bb0d07a` |
 | E66, E67·A, E68·A | spec do item 4b (revisão do processo), branch `chore/processo-revisao`, guarda do que a lei exige e estudo de retenção; E66·2 página de status no fim; E66·3 canvas fica, faxina no fim |
 | E24–E41 | respostas do relatório de 28/11 e aprovação das 10 specs (detalhe e falas em `docs/decisoes/`) |
