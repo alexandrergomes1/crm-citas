@@ -1,6 +1,6 @@
 # AGENTS.md · regras de trabalho do crm-citas
 
-> **Aprovado pelo dono em 27/11/2026 (E7).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
+> **Aprovado pelo dono em 27/11/2026 (E7); mudança aprovada em 28/11/2026 (E66).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
 > Este arquivo não guarda estado nem histórico. Mudança só com aprovação do dono, registrada em `docs/decisoes/`.
 
 ## 1. O projeto
@@ -55,6 +55,9 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
   "Assumptions", à vista na aprovação. Acesso, dado de cliente ou de saúde, dinheiro e produção nunca vão para
   "Assumptions"; passou de 3 dúvidas desse tipo, a tarefa se divide ou para.
 - O que a spec não cobre vira pergunta ao dono, e o trabalho para.
+- Spec aprovada que muda: o corpo é reescrito para dizer só o que vale; o histórico fica numa tabela 'Mudanças'
+  (data, código, fala literal, o que mudou, commit). Nada de seções 'Ajustes N'. Mudança em tela, acesso, dado,
+  dinheiro ou produção leva nova linha 'Aprovação do dono'.
 
 ## 5. Quem decide
 - **Qual tarefa:** só o primeiro item livre de `docs/BACKLOG.md` ou um pedido literal do dono. A IA não escolhe nem
@@ -71,6 +74,8 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
   documentação oficial.
 - **Escopo estrito:** só os arquivos que o plano permite.
 - **Falhou:** refaça e confira, ou relate como pendente. O mesmo erro duas vezes: pare e relate.
+- Um arquivo, um agente por vez: só se roda em paralelo quando os arquivos de cada um não se cruzam. Cada agente faz
+  commit do que é seu antes de devolver. Proibido `git stash`, `git reset --hard` e `git checkout -- <arquivo>`.
 - **Segredo** (senha, chave, token) nunca no código, no chat, em registro ou no repositório.
 - **Dado pessoal e de saúde** nunca em registro de erro, endereço (URL) ou notificação; um estúdio nunca vê o outro.
 - **Exceções declaradas pelo dono** no `ARCHITECTURE.md` valem como estão; não se corrigem nem se contornam sem
