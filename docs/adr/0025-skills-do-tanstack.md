@@ -1,6 +1,6 @@
 # ADR 0025 · As "skills" que pacotes do TanStack pedem ao pnpm ficam sem aprovação
 
-- **Status:** Proposto (vira Aceito com a revisão do Arquiteto de software e o merge do item 4b)
+- **Status:** Aceito (revisado pelo Arquiteto de software, 28/11/2026)
 - **Autor:** Engenheiro de DevOps · **Norma:** menor privilégio (OWASP ASVS 4.0.3 V1.4) e cadeia de dependências (V14.2)
 - **Spec:** [`specs/20261128-180247-processo-revisao/spec.md`](https://github.com/alexandrergomes1/crm-citas/blob/previas/specs/20261128-180247-processo-revisao/spec.md) §3 linha 38
 - **Aviso ao dono:** uma linha no pedido de merge do item 4b

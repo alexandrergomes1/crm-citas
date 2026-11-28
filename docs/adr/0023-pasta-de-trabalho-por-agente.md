@@ -1,6 +1,6 @@
 # ADR 0023 · Uma pasta de trabalho (git worktree) por agente que escreve em paralelo
 
-- **Status:** Proposto (vira Aceito com a revisão do Arquiteto de software e o merge do item 4b)
+- **Status:** Aceito (revisado pelo Arquiteto de software, 28/11/2026)
 - **Autor:** Engenheiro de DevOps · **Norma:** trunk-based development e DORA (mudança pequena, sem perda de trabalho)
 - **Spec:** [`specs/20261128-180247-processo-revisao/spec.md`](https://github.com/alexandrergomes1/crm-citas/blob/previas/specs/20261128-180247-processo-revisao/spec.md) RF-06 (trava E65·6, aprovada pelo dono: "E65 sim")
 - **Aviso ao dono:** uma linha no pedido de merge do item 4b
