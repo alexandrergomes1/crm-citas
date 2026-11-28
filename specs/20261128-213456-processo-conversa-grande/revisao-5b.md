@@ -75,3 +75,44 @@ Não verificado:
 - Se o Claude Code mostra à IA que a conversa foi resumida.
 - O `plan.md` e o `tasks.md`, que ainda não existem.
 - Os arquivos `.claude/agents/*.md` e `.claude/skills/falar-com-o-dono/SKILL.md` (não li).
+
+## 3ª rodada · plano, tarefas e ADR 0026 · 28/11/2026
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban
+
+**Revisão 5b, 3ª rodada · plano, tarefas e ADR 0026 da regra de conversa grande (pasta `wt-processo`, `959a157`)**
+Tipo: texto e regras. Conferi fluxo e escopo, não os requisitos. Só li os arquivos. Também conferi, no texto atual, os trechos que o plano usa como ponto de inserção: `AGENTS.md` l. 3, 99 e 101 e as linhas de `.claude/` citadas no §3.4 a §3.6. Todos existem como o plano diz.
+
+**Achados (nenhum bloqueia)**
+
+1. **plan.md:38 (linha 13 do §2), volta ao Arquiteto.** A lista é fechada (CA-10), mas não inclui o `revisao-5.md`, que já está na pasta (gravado pelo Documentador, `d8bc827`). Proposta: a linha 13 passa a dizer `revisao-5.md`, `revisao-5b.md` e `revisao-texto.md`.
+2. **Desvio de fluxo, registro do Documentador; o Gerente leva no pedido de merge.** O `processo-sdd.md` §2 põe o plano (etapa 4) e a 5b antes da aprovação (etapa 7). Desta vez o dono aprovou a spec (spec.md:8-9) antes de existir plano, e esta 5b do plano vem depois. Não bloqueia: o plano não muda nada do que o dono aprovou. Ele só detalha o RF-15 e o RF-16, e a linha nova do §4 do guia estava à vista na Assumption 6 e no §8 da spec. Mesmo assim, o desvio fica escrito, em uma linha, nesta revisão e no pedido de merge.
+3. **tasks.md:18-19 (T-02a), volta ao Analista.** A spec aprovada muda (caso B no RF-16 e no CA-09, RF-03 num CA). Por isso a mudança entra na tabela "Mudanças" com o commit (`AGENTS.md` §4). Não é tela, acesso, dado, dinheiro nem produção, então não precisa de nova aprovação do dono. O portão 7b (T-03) confere essa linha.
+4. **ADR 0026:7, Arquiteto (já previsto).** A linha "Revisão: pendente" tem de mudar junto com a T-02. Sem isso, o portão 7b não passa.
+
+**As duas perguntas**
+
+- **A lista está dentro do pedido do dono? Sim.** O §2 tem 14 linhas; o `CHANGELOG.md` é a linha 9 e o `docs/BACKLOG.md` (só no caso B) é a linha 14. Contando arquivo por arquivo, são 16, e 17 com o `revisao-5.md` do achado 1. Cada um tem origem:
+  - **Pedidos literais.** O dono citou `AGENTS.md` §7, a skill `falar-com-o-dono` e o agente `gerente-projeto` (decisões l. 174 da `feat/agenda`). O `docs/STATUS.md` §Como continuar vem das falas das l. 176 e 177. O PR de processo em si vem da l. 178.
+  - **Spec aprovada.** O RF-15 e o RF-16 cobrem `documentador.md`, o molde, as decisões e o `BACKLOG` no caso B. A Assumption 6 cobre o `processo-sdd.md` §4.
+  - **Regras fixas.** O ADR vem do `AGENTS.md` §3 item 3. O `CHANGELOG.md` é documento de controle do PR (`AGENTS.md` §9). O plano justifica a entrada dele (l. 34), e a T-41 iguala a spec §6 a esta lista.
+  - **Fora da lista.** Ficam fora `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`, `.claude/settings.json` e `.claude/hooks/` (plan.md:41-42).
+- **Os arquivos de `.claude/` podem mudar neste PR? Sim, os 3 de texto (agents e skill).** A E38·A e a E38·A1 (decisões l. 84 e 130) tratam das **travas** do Claude Code, isto é, os ganchos e as configurações, que vão num PR só para elas. Este PR não mexe nisso: o plano tira `settings.json` e `hooks/` (l. 41, 310), e o ADR deixa o gancho `SessionStart` como proposta para a E38·A1 (ADR 0026:51-53 e 73-76). Os arquivos de papel e a skill são texto de regra, e o dono os nomeou como destino (l. 174). A única condição que vem da E38·A, a permissão do dono na hora, está tratada no plan.md:304-310 e na T-C: eles são feitos num bloco só, com o dono presente, e sem a permissão o arquivo fica "pendente".
+
+**Conferido e sem achado**
+
+- O "Em dia com" (E73·3·A) é o mesmo na spec, no plano e nas tarefas.
+- Ninguém revisa o próprio trabalho: o `gerente-projeto.md` é revisto pelo Documentador, e a etapa 10 é feita por outra instância do Analista.
+- A ordem dos commits segue um arquivo por agente, e os passos que rodam em paralelo não cruzam arquivos.
+- O conflito com a `feat/agenda` tem quem resolve, quando e qual texto fica, nos casos A e B. Isso resolve o meu achado 4 da 2ª rodada.
+- O item do `AGENTS.md` §7 já inclui a revisão do fechamento por outro papel. Isso resolve o meu achado 8.
+- Nada no plano trata de acesso, dado, dinheiro ou produção. A ordem dos merges fica com o dono (plan.md:301-302).
+
+**Veredito: Libera com ressalvas (achados 1 a 4).** Não há "Bloqueia", e a T-02 (ADR 0026 passa a "Aceito") pode seguir. O 1 volta ao Arquiteto, o 3 ao Analista, o 2 é registro do Documentador, e o 4 já está na T-02. Todos precisam estar resolvidos antes do portão 7b (T-03).
+
+Não verificado:
+- Que `959a157` e `ebba2c4` são os commits lidos (li a pasta de trabalho sem git).
+- O `revisao-5.md` por dentro (não li).
+- O estado da `feat/agenda` em `a103614` e a simulação da trava contada no plan.md:345.
+- O que diz a documentação do Claude Code citada no ADR 0026:24-29 (não abri).
+- Se um subagente consegue pedir ao dono a permissão de `.claude/`.
