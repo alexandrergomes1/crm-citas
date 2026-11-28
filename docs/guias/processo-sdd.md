@@ -19,7 +19,7 @@ a cada envio) · **prévia** (endereço onde o dono vê a mudança antes de ir p
 |---|---|---|---|---|
 | 1 | Pegar a tarefa | Gerente de projeto | o primeiro item livre de `docs/BACKLOG.md` ou o pedido literal do dono | não |
 | 2 | Abrir a branch | Engenheiro de DevOps | `tipo/area-assunto`, a partir da `previas` | não |
-| 3 | Escrever a spec | Analista de requisitos | `spec.md`: o que muda, critérios de aceite, até 3 dúvidas, "Assumptions". Spec de módulo: o Analista e o papel da área leem antes a parte do antigo daquele módulo (regras de negócio do código e testes de tela), só com a autorização do dono (`AGENTS.md` §3, regra 4), e cada ideia volta ao dono na aprovação, item por item (E44) | — |
+| 3 | Escrever a spec | Analista de requisitos | `spec.md`: o que muda, critérios de aceite, até 3 dúvidas, "Assumptions". Spec de módulo: o Analista e o papel da área leem antes a parte do antigo daquele módulo (regras de negócio do código e testes de tela); leitura do antigo autorizada pela E44; cada ideia volta ao dono, item por item, na aprovação | — |
 | 4 | Planejar | Arquiteto de software | `plan.md` (como e quais arquivos podem mudar) e `tasks.md` | — |
 | 5 | Conferir os três | Analista de requisitos | a análise do Spec Kit sem problema crítico | — |
 | 5b | Revisar spec e plano | Gerente de projeto | spec e plano conferidos antes da ficha visual e do dono, em todo tipo (ADR 0001; aprovado pelo dono, E17) | não |

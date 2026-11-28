@@ -62,12 +62,14 @@
 - **Risco e como voltar atrás** · **Recomendação.**
 - **Responda:** "[código] juntar". A IA grava em "Aprovação do merge" a fala literal, a data, o link e o commit, e
   junta só esse commit. Se outra mudança entrar na branch antes, a revisão e o pedido são refeitos.
+- **Só para informar:** o resto, se houver.
 
 ## Pedido de publicação (produção)
 **Publicar: PR [nº] `previas` → `main` ([código])** (fala o Engenheiro de DevOps · norma DORA)
 - **▶ PRECISA DE VOCÊ:** link clicável do PR e commit `[SHA curto]`. O que vai, o que o estúdio vai notar,
   mudanças de banco junto (ou "nenhuma").
 - **Risco e como voltar atrás** · **Recomendação.** · **Responda:** "[código] publicar".
+- **Só para informar:** o resto, se houver.
 
 ## Proibido
 - Mais de uma mensagem por parada; mais de 3 dúvidas por spec.
