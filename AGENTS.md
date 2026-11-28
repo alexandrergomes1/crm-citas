@@ -123,5 +123,5 @@ controle atualizados no mesmo PR · merge autorizado pelo dono e gravado na spec
 Planta `ARCHITECTURE.md` · aparência `DESIGN.md` · segurança `SECURITY.md` · como contribuir `CONTRIBUTING.md` ·
 fila `docs/BACKLOG.md` · estado `docs/STATUS.md` · decisões do dono `docs/decisoes/` · decisões técnicas `docs/adr/` ·
 guias `docs/guias/` · pastas `docs/guias/pastas.md` · auditorias `docs/auditorias/` · moldes `docs/moldes/` ·
-produto `docs/produto/` · specs `specs/` · versões `CHANGELOG.md` · regras de cada pasta `src/*/AGENTS.md` · testes de tela `e2e/` · CI `.github/` · papéis e receitas do Claude Code
-`.claude/` (só apontam para os guias).
+produto `docs/produto/` · specs `specs/` · versões `CHANGELOG.md` · regras de cada pasta `src/*/AGENTS.md` ·
+testes de tela `e2e/` · CI `.github/` · papéis e receitas do Claude Code `.claude/` (só apontam para os guias).
