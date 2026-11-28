@@ -20,76 +20,110 @@
 ## Ficha T7 · contradições do `DESIGN.md` (E70, trava E65·7)
 
 - **Escrito por:** Designer de produto · **Norma:** WCAG 2.2, Material Design, Apple HIG · 28/11/2026 · passo 3 do
-  item 5 da fila. **Fonte:** só o `DESIGN.md` de hoje (Em dia com E66·3). **Nada foi gravado no `DESIGN.md`**: tudo
-  abaixo espera o "sim" do dono.
+  item 5 da fila. **Fonte:** só o `DESIGN.md` de hoje (Em dia com E65·7 · E63 em aberto). **Nada foi gravado no
+  `DESIGN.md`** além da linha 114 e do "Em dia com" (pedido do Gerente): tudo abaixo espera o "sim" do dono.
 - **Antes** = o que a ficha v4 mostra hoje. **Imagem principal** = a opção que segue o `DESIGN.md`; a que muda regra
-  aprovada vem ao lado, com o rótulo e o risco (`DESIGN.md` §10 item 9).
+  aprovada vem ao lado, com o rótulo, a regra que quebra e o risco (`DESIGN.md` §10 item 9). Na E70·3 nenhuma opção
+  segue o `DESIGN.md` inteiro: as três estão marcadas.
 - **Imagens:** gerador `gerar-t7.js` (fora do repositório, mesmo CSS real e peças do `gerar.js`), 390 × 844 e
-  1440 × 900, escala 2. Axe (wcag2a a wcag22aa): 0 violações nas 15 capturas novas.
-- **Revisado por:** Revisor de design, **pendente**. A mensagem abaixo só vai ao dono depois do relatório gravado em
+  1440 × 900, escala 2. Axe (wcag2a a wcag22aa): 0 violações nas 16 capturas novas.
+- **Revisado por:** Revisor de design, 1ª rodada: Bloqueia (item 9) na E70·3 e na E70·4, ressalvas na E70·1 e na
+  E70·2; corrigido nesta versão, **à espera da 2ª rodada**. A mensagem só vai ao dono depois do relatório gravado em
   `revisao-design.md` (etapa 7b).
 - **Substitui:** a seção "E63" mais abaixo (virou E70·3); a antiga "Assumption à vista" virou a seção "E70·4" mais abaixo.
 
 | Decisão | Antes (390 · 1440) | Opção que segue o `DESIGN.md` | Opção que muda regra aprovada |
 |---|---|---|---|
-| E70·1 vazio da Agenda | ![](ficha/t7-e70-1-antes-390.png) ![](ficha/t7-e70-1-antes-1440.png) | **A** = igual ao antes ("Novo agendamento"; na v1, "Bloquear horário": `agenda-vazio-v1`) | **B** "Adicionar agendamento": ![](ficha/t7-e70-1-b-adicionar-agendamento-390.png) ![](ficha/t7-e70-1-b-adicionar-agendamento-1440.png) |
-| E70·2 botão do meio fora da Agenda (Clientes) | ![](ficha/t7-e70-2-antes-390.png) ![](ficha/t7-e70-2-antes-1440.png) | **A** = igual ao antes | **B** folha "Adicionar na agenda": ![](ficha/t7-e70-2-b-adicionar-na-agenda-390.png) · **C** sem "+ Adicionar" no topo: ![](ficha/t7-e70-2-c-sem-adicionar-no-topo-390.png) · 1440 igual nas três |
-| E70·3 ícone de Equipe | ![](ficha/alternativa-e63-a-users-390.png) ![](ficha/t7-e70-3-antes-1440.png) | **A** `users` = antes · **B** `user-group` no botão: ![](ficha/alternativa-e63-b-user-group-390.png) ![](ficha/t7-e70-3-b-user-group-1440.png) | **C** `user-group` no botão e no módulo: ![](ficha/t7-e70-3-c-user-group-no-menu-1440.png) (390 igual a B: o módulo fica em "Mais") |
-| E70·4 profissional e o "Equipe" | ![](ficha/t7-e70-4-antes-390.png) ![](ficha/t7-e70-4-antes-1440.png) | **A** = igual ao antes (sem o botão) | **B** "Equipe 1 de 1" esmaecido: ![](ficha/t7-e70-4-b-equipe-desativado-390.png) ![](ficha/t7-e70-4-b-equipe-desativado-1440.png) |
+| E70·1 vazio da Agenda | ![](ficha/t7-e70-1-antes-390.png) ![](ficha/t7-e70-1-antes-1440.png) | **A** = igual ao antes ("Novo agendamento"; na v1, "Bloquear horário": `agenda-vazio-v1`) | **B** "Adicionar agendamento" (§6 "Nunca"): ![](ficha/t7-e70-1-b-adicionar-agendamento-390.png) ![](ficha/t7-e70-1-b-adicionar-agendamento-1440.png) |
+| E70·2 botão do meio fora da Agenda (Clientes) | ![](ficha/t7-e70-2-antes-390.png) ![](ficha/t7-e70-2-antes-1440.png) | **A** = igual ao antes | **B** folha "Adicionar na agenda" (§6, E60·5): ![](ficha/t7-e70-2-b-adicionar-na-agenda-390.png) · **C** sem "+ Adicionar" no topo (§5, 27/11): ![](ficha/t7-e70-2-c-sem-adicionar-no-topo-390.png) ![](ficha/t7-e70-2-c-folha-em-clientes-390.png) · 1440 igual nas três |
+| E70·3 ícone de Equipe | ![](ficha/alternativa-e63-a-users-390.png) ![](ficha/t7-e70-3-antes-1440.png) | nenhuma | **A** `users` = antes (§5 "um ícone por coisa") · **B** `user-group` no botão, maleta no menu (§5 "um ícone por coisa"; ícone não aprovado): ![](ficha/alternativa-e63-b-user-group-390.png) ![](ficha/t7-e70-3-b-user-group-1440.png) · **C** `user-group` no botão e no menu (§8b, ícone do menu de 27/11): ![](ficha/t7-e70-3-c-user-group-no-menu-1440.png) (390 igual a B: o módulo fica em "Mais") |
+| E70·4 profissional e o "Equipe" | ![](ficha/t7-e70-4-antes-390.png) ![](ficha/t7-e70-4-antes-1440.png) | **A** = igual ao antes (sem o botão; §6 e RF-11) | **B** "Equipe 1 de 1" esmaecido (RF-11): ![](ficha/t7-e70-4-b-equipe-desativado-390.png) ![](ficha/t7-e70-4-b-equipe-desativado-1440.png) |
 
 **O que entra no `DESIGN.md` depois do "sim"** (Designer, com outro papel conferindo):
-- E70·1·A: §6 e §8b, exceção "na Agenda, o vazio usa o nome do item do 'Adicionar ▾' (Novo agendamento; na v1,
-  Bloquear horário)". Junto, em qualquer opção, quatro acertos que só escrevem o que as imagens aprovadas na E55·3·A já
-  mostram: §5 "Modo de ver" no celular da Agenda fica no ☰; §5 "Busca da tela": a Agenda no computador não tem (a
-  barra da grade começa em Hoje); §4 "Formas": cartão da Agenda canto 10; §3: token `--selRing` #D8D7D1 (anel do
-  escolhido, já em `tokens.css`).
+- E70·1: A, §6 e §8b, exceção "na Agenda, o vazio usa o nome do item do 'Adicionar ▾' (Novo agendamento; na v1,
+  Bloquear horário)"; B, §6 tira "Adicionar agendamento" do "Nunca", e o vazio da v1 continua "Bloquear horário".
+  Junto, em qualquer opção, quatro acertos que só escrevem o que as imagens aprovadas na E55·3·A já mostram: §5 "Modo
+  de ver" no celular da Agenda fica no ☰; §5 "Busca da tela": **nesta spec** a Agenda não tem busca da tela (no
+  celular, a lupa "em desenvolvimento"; no computador, nada), e a busca da Agenda vem na spec seguinte (E57·B); §4
+  "Formas": cartão da Agenda canto 10; §3: `--selRing` #D8D7D1, **nome novo para uma cor que já existe** (o anel do
+  escolhido do §8b, já em `tokens.css`).
 - E70·2: A, §5 e §6 "o botão do meio cria na agenda, em todo o app; o '+ Adicionar' do topo cria o item da tela";
-  B, o mesmo e o nome "Adicionar na agenda" (§5, §6, §7b, §8b); C, §5 "Adicionar no celular" e §10 item 1.
+  B, o mesmo e o nome "Adicionar na agenda" no título da folha e no leitor (§5, §6, §7b, §8b), o botão continua só com
+  o ícone (E60·2 não muda); C, §5 "Adicionar no celular", §10 item 1 e o nome "Cliente" na folha.
 - E70·3: §5, §7b item 7 e, em C, §8b (ícone do módulo Equipe); sai o "a confirmar (E63)".
-- E70·4: §6 sem "a confirmar"; a Assumption 6 sai da spec (Analista de requisitos).
+- E70·4: §6 sem "pergunta da ficha T7"; a Assumption 6 sai da spec (Analista de requisitos).
 
 ### Mensagem ao dono (pronta; só sai depois da revisão de design)
 
-**E70 · Agenda: 4 acertos de regra de tela** (fala o Designer de produto · norma WCAG 2.2; revisão de design: pendente)
+**E70 · Agenda: 4 acertos de regra de tela** (fala o Designer de produto · norma WCAG 2.2; já conferida pelo Revisor de design)
 
-**▶ PRECISA DE VOCÊ:** 4 escolhas. O `DESIGN.md` (o livro de regras das telas) se contradiz em 4 pontos; cada um
-tem uma opção que segue o que está escrito e, quando houver, outra marcada "muda regra aprovada".
-Imagens: [ficha, seção Ficha T7](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha-visual.md) (seção "Ficha T7").
+**▶ PRECISA DE VOCÊ:** 4 escolhas. O `DESIGN.md` (o livro de regras das telas) se contradiz em 4 pontos. Cada
+opção diz se segue o que está escrito ou se *muda regra aprovada*, e qual. Todas as imagens:
+[ficha, seção "Ficha T7"](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha-visual.md).
 
-**E70·1 · Botão do vazio da Agenda.** O que é: o dia sem agendamento mostra um botão. Hoje a regra geral manda
-"Adicionar <coisa>", e a regra da Agenda proíbe "Adicionar agendamento".
-- **A** "Novo agendamento" (o mesmo nome do menu) → [antes = depois](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-1-antes-390.png); a exceção fica escrita.
-- **B** "Adicionar agendamento", *muda regra aprovada* → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-1-b-adicionar-agendamento-390.png). Risco: a mesma ação com dois nomes (menu e vazio).
-- **Recomendo A:** a mesma ação tem o mesmo nome em toda a tela (WCAG 3.2.4). Com A ou B, entram 4 linhas que só
-  escrevem o que você já aprovou nas imagens (☰ do celular, Agenda sem busca no computador, canto do cartão, cor do
-  anel).
+**E70·1 · Botão do vazio da Agenda.** O que é: o dia sem agendamento mostra um botão. A regra geral manda
+"Adicionar <coisa>", e a regra da Agenda proíbe "Adicionar agendamento". **O que muda:** só o texto desse botão e a
+regra escrita.
+- **A** "Novo agendamento", o mesmo nome do menu; segue a regra da Agenda → igual ao antes:
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-1-antes-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-1-antes-1440.png).
+- **B** "Adicionar agendamento", *muda regra aprovada* (§6) → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-1-b-adicionar-agendamento-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-1-b-adicionar-agendamento-1440.png).
+  O vazio de hoje, só com bloqueios, continua "Bloquear horário". Risco: a mesma ação com dois nomes (menu e vazio).
+- **Recomendo A:** a mesma ação tem o mesmo nome em toda a tela (WCAG 3.2.4).
+- Com A ou B entram 4 linhas que só escrevem o que você já aprovou nas imagens: ☰ no celular; nesta versão a Agenda
+  não tem busca (no celular, a lupa "em desenvolvimento"; no computador, nada; a busca vem na próxima spec, E57·B);
+  canto do cartão; e um nome novo, `--selRing`, para a cor do anel que já existe.
 
 **E70·2 · Botão preto do meio, fora da Agenda.** O que é: em Clientes, o botão do meio abre "Novo agendamento ·
-Bloquear horário", e o "+ Adicionar" do topo cria uma cliente. Os dois se chamam "Adicionar".
-- **A** fica como está, e a regra diz: o do meio cria na agenda, o do topo cria o item da tela → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-antes-390.png).
-- **B** igual a A, mas a folha e o nome lido em voz alta viram "Adicionar na agenda", *muda regra aprovada* → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-b-adicionar-na-agenda-390.png). Risco: um nome novo; à vista só muda o título da folha.
-- **C** sai o "+ Adicionar" do topo, e o do meio cria o item da tela, *muda regra aprovada* → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-c-sem-adicionar-no-topo-390.png). Risco: ícone de calendário criando cliente; mexe em todas as telas.
-- **Recomendo B:** quem usa leitor de tela ouviria dois "Adicionar" que fazem coisas diferentes (WCAG 2.4.6). Se
+Bloquear horário", e o "+ Adicionar" do topo cria uma cliente. Os dois se chamam "Adicionar". **O que muda:** o que
+o botão do meio abre e como se chama, em todas as telas menos a Agenda.
+- **A** fica como está, e a regra passa a dizer: o do meio cria na agenda, o do topo cria o item da tela →
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-antes-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-antes-1440.png) (igual nas três).
+- **B** igual a A; o botão continua só com o ícone (E60·2 não muda); muda o título da folha "Adicionar" para
+  "Adicionar na agenda" e o nome lido pelo leitor de tela, *muda regra aprovada* (§6, E60·5) →
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-b-adicionar-na-agenda-390.png). Risco: um nome novo.
+- **C** sai o "+ Adicionar" do topo, e o do meio abre o que cria a tela (em Clientes, "Cliente"), *muda regra
+  aprovada* (§5, 27/11) → [celular, topo](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-c-sem-adicionar-no-topo-390.png) ·
+  [celular, folha](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-2-c-folha-em-clientes-390.png).
+  Risco: ícone de calendário criando cliente, folha com uma opção só (um toque a mais), nome novo "Cliente"; mexe em
+  todas as telas.
+- **Recomendo B:** com A, quem usa leitor de tela ouve dois "Adicionar" que fazem coisas diferentes (WCAG 2.4.6). Se
   preferir não ter nome novo, A também resolve.
 
-**E70·3 · Ícone de "Equipe"** (junta a E63). O que é: o botão "Equipe 3 de 3" usa o ícone de Clientes, e o
-módulo Equipe usa uma maleta: a mesma coisa com dois ícones.
-- **A** ícone de Clientes no botão (como hoje) · **B** ícone de grupo no botão, a maleta fica no menu → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-3-b-user-group-1440.png).
-- **C** ícone de grupo no botão e no menu, *muda regra aprovada* (ícone do menu de 27/11) → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-3-c-user-group-no-menu-1440.png). Risco: troca um ícone já aprovado; uma linha.
-- **Recomendo C:** é a única que cumpre as duas regras aprovadas, "bonequinhos" (E60·4) e "um ícone por coisa"
-  (Nielsen 4).
+**E70·3 · Ícone de "Equipe"** (junta a E63). O que é: o botão "Equipe 3 de 3" usa o ícone de Clientes, e o módulo
+Equipe do menu usa uma maleta. **O que muda:** o desenho do botão Equipe e, em C, o do menu. As três opções mudam
+regra aprovada:
+- **A** ícone de Clientes no botão, como hoje, *muda regra aprovada* (§5 "um ícone por coisa") →
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/alternativa-e63-a-users-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-3-antes-1440.png).
+  Risco: "Equipe" e "Clientes" com o mesmo desenho na mesma tela.
+- **B** ícone de grupo no botão, a maleta fica no menu, *muda regra aprovada* (§5 "um ícone por coisa"; o ícone de
+  grupo é novo) → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/alternativa-e63-b-user-group-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-3-b-user-group-1440.png).
+  Risco: Equipe com dois desenhos.
+- **C** ícone de grupo no botão e no menu, *muda regra aprovada* (§8b, ícone do menu de 27/11; o ícone de grupo é
+  novo) → [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-3-c-user-group-no-menu-1440.png)
+  (celular igual a B). Risco: troca um ícone já aprovado; uma linha.
+- **Recomendo C:** é a única que fica com um desenho por coisa e com os "bonequinhos" que você pediu (E60·4;
+  Nielsen 4).
 
-**E70·4 · A profissional vê o botão Equipe?** O que é: ela só vê a própria coluna (E58·A, isso não muda); a
-pergunta é só se o botão aparece.
-- **A** não aparece → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-4-antes-390.png).
-- **B** aparece "Equipe 1 de 1" esmaecido → [imagem](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-4-b-equipe-desativado-390.png).
+**E70·4 · A profissional vê o botão Equipe?** O que é: ela só vê a própria coluna (E58·A, isso não muda). **O que
+muda:** só se o botão aparece na tela dela.
+- **A** não aparece; segue a regra → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-4-antes-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-4-antes-1440.png).
+- **B** aparece "Equipe 1 de 1" esmaecido, *muda regra aprovada* (RF-11) →
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-4-b-equipe-desativado-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/t7-e70-4-b-equipe-desativado-1440.png).
+  Risco: um botão sem escolha na tela de quem mais usa o celular.
 - **Recomendo A:** um botão sem escolha só ocupa lugar (Nielsen 8).
 
-**Revisado por:** Revisor de design, [relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md) (pendente).
+**Revisado por:** Revisor de design, [relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md).
 **Como voltar atrás:** cada escolha é uma linha do `DESIGN.md` e uma imagem; uma nova resposta troca a linha, e o
 Designer refaz a imagem.
 **Responda:** os 4 códigos, ex.: "E70·1·A, E70·2·B, E70·3·C, E70·4·A".
-**Só para informar:** nada foi gravado no `DESIGN.md` antes da sua resposta.
+**Só para informar:** antes da sua resposta, o `DESIGN.md` só mudou para apontar esta pergunta (linha da profissional).
 
 ---
 
