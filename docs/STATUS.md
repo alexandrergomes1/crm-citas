@@ -13,8 +13,11 @@
 - **Pacote da madrugada 28→29/11: parado** (ordem do dono, 21:14, "Pare."): o dono mandou seguir ("ok, siga com
   o pacote") e logo mandou parar para trocar de conversa. Não houve construção da Agenda nem trabalho no
   Agendamento. Nada a relatar de manhã.
-- **Portão 7b da Agenda: a–e feitos; (f) em curso** (lista a–f: leitura do Documentador; o Gerente de
-  projeto confirma no passo f). (a) etapa 5 **passou na 3ª rodada** (`2850aa3`,
+- **Portão 7b da Agenda: passou** (Gerente de projeto, passo f, 28/11/2026,
+  [`revisao-7b.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-7b.md)),
+  **com o dia de 25 h parado (E74)**: lista de horários, Fim, grade, recusa da 2ª passagem e o caso do e2e nesse dia
+  (T8, T10, T16, T19, T21, T22b; T0c). **Construção: em curso.** A lista a–f foi leitura do Documentador e o Gerente a
+  confirmou no passo (f). (a) etapa 5 **passou na 3ª rodada** (`2850aa3`,
   [`revisao-5.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-5.md));
   (b) etapa 5b **Libera com ressalvas, corrigidas** (`revisao-5b.md`; R1/R3 `cf6ce8a`, R4/R6 `c05580e`, R5/R7
   `920cff6`); (c) ADRs 0006 e 0021 **liberados na 2ª rodada** por código, segurança, dados e risco (os 3 Bloqueia da
@@ -23,9 +26,15 @@
   aplicadas em `dc9e505`); (d) ficha v4 inteira **Libera com ressalvas, corrigidas** (2ª rodada, `revisao-design.md`);
   a gravação da resposta E71 no `DESIGN.md` **liberada na 4ª rodada de design** (os 2 Bloqueia da 3ª rodada, §7b·14
   e as imagens do dia de 25 h, saíram com a marca "a confirmar, E74", `c29726d`); (e) **feito:** E71·1·B a E71·4·B, "sim" à ficha v4,
-  E72·1·A e E72·2·A (28/11); (f) **em curso:** novo portão 7b pelo Gerente de projeto; a construção vem depois
-  dele. Até lá, não se constrói
+  E72·1·A e E72·2·A (28/11); (f) **passou**, com o dia de 25 h parado (E74); ressalvas do Gerente corrigidas pelo
+  Arquiteto (`6adae28`) e pelo Analista
   ([fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), item 5).
+  - *Nota do Documentador (28/11/2026, 21:14; saiu de `docs/decisoes/` porque não é decisão do dono e a trava
+    `decisao-com-prova` exige resposta literal ali):* naquela hora o portão 7b não passava. Faltava, nesta ordem:
+    (a) etapa 5 pelo Analista de requisitos; (b) etapa 5b pelo Gerente de projeto; (c) revisão dos ADRs 0006 e 0021;
+    (d) revisão da ficha v4 inteira pelo Revisor de design, com o canto 10 do horário vazio nas imagens; (e) "sim" do
+    dono à ficha v4; (f) novo portão 7b. A lista foi leitura do Documentador, sem relatório do Gerente; o Gerente a
+    confirmou no passo (f). Link: https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
 - **Regra nova pedida (28/11, 21:14):** conversa grande → o Gerente avisa e propõe conversa nova, com revisão do que
   foi gravado e prompt pronto. A aplicar por PR de processo: **spec aprovada (E73·1·A a E73·3·A)**, segue para
   plano e construção na branch `chore/processo-conversa-grande` (spec liberada antes pelo Gerente de projeto na 2ª
@@ -49,10 +58,10 @@
 - **Agenda (item 5), retomada** na `feat/agenda` pelos passos 1 a 4 da lista antiga, **todos feitos**: (1) trazer a
   `previas`, commit `180376b`; (2) auditoria velha apagada e ideias movidas para
   `docs/produto/avaliacao-crm-agenda/agenda-ideias.md`, commits `a7a5a76` e `e148c29`; (3) ficha T7, respondida
-  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b ainda não passou**: a–e feitos, (f) em
-  curso (ponto acima).
+  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b passou** (ponto acima), com o dia de
+  25 h parado (E74); construção em curso.
   [Spec](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/spec.md) com
-  "Status: Approved", Em dia com E70; histórico na §14 "Mudanças". Sem código ainda.
+  "Status: Approved", Em dia com E72; histórico na §14 "Mudanças". Sem código ainda.
 - **Planos da Agenda e do Agendamento voltam à etapa 5b** (conferência do Gerente de projeto), porque a 5b deles foi
   feita antes da aprovação da spec do Entrar (revisão 9ep, B11).
 - **Ordem da fila (E57·B):** a Agenda sai antes sem as visões, que aparecem "em desenvolvimento"; a spec
