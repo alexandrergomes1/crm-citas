@@ -1,0 +1,197 @@
+# Spec · Regra de conversa grande (troca de conversa com revisão e prompt pronto)
+
+- **Pasta:** `specs/20261128-213456-processo-conversa-grande/` · **Branch:** `chore/processo-conversa-grande`
+  (a partir da `previas`, pasta de trabalho própria, ADR 0023)
+- **Tipo:** texto e regras (`docs/guias/processo-sdd.md` §3) · **Escrita por:** Analista de requisitos ·
+  **Norma:** IEEE 29148 e BABOK
+- **Em dia com:** E70·4·A e as ordens de 28/11 da `feat/agenda` (`docs/decisoes/2026-11-27-fundacao.md`, linhas
+  "Ordem (parar o pacote e trocar de conversa)", "Ordem (prompt e branch de início registrados)" e "Ordem (prompt
+  num bloco de copiar)", commit `f371769`)
+- **Status:** Draft
+- **Aprovação do dono:** (vazio; gravada pelo Analista de requisitos na etapa 7, E16·3)
+- **Aprovação do merge:** (vazio; gravada pelo Engenheiro de DevOps na etapa 13)
+- **Fontes (só leitura):** na `feat/agenda` (`f371769`): `docs/decisoes/2026-11-27-fundacao.md` (as 3 linhas
+  "Ordem" acima e, como precedentes, "Pedido (conferência)" e "Pedido (conversa nova)"); `docs/BACKLOG.md`, seção
+  sem ordem, linha "Regra de conversa grande"; `docs/STATUS.md` §Como continuar numa conversa nova (o prompt de
+  21:14, exemplo de forma); `docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md` (falas 17 a 20).
+  Modelo de forma: `specs/20261128-180247-processo-revisao/spec.md`.
+
+## 1. Pedido literal do dono
+- **Pedido desta spec (28/11/2026):** "proponha o PR de processo da regra de conversa grande".
+- **Regra (28/11, 21:14):** "Pare. Notei que esse contexto está muito grande. Tem de pôr regra tbm para analisar
+  contexto grande e propor nova conversa. Antes de irmos para nova, deves revisar para garantir que nada daqui se
+  perdeu e está devidamente anotado nos arquivos necessários e então me envie o necessário para iniciar nova
+  conversa"
+- **Prompt e branch registrados (28/11):** "Me envie o prompt de início de forma clara e qual branch inicia . Isso
+  deve sempre estar registrado"
+- **Bloco de copiar (28/11):** "Mande num markdown ou equivalente pra eu só clicar em copiar e organizado a branch
+  que inicia no texto e pra mim saber tbm. Como já fez antes"
+- **Precedentes (só contexto, já cumpridos):** "Pedido (conferência)" ("...começar uma nova. Só que com a sua
+  devida orientação e com prompt, desde que você tenha registrado tudo para não se perder...") e "Pedido (conversa
+  nova)" ("O contexto dessa conversa está grande. Grave oque tiver de gravar e vamos iniciar uma nova").
+
+Link das falas de 28/11: https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+
+## 2. O que muda (requisitos)
+Cada requisito diz de onde vem. O "como" e a lista final de arquivos são do Arquiteto, no `plan.md`.
+Palavras: **contexto** = tudo o que a IA tem na memória da conversa; quando enche, a ferramenta resume a conversa
+sozinha (**compactação**) e detalhes podem se perder.
+
+### 2.1 Quando trocar
+- **RF-01 (fala 21:14, "analisar contexto grande"; medida na E73·1).** A conversa conta como "grande" quando
+  acontece o sinal objetivo escolhido na E73·1. O Gerente de projeto confere esse sinal a cada parada e a cada
+  entrega ao dono.
+- **RF-02 (fala 21:14, "propor nova conversa").** Com o sinal, o Gerente de projeto **avisa o dono e propõe**
+  conversa nova. A IA não troca de conversa sozinha: quem decide é o dono.
+- **RF-03 (fala 21:14, "Pare.").** Se o próprio dono pede a troca, vale o mesmo procedimento (RF-05 a RF-10), sem
+  o aviso do RF-02.
+- **RF-04 (trabalho em curso; E73·2).** O que acontece com o trabalho em curso quando o sinal aparece segue a
+  E73·2. Em todo caso, nada fica sem commit na pasta de trabalho de quem fez (`AGENTS.md` §6).
+
+### 2.2 Revisão antes de trocar
+- **RF-05 (fala 21:14, "antes de irmos para nova, deves revisar").** Antes de mandar o prompt, o **Documentador**
+  revê a conversa: cada fala do dono desde a última revisão gravada é conferida contra os arquivos (decisões, fila,
+  estado, specs, guias), no formato de `docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md` (fala literal
+  curta, tipo, onde está gravado, onde deveria estar).
+- **RF-06 (mesma fala, "devidamente anotado").** O que a revisão achar como "não registrado" ou "incompleto" é
+  gravado no arquivo certo **antes** do prompt, por cada papel no seu arquivo (E65·3). O que não pode ser gravado
+  sem o dono (resposta que não existe) vai como pendência no prompt e no `docs/STATUS.md`.
+- **RF-07.** A revisão fica em `docs/auditorias/conversas/` e entra num commit na branch de início.
+
+### 2.3 O prompt e a branch de início
+- **RF-08 (fala "prompt de início de forma clara e qual branch inicia").** O dono recebe o prompt pronto para a
+  conversa nova e o nome da branch em que ela começa.
+- **RF-09 (fala "markdown ou equivalente pra eu só clicar em copiar").** O prompt vai **num bloco de copiar**
+  (bloco de código), e a **primeira linha** do texto é `Branch de início: <branch>`. O prompt tem, no mínimo:
+  repositório; o que ler antes; as regras que valem; o próximo passo exato, com o que está pendente; o que é do dono
+  ("o que é meu vai numa mensagem só, no molde"); e as proibições fixas (nada se copia do antigo sem autorização
+  item por item; nada se junta, nada se publica; banco só local). Forma de exemplo: o prompt de 21:14 em
+  `docs/STATUS.md` da `feat/agenda`.
+- **RF-10 (fala "isso deve sempre estar registrado").** O **Documentador** grava o prompt e a branch em
+  `docs/STATUS.md` §Como continuar numa conversa nova, **antes** de a mensagem ir ao dono. O texto do prompt na
+  mensagem é idêntico ao gravado. A seção diz só o que vale agora (o anterior fica no histórico do git).
+- **RF-11.** A branch de início citada existe no GitHub e contém o commit da revisão (RF-07) e do `docs/STATUS.md`
+  (RF-10); senão a conversa nova não acha o que foi gravado. O envio da branch segue `AGENTS.md` §8 (nunca direto à
+  `previas` ou à `main`).
+- **RF-12 (`AGENTS.md` §6).** O prompt não leva segredo (senha, chave, token) nem dado pessoal ou de saúde.
+- **RF-13 (fala "me envie o necessário para iniciar").** A conversa nova é aberta pelo dono, colando o prompt. A IA
+  não abre conversa por conta própria.
+
+### 2.4 A mensagem ao dono
+- **RF-14 (`AGENTS.md` §7; quantas paradas na E73·3).** A troca de conversa ganha um molde próprio, "Troca de
+  conversa", em `docs/moldes/pergunta.md`, com: título com código e papel (Gerente de projeto · norma Kanban); bloco
+  "▶ PRECISA DE VOCÊ"; o que é (o sinal que apareceu); o resultado da revisão em uma linha (quantas falas, quantas
+  faltavam e foram gravadas) com link clicável; o prompt no bloco de copiar; as opções (trocar ou continuar aqui);
+  recomendação; como voltar atrás; aviso no celular. As paradas seguem a E73·3.
+
+### 2.5 Onde a regra é escrita
+- **RF-15 (linha da fila: "aplicar em `AGENTS.md` §7, `falar-com-o-dono`, `gerente-projeto`").** A regra entra,
+  curta, em:
+  - `AGENTS.md` §7: um item com o gatilho (RF-01), o aviso (RF-02), a revisão (RF-05), o prompt e a branch
+    (RF-09, RF-10). O topo do `AGENTS.md` passa a citar esta aprovação.
+  - `.claude/skills/falar-com-o-dono/SKILL.md`: um passo que aponta para o molde "Troca de conversa".
+  - `.claude/agents/gerente-projeto.md`: em "Quando" e "Faz", conferir o sinal a cada parada, avisar e propor.
+  - `.claude/agents/documentador.md`: em "Faz", a revisão (RF-05 a RF-07) e o registro do prompt e da branch (RF-10).
+  - `docs/moldes/pergunta.md`: o molde "Troca de conversa" (RF-14).
+- **RF-16 (registro na `previas`).** As 3 linhas "Ordem" de 28/11 e a linha da fila existem hoje só na
+  `feat/agenda`. O Documentador grava neste PR, na `previas`, as 3 linhas em `docs/decisoes/` e a resposta do dono a
+  esta spec, e tira a linha da fila (cumprida). Como evitar conflito com a `feat/agenda` é do Arquiteto (§8).
+
+## 3. Critérios de aceite
+Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de outro papel, `AGENTS.md` §9).
+- **CA-01 (RF-01, RF-02, RF-15).** `AGENTS.md` §7 tem um item que diz o sinal escolhido na E73·1, que o Gerente
+  avisa e propõe, e que a troca só acontece com o dono.
+- **CA-02 (RF-15).** `.claude/agents/gerente-projeto.md` cita, em "Quando" e em "Faz", a conferência do sinal e o
+  aviso; `.claude/agents/documentador.md` cita, em "Faz", a revisão antes da troca e o registro em `docs/STATUS.md`.
+- **CA-03 (RF-14, RF-15).** `docs/moldes/pergunta.md` tem a seção "Troca de conversa" com todos os campos do RF-14,
+  e `.claude/skills/falar-com-o-dono/SKILL.md` tem um passo que aponta para ela.
+- **CA-04 (RF-09).** O molde mostra o prompt dentro de um bloco de código cuja primeira linha começa com
+  `Branch de início:` e lista os campos mínimos do RF-09.
+- **CA-05 (RF-10).** `docs/STATUS.md` §Como continuar numa conversa nova diz a regra (prompt e branch sempre
+  gravados ali, bloco de copiar, branch na primeira linha) e que a seção é reescrita a cada troca.
+- **CA-06 (RF-05 a RF-07).** O texto do Documentador diz: revisão desde a última gravada, no formato da revisão
+  958 parte 2, gravada em `docs/auditorias/conversas/`, lacunas gravadas antes do prompt.
+- **CA-07 (RF-04, RF-13).** O texto diz o que acontece com o trabalho em curso (E73·2) e que só o dono abre a
+  conversa nova.
+- **CA-08 (RF-12).** O molde diz que o prompt não leva segredo nem dado pessoal ou de saúde.
+- **CA-09 (RF-16).** Na `previas`, depois do merge: as 3 linhas "Ordem" e a resposta a esta spec estão em
+  `docs/decisoes/`; a linha "Regra de conversa grande" não está mais na fila como pendente.
+- **CA-10 (escopo).** O PR só muda os arquivos que o `plan.md` permitir; nenhum arquivo de `src/`, `supabase/`,
+  `e2e/` ou `.github/`.
+- **CA-11 (primeiro uso).** Na primeira troca de conversa depois do merge, o prompt enviado ao dono é igual, letra
+  por letra, ao gravado em `docs/STATUS.md`, e a branch da primeira linha existe no GitHub (conferido pelo Analista
+  na etapa 10 só se a troca acontecer antes; senão fica "não verificado").
+
+## 4. Dúvidas (3, juntas, para a aprovação)
+
+**E73·1 · Quando a conversa conta como "grande"**
+- **O que é:** o sinal que faz o Gerente avisar você. Hoje não há regra: quem notou foi você.
+- **O que muda:** com um sinal fixo, o aviso vem antes de a ferramenta resumir a conversa e perder detalhe.
+- **Opções:** **E73·1·A** sinal da ferramenta (ela resumiu a conversa ou avisou que a memória está perto do limite)
+  **ou** um PR juntado nesta conversa, o que vier primeiro → aviso cedo, a cada marco · **E73·1·B** só o sinal da
+  ferramenta → menos avisos, mas pode vir tarde (o resumo já aconteceu) · **E73·1·C** número fixo de mensagens suas
+  (ex.: 40) → fácil de contar, mas não mede o tamanho real.
+- **Recomendo A:** Kanban pede limite explícito e verificável; a revisão 958 parte 2 achou 4 falas sem registro
+  numa conversa longa, depois de vários merges.
+
+**E73·2 · O trabalho em curso quando o sinal aparece**
+- **O que é:** o que a IA faz com a tarefa que está no meio.
+- **O que muda:** decide se a troca espera ou corta o trabalho.
+- **Opções:** **E73·2·A** termina só o passo atual, com commit, e avisa → nada pela metade · **E73·2·B** para na hora
+  → mais rápido, mas pode ficar mudança sem commit · **E73·2·C** termina a etapa inteira do processo → menos
+  quebras, mas a conversa cresce mais.
+- **Recomendo A:** `AGENTS.md` §6 (cada agente faz commit do que é seu antes de devolver) e §8 (commits
+  pequenos): a conversa nova parte de um estado conhecido.
+
+**E73·3 · Quantas paradas para trocar**
+- **O que é:** se o aviso e o prompt vêm juntos ou separados.
+- **O que muda:** o número de vezes que você precisa responder.
+- **Opções:** **E73·3·A** uma mensagem só: aviso, resultado da revisão e prompt pronto; você copia o prompt ou
+  responde "continuar aqui" → 1 parada · **E73·3·B** duas: primeiro o aviso; depois do seu "sim", a revisão e o
+  prompt → você decide antes de a revisão ser feita, mas espera duas vezes.
+- **Recomendo A:** `AGENTS.md` §7 (uma mensagem por parada) e Kanban (menos espera); a revisão gravada não faz mal
+  mesmo se você continuar aqui.
+
+## 5. Assumptions (o papel decidiu; recuse pelo número)
+1. A revisão cobre as falas desde a última revisão gravada em `docs/auditorias/conversas/`, não a conversa inteira
+   de novo (evita trabalho repetido; BABOK, rastreabilidade).
+2. O arquivo da revisão segue o nome que já existe: `docs/auditorias/conversas/<AAAA-MM-DD>-sessao-<final do
+   código da sessão>[-parteN].md`.
+3. O molde se chama "Troca de conversa" e fica em `docs/moldes/pergunta.md`, junto dos outros (não um arquivo novo).
+4. A seção §Como continuar do `docs/STATUS.md` é reescrita a cada troca; o prompt antigo fica só no histórico do git.
+5. `CLAUDE.md` não muda: ele só aponta para o `AGENTS.md`.
+6. `docs/guias/processo-sdd.md` só ganha, se o Arquiteto achar preciso, uma linha que aponta para a regra; a troca
+   de conversa não é etapa nova da tabela §2.
+7. Revisão do texto (etapa 9): o Gerente de projeto revê o que o Documentador escrever, e o Documentador revê o que
+   o Gerente escrever (quem escreve não revisa, `AGENTS.md` §3 item 2).
+
+## 6. Arquivos que mudam (lista provável; a final é do plano)
+`AGENTS.md` (§7 e o topo) · `.claude/skills/falar-com-o-dono/SKILL.md` · `.claude/agents/gerente-projeto.md` ·
+`.claude/agents/documentador.md` · `docs/moldes/pergunta.md` · `docs/STATUS.md` (§Como continuar, só a regra) ·
+`docs/decisoes/2026-11-27-fundacao.md` (RF-16) · `docs/BACKLOG.md` (RF-16) · esta pasta (`spec.md`, `plan.md`,
+`tasks.md`). Talvez `docs/guias/processo-sdd.md` (Assumption 6).
+
+## 7. O que não muda
+- Nenhuma tela, nenhum dado, acesso, dinheiro ou produção.
+- `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`.
+- As regras já aprovadas do §7 (bloco "▶ PRECISA DE VOCÊ", link clicável, aviso no celular) ficam como estão; o
+  molde novo só as usa.
+
+## 8. Dependências e riscos (para o Arquiteto)
+- **Conflito com a `feat/agenda`:** as 3 linhas "Ordem", a linha da fila e o §Como continuar do `docs/STATUS.md`
+  estão lá e não na `previas`. Este PR grava na `previas`; o merge da `feat/agenda` depois pode conflitar nessas
+  linhas. O Arquiteto decide a forma (ex.: mesmo texto, letra por letra, para o git juntar sem conflito).
+- **Sinal da ferramenta (E73·1·A e B):** se a IA consegue ver que a conversa foi resumida ou que a memória está perto
+  do limite depende do Claude Code; o Arquiteto confere na documentação oficial antes do plano (`AGENTS.md` §6,
+  proibido adivinhar). Se não der para ver, a E73·1 volta ao dono.
+- **Mudança no `AGENTS.md`:** só com a aprovação do dono gravada em `docs/decisoes/` (topo do `AGENTS.md`).
+
+## 9. Não verificado
+- Se o Claude Code mostra à IA, de forma confiável, que a conversa foi resumida ou está perto do limite (§8).
+- CA-11: só se verifica na primeira troca de conversa depois do merge.
+- Que a `feat/agenda` (`f371769`) não mudou as 3 linhas "Ordem" depois desta leitura.
+- A análise do Spec Kit (etapa 5) e a revisão do Gerente (etapa 5b) ainda não foram feitas.
+
+## Mudanças
+| Data | Código | Fala literal | O que mudou | Commit |
+|---|---|---|---|---|
