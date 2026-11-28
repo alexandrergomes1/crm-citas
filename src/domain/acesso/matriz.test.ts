@@ -1,5 +1,6 @@
 // Catálogo e matriz de permissões (ADR 0020 · D2 a D4, D7, D8; spec RF-18; plan.md §5a).
-// Catálogo e matriz fictícios para os casos (o do sistema nasce vazio nesta spec); depois, o do sistema.
+// Catálogo e matriz fictícios para os casos gerais; depois, o do sistema, com as 8 linhas da Agenda
+// (specs/20261128-020000-agenda/plan.md §2.1; ADR 0021).
 import { describe, expect, it } from 'vitest'
 import { CHAVES, MODULOS, chavesDe, ehChave, ehChaveDe, moduloDaChave, type Chave, type ChaveDe } from './chaves'
 import {
@@ -47,8 +48,8 @@ describe('catálogo de chaves (ADR 0020 · D1, D2)', () => {
   })
 
   it('chave fora do catálogo não compila', () => {
-    // @ts-expect-error — 'agenda.ver' não está no catálogo do sistema nesta spec
-    const errada: Chave = 'agenda.ver'
+    // @ts-expect-error — 'caixa.ver' não está no catálogo do sistema (o Caixa entra pela spec dele)
+    const errada: Chave = 'caixa.ver'
     expect(ehChave(errada)).toBe(false)
   })
 })
@@ -127,13 +128,58 @@ describe('catálogo e matriz do sistema', () => {
     expect(conferirMatriz(MODULOS, MATRIZ_PADRAO)).toEqual([])
   })
 
-  it('nesta spec: catálogo e matriz vazios de módulo (ADR 0020, "Custo")', () => {
-    expect(CHAVES).toEqual([])
-    expect(exportarMatriz()).toEqual({ chaves: [], linhas: [] })
-  })
-
   it('a dona tem todos em toda chave do sistema; ninguém tem fora dele', () => {
     for (const chave of CHAVES) expect(alcancePadrao('dona', chave)).toBe('todos')
-    expect(alcancePadrao('dona', 'agenda.ver' as Chave)).toBeNull()
+    expect(alcancePadrao('dona', 'caixa.ver' as Chave)).toBeNull()
+  })
+})
+
+describe('Agenda no catálogo e na matriz (spec Agenda §3; plan.md §2.1; ADR 0006 · D6; ADR 0021)', () => {
+  it('MODULOS.agenda tem ver, criar, editar e remover, e nenhuma chave de ocupação (E58·A)', () => {
+    expect(MODULOS.agenda).toEqual(['ver', 'criar', 'editar', 'remover'])
+    expect(CHAVES).toEqual(['agenda.criar', 'agenda.editar', 'agenda.remover', 'agenda.ver'])
+    expect(CHAVES.some((chave) => /ocupa/.test(chave))).toBe(false)
+  })
+
+  it('a matriz tem as 8 linhas da Agenda e nenhuma outra', () => {
+    expect(MATRIZ_PADRAO).toHaveLength(8)
+    expect(MATRIZ_PADRAO.every(({ chave }) => moduloDaChave(chave) === 'agenda')).toBe(true)
+  })
+
+  it('profissional × agenda.ver → proprios: só a própria coluna (ordem do dono de 28/11 e E58·A; ADR 0021)', () => {
+    expect(alcancePadrao('profissional', 'agenda.ver')).toBe('proprios')
+  })
+
+  it('recepção × agenda.ver → todos (ordem do dono de 28/11 e E58·A; ADR 0021)', () => {
+    expect(alcancePadrao('recepcao', 'agenda.ver')).toBe('todos')
+  })
+
+  it.each(['agenda.criar', 'agenda.editar', 'agenda.remover'] as const)(
+    '%s: recepção todos, profissional proprios (E26·2·A)',
+    (chave) => {
+      expect(alcancePadrao('recepcao', chave)).toBe('todos')
+      expect(alcancePadrao('profissional', chave)).toBe('proprios')
+    },
+  )
+
+  it('a dona tem todos nas 4 chaves, sem linha (ADR 0020 · D4)', () => {
+    for (const chave of CHAVES) expect(alcancePadrao('dona', chave)).toBe('todos')
+    expect(MATRIZ_PADRAO.some(({ papel }) => (papel as string) === 'dona')).toBe(false)
+  })
+
+  it('exportação para o banco: a linha que o 110_ copia (ADR 0020 · D7, D8)', () => {
+    expect(exportarMatriz()).toEqual({
+      chaves: ['agenda.criar', 'agenda.editar', 'agenda.remover', 'agenda.ver'],
+      linhas: [
+        { papel: 'profissional', chave: 'agenda.criar', alcance: 'proprios' },
+        { papel: 'profissional', chave: 'agenda.editar', alcance: 'proprios' },
+        { papel: 'profissional', chave: 'agenda.remover', alcance: 'proprios' },
+        { papel: 'profissional', chave: 'agenda.ver', alcance: 'proprios' },
+        { papel: 'recepcao', chave: 'agenda.criar', alcance: 'todos' },
+        { papel: 'recepcao', chave: 'agenda.editar', alcance: 'todos' },
+        { papel: 'recepcao', chave: 'agenda.remover', alcance: 'todos' },
+        { papel: 'recepcao', chave: 'agenda.ver', alcance: 'todos' },
+      ],
+    })
   })
 })

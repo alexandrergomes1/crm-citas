@@ -16,9 +16,21 @@ export type LinhaDaMatriz<K extends string = Chave> = {
 
 /**
  * Linhas padrão. Cada spec de módulo acrescenta as suas, com a resposta do dono citada ao lado de cada linha.
- * Nesta spec (Entrar) não há linha de módulo (ADR 0020, "Custo").
+ * A matriz nasceu vazia na spec Entrar (ADR 0020, "Custo").
  */
-export const MATRIZ_PADRAO: readonly LinhaDaMatriz[] = []
+export const MATRIZ_PADRAO: readonly LinhaDaMatriz[] = [
+  // Agenda (specs/20261128-020000-agenda, §3; plan.md §2.1; ADR 0006 · D6).
+  // agenda.ver: ordem do dono de 28/11 e E58·A, no lugar da E26·1·B (só a própria coluna, sem "ocupado"; ADR 0021).
+  { papel: 'recepcao', chave: 'agenda.ver', alcance: 'todos' },
+  { papel: 'profissional', chave: 'agenda.ver', alcance: 'proprios' },
+  // agenda.criar, agenda.editar, agenda.remover (bloqueio): E26·2·A.
+  { papel: 'recepcao', chave: 'agenda.criar', alcance: 'todos' },
+  { papel: 'profissional', chave: 'agenda.criar', alcance: 'proprios' },
+  { papel: 'recepcao', chave: 'agenda.editar', alcance: 'todos' },
+  { papel: 'profissional', chave: 'agenda.editar', alcance: 'proprios' },
+  { papel: 'recepcao', chave: 'agenda.remover', alcance: 'todos' },
+  { papel: 'profissional', chave: 'agenda.remover', alcance: 'proprios' },
+]
 
 /**
  * Alcance de um papel numa chave, para um catálogo e uma matriz dados. Falha fechada (ASVS V4.1.5):
