@@ -1,6 +1,6 @@
 # Plano · Agenda (primeira versão, item 5 da fila)
 
-- **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+- **Em dia com:** E70 (28/11/2026)
 - **Spec:** `specs/20261128-020000-agenda/spec.md` (Approved; mudanças na tabela §14, commits `217a715`, `a0159f6`,
   `de894bf` e a reescrita limpa `27d81dd`)
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR (mais Clean Architecture, Twelve-Factor, WCAG 2.2,
@@ -12,9 +12,12 @@
 - **Revisão de 28/11/2026 (spec §14, linha E59·A/E60, `DESIGN.md` nos commits `d3f9a43` e `e1ccf73`, ficha v4):** E59·A respondida
   (grade 08:00–20:00 que se alarga, RN-11; sai a de 24 h); "+ Novo" vira **"+ Adicionar ▾"** (E60·5) e o bloqueio fica
   dentro dele (E60·1·A); o `Agendar` da barra de baixo vira o **botão do meio só com ícone** que abre a folha
-  "Adicionar", em todo o app (E60·2); linha do agora em `--id` (E60·3·A); "Equipe" com ícone de pessoas (E60·4; qual
-  deles, **E63 do dono**, na ficha T7 como E70·3); se a profissional vê o "Equipe" é a pergunta da ficha T7 (spec §12;
-  E70·4, RF-03 e CA-05 esperam). **Pontos abertos:** a E63 (uma linha a trocar, §5.6) e a E70·4 (só `barra.tsx`).
+  "Adicionar", em todo o app (E60·2); linha do agora em `--id` (E60·3·A); "Equipe" com ícone de pessoas (E60·4;
+  `users` pela E70·3·A, que responde a E63); a profissional não vê o "Equipe" (E70·4·A, pergunta da ficha T7, spec §12).
+- **Ficha T7 respondida (E70, 28/11/2026):** E70·1·A (vazio da Agenda com o nome do item do "+ Adicionar ▾": "Novo
+  agendamento"; na v1, "Bloquear horário"); E70·2·A (o botão do meio cria na agenda em todo o app; o "+ Adicionar" do
+  topo cria o item da tela); E70·3·A (`ICONE_EQUIPE = 'users'`; E63 fechada); E70·4·A (`barra.tsx` esconde o "Equipe"
+  para quem vê uma coluna só). **Nenhum ponto aberto de tela neste plano.**
 - **Decisões técnicas deste plano:** `docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` (D1 a D18; D17 em vigor com a
   E59·A) e `docs/adr/0021-agenda-profissional-so-a-propria-coluna.md` (substitui a linha `agenda.ver` da matriz do ADR
   0020). **Decisões de banco:**
@@ -114,9 +117,8 @@ do papel, só `ehColuna` e a condição do banco mudam, com pergunta ao dono na 
 O `ContextoEstudio` ganha `alcances` (só leitura): o alcance de cada chave do módulo da ação, pela mesma fonte da porta
 3 (`infra.alcanceDe`; falha fechada). `agenda.dia.ler` devolve esses alcances; a tela esconde o ⋮, o "Bloquear
 horário" do "+ Adicionar ▾" (computador) e da folha "Adicionar" do botão do meio (celular) e o menu do horário vazio
-(RF-13) onde a pessoa não grava. Se o botão "Equipe N de M" aparece para quem vê uma coluna só é a pergunta da ficha
-T7 (spec §12, E70·4; regra de tela, não de acesso: o que ela vê já está fechado pela E58·A). Até a resposta, o plano
-segue a opção A da ficha (o botão some); com B, muda só `barra.tsx` ("Equipe 1 de 1" esmaecido). Esconder não protege: quem decide é a
+(RF-13) onde a pessoa não grava. O botão "Equipe N de M" some quando a pessoa vê uma coluna só (E70·4·A, pergunta da
+ficha T7, spec §12; regra de tela, não de acesso: o que ela vê já está fechado pela E58·A). Esconder não protege: quem decide é a
 porta 3 e o banco. **Revisores de D10/D11:** Revisor de código, Engenheiro de segurança e Auditor de risco, ninguém que
 construiu o Entrar.
 
@@ -329,16 +331,14 @@ na própria (CA-03); hora fora do passo recusada (CA-15).
   e `.css`, com `componentes.test.tsx`, `@import` em `app.css` e a vitrine. Ajustes em peça existente só se o §7b pedir
   (`campos`: campo só leitura e lista de horários; `estrutura`; `camadas`; `estados`; `icone`; `botao`: atalhos de
   motivo de 36).
-- **Ícone do botão Equipe (E60·4) · espera a E63 do dono:** uma linha só a trocar. Em `src/app/paginas/agenda/barra.tsx`
-  (e no estado "sem profissional"), o ícone vem de uma constante única `ICONE_EQUIPE`; hoje `'users'` (o que o
-  `DESIGN.md` §5 diz), e com E63·B vira `'user-group'`, que existe no `lucide-react` 1.79.0 instalado e entra no
-  `icone.tsx` nesse caso. Nenhum outro arquivo muda com a resposta.
+- **Ícone do botão Equipe (E60·4; E70·3·A responde a E63):** em `src/app/paginas/agenda/barra.tsx` (e no estado "sem
+  profissional"), o ícone vem de uma constante única `ICONE_EQUIPE = 'users'`. `user-group` não entra.
 - **Tela** em `src/app/paginas/agenda/`:
 
 | Arquivo | O que tem |
 |---|---|
 | `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; **sem "+ Adicionar" no topo do celular na Agenda**, `DESIGN.md` §5), barra da grade, grade, estados; entrega as opções da folha "Adicionar" ao contexto do `_app.tsx`; estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
-| `barra.tsx` | Hoje, setas, data, Dia ▾ (só Dia; os outros "em desenvolvimento", CA-16), **Equipe N de M com `ICONE_EQUIPE` e o nome, só quando a pessoa vê mais de uma coluna** (opção A da pergunta da ficha T7, spec §12, E70·4; `DESIGN.md` §6), Filtros ▾ com contador, Lista de espera e Opções (Exportar e Imprimir "em desenvolvimento"); no celular, a lupa esmaecida tocável "em desenvolvimento" |
+| `barra.tsx` | Hoje, setas, data, Dia ▾ (só Dia; os outros "em desenvolvimento", CA-16), **Equipe N de M com `ICONE_EQUIPE` e o nome, só quando a pessoa vê mais de uma coluna** (E70·4·A, pergunta da ficha T7, spec §12; `DESIGN.md` §6), Filtros ▾ com contador, Lista de espera e Opções (Exportar e Imprimir "em desenvolvimento"); no celular, a lupa esmaecida tocável "em desenvolvimento" |
 | `adicionar.tsx` | **+ Adicionar ▾** do computador pelo `MenuAcoes` (`aria-haspopup="menu"`): "Novo agendamento" ("em desenvolvimento" até o Agendamento) e "Bloquear horário" (escondido sem `agenda.criar`); a mesma lista de opções vai à folha "Adicionar" do celular. Nenhum botão com o nome "Novo" (E60·5) |
 | `grade.tsx` | grade pela peça `grade-agenda` na **faixa 08:00–20:00 que se alarga** (`faixaVisivel`) e com a `rolagemInicial` (§3.2); linha do "agora" em `--id` na coluna de hoje (RF-14, D17); horário vazio com menu por toque e teclado (RF-13), "HH:MM · nome" no topo, escondido onde a pessoa não grava; ⋮ escondido pelos `alcances` |
 | `bloqueio-painel.tsx` | criar e alterar: `Painel` (1440) ou `Folha` (390); início e fim por seletor de horários (`horariosDoDia`), sem campo de digitar; nasce com 1 h e o fim acompanha (`fimSugerido`); atalhos Almoço · Folga · Reunião · Curso · Pessoal preenchem o motivo; com `proprios`, profissional só a própria pessoa; Excluir no ⋮ com `Janelinha` e `Aviso` com "Desfazer" |
@@ -374,7 +374,7 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 | Etapa | Papel |
 |---|---|
 | Branch e PR de rascunho (T1) | Engenheiro de DevOps |
-| Ficha visual e peças novas do `DESIGN.md` (T2; v4 feita, falta a revisão da v4 e a E63) | Designer de produto; confere o Revisor de design; aprova o dono |
+| Ficha visual e peças novas do `DESIGN.md` (T2; v4 e ficha T7 feitas e revisadas; E70 respondida) | Designer de produto; confere o Revisor de design; aprova o dono |
 | Decisão por tabela, migrations, pgTAP (T3 a T5) | Engenheiro de dados |
 | Matriz, domínio, servidor, dados, telas, idiomas, e2e (T6 a T22) | Engenheiro de software |
 | Revisar código | Revisor de código |
@@ -428,8 +428,7 @@ blocos `agenda` e `navegacao`) · `src/app/paginas/inicio.tsx` e `inicio.test.ts
 **Design system (só peças do `DESIGN.md` §5, §7b e §8b):** `src/app/ui/grade-agenda.tsx` e `.css` ·
 `src/app/ui/seletor-data.tsx` e `.css` · `src/app/ui/componentes.test.tsx` · `src/app/estilos/app.css` (só os
 `@import`) · **botão do meio em todo o app (E60·2, D18):** `src/app/ui/estrutura.tsx` e `estrutura.css` (`Agendar` sai,
-`BotaoAdicionar` entra, `BarraBaixo` com `adicionar`) · `src/app/ui/icone.tsx` (comentário do botão do meio; `user-group`
-só com E63·B) · `src/app/paginas/vitrine.tsx` (quadro RC-5 e barra de exemplo) · `vitrine-dados.ts` · `vitrine.css`
+`BotaoAdicionar` entra, `BarraBaixo` com `adicionar`) · `src/app/ui/icone.tsx` (comentário do botão do meio) · `src/app/paginas/vitrine.tsx` (quadro RC-5 e barra de exemplo) · `vitrine-dados.ts` · `vitrine.css`
 (se a vitrine pedir) · `e2e/vitrine.spec.ts` (linhas do RC-5) · (se o §7b pedir) `src/app/ui/{campos,camadas,estados,botao}.tsx`
 com os `.css` de cada uma · `src/app/estilos/tokens.css` e `src/app/ui/tokens.test.ts` (só se o `DESIGN.md` ganhar token
 novo; `--id` e `--d-agendar` já existem e não mudam) ·
@@ -486,10 +485,9 @@ fica como está; vale o ADR 0021).
   se usa); `redirect` no `beforeLoad` da rota `/_app/` com a versão do TanStack Router instalada (ler a documentação
   antes da T19); que todo fuso aceito por `estudios_conferir_fuso` tenha deslocamento múltiplo de 15 min (D15; o teste
   de `horarios.ts` confere os fusos usados, não todos).
-- **E63 sem resposta:** o ícone do Equipe fica `users` (o que o `DESIGN.md` §5 diz hoje); com B, troca-se a constante
-  `ICONE_EQUIPE` e entra `UserGroup` no `icone.tsx` (§5.6). Nada mais muda.
-- **Pergunta da ficha T7 (spec §12, E70·4)** (a profissional vê o botão Equipe?) vem antes da construção da tela; com
-  A, o botão some; com B, muda só `barra.tsx` ("Equipe 1 de 1" esmaecido). RF-03 e CA-05 esperam a resposta.
+- **E70 respondida (ficha T7):** fecha a E63 (`users`) e a pergunta da spec §12 (profissional sem "Equipe"). Risco
+  restante: a spec (RF-03, CA-05, §12) e o `DESIGN.md` gravarem a E70 antes da construção (Analista de requisitos e
+  Designer de produto); até lá o plano segue a E70 como respondida, não verificado nos outros arquivos.
 - **Botão do meio em todo o app (D18):** muda uma peça já juntada (`Agendar`, item 4); nenhuma tela juntada a usa
   (`_app.tsx` ainda não desenha a barra), só a vitrine e o `e2e/vitrine.spec.ts`. Não verificado: se quem usa entende o
   botão sem nome escrito (ficha v4, não verificado).

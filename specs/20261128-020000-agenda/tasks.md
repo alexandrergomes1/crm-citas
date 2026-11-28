@@ -1,6 +1,6 @@
 # Tarefas · Agenda (primeira versão)
 
-- **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+- **Em dia com:** E70 (28/11/2026)
 - **Spec:** `spec.md` (Approved; mudanças na tabela §14, até a reescrita limpa `27d81dd`) · **Plano:** `plan.md` ·
   **ADR:** 0006 e 0021 (Arquiteto), 0007 (Engenheiro de dados, na T3) · **Tela:** `DESIGN.md` (inteiro; §5, §6, §7b,
   §8, §8b) e a ficha v4 (`ficha-visual.md`), que é fonte: quem constrói lê os dois antes de cada tarefa de tela
@@ -15,8 +15,8 @@
 ## Antes de construir (portão)
 - [x] **T0** · E59 respondida (E59·A, spec §14): grade 08:00–20:00 que se alarga; a Assumption 1 e a RN-11 já estão
   na spec. Pessoa que deixou de ser coluna: pendência da Equipe (spec §12).
-- [ ] **T0a** · Gerente de projeto: a **E63** (ícone do Equipe: A `users` · B `user-group`) segue com o dono. Não para
-  a construção: o ícone é uma constante só (`plan.md` §5.6); sem resposta, fica `users`.
+- [x] **T0a** · E63 respondida pela E70·3·A (ficha T7, 28/11/2026): ícone do Equipe `users`; `ICONE_EQUIPE = 'users'`
+  (`plan.md` §5.6). Junto: E70·1·A, E70·2·A e E70·4·A.
 - [ ] **T1** · Engenheiro de DevOps: conferir que a `feat/agenda` está em dia com a `previas` e abrir o PR de rascunho
   com base na `previas`.
 
@@ -24,7 +24,7 @@
 - [ ] **T2** · Designer de produto: **ficha v4 feita** (390 e 1440) com "+ Adicionar ▾" (Novo agendamento · Bloquear
   horário), botão do meio só com ícone e a folha "Adicionar", menu do horário vazio, linha do agora em `--id`, grade
   08–20 alargada, profissional sem "Equipe", botões claros `--btn` nos estados, os seis estados; `DESIGN.md` §7b gravado.
-  **Falta:** Revisor de design rever a v4 e o `DESIGN.md`; o dono responder a E63; o texto de quem ainda não tem nome de
+  **Falta:** Revisor de design rever a v4 e o `DESIGN.md`; o texto de quem ainda não tem nome de
   exibição e a hora repetida no dia de 25 h (D14, D15), se a v4 não os mostra.
 
 ## Fase 2 · Banco (Engenheiro de dados)
@@ -88,8 +88,9 @@
   Bloquear horário; RF-08, E60·1·A, E60·5) e as mesmas opções entregues à folha "Adicionar"; sem "+ Adicionar" no topo
   do celular; grade na faixa 08–20 que se alarga (RN-11); linha do agora em `--id` (RF-14); menu do horário vazio
   (RF-13); seletor de horários sem campo de digitar e 1 h (RF-15); atalhos (RF-22); nome de exibição (RF-21); "Equipe
-  N de M" com `ICONE_EQUIPE` (`users` até a E63) e **para quem vê uma coluna só, como o dono responder à pergunta da ficha T7** (spec §12, E70·4; A = some, B =
-  "Equipe 1 de 1" esmaecido);
+  N de M" com `ICONE_EQUIPE = 'users'` (E70·3·A) e **escondido para quem vê uma coluna só** (E70·4·A, pergunta da
+  ficha T7, spec §12); vazio com "Novo agendamento" (na v1, "Bloquear horário"; E70·1·A); botão do meio cria na
+  agenda (E70·2·A);
   "Ver equipe", "Limpar filtros" e "Tentar de novo" em botão claro `--btn`; "Dia ▾" e lupa "em desenvolvimento"
   (CA-16); ⋮ e entradas de bloqueio pelos `alcances` (RF-11). Nenhum botão "Novo" sozinho nem "Agendar".
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
@@ -111,4 +112,4 @@
 - [ ] **T29** · Analista de requisitos: confere o pedido item por item (etapa 10).
 - [ ] **T30** · Documentador: `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/decisoes/` no mesmo PR.
 - [ ] **T31** · Gerente de projeto: pedido de merge no molde, com o commit, a CI verde e o link da prévia, citando
-  a resposta do dono à pergunta da ficha T7 (spec §12, E70·4: profissional e o "Equipe"); aviso no celular.
+  a E70 (ficha T7); aviso no celular.
