@@ -1,6 +1,6 @@
 # Tarefas · Revisão do processo (item 4b da fila)
 
-- **Em dia com:** E67·A (28/11/2026; E66·1 a E66·3 em aberto, na aprovação da spec) · ajustes da 5b aplicados
+- **Em dia com:** E66·3 confirmada (28/11/2026) · ajustes da 5b aplicados
 - **Spec:** `spec.md` · **Plano:** `plan.md` · **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR
 - **Regra (T6):** um arquivo, um agente por vez; cada tarefa faz commit do que é sua antes de devolver; proibido
   `git stash`, `git reset --hard` e `git checkout -- <arquivo>`. Tarefas marcadas **[P]** podem rodar juntas (os

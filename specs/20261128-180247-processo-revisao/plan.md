@@ -1,6 +1,6 @@
 # Plano · Revisão do processo (item 4b da fila)
 
-- **Em dia com:** E67·A (28/11/2026; E66·1 a E66·3 em aberto, na aprovação da spec) · ajustes da 5b do Gerente aplicados
+- **Em dia com:** E66·3 confirmada (28/11/2026) · ajustes da 5b do Gerente aplicados
 - **Spec:** `specs/20261128-180247-processo-revisao/spec.md` (commit `1b9fe13`) · **Branch:** `chore/processo-revisao`
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR · **Revisa:** Gerente de projeto (etapa 5b)
 - **Tipo:** texto e regras (`docs/guias/processo-sdd.md` §3). Prova: revisão de outro papel e CI verde.
