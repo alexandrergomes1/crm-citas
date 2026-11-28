@@ -213,3 +213,134 @@ Nenhuma imagem principal precisa ser refeita.
 - Teste com quem usa.
 
 Arquivos: `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/spec.md` · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Gravação da resposta E71 · 3ª rodada da v4 · 28/11/2026
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+### Parte 1 · Gravação da resposta E71 no `DESIGN.md` e as 7 imagens · 3ª rodada da v4 · 28/11/2026
+
+**Veredito: Libera com ressalvas, menos dois pontos que Bloqueiam:** o §7b·14 (`DESIGN.md:170`) e as imagens `bloqueio-dia-25h-390/1440`. Os dois são a mesma questão: o dia de 25 h ainda depende de uma confirmação do dono e de uma decisão sobre o Fim. O resto da gravação diz o mesmo que a fala do dono e cita o código.
+
+Conferi:
+- a fala e a leitura em `resposta-e71-e73.md`;
+- o `DESIGN.md` (linhas 3, 5, 59, 69, 96, 159, 160, 169, 170, 187);
+- a seção "Resposta E71" da ficha (`ficha-visual.md:26-42`);
+- `agenda-horario-vazio-390/1440`, `bloqueio-criar-1440`, `bloqueio-dia-25h-390/1440` e `e71-1-a-pilula-1440`.
+
+#### Cada linha nova do `DESIGN.md` × a resposta do dono
+
+| Linha | Cita o código? | Diz o mesmo que a resposta, sem nada além? | Veredito |
+|---|---|---|---|
+| `:3` "Em dia com: E72" | — | Sim. Mas o plano e as tarefas ainda dizem E70 (ver abaixo). | Libera com ressalva |
+| `:5` aprovação, com a fala literal e "[...]" no lugar da E73 | sim | Sim. O que o "[...]" corta é a E73, que não é tela. | Libera |
+| `:59` §4, "horário vazio escolhido da Agenda 10" | E71·1·B | Sim. | Libera |
+| `:69` §5, sem "+ Adicionar" no topo da Agenda do celular, "aprovada pelo dono" | E72·2·A | Sim. | Libera |
+| `:96` §5 ícones, `user` com "Sem nome" | E71·3·A | Sim. Ressalva: a frase seguinte, "Um ícone por coisa… (exceção do dono: `users`…)", não cita o `user` em dois lugares (Sua conta sem e-mail e coluna sem nome). Dá para dizer que é a mesma coisa (pessoa sem identificação), mas vale uma palavra para não virar dúvida na construção. **Designer de produto**. | Libera com ressalva |
+| `:159` §7b·3, "Sem nome", `user`, igual para todas, os 5 lugares, nunca o e-mail | E71·3·A | Sim. | Libera |
+| `:160` §7b·4, bloqueio sem motivo | "decisão do Designer" | Pode, pelo §10 item 9. Estava na tabela "Corrigido sem pergunta" da ficha, que o dono aprovou com o "sim à ficha". Pode citar "sim à ficha, E71" ao lado. | Libera |
+| `:169` §7b·13, canto 10 igual ao cartão | E71·1·B | Sim. | Libera |
+| `:170` §7b·14, dia de 25 h | E71·4 com o ajuste | **Vai além do que o dono confirmou.** A fala diz só "exibir uma única vez" e "o horário marcado já deve ser considerando o horário de verão". A parte "1ª passagem do relógio, e a 2ª passagem não é oferecida" é uma leitura, que a própria resposta (`resposta-e71-e73.md:10`) e a ficha (`ficha-visual.md:40-42`) marcam "a confirmar com o dono". No `DESIGN.md` ela aparece como regra pronta, sem essa marca. Construir por ela agora seria construir sobre o que o dono ainda não confirmou. | **Bloqueia** |
+| `:187` §7b nomes, aviso do teto de 200 e "Sem nome" | "sim à ficha v4, E71" e E71·3·A | Sim. O texto do teto foi mostrado na mensagem (`ficha-visual.md:162-163`) e entrou com o "sim". Não há imagem com essas palavras: a peça é a mesma de `agenda-teto-*`. | Libera |
+
+**Volta ao Designer de produto:** marcar a linha `:170` "(leitura a confirmar com o dono, E71·4)" até a confirmação, ou tirar a leitura e deixar só a fala do dono.
+
+#### As 7 imagens × o `DESIGN.md` atualizado
+
+| Imagem | Segue? | Achado |
+|---|---|---|
+| `agenda-horario-vazio-390.png` | sim | O horário escolhido tem canto 10, igual ao cartão (§4 e §7b·13). A folha mostra só "13:00 · Bruna Reis". |
+| `agenda-horario-vazio-1440.png` | sim | Igual. |
+| `bloqueio-criar-1440.png` | sim | O escolhido aparece atrás do painel, com canto 10. |
+| `e71-1-a-pilula-390/1440.png` | só registro | A pílula da opção que o dono não escolheu. Abri a de 1440. Na ficha ela está só na coluna das opções (`ficha-visual.md:62`). |
+| `bloqueio-dia-25h-390.png` | **não (item 9)** | A lista de horários mostra cada hora uma vez, sem rótulo, como diz a linha `:170`. Mas o Fim mostra 02:00 para um Início 01:00, e esse comportamento não está escrito em lugar nenhum (análise abaixo). |
+| `bloqueio-dia-25h-1440.png` | **não (item 9)** | Igual. |
+
+#### Ponto aberto: o Fim com Início 01:00 no dia de 25 h
+
+Em 25 out 2026, `Europe/Lisbon`, às 02:00 de verão o relógio volta para 01:00 de inverno.
+
+- **Início 01:00 da 1ª passagem = 00:00 UTC. A RN-10 manda Fim = Início + 1 h = 01:00 UTC.** Na hora local, isso é 01:00 de inverno, a 2ª passagem, que a lista não oferece (§7b·14). A regra e a lista se contradizem.
+- **A imagem mostra Fim 02:00 = 02:00 UTC: o bloqueio dura 2 h reais.** Na tela aparece "01:00–02:00", que parece 1 h. A pessoa não percebe que bloqueou o dobro (Nielsen 1, o estado do sistema à vista).
+- **O mesmo vale para todo Início de 01:00 a 01:45.** Nenhuma duração entre 45 min e 2 h pode ser escolhida a partir desses horários: depois de 01:45 a lista pula para 02:00, que fica 1 h 15 min depois em tempo real.
+- **A grade desse dia não está decidida.** O §7b·14 só fala da lista. O "exibir uma única vez" do dono pode valer também para a coluna das horas da grade, e a ficha tinha escrito "a grade não muda".
+
+**Volta ao Analista de requisitos e ao Arquiteto de software**, para a RN-10 e a D15 do ADR 0006 (a D15 ainda diz "depende da resposta do dono"). Como é o que a tela mostra e quanto dura o bloqueio, a escolha vai ao **dono**, na mesma mensagem que confirma a leitura da E71·4. Opções a pôr na mensagem, sem recomendar aqui:
+- (a) Fim 02:00, com a duração real mostrada na tela;
+- (b) Fim parado na última hora antes do salto (01:45);
+- (c) só no Fim, oferecer a 2ª passagem, o que quebra o "uma vez só".
+
+Junto, perguntar se o "uma única vez" vale também para a grade.
+
+Depois disso, o Designer refaz `bloqueio-dia-25h-390/1440` com o que for decidido, ou põe na imagem o rótulo "Fim: a decidir".
+
+#### Itens 1 a 9 do §10 (linhas novas e as 7 imagens)
+
+1. **Uma peça preta:** sim (botão do meio, "+ Adicionar ▾", Salvar do painel e da folha).
+2. **Controle direto sobre o fundo cinza:** não há.
+3. **Tipos e nomes do §5 e §6:** sim.
+4. **Azul, âmbar e contadores:** sim.
+5. **Busca, filtros, ordenar, categoria:** sim.
+6. **Título:** sim.
+7. **Toque, contraste, nomes acessíveis:** em parte; não dá para conferir em imagem.
+8. **Peça, cor ou nome fora do `DESIGN.md`:** sim, nas imagens do dia de 25 h: o Fim 02:00 segue uma regra que não está escrita.
+9. **Tudo com código e igual à resposta do dono:** não no §7b·14 (grava como regra uma leitura ainda a confirmar) e nas imagens do dia de 25 h → **Bloqueia** nesses dois pontos. O resto, sim.
+
+#### Coerência da gravação
+
+- **"Em dia com" não está igual nos 5 arquivos.** Spec, ficha e `DESIGN.md` dizem E72. O plano e as tarefas (`plan.md:3`, `tasks.md:3`) ainda dizem E70, mas a leitura da resposta pede os 5 iguais. O portão 7b não passa assim. Volta ao **Arquiteto de software** (plano e tarefas), com o **Documentador**.
+- **A ficha diz duas coisas sobre o seu estado.** A seção "Mensagem ao dono (pronta; sai depois da conferência do Gerente de projeto)" (`ficha-visual.md:128`) ainda diz que a mensagem vai sair, mas a mensagem já foi respondida (`:44`). Volta ao **Designer**.
+
+#### Próximos passos
+
+O "sim" à ficha v4 já foi dado, então a ficha não volta ao dono. Para a confirmação da E71·4 vai uma mensagem curta, com o Fim do dia de 25 h e o escopo da grade. Até essa resposta, a construção da lista de horários e da grade no dia de 25 h fica parada. O resto da Agenda pode seguir no portão 7b depois que o "Em dia com" estiver igual nos 5 arquivos.
+
+### Parte 2 · ADR 0006
+
+Nada novo nesta rodada para a D12, a D17 e a D18 (continuam Libera, da 2ª rodada). A D15 precisa ser atualizada pela resposta E71·4 e pela decisão do Fim no dia de 25 h (acima). Volta ao **Arquiteto de software**.
+
+**Não verificado:**
+- `e71-1-a-pilula-390.png`: não abri (só a de 1440).
+- Se o commit 6fbaa48 e o 90c88e1 são o que está na pasta: li o estado atual dos arquivos, sem `git`.
+- Canto 10 medido no CSS: conferi a olho, na captura 2×.
+- O que o leitor de tela lê na lista do dia de 25 h e no Fim.
+- Toque, contraste e axe das 7 imagens.
+- Se a mensagem enviada ao dono trazia os 5 lugares da E71·3 (a leitura diz que sim; não vi a mensagem enviada).
+- Se `user` já existe em `icone.tsx`.
+- Como a grade e os cartões aparecem no dia de 25 h (não desenhado).
+- Teste com quem usa.
+
+Arquivos: `/home/user/crm-citas/DESIGN.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-390.png` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-1440.png` · `/home/user/crm-citas/specs/20261128-020000-agenda/plan.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/tasks.md` · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Ficha v4 · 4ª rodada · conferência do commit c29726d · 28/11/2026
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+**Veredito: Libera, com uma ressalva.** Os dois Bloqueia da 3ª rodada saíram. A lista e a grade do dia de 25 h ficam paradas até a E74.
+
+| Ponto | O que está agora | Veredito |
+|---|---|---|
+| Bloqueia 1 · `DESIGN.md:170` (§7b·14) | O que é do dono vem como fala literal da E71·4. A leitura (1ª passagem, sem a 2ª, sem rótulo) e "o Fim e a grade nesse dia" estão marcados "(leitura a confirmar com o dono, E74)". A regra deixou de parecer pronta. | **saiu** |
+| Bloqueia 2 · `bloqueio-dia-25h-390/1440` | A legenda da ficha diz "Fim no dia de 25 h: a decidir (E74)" (`ficha-visual.md:39` e `:336`). Ressalva: a imagem continua mostrando "Fim 02:00" sem marca nela. Vale, porque a ficha não é fonte para construir e o `DESIGN.md:170` também marca o ponto. Quando a E74 for respondida, o **Designer de produto** refaz as duas imagens. | **saiu** |
+| `DESIGN.md:96` | A exceção do `user` (Sua conta sem e-mail e coluna sem nome) entrou ao lado da exceção do `users`, com o código E71·3·A. | Libera |
+| `DESIGN.md:160` | Cita "com o 'sim à ficha', E71". | Libera |
+| `ficha-visual.md:128` | "Mensagem ao dono (respondida em 28/11 (E71))". | Libera |
+| "Em dia com" | E72 nos 5 arquivos (spec, plano, tarefas, ficha, `DESIGN.md`). | Libera |
+
+**Itens 1 a 9 do §10:**
+- Itens 1 a 6: sem mudança desde a 3ª rodada; sim.
+- Item 7: em parte; não dá para conferir em imagem.
+- Item 8: nada fora do `DESIGN.md`. O dia de 25 h está marcado "a decidir".
+- Item 9: sim.
+
+**Volta a outro papel:**
+- **Analista de requisitos e Arquiteto de software:** a RN-10 e a D15 do ADR 0006 no dia de 25 h, depois da E74 (o item da 3ª rodada continua aberto).
+
+**Não verificado:**
+- `bloqueio-dia-25h-1440.png`: não reabri; conferi a 390 e a legenda.
+- Se o commit c29726d é o que está na pasta: li os arquivos, sem `git`.
+- A mensagem da E74 ao dono (não vi).
+- Toque, contraste, leitor de tela e axe.
+- Teste com quem usa.
+
+Arquivos: `/home/user/crm-citas/DESIGN.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-390.png` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`

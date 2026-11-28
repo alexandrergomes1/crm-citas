@@ -217,3 +217,62 @@ Não verificado:
 - O `max_rows` do banco remoto.
 - Que a chave do servidor feche mesmo a API direta (ADR 0018 · D16).
 - O lado de segurança de D10 e D11 fica com o Engenheiro de segurança e o Auditor de risco.
+
+## ADR 0006 · D15 e D20 · 3ª rodada · 28/11/2026
+
+Papel: Revisor de código · Norma: guia de revisão de código do Google
+
+**Revisão da D15 e da D20 do ADR 0006, portão 7b da Agenda, passo (c), 3ª rodada, E16·1**
+
+Li a resposta do dono (`resposta-e71-e73.md` na scratchpad), o commit `134f2e4`, o ADR 0006 (D15 na L80, D20 na L102), a spec (RN-03, RN-09, RN-10, RF-15, RF-23, CA-15, CA-17), o `plan.md` (L350, L358-361, L371-372) e o `tasks.md` (T8, T16, T22b). Rodei só um `node -e` de leitura na scratchpad. Nada foi editado.
+
+**Resumo:** D15 e D20 saem "Libera com ressalvas". Nenhuma ressalva impede a construção nem pede nova revisão minha; todas voltam ao Arquiteto. O "Aceito" não depende do código, mas a leitura "1ª passagem" ainda espera a confirmação do dono (Gerente de projeto).
+
+### Intl do Node v22.23.5 nos casos citados: todos conferem
+
+| Fuso, dia | Instante UTC → hora local |
+|---|---|
+| `Europe/Lisbon`, 25/10/2026 | `00:00Z` → 01:00 +01:00 (1ª passagem); `00:45Z` → 01:45 +01:00; `01:00Z` → 01:00 +00:00 e `01:45Z` → 01:45 +00:00 (2ª passagem); `02:00Z` → 02:00 +00:00 |
+| `Europe/Lisbon`, 29/03/2026 (dia de 23 h) | `00:45Z` → 00:45; `01:00Z` → 02:00 +01:00 (a hora 01:xx não existe) |
+| `America/New_York`, 01/11/2026 | `05:00Z` → 01:00 −04:00 (1ª passagem); `06:00Z` → 01:00 −05:00 (2ª); `07:00Z` → 02:00 |
+
+- `new Date("2026-10-25T01:00:00+01:00")` dá `00:00Z`, e `"…+00:00"` dá `01:00Z`. Os dois casos do `bloqueios.test.ts` (aceito e recusado) estão certos.
+- `fimSugerido` com Início 01:15 (`00:15Z`): 1 h depois cai em `01:15Z`, que é 2ª passagem. O primeiro horário oferecido depois disso é `02:00Z`, ou seja, Fim 02:00. Confere com a D15.
+- Contagem: 92, 96 e 96 entradas nos dias de 23, 24 e 25 h (uma por quarto de hora local), mais a borda final. Confere.
+- Caso a mais que encontrei: em `America/Santiago`, em 04/04/2026, a hora repetida é a última do dia (23:00 a 23:59 duas vezes; `03:00Z` → 23:00 −04:00, `04:00Z` → 00:00 do dia 05).
+
+### D15 (L80) · Libera com ressalvas
+
+- **Cumpre a RN-09:**
+  - cada hora aparece uma vez só na lista;
+  - vale a 1ª passagem (horário de verão);
+  - não há rótulo de "2ª vez";
+  - o servidor recusa o que estiver fora da lista. Conferir contra a lista calculada no servidor (`horariosDoDia(dia, ctx.fuso)`) é simples e é validação no servidor (ASVS V5.1.3).
+- **Ressalva 1 (ordem no `bloqueios.ts`, `plan.md:371`):** o plano faz a checagem do "instante oferecido" antes de ir ao banco. Mas a exceção ("aceito só se for igual ao valor já gravado na mesma linha") precisa da linha antiga, que só vem na leitura. Escrever a ordem:
+  - ao criar, recusa antes do banco;
+  - ao alterar, o passo, a janela e o dia são conferidos antes do banco; um instante fora da lista só é aceito depois da leitura, se for igual ao gravado.
+
+  Continua 1 leitura e 1 gravação.
+- **Ressalva 2 (teste):** acrescentar o caso Santiago 04/04/2026 em `horarios.test.ts`, porque ali a 2ª passagem é a última hora e encosta na borda de 24:00:
+  - 23:45 é o instante da 1ª passagem (`02:45Z`);
+  - nenhuma entrada entre `03:00Z` e `03:45Z`;
+  - `fimSugerido(23:45)` dá 24:00 (`04:00Z`).
+- **Ressalva 3:** um bloqueio antigo cujo campo que não muda, depois de uma troca de fuso, caia fora do dia do estúdio continua sendo recusado pelo RN-03 em `bloqueio.ts`. Isso é correto; basta escrever na D15 que a exceção vale só para o "instante oferecido", e não para "mesmo dia" nem para o passo.
+
+### D20 (L102) · Libera com ressalvas
+
+- **Cumpre a RF-23 ao pé da letra** (`spec.md:160`): depois das 23:45, Início 23:45 e Fim 24:00, na mesma Data; em outro dia, 08:00.
+- 23:45 a 24:00 cumpre a RN-03 (mínimo de 5 min, mesmo dia) e a RN-10, porque `fimSugerido` para no fim do dia.
+- É função pura com casos já listados (`plan.md:361`).
+- **Ressalva 1:** fixar no teste o que acontece quando agora cai exatamente num quarto de hora. 10:00:00 dá 10:15, já que "depois de agora" é estrito pela RF-23; 10:00:30 também dá 10:15.
+- **Ressalva 2:** na Santiago de 04/04/2026, agora às 23:50 da 2ª passagem (`03:50Z`) dá Início 23:45 da 1ª passagem (`02:45Z`), mais de 1 h no passado, e Fim 24:00. Isso cumpre a regra; é só pôr o caso no teste.
+
+### O que impede o "Aceito"
+Nada de código. A leitura "1ª passagem" da E71·4·B está registrada como "a confirmar com o dono" (`spec.md:175`, `plan.md:205`). Se ele disser outra coisa, a D15 muda. Essa pendência é do Gerente de projeto com o dono, não minha.
+
+Não verificado:
+- Não rodei teste, typecheck nem lint, porque não há código.
+- O `Intl` do Chromium do e2e e o tzdata do Postgres da imagem do Supabase: conferi só o Node v22.23.5.
+- A contagem 92/96/96 foi feita à mão, sem rodar `horariosDoDia`.
+- O tempo do teste de todos os fusos na CI.
+- O rótulo da coluna das horas da grade na 2ª passagem, que espera o Designer e a confirmação do dono.

@@ -18,8 +18,11 @@
   [`revisao-5.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-5.md));
   (b) etapa 5b **Libera com ressalvas, corrigidas** (`revisao-5b.md`; R1/R3 `cf6ce8a`, R4/R6 `c05580e`, R5/R7
   `920cff6`); (c) ADRs 0006 e 0021 **liberados na 2ª rodada** por código, segurança, dados e risco (os 3 Bloqueia da
-  1ª rodada saíram; status passa a "Aceito" depois do "sim", pelo Arquiteto); (d) ficha v4 inteira **Libera com
-  ressalvas, corrigidas** (2ª rodada, `revisao-design.md`); (e) **feito:** E71·1·B a E71·4·B, "sim" à ficha v4,
+  1ª rodada saíram; status passa a "Aceito" depois do "sim", pelo Arquiteto); o ADR 0006 · D15 (dia de 25 h) e D20
+  (depois das 23:45), escritos depois do "sim", **liberados na 3ª rodada de código** (`revisao-codigo.md`; ressalvas
+  aplicadas em `dc9e505`); (d) ficha v4 inteira **Libera com ressalvas, corrigidas** (2ª rodada, `revisao-design.md`);
+  a gravação da resposta E71 no `DESIGN.md` **liberada na 4ª rodada de design** (os 2 Bloqueia da 3ª rodada, §7b·14
+  e as imagens do dia de 25 h, saíram com a marca "a confirmar, E74", `c29726d`); (e) **feito:** E71·1·B a E71·4·B, "sim" à ficha v4,
   E72·1·A e E72·2·A (28/11); (f) **em curso:** novo portão 7b pelo Gerente de projeto; a construção vem depois
   dele. Até lá, não se constrói
   ([fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), item 5).
@@ -65,9 +68,11 @@
 
 ## Esperando o dono
 Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
-0. **Confirmar a leitura da E71·4·B** (dia de 25 h): cada hora aparece uma vez só na lista; a hora escolhida vale
-   pelo horário de verão (a 1ª passagem do relógio); a 2ª passagem (ex.: 01:00–01:45 de inverno, 25 out 2026 em
-   Europe/Lisbon) não é oferecida. Vai na próxima mensagem ao dono.
+0. **E74 · dia de 25 h** (troca do horário de verão; a fala da E71·4·B pede "uma única vez" e "considerando o horário
+   de verão"): (1) confirmar a leitura da 1ª passagem do relógio (a 2ª passagem, ex.: 01:00–01:45 de inverno em
+   25 out 2026 em Europe/Lisbon, não é oferecida); (2) o Fim de um bloqueio que começa entre 01:00 e 01:45; (3) se a
+   grade também mostra a hora uma vez só. Só a lista de horários e a grade do dia de 25 h ficam paradas; o resto da
+   construção segue. Vai na próxima mensagem ao dono.
 
 Seguem abertos, de antes, fora desta resposta:
 1. **Ordem da fila:** quando entram as 2 propostas novas de 28/11 que seguem sem ordem (custo medido antes das
