@@ -9,8 +9,8 @@
 - **Inspiração:** referência do dono (capturas de outro sistema no celular, enviadas em 28/11; **nenhuma imagem dele
   entra no repositório** e nada foi copiado). Ideia aproveitada: o botão do meio da barra de baixo abre as opções de
   criar. Formatos de visão, escala de tempo e configuração dos cartões ficam para a spec seguinte (E57·B).
-- **Revisado por:** Revisor de design, 3ª rodada na v3 (Libera com ressalvas, corrigidas). **A v4 ainda não foi
-  revista.** Respostas do dono E59 e E60 aplicadas (fala literal na spec, gravada pelo Analista de requisitos).
+- **Revisado por:** Revisor de design, 3ª rodada na v3 (Libera com ressalvas, corrigidas). **A seção "Ficha T7"
+  foi revista (Libera, 2ª rodada, `revisao-design.md`); o resto da v4 ainda não foi revisto.** Respostas do dono E59 e E60 aplicadas (fala literal na spec, gravada pelo Analista de requisitos).
 - **Protótipo:** HTML estático fora do repositório, com o CSS real do item 4; fonte Geist; ícones Lucide; capturas com
   Playwright (Chromium), 390 × 844 e 1440 × 900, escala 2×. Dados fictícios: equipe Ana Souza (dona), Bruna Reis,
   Carla Lima; sábado, 28 nov 2026; "agora" = 14:20 (21:40 na imagem da grade alargada até a hora atual).
@@ -28,8 +28,7 @@
 - **Imagens:** gerador `gerar-t7.js` (fora do repositório, mesmo CSS real e peças do `gerar.js`), 390 × 844 e
   1440 × 900, escala 2. Axe (wcag2a a wcag22aa): 0 violações nas 16 capturas novas.
 - **Revisado por:** Revisor de design, 1ª rodada: Bloqueia (item 9) na E70·3 e na E70·4, ressalvas na E70·1 e na
-  E70·2; corrigido nesta versão, **à espera da 2ª rodada**. A mensagem só vai ao dono depois do relatório gravado em
-  `revisao-design.md` (etapa 7b).
+  E70·2; corrigido; **2ª rodada: Libera** (`revisao-design.md`).
 - **Substitui:** a seção "E63" mais abaixo (virou E70·3); a antiga "Assumption à vista" virou a seção "E70·4" mais abaixo.
 
 | Decisão | Antes (390 · 1440) | Opção que segue o `DESIGN.md` | Opção que muda regra aprovada |
@@ -53,7 +52,7 @@
 - E70·3: §5, §7b item 7 e, em C, §8b (ícone do módulo Equipe); sai o "a confirmar (E63)".
 - E70·4: §6 sem "pergunta da ficha T7"; a Assumption 6 sai da spec (Analista de requisitos).
 
-### Mensagem ao dono (pronta; só sai depois da revisão de design)
+### Mensagem ao dono (pronta; revisão de design: Libera na 2ª rodada)
 
 **E70 · Agenda: 4 acertos de regra de tela** (fala o Designer de produto · norma WCAG 2.2; já conferida pelo Revisor de design)
 
@@ -119,7 +118,7 @@ muda:** só se o botão aparece na tela dela.
   Risco: um botão sem escolha na tela de quem mais usa o celular.
 - **Recomendo A:** um botão sem escolha só ocupa lugar (Nielsen 8).
 
-**Revisado por:** Revisor de design, [relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md).
+**Revisado por:** Revisor de design, Libera (2ª rodada), [relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md).
 **Como voltar atrás:** cada escolha é uma linha do `DESIGN.md` e uma imagem; uma nova resposta troca a linha, e o
 Designer refaz a imagem.
 **Responda:** os 4 códigos, ex.: "E70·1·A, E70·2·B, E70·3·C, E70·4·A".
