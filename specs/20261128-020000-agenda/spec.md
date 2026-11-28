@@ -1,8 +1,9 @@
 # Spec · Agenda (primeira versão)
 
-- **Em dia com:** E64·A (28/11/2026) · E63 em aberto (ícone do Equipe) · forma limpa pela E65·5
+- **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
 - **Status:** Approved
 - **Aprovação do dono:** "Aprovo as specs: Entrar e camada de serviço, Trava por estúdio no banco, Design system no código, Agenda, Agendamento, Clientes, Formulários, Catálogo, Checkout, Caixa." com as respostas "E26·1·B", "E26·2·A" e "E26·3·A" · 28/11/2026 · https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN (`docs/decisoes/2026-11-27-fundacao.md`, linha "Aprovação das specs") · gravado pelo Analista de requisitos (E16·3)
+- **Aprovações seguintes:** ver §14 "Mudanças"; cada mudança de tela, acesso, dado, dinheiro ou produção tem ali a sua linha com fala literal, data, link e commit (`AGENTS.md` §4). A linha "Aprovação do dono" acima é única e fica como a primeira aprovação, porque a trava `decisao-com-prova` lê só a primeira linha do campo.
 - **Aprovação do merge:** (pendente)
 - **Pasta:** `specs/20261128-020000-agenda/` · **Branch:** `feat/agenda`, a partir da `previas`, que já tem a trava por
   estúdio, o design system e o Entrar (PR #7, com os PRs #5 e #6); construção em PR de rascunho, nada é juntado sem o
@@ -249,7 +250,8 @@ valem também para o Agendamento:
 **Aberta, vai ao dono na ficha T7 (E65·7, Designer de produto), junto com a E63:**
 - **A profissional vê o botão "Equipe N de M"?** Ela só tem a própria coluna (E58·A, RF-10), então o botão não teria
   escolha a fazer. O que ela vê da agenda já está fechado; aqui é só o que aparece na tela dela. A ficha mostra as duas
-  telas e o Designer traz a recomendação. Até a resposta, RF-03 e CA-05 ficam sem decidir este ponto.
+  telas. **Recomendo: não vê; botão sem escolha confunde.** Até a resposta, RF-03 e CA-05 ficam sem decidir este
+  ponto.
 
 **Pendência para a spec da Equipe (não é dúvida da Agenda):** quando uma pessoa deixar de ser coluna (perder o papel
 profissional ou ser desativada) e ainda tiver bloqueios ou agendamentos marcados, eles não podem sumir da Agenda sem
@@ -277,7 +279,7 @@ E54·3 (RF-22) e não volta.
    (E60·2).
 
 ## 14. Mudanças
-Histórico da spec depois da aprovação (`AGENTS.md` §4, E65·5). O corpo acima diz só o que vale hoje. Todas as falas
+Histórico da spec depois da aprovação (`AGENTS.md` §4, E65·5), em ordem de data e de commit. O corpo acima diz só o que vale hoje. Todas as falas
 são de 28/11/2026; links: aprovação e E26 em https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN, as demais em
 https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-27-fundacao.md`).
 
@@ -290,6 +292,7 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | E54·3, E57·B, E58·A | "E54·3: OK / E57: NAO entendi sobre "grade so no horario de funcionamento" / E57-B / E56-3: nao entendi como ficara isso / E58-A / segue os exemplos fresha para ajudar a enriquecer o nosso." | RF-22 (atalhos de motivo, sem "Médico"); RF-16 a RF-20 e E56·1/E56·2 para a spec seguinte; CA-16; sem "Ocupado" nem chave de ocupação | `a0159f6` |
 | 28/11/2026 | E59·A, E60·1·A, E60·2, E60·3·A, E60·4, E60·5 | "E59-A, E60-A, E60-2: imagem anexo. sem nome, apenas icone. E60-3A, E60-4: icone deve ser dos bonequinhos, E60-5: pode ser adicionar ao inves de novo. [...]" | grade 08:00–20:00 que se alarga (RN-11); bloqueio só dentro do "+ Adicionar ▾" e no horário vazio; botão do meio só com ícone; linha da hora em azul; ícone de pessoas no Equipe; nome "+ Adicionar ▾" | `de894bf` |
 | 28/11/2026 | — (auditoria do Gerente de projeto) | — | vazio da v1 com "Bloquear horário"; Agenda do celular sem "+ Adicionar" no topo; ícone do Equipe espera a E63 | `daf9bd2` |
-| 28/11/2026 | E64·A | "E64a, isso entra ajustes de perfil qdo chegar a tela de perfis tbm." | só cita na §3 e na §12 que a regra da profissional vale também no Agendamento; nenhum requisito da Agenda muda | o commit desta linha |
-| 28/11/2026 | E65·5, E65·7 | "E65 sim" | spec reescrita limpa: §14 a §19 viram esta tabela, sem mudar requisito; "Aprovação do dono" numa linha só (trava); "Em dia com" no topo; Assumption 6 vira pergunta da ficha T7 (§12), e RF-03 e CA-05 esperam a resposta | o commit desta linha |
 | 28/11/2026 | ADR 0022 (E66) | — | ideias do antigo movidas para `docs/produto/avaliacao-crm-agenda/agenda-ideias.md` | `a7a5a76` |
+| 28/11/2026 | E64·A | "E64a, isso entra ajustes de perfil qdo chegar a tela de perfis tbm." | só cita na §3 e na §12 que a regra da profissional vale também no Agendamento; nenhum requisito da Agenda muda | `27d81dd` |
+| 28/11/2026 | E65·5, E65·7 | "E65 sim" | spec reescrita limpa: §14 a §19 viram esta tabela, sem mudar requisito; "Aprovação do dono" numa linha só (trava); "Em dia com" no topo; Assumption 6 vira pergunta da ficha T7 (§12), e RF-03 e CA-05 esperam a resposta | `27d81dd` |
+| 28/11/2026 | — (revisão do Gerente de projeto, com ressalvas) | — | recomendação na pergunta do botão Equipe (§12); "Em dia com: E65·7"; linha "Aprovações seguintes" apontando para esta tabela; esta tabela em ordem de data e commit | (pendente: SHA no commit seguinte) |
