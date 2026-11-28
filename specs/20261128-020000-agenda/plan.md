@@ -17,6 +17,8 @@
   e2e da dona que é a única coluna sem o botão Equipe; teto de 200 colunas; `grant select, delete`; `revoke` de
   `service_role`; lista permitida com `in.(...)`; trava de sessão fora do `beforeLoad` de `/agenda`; "M = colunas que a
   pessoa pode ver" (R5); `escondidas` ignorada com M ≤ 1 (R6).
+- **Acerto de 28/11/2026 (spec `8bfac31`):** a coluna sem nome passou da E72·3 para a **E71·3**; limite técnico do
+  Início padrão da RF-23 depois das 23:45 (§5.2; ADR 0006 · D20).
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR (mais Clean Architecture, Twelve-Factor, WCAG 2.2,
   OWASP ASVS 4.0.3 V4 e boas práticas do Postgres e do Supabase) · **Revisão:** pendente (etapa 5 Analista de
   requisitos; 5b Gerente de projeto)
@@ -178,7 +180,7 @@ resposta (acrescentar `orgId`). A página já sai com `no-store` (`semCache`, `s
   nova** `src/app/ui/lista-horarios.tsx`: `CampoSelecao` é um `<select>` do navegador (`campos.tsx`) e não desenha isso.
 - **Depende da resposta do dono (Analista/Designer); não decido e a construção não inventa:**
   1. texto que a coluna mostra quando a pessoa ainda não tem nome de exibição (RF-21, D14; nunca o e-mail);
-  2. rótulo da hora repetida no dia de 25 h no seletor de horários (D15);
+  2. rótulo da hora repetida no dia de 25 h no seletor de horários (D15; **E71·4**);
   3. canto do horário vazio escolhido (§7b·13; `revisao-design.md` Parte 1);
   4. texto curto do bloqueio ("09:00 Bloqueio") e o bloqueio sem motivo (§7b·4; `revisao-design.md` Parte 1);
   5. texto do corpo da janelinha "Excluir este bloqueio?" (`revisao-design.md` Parte 1);
@@ -187,7 +189,7 @@ resposta (acrescentar `orgId`). A página já sai com `no-store` (`semCache`, `s
      estado "sem profissional" (RF-13 teclado, RF-15 lista do Fim, **RF-23** e **RF-24**, a aprovar na **E72·1**);
   7. **a Agenda do celular sem "+ Adicionar" no topo (RF-25, a aprovar na E72·2)**: até a resposta, a T21 não
      constrói nem tira esse botão por esta regra, e a prova é do **CA-17**, não do CA-05;
-  8. texto pessoa sem nome de exibição (RF-21, a aprovar na **E72·3**, palavras do Designer na E71) = item 1;
+  8. texto pessoa sem nome de exibição (RF-21, palavras e bolinha na **E71·3**, ficha do Designer, a aprovar pelo dono) = item 1;
   9. texto do aviso quando a empresa passa do teto de 200 colunas (ADR 0006 · D3; Designer).
   O **CA-17** (spec) prova os itens 6 a 8 e só vale com a resposta da E72.
   Até a resposta estar na spec ou no `DESIGN.md`, a parte da T19 a T22 que depende dela fica parada; o resto segue.
@@ -330,7 +332,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 |---|---|---|
 | `tipos.ts` | `Instante`, `Intervalo`, `DiaDoEstudio`, `ItemDaGrade` (`bloqueio`, `agendamento`), `Coluna`, `MembroDaEquipe` | — |
 | `dia.ts` | limites do dia no fuso, hoje no fuso, dia anterior e seguinte, corte do item na borda, `posicaoDoAgora` | RN-01, RN-02, RF-01, RF-02, RF-14 |
-| `horarios.ts` | `PASSO_MINUTOS = 15`; `horariosDoDia(dia, fuso)` (instantes do início ao fim do dia em passos de 15 min, com o rótulo local, inclusive 23 h e 25 h); `estaNoPasso(instante, dia)`; `fimSugerido(inicio, fimAtual, dia)` | RN-09, RN-10, RF-15 |
+| `horarios.ts` | `PASSO_MINUTOS = 15`; `horariosDoDia(dia, fuso)` (instantes do início ao fim do dia em passos de 15 min, com o rótulo local, inclusive 23 h e 25 h); `estaNoPasso(instante, dia)`; `fimSugerido(inicio, fimAtual, dia)`; `inicioPadrao(dia, agora, fuso)` em `horarios.ts`: o próximo passo de 15 min depois de agora, **limitado ao último passo do dia** (23:45 local; também nos dias de 23 h e 25 h), com o Fim pelo `fimSugerido`, que para no fim do dia (RN-10); só vale com a resposta da E72·1 (RF-23; ADR 0006 · D20) | RN-03, RN-09, RN-10, RF-15, RF-23 |
 | `bloqueio.ts` | validar (fim > início, ≥ 5 min, mesmo dia, no passo, motivo ≤ 200) e achar conflito `[início, fim)` na mesma coluna, ignorando Cancelado, Ausência e o próprio item ao alterar | RN-03, RN-04, RN-09 |
 | `grade.ts` | itens sobrepostos lado a lado (no máximo 3, o 3º vira "+N"); filtros (status, bloqueio; Cancelado escondido por padrão); contador; teto; `faixaVisivel` e `rolagemInicial` (§3.2) | RN-05, RN-06, RN-08, RN-11, RF-06 |
 | `acesso.ts` | `ehColuna`, `colunasVisiveis`, `podeGravarNa`, só por alcance e `usuarioId` | RN-07, RF-10, §2.3 a §2.5 |
@@ -341,7 +343,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
   `horariosDoDia` com 92, 96 e 100 opções nos dias de 23, 24 e 25 h (mais a borda final); `estaNoPasso` recusa :07 e
   segundos; **janela de datas** 2000-01-01 a 2099-12-31 (fora → recusa) e **todo fuso de
   `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela**, conferido nos dias 1 e 16 de
-  cada mês (ADR 0006 · D15); `fimSugerido` (1 h, acompanha, para no fim do dia); `faixaVisivel` (sem item = 08–20; item às 06:30 abre às 06:00;
+  cada mês (ADR 0006 · D15); `fimSugerido` (1 h, acompanha, para no fim do dia); `inicioPadrao` (hoje às 10:07 → 10:15; hoje às 23:50 → 23:45 com Fim 24:00, mesmo dia; outro dia → 08:00; dias de 23 h e 25 h); `faixaVisivel` (sem item = 08–20; item às 06:30 abre às 06:00;
   item até 21:15 fecha às 22:00; hoje às 21:40 fecha às 22:00; outro dia às 21:40 fica 08–20; nunca passa do dia de 23 h
   nem de 25 h); `acesso.test.ts`: `todos`/`proprios` × própria coluna/outra, ao criar e ao alterar.
 - `src/domain/exemplo.ts` e `exemplo.test.ts` **saem**.

@@ -20,6 +20,8 @@
   `not.in` com a lista do navegador; D3 e D5 com "M = colunas que a pessoa pode ver" (R5) e `escondidas` ignorada com
   M ≤ 1 (R6); D5 com a trava de sessão só no `beforeLoad` do `_app`; D19·2 com `grant select, delete` e `revoke` também
   de `public` e `service_role`; nas Consequências, o que espera a E72 (RF-23 a RF-25, CA-17).
+- **Acerto de 28/11/2026 (spec `8bfac31`):** o texto da coluna sem nome é a **E71·3** (não a E72); **D20 nova**: limite
+  técnico do Início padrão da RF-23 depois das 23:45.
 - **Autor:** Arquiteto de software · **Norma:** modelo C4 e ADR; Clean Architecture; Twelve-Factor; WCAG 2.2; OWASP
   ASVS 4.0.3 V4.1.1, V4.1.3, V4.1.5, V4.2.1, V5.1.3, V5.1.4, V8.2.1, V8.3.1; RGPD art. 5(1)(c) e art. 17; `ARCHITECTURE.md`
   §3 a §5 e §11; boas práticas do Postgres e do Supabase (D19)
@@ -82,6 +84,12 @@ pura `faixaVisivel` em `grade.ts` com teste (CA-01); seletor de horários, banco
 |---|---|---|
 | D18 | **(reescrita no portão 7b, pela E70·2·A)** **Uma peça só para o botão do meio, em todo o app:** `BotaoAdicionar` em `src/app/ui/estrutura.tsx` substitui o `Agendar` (sai o nome escrito; fica o círculo 52 `--ink` com `calendar-plus`, `aria-label="Adicionar"`, `aria-haspopup="dialog"`, `aria-expanded`), e a `BarraBaixo` o recebe. **O botão do meio cria na agenda em qualquer tela.** A **folha "Adicionar"** mora no layout (`src/app/routes/_app.tsx`, que guarda se está aberta, com a peça em `src/app/paginas/adicionar.tsx`) e tem **opções fixas**, as mesmas em toda tela: **Novo agendamento · Bloquear horário** (`DESIGN.md` §5 e §6), numa constante única do layout. **Nenhuma tela entrega opções à folha; não há contexto de opções por tela.** "Novo agendamento" fica "em desenvolvimento" até o Agendamento (RF-08). "Bloquear horário": na `/agenda`, abre o painel de bloqueio; em outra tela, leva à `/agenda` e o painel abre lá. O pedido "abrir bloqueio" é um único valor na memória do layout (estado React em `_app.tsx`, lido e limpo pela Agenda), nunca na URL. A visibilidade de "Bloquear horário" segue os booleanos `pode.criar` da última leitura do dia (D11), lidos pelo layout nos dados do `loader` da rota `/_app/agenda` (`useMatch({ from: '/_app/agenda', shouldThrow: false })`, conferido em `@tanstack/react-router` 1.170.46). O token `--d-agendar` mantém o nome. No computador, "+ Adicionar ▾" da Agenda pelo `MenuAcoes`, com a mesma constante de opções; o "+ Adicionar" do topo das outras telas cria o item daquela tela e é da spec de cada uma | `DESIGN.md` §5, §6 e §8b (E60·2: "vale em todo o app"; E70·2·A: "cria na agenda em qualquer tela, e o '+ Adicionar' do topo cria o item da tela"); a opção "cada tela entrega as suas opções" é a que o dono não escolheu. Fonte única do design system (ADR 0004; dívida D24 do ADR 0018); a barra é do layout, não de uma tela, então a folha também; WCAG 4.1.2 (nome, papel e estado do botão sem texto) e 2.5.8 (alvo); RNF-04 (nada na URL). Renomear o token só mexeria em `tokens.css`, `tokens.test.ts` e `vitrine.css` sem efeito visível. Na v1 só a Agenda vive dentro do `_app` (os outros módulos do menu ficam "em desenvolvimento"), então "outra tela" ainda não existe |
 
+## Início padrão do bloqueio sem hora tocada (RF-23, a aprovar na E72·1)
+
+| # | Decisão | Motivo e norma |
+|---|---|---|
+| D20 | **Limite técnico, só com a resposta da E72·1:** `inicioPadrao(dia, agora, fuso)` em `src/domain/agenda/horarios.ts` dá, no dia de hoje, o próximo passo de 15 min depois de agora, **limitado ao último passo do dia do estúdio** (23:45 local, também nos dias de 23 h e 25 h); em outro dia, 08:00. O Fim sai do `fimSugerido`, que já para no fim do dia (RN-10). Hoje às 23:50 → Início 23:45, Fim 24:00 (15 min), na mesma Data. Nunca abre no dia seguinte e nunca cruza a meia-noite | RN-03 (mesmo dia e mínimo de 5 min: 23:45–24:00 cumpre) e RN-09 (só horários do passo) são regras aprovadas; a RF-23 manda Data = o dia à vista, então o Início não pode ir para 00:00 do dia seguinte. Depois das 23:45 não existe passo "depois de agora" no mesmo dia; o limite escolhe o único valor que cumpre as regras aprovadas e é só um valor inicial, que a pessoa troca no seletor. Função pura com teste (CA-01). Se a resposta do dono à E72·1 disser outra coisa para esse caso, vale a resposta e esta linha é substituída |
+
 ## Regras de banco que este plano fixa (o ADR 0007 aplica)
 
 | # | Decisão | Motivo e norma |
@@ -113,9 +121,9 @@ pura `faixaVisivel` em `grade.ts` com teste (CA-01); seletor de horários, banco
   mostra a quem, fora da Agenda, escolhe "Bloquear horário" sem `agenda.criar` não acontece na v1 (todo papel tem a
   chave e não há outra tela no `_app`); a pergunta vai ao dono na spec da primeira tela que usar a barra fora da Agenda
   ou no item 6a.
-- **Espera a resposta do dono à E72** (spec §12): RF-13 teclado, RF-15 lista do Fim, RF-21 texto de quem não tem nome,
-  RF-23, RF-24 e **RF-25** (Agenda do celular sem "+ Adicionar" no topo). Nada disso se constrói antes; a prova é o
-  CA-17 (`e2e/agenda-e72.spec.ts`), só com a resposta.
+- **Espera a resposta do dono à E72** (spec §12): RF-13 teclado, RF-15 lista do Fim, RF-23, RF-24 e **RF-25** (Agenda
+  do celular sem "+ Adicionar" no topo). **Espera a E71·3** (ficha, Designer): o texto e a bolinha de quem não tem nome
+  de exibição (RF-21). Nada disso se constrói antes; a prova é o CA-17 (`e2e/agenda-e72.spec.ts`), só com as respostas.
 - Para desfazer qualquer linha: ADR novo que a substitui, com o motivo.
 
 ## Não verificado
