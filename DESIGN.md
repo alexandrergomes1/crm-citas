@@ -1,8 +1,8 @@
 # DESIGN.md · design system do crm-citas
 
-> **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+> **Em dia com:** E70 (28/11/2026)
 >
-> **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1). Fonte única de aparência e comportamento
+> **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1; E70·1·A a E70·4·A, ficha T7 da Agenda: "E70-1a, e70-2a, e70-3 a, e70-4a"). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra
 > aqui primeiro, com aprovação do dono. Escrito pelo Designer de produto; normas: WCAG 2.2, Material Design, Apple HIG.
 > **Atualizado em 28/11/2026 com as respostas do dono da Agenda** (E55·3·A, E58·A, E59·A, E60·1·A, E60·2, E60·3·A,
@@ -42,6 +42,7 @@ Se duas coisas da mesma tela disputam o olho, uma delas está no nível errado.
 | `--ink2` | #4A4F57 | texto de apoio, rótulo de campo; número da pílula de contador |
 | `--ink3` | #5E636B | detalhe, cabeçalho de tabela, quantidade, texto de exemplo no campo |
 | `--field` | #8C9098 | contorno de campo (3,2:1) |
+| `--selRing` | #D8D7D1 | anel do escolhido (seletor, horário vazio escolhido); nome para a cor que já estava no §8b (E70·1·A) |
 | `--id` | #3E5C76 | azul ardósia: **só onde estou** (ícone do menu atual, item atual da barra de baixo; linha e hora do agora na grade da Agenda, E60·3·A). Nunca botão, nunca contador |
 | `--brand` | #7A5A22 | dourado: só a inicial da empresa |
 | `--warn` / `--warnSoft` | #9A5B06 / #FBEFD9 | âmbar: pendente, reservado, aguardando · o claro também é o fundo da pílula de contador com pendência (número em #8A5205) |
@@ -55,7 +56,7 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 
 - **Fonte:** Geist. **Escala:** 20 forte (título da tela) · 18 forte (título de folha e janela) · 16 forte (título de bloco) · 15 (texto no celular) · 14 (texto e botão no computador) · 13 (detalhe, subtítulo, tabela do computador) · 12 (cabeçalho de tabela, etiqueta, número de contador) · 11 (mínimo: só barra de baixo, menu recolhido, hora da grade).
 - **Espaços:** 4 · 8 · 12 · 16 · 20 · 24 · 32. Margem da tela 16 no celular e 24 no computador; entre blocos 12.
-- **Formas:** tudo em pílula (botão, campo de uma linha, busca, chip, seletor, item de menu aberto, aviso). Exceções: bloco e menu aberto canto 20; campo de várias linhas canto 16; item do menu recolhido 16; janelinha 24; folha 28 no topo; quadrado da inicial 10; caixinha 7.
+- **Formas:** tudo em pílula (botão, campo de uma linha, busca, chip, seletor, item de menu aberto, aviso). Exceções: bloco e menu aberto canto 20; campo de várias linhas canto 16; item do menu recolhido 16; janelinha 24; folha 28 no topo; quadrado da inicial 10; cartão da Agenda (agendamento, bloqueio, horário vazio escolhido) 10 (E70·1·A); caixinha 7.
 - **Alturas:** celular 44 (botão, campo, botão de ícone), linha de lista 64, barra de baixo 72, cabeçalho 64. Computador 40 (botão, busca, botão de ícone, item de menu), linha de tabela 40 com texto 13, barra do topo 64, menu aberto 232 e recolhido 84, submenu 216.
 - **Toque:** 44 no celular e 40 no computador, mesmo quando o desenho é menor (área invisível).
 - **Sombra:** só no que flutua (menu aberto, folha, painel, aviso), no escolhido do seletor e na borda do cabeçalho.
@@ -64,7 +65,7 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 
 | Peça | Para quê | Computador | Celular | Nunca |
 |---|---|---|---|---|
-| Ação principal | o mais importante da tela | "+ Adicionar" preto, com nome, na barra do topo; "+ Adicionar ▾" quando cria mais de um tipo (na Agenda abre Novo agendamento · Bloquear horário; E60·1·A, E60·5) | **botão do meio da barra de baixo**, preto, só com o ícone `calendar-plus` e o nome "Adicionar" no leitor; abre a folha "Adicionar" com as mesmas opções do computador; vale em todo o app (E60·2); em tela sem barra, o botão do rodapé (Checkout, Salvar); em tela sem menu, o botão preto do bloco (Entrar) | duas pretas na mesma tela; "+" redondo preto só ícone no topo (decisão do Designer, Agenda v4: seria a 2ª peça preta e ícone sozinho em ação que não é universal) |
+| Ação principal | o mais importante da tela | "+ Adicionar" preto, com nome, na barra do topo; "+ Adicionar ▾" quando cria mais de um tipo (na Agenda abre Novo agendamento · Bloquear horário; E60·1·A, E60·5) | **botão do meio da barra de baixo**, preto, só com o ícone `calendar-plus` e o nome "Adicionar" no leitor; abre a folha "Adicionar" com as mesmas opções do "+ Adicionar ▾" da Agenda; vale em todo o app (E60·2): **cria na agenda em qualquer tela**, e o "+ Adicionar" do topo cria o item da tela (E70·2·A); em tela sem barra, o botão do rodapé (Checkout, Salvar); em tela sem menu, o botão preto do bloco (Entrar) | duas pretas na mesma tela; "+" redondo preto só ícone no topo (decisão do Designer, Agenda v4: seria a 2ª peça preta e ícone sozinho em ação que não é universal) |
 | Adicionar no celular | criar o item da tela | — | "+ Adicionar" **com contorno** (1 px `--ink3`, fundo transparente), com nome, no topo da tela; na Agenda não há, porque quem cria é o botão do meio da barra (decisão do Designer, Agenda v4) | preto (o preto do celular é o botão do meio da barra) ou cinza (cinza é ferramenta) |
 | Ação secundária | outras ações da tela | "Opções ▾" claro | ⋮ no topo (nome "Opções") | outro nome para o mesmo menu |
 | Botão de ícone | fechar, voltar, ⋮, ajuda, notificações, funil; mostrar/esconder senha, dentro do campo, à direita | sem fundo | sem fundo | fundo cinza em ícone universal |
@@ -75,8 +76,8 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 | Seletor | uma entre poucas opções à vista: abas do painel; categorias no celular | trilho claro, escolhido branco | igual; se não cabe, rola com esmaecido na ponta | preto no escolhido; aba que some quando vazia |
 | Aba vazia | nada a mostrar ainda | fica no lugar; estado vazio com "Adicionar <coisa>" | igual | esconder a aba; adicionar só pelo ⋮ |
 | Categoria | agrupar a lista | botão "Categoria: Todas ▾" na barra da lista | o seletor | coluna lateral |
-| Modo de ver | a mesma coisa de outro jeito | botão com ícone: "Dia ▾", "Mês ▾" | igual | várias opções expostas |
-| Busca da tela | achar algo nesta tela | campo em pílula, primeiro item da barra | campo em pílula, com o funil ao lado | lupa sozinha (exceção: Agenda no celular) |
+| Modo de ver | a mesma coisa de outro jeito | botão com ícone: "Dia ▾", "Mês ▾" | igual; na Agenda, no ☰ do cabeçalho (E55·3·A, E70·1·A) | várias opções expostas |
+| Busca da tela | achar algo nesta tela | campo em pílula, primeiro item da barra; **na Agenda desta versão não há** (a barra da grade começa em Hoje; a busca da Agenda vem na spec seguinte, E57·B; E70·1·A) | campo em pílula, com o funil ao lado; na Agenda desta versão, só a lupa esmaecida "em desenvolvimento" (E57·B, E70·1·A) | lupa sozinha (exceção: Agenda no celular) |
 | Busca geral | achar qualquer coisa | "Buscar no sistema ⌘K" no topo | — | confundir com a busca da tela |
 | Filtros | esconder o que não interessa | "Filtros ▾" com a pílula de contador dentro; abre painel à direita | funil sem fundo quando nenhum filtro está ligado; com filtro ligado, funil e pílula no mesmo botão claro; abre folha de baixo | filtro solto na tela; valores dos filtros escritos na tela |
 | Ordenar | mudar a ordem | "Ordenar: <ordem atual> ▾" | primeira linha da folha de Filtros, escrita "Ordenar" com o valor à direita | "Ajustar ordem" (é mover à mão; fica em Opções) |
@@ -91,17 +92,17 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 **Status do agendamento (ícones Lucide):** Reservado `clock` · Confirmado `thumbs-up` · Chegou `door-open` · Iniciado `play` · Concluído `circle-check` · Ausência `user-x` · Cancelado `circle-x` · Bloqueio de horário `lock`.
 **Situação de formulário:** Aguardando a cliente `hourglass` (âmbar) · Bloqueia o checkout `shield-alert` (vermelho) · Concluída `circle-check` (verde).
 **Etiquetas:** 1ª visita `user-plus` · VIP `crown` · Recorrente `repeat` · Retoque pendente `brush` (âmbar) · Alergia `circle-alert`.
-**Equipe (botão "Equipe N de M" da Agenda e ícone do estado "sem profissional"):** ícone de pessoas (E60·4: "icone deve ser dos bonequinhos"); hoje `users`, **escolha do Designer, a confirmar pelo dono (E63)**, porque `users` já é Clientes e o "um ícone por coisa" pede outro (recomendado `user-group`). **Agenda:** Modo de ver `menu` (☰ do celular) · Lista de espera `list-ordered` · Dia `calendar-range` · horário escolhido na lista `check` · botão do meio `calendar-plus` (E55·3·A, E60·2).
-**Senha:** Mostrar `eye` · Esconder `eye-off`. **Sua conta sem e-mail:** `user` (na bolinha, no lugar da inicial; E47·2·A). **Um ícone por coisa em todo o app**; o mapa de ícones entra aqui com aprovação do dono.
+**Equipe (botão "Equipe N de M" da Agenda e ícone do estado "sem profissional"):** `users`, o mesmo de Clientes: **exceção ao "um ícone por coisa", decidida pelo dono (E70·3·A, que fecha a E63; E60·4: "icone deve ser dos bonequinhos")**; o módulo Equipe do menu segue com `briefcase`. **Agenda:** Modo de ver `menu` (☰ do celular) · Lista de espera `list-ordered` · Dia `calendar-range` · horário escolhido na lista `check` · botão do meio `calendar-plus` (E55·3·A, E60·2).
+**Senha:** Mostrar `eye` · Esconder `eye-off`. **Sua conta sem e-mail:** `user` (na bolinha, no lugar da inicial; E47·2·A). **Um ícone por coisa em todo o app** (exceção do dono: `users` em Clientes e no botão Equipe da Agenda, E70·3·A); o mapa de ícones entra aqui com aprovação do dono.
 
 ## 6. Nomes dos botões
 
 | Nome | Quando | Nunca escrever |
 |---|---|---|
-| Adicionar | criar o item da lista que está na tela | Novo, Nova cliente, Criar, Cadastrar, Enviar formulário |
+| Adicionar | criar o item da lista que está na tela; o botão do meio da barra, também "Adicionar" (nome no leitor), cria na agenda em qualquer tela (E70·2·A) | Novo, Nova cliente, Criar, Cadastrar, Enviar formulário |
 | Adicionar ▾ | o mesmo botão cria mais de um tipo (serviço ou produto no agendamento; receita ou despesa no Financeiro; agendamento ou bloqueio na Agenda, E60·5); no celular, a folha do botão do meio se chama "Adicionar" | + Serviço, + Produto, Novo, Novo ▾ |
-| Adicionar <coisa> | dentro de um estado vazio ou de uma aba: Adicionar nota | Nova nota, Criar |
-| Novo agendamento · Bloquear horário | itens do "Adicionar ▾" da Agenda e da folha "Adicionar" do botão do meio (E60·1·A, E60·5); "Bloquear horário" também no vazio da Agenda | Adicionar agendamento, Agendar, Novo bloqueio |
+| Adicionar <coisa> | dentro de um estado vazio ou de uma aba: Adicionar nota; exceção: o vazio da Agenda usa o nome do item do "Adicionar ▾" (E70·1·A) | Nova nota, Criar |
+| Novo agendamento · Bloquear horário | itens do "Adicionar ▾" da Agenda e da folha "Adicionar" do botão do meio (E60·1·A, E60·5); "Novo agendamento" e "Bloquear horário" (na v1) também no vazio da Agenda (E70·1·A) | Adicionar agendamento, Agendar, Novo bloqueio |
 | Opções | menu de ações secundárias (importar, exportar, imprimir, ajustar ordem); no celular é o ⋮ | Ações, Menu |
 | Ordenar: <ordem> | mudar a ordem | Classificar, Ajustar ordem |
 | Filtros · Limpar filtros · Mostrar N <itens> | abrir, desligar e aplicar filtros | Filtrar, Aplicar, OK, Limpar |
@@ -111,7 +112,7 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 | Editar · Duplicar · Arquivar · Excluir | ⋮ da linha, nesta ordem; Excluir em vermelho e pede confirmação | Apagar, Remover, Copiar |
 | Salvar · Cancelar · Fechar · Voltar | formulários (Cancelar desfaz e fecha); ✕ fecha e volta para onde estava; ‹ volta uma etapa | Gravar, Confirmar, Sair (no sentido de fechar), Retornar |
 | Abrir o menu · Recolher menu | menu do computador | Expandir, Minimizar |
-| Hoje · Equipe N de M · Lista de espera | atalhos da Agenda; "Equipe" só aparece para quem vê mais de uma coluna (a profissional não vê o botão: **pergunta da ficha T7**, E70·4) | Agora, Profissionais, Espera |
+| Hoje · Equipe N de M · Lista de espera | atalhos da Agenda; "Equipe" só aparece para quem vê mais de uma coluna (a profissional não vê o botão, E70·4·A) | Agora, Profissionais, Espera |
 | Checkout · Pagar <valor> · Cancelar agendamento | agendamento e pagamento | Cobrar, Finalizar, Desmarcar |
 | Mais | só o último item da barra de baixo | Menu, Outros |
 | Ajuda · Notificações · Sua conta | topo | Suporte, Avisos, Perfil |
@@ -159,7 +160,7 @@ Os outros módulos seguem o mesmo molde, um por spec. O lugar de cada módulo e 
 4. **Cartão do agendamento e do bloqueio:** `--btn`, canto 10, três conteúdos por duração (1 h ou mais: nome, "início–fim · serviço" e status com ícone e palavra; 45 min: nome e ícone, hora e serviço; menos: "hora + nome" e ícone); bloqueio com `lock` e "Bloqueio · <motivo>" (E55·3·A).
 5. **Altura mínima** 44 (celular) e 40 (computador); itens que se cruzam lado a lado, no máximo 3; com 4 ou mais, o 3º lugar vira o cartão "+N" (E55·3·A).
 6. **Celular:** data como botão ▾ abaixo do título; faixa colada ao cabeçalho com ‹ Hoje › · Equipe N de M · ⋮ (Opções); duas colunas de 160 à vista e as outras rolam para o lado, com esmaecido na ponta (E55·3·A).
-7. **Equipe N de M:** menu (computador) e folha (celular) com caixinhas (E55·3·A); ícone de pessoas (E60·4), qual deles a confirmar pelo dono (E63).
+7. **Equipe N de M:** menu (computador) e folha (celular) com caixinhas (E55·3·A); ícone `users` (E60·4, E70·3·A); a profissional não vê o botão (E70·4·A).
 8. **Linha de aviso do teto** acima da grade, com `circle-alert` (E55·3·A).
 9. **Campo só leitura:** fundo `--page`, sem contorno, com a frase de motivo embaixo (E55·3·A).
 10. **Valor "6 de 7"** à direita na linha que abre, na folha e no painel de Filtros (E55·3·A).
@@ -193,14 +194,14 @@ agenda" · "Este dia tem mais de 500 itens e nem todos aparecem. Escolha menos p
   vermelho. Carregando de envio: botão esmaecido com "…ndo" (ex.: "Entrando…"), campos só leitura, sem linhas cinza.
 - **Botões especiais:** Excluir com texto vermelho; desativado esmaecido (opacidade 60 %); quando a função ainda não existe, o texto ao lado diz "em desenvolvimento".
 - **Por cima:** menu aberto (Opções e ⋮) branco com sombra; janelinha de confirmação para o que não se desfaz; aviso embaixo depois de uma ação, com "Desfazer" quando der; folha de baixo no celular (filtros, menus) com linhas que abrem com ▾/▴; painel à direita no computador (filtros; agendamento com 480 px).
-- **Estados de toda tela:** vazio (ícone, frase, "Adicionar <coisa>" com contorno), sem resultado (o que foi buscado e "Limpar filtros" em botão claro `--btn`), carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela), erro (o que houve e "Tentar de novo" em botão claro `--btn`), sucesso (aviso). Outro botão de estado que não cria (ex.: "Ver equipe") também é claro `--btn`, nunca só contorno sobre branco (decisão do Designer, Agenda v4; é o que a imagem 06 mostra).
+- **Estados de toda tela:** vazio (ícone, frase, "Adicionar <coisa>" com contorno; na Agenda, o nome do item do "Adicionar ▾", E70·1·A), sem resultado (o que foi buscado e "Limpar filtros" em botão claro `--btn`), carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela), erro (o que houve e "Tentar de novo" em botão claro `--btn`), sucesso (aviso). Outro botão de estado que não cria (ex.: "Ver equipe") também é claro `--btn`, nunca só contorno sobre branco (decisão do Designer, Agenda v4; é o que a imagem 06 mostra).
 
 ## 8b. Medidas exatas (para quem constrói)
 
 | Peça | Medida |
 |---|---|
 | Sombra do que flutua | `0 16px 40px rgba(22,24,29,.18)` |
-| Escolhido do seletor | fundo branco; anel 1 px #D8D7D1 + `0 1px 3px rgba(22,24,29,.14)` |
+| Escolhido do seletor | fundo branco; anel 1 px `--selRing` (#D8D7D1) + `0 1px 3px rgba(22,24,29,.14)` |
 | Borda do cabeçalho do celular | `0 1px 0 --line` + `0 6px 14px -10px rgba(22,24,29,.25)` |
 | Seletor | trilho com 4 px de folga; item 36 (total 44) no celular e no computador; texto 13; contador dentro: a pílula (regra do contador) |
 | Botão do meio (barra) | círculo 52 preto `--ink`, ícone `calendar-plus` branco, sem nome escrito, centrado na barra de 72; `aria-label="Adicionar"`, `aria-haspopup="dialog"` e `aria-expanded`; abre a folha "Adicionar" (E60·2) |
@@ -243,7 +244,7 @@ do sistema, sem logotipo; a ação é a peça preta (Entrar) ou a lista (Escolhe
 **Tela inicial** (até a Agenda existir; E47·3·A): só a barra do topo com Sua conta, sobre o fundo `--page`; sem texto
 solto e sem o nome do sistema na tela.
 
-**Textos de estado vazio:** "Ainda não há <itens>" + uma frase do que fazer + "Adicionar <item>" (ex.: "Ainda não há notas" · "Adicionar nota").
+**Textos de estado vazio:** "Ainda não há <itens>" + uma frase do que fazer + "Adicionar <item>" (ex.: "Ainda não há notas" · "Adicionar nota"); na Agenda, "Novo agendamento" ou, na v1, "Bloquear horário" (E70·1·A).
 
 ## 9. Acessibilidade (sempre)
 
