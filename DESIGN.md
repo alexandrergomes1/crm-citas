@@ -1,6 +1,6 @@
 # DESIGN.md · design system do crm-citas
 
-> **Em dia com:** E66·3 (28/11/2026)
+> **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
 >
 > **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra
@@ -111,7 +111,7 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 | Editar · Duplicar · Arquivar · Excluir | ⋮ da linha, nesta ordem; Excluir em vermelho e pede confirmação | Apagar, Remover, Copiar |
 | Salvar · Cancelar · Fechar · Voltar | formulários (Cancelar desfaz e fecha); ✕ fecha e volta para onde estava; ‹ volta uma etapa | Gravar, Confirmar, Sair (no sentido de fechar), Retornar |
 | Abrir o menu · Recolher menu | menu do computador | Expandir, Minimizar |
-| Hoje · Equipe N de M · Lista de espera | atalhos da Agenda; "Equipe" só aparece para quem vê mais de uma coluna (a profissional não vê o botão: Assumption 6 da spec da Agenda, **a confirmar pelo dono no pedido de merge**) | Agora, Profissionais, Espera |
+| Hoje · Equipe N de M · Lista de espera | atalhos da Agenda; "Equipe" só aparece para quem vê mais de uma coluna (a profissional não vê o botão: **pergunta da ficha T7**, E70·4) | Agora, Profissionais, Espera |
 | Checkout · Pagar <valor> · Cancelar agendamento | agendamento e pagamento | Cobrar, Finalizar, Desmarcar |
 | Mais | só o último item da barra de baixo | Menu, Outros |
 | Ajuda · Notificações · Sua conta | topo | Suporte, Avisos, Perfil |

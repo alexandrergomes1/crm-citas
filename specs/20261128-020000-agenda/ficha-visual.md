@@ -1,7 +1,9 @@
 # Ficha visual · Agenda (versão 4: respostas E59 e E60)
 
+> **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+
 - **Spec:** `spec.md` (§3, §4, RF-01 a RF-15, RF-21, RF-22, RN-03 a RN-10, CA-05, CA-13, CA-15, CA-16; respostas na
-  §16 e na §17) · **Tarefa:** P3
+  §12 e na §14) · **Tarefa:** P3
 - **Escrito por:** Designer de produto · **Norma:** WCAG 2.2, Material Design, Apple HIG · **Fonte:** só o `DESIGN.md`
   (as peças e nomes desta ficha já estão nele, §7b, com o código de cada resposta)
 - **Inspiração:** referência do dono (capturas de outro sistema no celular, enviadas em 28/11; **nenhuma imagem dele
@@ -26,7 +28,7 @@
   1440 × 900, escala 2. Axe (wcag2a a wcag22aa): 0 violações nas 15 capturas novas.
 - **Revisado por:** Revisor de design, **pendente**. A mensagem abaixo só vai ao dono depois do relatório gravado em
   `revisao-design.md` (etapa 7b).
-- **Substitui:** as seções "E63" e "Assumption à vista" mais abaixo (viraram E70·3 e E70·4).
+- **Substitui:** a seção "E63" mais abaixo (virou E70·3); a antiga "Assumption à vista" virou a seção "E70·4" mais abaixo.
 
 | Decisão | Antes (390 · 1440) | Opção que segue o `DESIGN.md` | Opção que muda regra aprovada |
 |---|---|---|---|
@@ -287,12 +289,12 @@ redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adic
 - **B** `user-group` (três pessoas, uma à frente): continua "bonequinhos" e não se confunde com Clientes: ![](ficha/alternativa-e63-b-user-group-390.png)
 - **Recomendo B:** um ícone por coisa (`DESIGN.md` §5; Nielsen 4, consistência); com A, "Equipe 3 de 3" e "Clientes" ficam com o mesmo desenho na mesma tela. Descartados: `users-round` (quase igual a `users`), `contact-round` e `square-user-round` (parecem ficha de cliente). Desfaz-se trocando uma linha do `DESIGN.md` §5.
 
-## Assumption à vista (confirmar no pedido de merge)
-> Substituída pela E70·4 (Ficha T7, acima): é tela, vira pergunta antes da construção.
-
-- **A profissional não vê o botão "Equipe N de M"** (Assumption 6 da spec; leitura da E60·4): ela só tem a própria
-  coluna, e um botão sem escolha só confunde. Está assim nas imagens `agenda-dia-profissional` e no `DESIGN.md` §6,
-  marcado "a confirmar pelo dono no pedido de merge".
+## E70·4 · A profissional vê o botão Equipe? (pergunta da ficha T7; era a Assumption 6)
+- É tela, então é pergunta ao dono antes da construção (`AGENTS.md` §5), não Assumption. O que ela vê da agenda não
+  muda: só a própria coluna (E58·A).
+- **A** (segue o `DESIGN.md` §6 e a RF-11): o botão não aparece. ![](ficha/t7-e70-4-antes-390.png) ![](ficha/t7-e70-4-antes-1440.png)
+- **B:** aparece "Equipe 1 de 1" esmaecido. ![](ficha/t7-e70-4-b-equipe-desativado-390.png) ![](ficha/t7-e70-4-b-equipe-desativado-1440.png)
+- **Recomendo A:** um botão sem escolha só ocupa lugar (Nielsen 8). Mensagem: seção "Ficha T7", acima.
 
 ## Para outros papéis (não toco nos arquivos deles)
 - **Arquiteto de software:** a grade da E59·A precisa do primeiro e do último item do dia e da hora atual (D17); nada
