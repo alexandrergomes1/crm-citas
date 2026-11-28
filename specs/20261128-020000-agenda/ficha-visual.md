@@ -1,6 +1,6 @@
 # Ficha visual · Agenda (versão 4: respostas E59 e E60)
 
-> **Em dia com:** E70 (28/11/2026)
+> **Em dia com:** E72 (28/11/2026)
 
 - **Spec:** `spec.md` (§3, §4, RF-01 a RF-15, RF-21, RF-22, RN-03 a RN-10, CA-05, CA-13, CA-15, CA-16; respostas na
   §12 e na §14) · **Tarefa:** P3
@@ -23,7 +23,25 @@
 
 ---
 
-## Ficha v4 · pedido do sim (E71)
+## Resposta E71
+
+- **Fala literal do dono (28/11/2026):** "E71·1·B, E71·2·A, E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, E73·1·A,
+  E73·2·A, E73·3·A. E71-4: deve exibir uma única vez e o horário marcado já deve ser considerando o horário de
+  verão." Link: https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68.
+- **Gravado no `DESIGN.md`** (Em dia com E72), cada linha com o código: §4 horário vazio escolhido canto 10 e §7b·13
+  (E71·1·B); E71·2·A sem nada a gravar (o §7b já tem "Excluir este bloqueio?"); §5 ícones e §7b·3 "Sem nome" com
+  `user` na bolinha, nos 5 lugares (E71·3·A); §7b·14 cada hora uma vez só no dia de 25 h, valendo o horário de verão,
+  sem "(2ª vez)" (E71·4 com o ajuste do dono); §7b nomes com o texto do teto de 200 colunas e "Sem nome"; §7b·4 o
+  bloqueio sem motivo (decisão do Designer); §5 "Adicionar no celular" sem a marca, aprovado (E72·2·A).
+- **Imagens:** as principais do horário vazio voltam a ter canto 10 (`agenda-horario-vazio-390`, `-1440`,
+  `bloqueio-criar-1440`); a pílula fica só como registro (`e71-1-a-pilula-*`). Lista de horários do dia de 25 h, cada
+  hora uma vez só: ![](ficha/bloqueio-dia-25h-390.png) ![](ficha/bloqueio-dia-25h-1440.png) ([celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-1440.png)). As `e71-4-*` ficam só como registro.
+- **A confirmar com o dono na próxima mensagem (E71·4):** a leitura "vale a 1ª passagem do relógio; a 2ª (01:00–01:45
+  no horário de inverno, 25 out 2026 em `Europe/Lisbon`) não é oferecida". Nesse dia, Início 01:00 + 1 h cai na 2ª
+  passagem, que a lista não tem; a imagem mostra Fim 02:00. O que fazer com o Fim é comportamento (spec e Arquiteto).
+
+## Ficha v4 · pedido do sim (E71) · respondido
 
 - **Escrito por:** Designer de produto · **Norma:** WCAG 2.2, Material Design, Apple HIG · 28/11/2026 · portão 7b da
   Agenda. **Fonte:** só o `DESIGN.md` (Em dia com E70). Nada desta seção foi gravado no `DESIGN.md`: as propostas entram
@@ -41,7 +59,7 @@
 
 | Decisão | Antes (390 · 1440) | Opção que segue o `DESIGN.md` | Opção ao lado |
 |---|---|---|---|
-| E71·1 canto do horário vazio escolhido | ![](ficha/e71-1-antes-390.png) ![](ficha/e71-1-antes-1440.png) | **A** pílula (§4 "tudo em pílula"; §7b·13 `--btn` com o anel do escolhido): ![](ficha/agenda-horario-vazio-390.png) ![](ficha/agenda-horario-vazio-1440.png) | **B** canto 10, igual ao cartão, *muda regra aprovada* (§4: nova exceção): ![](ficha/e71-1-b-canto-10-390.png) · 1440 igual ao antes |
+| E71·1 canto do horário vazio escolhido | ![](ficha/e71-1-antes-390.png) ![](ficha/e71-1-antes-1440.png) | **A** pílula (§4 "tudo em pílula"; §7b·13 `--btn` com o anel do escolhido): ![](ficha/e71-1-a-pilula-390.png) ![](ficha/e71-1-a-pilula-1440.png) | **B** canto 10, igual ao cartão, *muda regra aprovada* (§4: nova exceção): ![](ficha/e71-1-b-canto-10-390.png) · 1440 igual ao antes. **Escolhida (E71·1·B):** agora são as principais `agenda-horario-vazio-*` e `bloqueio-criar-1440` |
 | E71·2 texto da janelinha de excluir | ![](ficha/e71-2-antes-390.png) ![](ficha/e71-2-antes-1440.png) | **A** só o título "Excluir este bloqueio?" (§7b nomes): ![](ficha/bloqueio-excluir-confirmar-390.png) ![](ficha/bloqueio-excluir-confirmar-1440.png) | **B** título + "Bruna Reis · sáb, 28 nov · 12:00–13:00. O horário fica livre na agenda.", *texto novo* (§7b) = igual ao antes |
 | E71·3 pessoa sem nome de exibição (texto igual para todas, nos 5 lugares da RF-21: topo da coluna, topo do menu do horário vazio, campo Profissional, lista do Equipe e nome lido pelo leitor de tela) | ![](ficha/agenda-dia-dona-390.png) ![](ficha/agenda-dia-dona-1440.png) | nenhuma | **A** "Sem nome", com `user` na bolinha (o desenho de "Sua conta" sem e-mail, E47·2·A), *texto novo; ícone `user` num lugar novo (`DESIGN.md` §5)*: ![](ficha/e71-3-a-sem-nome-390.png) ![](ficha/e71-3-a-sem-nome-1440.png) · **B** "Profissional", com `user` na bolinha, *texto novo nesse lugar; ícone `user` num lugar novo (`DESIGN.md` §5)*: ![](ficha/e71-3-b-profissional-390.png) ![](ficha/e71-3-b-profissional-1440.png) |
 | E71·4 hora repetida no dia de 25 h (lista de horários; 25 out 2026, `Europe/Lisbon`) | = A | **A** igual nas duas vezes ("01:00" e "01:00"): ![](ficha/e71-4-a-igual-390.png) ![](ficha/e71-4-a-igual-1440.png) | **B** a 2ª vez com "(2ª vez)": "01:00 (2ª vez)", *texto novo*, só na lista de horários: ![](ficha/e71-4-b-2a-vez-390.png) ![](ficha/e71-4-b-2a-vez-1440.png) |
@@ -104,7 +122,8 @@ As perguntas e as recomendações estão na spec (§12, Analista de requisitos);
 | Faixa de horas 08:00–20:00 que se alarga | E59·A |
 | "+ Adicionar ▾", botão do meio, linha do agora, ícone do Equipe, nome "Adicionar" | E60·1·A, E60·2, E60·3·A, E60·4, E60·5 |
 | Vazio da Agenda, botão do meio fora da Agenda, `users` no Equipe, profissional sem Equipe | E70·1·A, E70·2·A, E70·3·A, E70·4·A (seção "Ficha T7") |
-| Canto do horário vazio, janelinha de excluir, pessoa sem nome, hora repetida, texto do teto de 200 colunas; e o "sim" à v4 inteira | **E71, pendente** |
+| Canto do horário vazio, janelinha de excluir, pessoa sem nome, hora repetida, texto do teto de 200 colunas; e o "sim" à v4 inteira | **E71·1·B, E71·2·A, E71·3·A, E71·4 (B com o ajuste do dono), "sim à ficha"**, 28/11/2026, fala literal na seção "Resposta E71", [conversa](https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) |
+| Agenda do celular sem "+ Adicionar" no topo; comportamentos da E72·1 (na spec) | **E72·1·A, E72·2·A**, mesma fala |
 
 ### Mensagem ao dono (pronta; sai depois da conferência do Gerente de projeto)
 
@@ -114,7 +133,7 @@ As perguntas e as recomendações estão na spec (§12, Analista de requisitos);
 
 **E71·1 · Canto da marca do horário livre.** O que é: ao tocar num horário livre, a grade marca 1 h. O livro de regras
 não diz o canto dessa marca. **O que muda:** só o desenho da marca.
-- **A** pílula, a regra geral → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/agenda-horario-vazio-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/agenda-horario-vazio-1440.png).
+- **A** pílula, a regra geral → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-1-a-pilula-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-1-a-pilula-1440.png).
 - **B** canto 10, igual ao cartão, *muda regra aprovada* → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-1-b-canto-10-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-1-antes-1440.png). Risco: parece um bloqueio já criado.
 - **Recomendo A:** segue a regra e não se confunde com um cartão (Nielsen 4).
 
@@ -275,7 +294,7 @@ Designer refaz a imagem.
 
 ## Decisões do Designer (v4)
 - **Botão do topo com texto, não o "+" redondo (imagens 4 e 5 do dono):** no computador fica "+ Adicionar ▾" preto com nome (§5 e §6); o "+" redondo preto seria uma 2ª peça preta ao lado do botão da barra (§1) e ícone sozinho em ação não universal (§5); texto visível é mais claro (Nielsen 6; WCAG 2.5.3).
-- **Agenda no celular sem "+ Adicionar" no topo:** quem cria na Agenda é o botão do meio da barra; um segundo caminho igual no topo repetiria a ação e não cabe no cabeçalho (☰, título, lupa, funil, sininho, Sua conta). Nas outras telas, "+ Adicionar" com contorno no topo continua (§5). **(a aprovar, E72·2)**
+- **Agenda no celular sem "+ Adicionar" no topo:** quem cria na Agenda é o botão do meio da barra; um segundo caminho igual no topo repetiria a ação e não cabe no cabeçalho (☰, título, lupa, funil, sininho, Sua conta). Nas outras telas, "+ Adicionar" com contorno no topo continua (§5). **(aprovada pelo dono, E72·2·A)**
 - **Botão do meio só ícone:** círculo 52 preto, alvo ≥ 44 (WCAG 2.5.8), `aria-label="Adicionar"`, `aria-haspopup="dialog"` e `aria-expanded` (WCAG 4.1.2); o círculo fica centrado na barra de 72.
 - **Botões claros nos estados (imagem 6 do dono):** "Limpar filtros", "Tentar de novo" e "Ver equipe" em botão claro `--btn` (camada Controle sobre superfície, §2; é o que a imagem 06 aprovada mostra); a v3 tinha "Limpar filtros" e "Ver equipe" só com contorno, sobre branco. "Bloquear horário" e "Novo agendamento" dos vazios seguem com contorno, como o §8 manda para "Adicionar <coisa>" no vazio; trocar esse contorno por cinza muda regra aprovada e não foi feito.
 - **Grade alargada até a hora atual:** se agora é 21:40, a grade vai até 22:00 e abre rolada com a hora atual à vista; sem rolar além do fim da grade.
@@ -295,7 +314,7 @@ Designer refaz a imagem.
 | Dia, dona ou recepção (todas as colunas; linha do agora às 14:20; grade E59·A) | ![](ficha/agenda-dia-dona-390.png) | ![](ficha/agenda-dia-dona-1440.png) |
 | Dia, profissional (só a própria coluna; sem "Equipe"; E58·A) | ![](ficha/agenda-dia-profissional-390.png) | ![](ficha/agenda-dia-profissional-1440.png) |
 | "+ Adicionar ▾" aberto (folha "Adicionar" no celular), na v1 ("Novo agendamento" em desenvolvimento; "Bloquear horário" funciona; E60·1·A, E60·5) | ![](ficha/agenda-adicionar-aberto-390.png) | ![](ficha/agenda-adicionar-aberto-1440.png) |
-| Toque num horário vazio, na v1 (marca 1 h em pílula, `--btn` com o anel do escolhido, e abre o menu com a hora e a pessoa; "Novo agendamento" em desenvolvimento; E54·1; canto: E71·1, pendente) | ![](ficha/agenda-horario-vazio-390.png) | ![](ficha/agenda-horario-vazio-1440.png) |
+| Toque num horário vazio, na v1 (marca 1 h em `--btn` com o anel do escolhido e canto 10, E71·1·B, e abre o menu com a hora e a pessoa; "Novo agendamento" em desenvolvimento; E54·1) | ![](ficha/agenda-horario-vazio-390.png) | ![](ficha/agenda-horario-vazio-1440.png) |
 | E59·A, grade alargada (bloqueio às 06:30 abre a grade às 06:00) | ![](ficha/agenda-grade-alarga-390.png) | ![](ficha/agenda-grade-alarga-1440.png) |
 | E59·A, grade alargada até a hora atual (agora 21:40: vai até 22:00) | ![](ficha/agenda-grade-alarga-agora-390.png) | ![](ficha/agenda-grade-alarga-agora-1440.png) |
 | Celular, pior caso: 3 itens que se cruzam e itens de 15 e de 5 min | ![](ficha/agenda-celular-pior-caso-390.png) | ![](ficha/agenda-celular-pior-caso-1440.png) |
@@ -317,7 +336,7 @@ Designer refaz a imagem.
 | Bloqueio · criar (profissional: campo só leitura) | ![](ficha/bloqueio-criar-profissional-390.png) | ![](ficha/bloqueio-criar-profissional-1440.png) |
 | Bloqueio · editar, com ⋮ aberto (Excluir; no celular, a folha "Opções", §8) | ![](ficha/bloqueio-editar-390.png) | ![](ficha/bloqueio-editar-1440.png) |
 | Bloqueio · conflito recusado (RN-04) | ![](ficha/bloqueio-conflito-390.png) | ![](ficha/bloqueio-conflito-1440.png) |
-| Bloqueio · excluir, janelinha no centro da tela, por cima do painel (só o título; texto: E71·2, pendente) | ![](ficha/bloqueio-excluir-confirmar-390.png) | ![](ficha/bloqueio-excluir-confirmar-1440.png) |
+| Bloqueio · excluir, janelinha no centro da tela, por cima do painel (só o título, E71·2·A) | ![](ficha/bloqueio-excluir-confirmar-390.png) | ![](ficha/bloqueio-excluir-confirmar-1440.png) |
 | Bloqueio · excluído, aviso com "Desfazer" | ![](ficha/bloqueio-excluido-desfazer-390.png) | ![](ficha/bloqueio-excluido-desfazer-1440.png) |
 
 Saíram da ficha (respondidas ou sem efeito): a alternativa E59·B (24 h) e `agenda-novo-aberto` (virou
@@ -348,7 +367,7 @@ própria coluna, e a frase "Os filtros valem só para a sua coluna." deixou de t
    RF-11 (esconder o que não se usa). Para dona e recepção, o botão "Equipe N de M" usa o ícone `users` (E60·4, E70·3·A). A coluna ocupa a largura toda nas duas larguras. Filtros continuam.
 6. **Toque no horário vazio (E54·1):** marca **1 h** em `--btn` com o anel do escolhido (`--selRing`), como manda o
    `DESIGN.md` §7b·13, porque o bloqueio nasce com 1 h (E54·4) e a pessoa vê antes o que vai criar. O canto é a E71·1
-   (imagem principal: pílula, a regra geral do §4). O menu (computador) ou a folha (celular) tem só "hora · nome de
+   (respondida: canto 10, igual ao cartão, E71·1·B). O menu (computador) ou a folha (celular) tem só "hora · nome de
    exibição" no topo ("13:00 · Bruna Reis") e "Novo agendamento" · "Bloquear horário". Comportamento (onde cai o
    toque, quem vê o menu, teclado): na spec.
 7. **"+ Adicionar ▾" › "Bloquear horário" (sem hora tocada):** abre o mesmo painel (computador) ou folha (celular) do
@@ -409,7 +428,7 @@ no celular e "Novo" sozinho (E60·2, E60·5). Nenhum texto diz "estúdio" (E47).
 
 ## Gravado no `DESIGN.md` nesta versão (ordem do dono: "toda decisao vai pros arquivos correspondentes")
 §3 `--id` (linha do agora, E60·3·A) · §5 Ação principal ("+ Adicionar ▾" da Agenda, botão do meio só ícone, "+"
-redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adicionar no celular (a Agenda não tem; a aprovar, E72·2) · §5
+redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adicionar no celular (a Agenda não tem; E72·2·A) · §5
 ícone sozinho no botão do meio · §5 barra de baixo · §5 ícones (`users` no Equipe, E60·4 e E70·3·A; ícones da Agenda, E55·3·A) ·
 §6 "Adicionar ▾", "Novo agendamento · Bloquear horário" e Equipe · §7 Agenda · **§7b novo: peças e nomes da Agenda**
 (E55·3·A, E58·A, E59·A, E60·1 a E60·5) · §8 botões claros `--btn` nos estados (decisão do Designer) · §8b botão do meio
