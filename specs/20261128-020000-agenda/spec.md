@@ -1,6 +1,6 @@
 # Spec · Agenda (primeira versão)
 
-- **Em dia com:** E72 (28/11/2026)
+- **Em dia com:** E74 (28/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "Aprovo as specs: Entrar e camada de serviço, Trava por estúdio no banco, Design system no código, Agenda, Agendamento, Clientes, Formulários, Catálogo, Checkout, Caixa." com as respostas "E26·1·B", "E26·2·A" e "E26·3·A" · 28/11/2026 · https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN (`docs/decisoes/2026-11-27-fundacao.md`, linha "Aprovação das specs") · gravado pelo Analista de requisitos (E16·3)
 - **Aprovações seguintes:** ver §14 "Mudanças"; cada mudança de tela, acesso, dado, dinheiro ou produção tem ali a sua linha com fala literal, data, link e commit (`AGENTS.md` §4). A linha "Aprovação do dono" acima é única e fica como a primeira aprovação, porque a trava `decisao-com-prova` lê só a primeira linha do campo.
@@ -164,7 +164,7 @@ com "Desfazer" no excluir).
 ## 6. Regras de negócio (verificáveis)
 | ID | Regra |
 |---|---|
-| RN-01 | O dia vai de 00:00 a 24:00 no fuso do estúdio, inclusive nos dias de troca de horário de verão (23 h ou 25 h). |
+| RN-01 | A agenda trabalha na **hora de parede** do estúdio (a hora que se lê no relógio), **fixa** (E74). **Todo dia tem 24 h**, de 00:00 a 24:00, também nos dias de troca de horário de verão: não há dia de 23 h nem de 25 h, nem hora que falta ou que se repete. O que foi marcado às 01:00 fica às 01:00, sempre: a troca do horário de verão não move nada que já está marcado, nem o que foi marcado antes da troca para uma data depois dela. O fuso do estúdio só serve para saber o dia de hoje e a hora de agora (RF-01, RF-14, RF-23). |
 | RN-02 | Agendamento ou bloqueio que cruza a meia-noite aparece nos dois dias, cortado na borda. |
 | RN-03 | Bloqueio: fim depois do início; mínimo 5 min; início e fim no mesmo dia do estúdio; motivo opcional, até 200 caracteres. |
 | RN-04 | Bloqueio não pode sobrepor outro bloqueio nem agendamento ativo (que não seja Cancelado nem Ausência) da mesma profissional; a tela diz o conflito e não salva. Encostar (fim de um = início do outro) não é conflito. |
@@ -172,8 +172,8 @@ com "Desfazer" no excluir).
 | RN-06 | Cancelados não aparecem por padrão; o filtro de status os mostra. |
 | RN-07 | O estúdio de toda leitura e gravação vem da sessão, nunca do pedido; a profissional do bloqueio tem de ser do mesmo estúdio e ser coluna (E26·3·A). |
 | RN-08 | A consulta de um dia traz só o dia e as colunas à vista, com dois tetos: **500 itens** por dia e **200 colunas** que a pessoa pode ver (`plan.md` §3.1 item 9 e §6; ADR 0006 · D3). Passou de um deles, a tela avisa numa linha acima da grade em vez de cortar calado. As duas frases do aviso estão no `DESIGN.md` §7b (a das 200 colunas aprovada com o "sim à ficha", E71). |
-| RN-09 | O seletor de hora oferece só horários em passos fixos (15 min, Assumption 1) dentro do dia do estúdio; o servidor recusa hora fora do passo. Não há campo de digitar hora. **Cada hora aparece uma vez só na lista, também no dia de 25 h, e a hora escolhida vale pelo horário de verão** (E71·4·B com o ajuste do dono: "deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão"; sem rótulo "(2ª vez)"). Leitura registrada, **a confirmar com o dono**: vale a primeira passagem do relógio pela hora, antes de voltar 1 h; a segunda passagem (ex.: 01:00 a 01:45 de 25/10/2026 em `Europe/Lisbon`) não é oferecida na lista. **O dia de 25 h espera a E74** (pergunta ao dono): (1) confirmar essa leitura da 1ª passagem; (2) o Fim de um bloqueio que começa entre 01:00 e 01:45; (3) se a grade também mostra a hora uma vez só. Até a resposta, a lista de horários e a grade do dia de 25 h não se constroem; o resto segue. |
-| RN-10 | Novo bloqueio: fim = início + 1 h. Se o início passa do fim, o fim vira início + 1 h. O fim nunca passa do fim do dia do estúdio (RN-03): se passaria, para no fim do dia, e a pessoa vê o fim mudado no seletor. **No dia de 25 h, o Fim de um bloqueio que começa entre 01:00 e 01:45 espera a E74** (RN-09). |
+| RN-09 | O seletor de hora oferece só horários em passos fixos (15 min, Assumption 1) dentro do dia do estúdio; o servidor recusa hora fora do passo. Não há campo de digitar hora. **Todo dia tem 96 horários** (00:00 a 23:45 de 15 em 15 min, mais 24:00 como fim), cada hora uma vez só na lista e na grade, também nos dias de troca de horário de verão (E74; o "exibir uma única vez" da E71·4·B; sem rótulo "(2ª vez)"). |
+| RN-10 | Novo bloqueio: fim = início + 1 h. Se o início passa do fim, o fim vira início + 1 h. O fim nunca passa do fim do dia do estúdio (RN-03): se passaria, para no fim do dia, e a pessoa vê o fim mudado no seletor (depois das 23:45, 23:45 a 24:00; ADR 0006 · D20). O "+ 1 h" é em hora de parede, sem exceção, também nos dias de troca de horário de verão (E74). |
 | RN-11 | A grade mostra de 08:00 a 20:00. Item que começa antes ou termina depois alarga a faixa até a hora cheia antes do primeiro ou depois do último; no dia de hoje, a hora atual fora da faixa também a alarga, até a hora cheia anterior ou seguinte. Nenhum item fica fora da tela, e a faixa nunca passa do dia do estúdio (RN-01). Em outro dia, a hora atual não conta. |
 
 ## 7. Tabelas
@@ -209,7 +209,7 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 ## 9. Critérios de aceite
 | ID | Critério | Prova |
 |---|---|---|
-| CA-01 | RN-01 a RN-06 e RN-08 a RN-11 têm teste em `src/domain`, inclusive dia de 23 h e de 25 h, meia-noite, sobreposição encostada e a faixa 08:00–20:00 alargada por item antes, item depois e hora atual fora dela (só no dia de hoje). | unidade, CI verde |
+| CA-01 | RN-01 a RN-06 e RN-08 a RN-11 têm teste em `src/domain`, inclusive os dias de troca de horário de verão com 24 h e 96 horários e nada movido (E74), meia-noite, sobreposição encostada e a faixa 08:00–20:00 alargada por item antes, item depois e hora atual fora dela (só no dia de hoje). | unidade, CI verde |
 | CA-02 | O estúdio A não lê, cria, altera nem apaga bloqueio do estúdio B; bloqueio com profissional de outro estúdio é recusado. | isolamento, CI verde |
 | CA-03 | Sem login e sem papel no estúdio: nada é lido nem gravado; cada papel lê e grava só o que a §3 permite (ordem de 28/11 e E58·A no lugar da E26·1·B, E26·2·A, E26·3·A), pela chave e pelo alcance, iguais no servidor e no banco (ADR 0020 · D7 e D8). | teste de banco e do servidor, CI verde |
 | CA-04 | Pedido que traz estúdio é recusado (`estudio_trocado`, contrato da camada de serviço, spec Entrar RF-15/CA-05), sem ler nem gravar nada. | teste do servidor |
@@ -225,7 +225,7 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 | CA-14 | Cada regra do bloqueio no banco (RN-03, RN-04, RN-07, chave e alcance) é testada ao criar **e** ao alterar. | teste de banco, CI verde (E43·A, `regras-do-banco.md` #54) |
 | CA-15 | Hora fora do passo, ou digitada, é recusada pelo servidor; a tela não tem campo de digitar hora. | unidade e teste do servidor |
 | CA-16 | Nada de RF-16 a RF-20 é construído nesta spec; em 390 e 1440, os outros formatos do "Dia ▾" e a lupa do celular aparecem "em desenvolvimento". | spec × PR; e2e |
-| CA-17 | Em 390 e 1440 (E72·1·A, E72·2·A, E71·3·A): horário vazio por teclado (Tab, ↑ e ↓ de 15 em 15 min, Enter, Esc devolve o foco; RF-13); "Bloquear horário" sem hora tocada com Data, Início, Fim e Profissional da RF-23, e Salvar recusado com Profissional vazio; lista do Fim só depois do Início (RF-15); estado "sem profissional" com os controles da RF-24 esmaecidos; Agenda do celular sem "+ Adicionar" no topo (RF-25); pessoa sem nome de exibição com "Sem nome" e o ícone `user` em todos os lugares da RF-21, e nenhum e-mail na tela nem no nome do leitor (RF-21); no dia de 25 h, cada hora uma vez só na lista (RN-09). | e2e, CI verde |
+| CA-17 | Em 390 e 1440 (E72·1·A, E72·2·A, E71·3·A): horário vazio por teclado (Tab, ↑ e ↓ de 15 em 15 min, Enter, Esc devolve o foco; RF-13); "Bloquear horário" sem hora tocada com Data, Início, Fim e Profissional da RF-23, e Salvar recusado com Profissional vazio; lista do Fim só depois do Início (RF-15); estado "sem profissional" com os controles da RF-24 esmaecidos; Agenda do celular sem "+ Adicionar" no topo (RF-25); pessoa sem nome de exibição com "Sem nome" e o ícone `user` em todos os lugares da RF-21, e nenhum e-mail na tela nem no nome do leitor (RF-21); num dia de troca de horário de verão, a lista com 96 horários e cada hora uma vez só (RN-09, E74). | e2e, CI verde |
 
 ## 10. Dependências
 - **Item 2** (fundação técnica): app, pnpm, Vitest, Playwright, CI, banco local, Spec Kit.
@@ -240,10 +240,10 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 - **Ficha T7 (E65·7, Designer):** respondida pelo dono (E70·1·A a E70·4·A) e já gravada no `DESIGN.md`. A ficha não é fonte para construir (`docs/guias/processo-sdd.md`, etapa 6): o comportamento está nesta spec e
   a aparência no `DESIGN.md`.
 - **Respostas do dono à E71 e à E72 (28/11/2026, §14):** E72·1·A e E72·2·A nesta spec; E71·3·A ("Sem nome", RF-21),
-  E71·4·B com o ajuste do dono (cada hora uma vez só na lista no dia de 25 h, valendo o horário de verão; RN-01, RN-09;
-  ADR 0006 · D15) e a frase do teto de 200 colunas (RN-08, "sim à ficha") entram no `DESIGN.md` §7b pelo Designer
-  antes da construção das telas (CA-07). A leitura da E71·4 (vale a primeira passagem pela hora) **ainda é a confirmar
-  com o dono**; até lá, a construção da lista do dia de 25 h espera.
+  E71·4·B (cada hora uma vez só, sem rótulo) e a frase do teto de 200 colunas (RN-08, "sim à ficha") entram no
+  `DESIGN.md` §7b pelo Designer antes da construção das telas (CA-07).
+- **Resposta do dono à E74 (28/11/2026, §14):** hora de parede fixa, todo dia com 24 h e 96 horários (RN-01, RN-09,
+  RN-10). O Arquiteto põe no ADR 0006 como isso se guarda e se compara (decisão técnica, `AGENTS.md` §5).
 
 ## 11. Fora de escopo
 Os recursos "depois" da §2.1; marcar, remarcar, mudar status e cancelar agendamento (Agendamento); cadastro de
@@ -273,8 +273,10 @@ valem também para o Agendamento:
   sem profissional (RF-24).
 - **E72·2 · "+ Adicionar" no topo da Agenda do celular:** "E72·2·A": não há (RF-25).
 - **E71·3 · Coluna sem nome:** "E71·3·A": "Sem nome", com o ícone `user` na bolinha (RF-21).
-- **E71·4 · Hora repetida no dia de 25 h:** "E71·4·B" com o ajuste "deve exibir uma única vez e o horário marcado já
-  deve ser considerando o horário de verão" (RN-09). Leitura a confirmar com o dono (RN-09).
+- **E71·4 · Hora na lista:** "E71·4·B" com o ajuste "deve exibir uma única vez" (RN-09), sem rótulo "(2ª vez)". O que a
+  E71·4 dizia do horário de verão foi substituído pela E74.
+- **E74 · Troca de horário de verão:** hora de parede fixa; todo dia com 24 h; nada já marcado muda (RN-01, RN-09,
+  RN-10; fala literal na §14).
 
 **Pendência para a spec da Equipe (não é dúvida da Agenda):** quando uma pessoa deixar de ser coluna (perder o papel
 profissional ou ser desativada) e ainda tiver bloqueios ou agendamentos marcados, eles não podem sumir da Agenda sem
@@ -327,3 +329,4 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | — (etapa 5b do Gerente de projeto, R5 e R7) | — · **Aprovação do dono: pendente (E72·1)** | E72·1(b) sem a duração de 1 h, que já foi aprovada (E54·4, RN-10) e não volta como pergunta; RF-23 e E72·1(b) com o caso de depois das 23:45 (Início 23:45, Fim 24:00, mesma Data; ADR 0006 · D20); SHAs `f624ec8` e `8bfac31` gravados nas duas linhas acima | `920cff6` |
 | 28/11/2026 | E71·3·A, E71·4·B (com ajuste), "sim à ficha", E72·1·A, E72·2·A | **Aprovação do dono:** "E71·1·B, E71·2·A, E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, E73·1·A, E73·2·A, E73·3·A. E71-4: deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão." · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 | saem as marcas "(a aprovar, E72)": RF-13, RF-15, RF-23, RF-24 e RF-25 valem (E72·1·A, E72·2·A); RF-21 com "Sem nome" e o ícone `user` (E71·3·A); RN-09 e §10, cada hora uma vez só na lista no dia de 25 h, valendo o horário de verão (E71·4·B com o ajuste; leitura da primeira passagem a confirmar com o dono); RN-08 com a frase do teto de 200 colunas aprovada no "sim à ficha"; CA-17 vale; §12 com as respostas; "Em dia com: E72". E71·1·B e E71·2·A são só de aparência (`DESIGN.md`, Designer) | `bd3cc22` |
 | 28/11/2026 | — (portão 7b do Gerente de projeto, ressalvas 4 e 5) | — | RN-09 e RN-10 marcam que o dia de 25 h espera a E74 (leitura da 1ª passagem, Fim de bloqueio entre 01:00 e 01:45, grade); SHA `bd3cc22` gravado na linha das respostas E71 e E72 | `61d76ca` |
+| 28/11/2026 | E74 | **Aprovação do dono:** "E74: cada tá errado sua análise. Se agendou as 01:00, vai continuar as 01:00. Nosso calendário não regride de horário de verão e é fixo. Se o usuário marcou antes do horário de verão pra uma data após começo do horário de verão vai continuar no mesmo tempo, não terá alteração. E75a" · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 | mudança de tela e de dado: RN-01 com a hora de parede fixa e todo dia com 24 h (sem dia de 23 h nem de 25 h; nada marcado muda com o horário de verão; o fuso só para hoje e agora); RN-09 com 96 horários, cada hora uma vez na lista e na grade; RN-10 com o "+ 1 h" em hora de parede, sem exceção; saem a "leitura da 1ª passagem" e as esperas da E74; CA-01, §10 e §12; "Em dia com: E74". O "E75a" da mesma fala é da spec da regra de conversa grande | `98de424` |
