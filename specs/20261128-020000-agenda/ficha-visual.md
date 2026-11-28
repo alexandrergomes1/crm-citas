@@ -1,6 +1,6 @@
 # Ficha visual · Agenda (versão 4: respostas E59 e E60)
 
-> **Em dia com:** E72 (28/11/2026)
+> **Em dia com:** E74 (28/11/2026)
 
 - **Spec:** `spec.md` (§3, §4, RF-01 a RF-15, RF-21, RF-22, RN-03 a RN-10, CA-05, CA-13, CA-15, CA-16; respostas na
   §12 e na §14) · **Tarefa:** P3
@@ -35,8 +35,11 @@
   bloqueio sem motivo (decisão do Designer); §5 "Adicionar no celular" sem a marca, aprovado (E72·2·A).
 - **Imagens:** as principais do horário vazio voltam a ter canto 10 (`agenda-horario-vazio-390`, `-1440`,
   `bloqueio-criar-1440`); a pílula fica só como registro (`e71-1-a-pilula-*`). Lista de horários do dia de 25 h, cada
-  hora uma vez só: ![](ficha/bloqueio-dia-25h-390.png) ![](ficha/bloqueio-dia-25h-1440.png) ([celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-390.png) ·
-  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-1440.png)); **Fim no dia de 25 h: a decidir (E74)**. As `e71-4-*` ficam só como registro.
+  hora uma vez só (**só registro; substituída pela E74: todo dia tem 24 h**): ![](ficha/bloqueio-dia-25h-390.png) ![](ficha/bloqueio-dia-25h-1440.png) ([celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-1440.png)). As `e71-4-*` também ficam só como registro.
+- **E74 (28/11/2026), fala literal:** "E74: cada tá errado sua análise. Se agendou as 01:00, vai continuar as 01:00. Nosso calendário não regride de horário de verão e é fixo. Se o usuário marcou antes do horário de verão pra uma data após começo do horário de verão vai continuar no mesmo tempo, não terá alteração. E75a" Link: https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68.
+  Gravado no `DESIGN.md` §7b·14 (Em dia com E74): a lista tem sempre 96 horários, de 00:00 a 24:00, cada hora uma vez;
+  a hora é a de parede, fixa. Um dia de troca de horário é igual a qualquer outro, por isso não há imagem nova.
 - **A confirmar com o dono na próxima mensagem (E71·4):** a leitura "vale a 1ª passagem do relógio; a 2ª (01:00–01:45
   no horário de inverno, 25 out 2026 em `Europe/Lisbon`) não é oferecida". Nesse dia, Início 01:00 + 1 h cai na 2ª
   passagem, que a lista não tem; a imagem mostra Fim 02:00. O que fazer com o Fim é comportamento (spec e Arquiteto).
@@ -333,7 +336,7 @@ Designer refaz a imagem.
 | Filtros (Cancelado desligado por padrão, RN-06) | ![](ficha/agenda-filtros-390.png) | ![](ficha/agenda-filtros-1440.png) |
 | Bloqueio · criar a partir do horário vazio (13:00–14:00, nasce com 1 h; atalhos de motivo; no 1440 o horário escolhido segue visível atrás do painel) | ![](ficha/bloqueio-criar-390.png) | ![](ficha/bloqueio-criar-1440.png) |
 | Bloqueio · lista de horários aberta (passo de 15 min, sem digitar; E54·5 trocada) | ![](ficha/bloqueio-seletor-horario-390.png) | ![](ficha/bloqueio-seletor-horario-1440.png) |
-| Bloqueio · lista de horários no dia de 25 h (cada hora uma vez só, E71·4; **Fim no dia de 25 h: a decidir (E74)**) | ![](ficha/bloqueio-dia-25h-390.png) | ![](ficha/bloqueio-dia-25h-1440.png) |
+| Bloqueio · lista de horários no dia de troca de horário (só registro; **substituída pela E74: todo dia tem 24 h**) | ![](ficha/bloqueio-dia-25h-390.png) | ![](ficha/bloqueio-dia-25h-1440.png) |
 | Bloqueio · criar (profissional: campo só leitura) | ![](ficha/bloqueio-criar-profissional-390.png) | ![](ficha/bloqueio-criar-profissional-1440.png) |
 | Bloqueio · editar, com ⋮ aberto (Excluir; no celular, a folha "Opções", §8) | ![](ficha/bloqueio-editar-390.png) | ![](ficha/bloqueio-editar-1440.png) |
 | Bloqueio · conflito recusado (RN-04) | ![](ficha/bloqueio-conflito-390.png) | ![](ficha/bloqueio-conflito-1440.png) |
