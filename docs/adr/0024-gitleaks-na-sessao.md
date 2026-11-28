@@ -1,6 +1,6 @@
 # ADR 0024 · gitleaks também na sessão, antes de enviar
 
-- **Status:** Proposto (vira Aceito com a revisão do Arquiteto de software; 1ª revisão, 28/11: corrigir a norma — feito)
+- **Status:** Aceito (revisado pelo Arquiteto de software, 28/11/2026; norma corrigida em `24d3a50`)
 - **Autor:** Engenheiro de DevOps · **Norma:** OWASP ASVS 4.0.3 V2.10.4 (segredo fora do código e do repositório) e V6.4.1 (cofre de segredos); defesa em camadas
 - **Spec:** [`specs/20261128-180247-processo-revisao/spec.md`](https://github.com/alexandrergomes1/crm-citas/blob/previas/specs/20261128-180247-processo-revisao/spec.md) §3 linha 32
 - **Aviso ao dono:** uma linha no pedido de merge do item 4b

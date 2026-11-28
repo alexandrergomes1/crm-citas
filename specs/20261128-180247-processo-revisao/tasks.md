@@ -13,7 +13,8 @@
 - [x] **T-01 · Analista de requisitos (7):** mensagem de aprovação no molde (E66·1 a E66·3; linha RF-20 do plano §2.4;
   aviso dos 10 pedidos de permissão de `.claude/`); grava "Aprovação do dono" e as respostas E66 na spec. O
   **Documentador** grava a mesma aprovação em `docs/decisoes/` (libera a mudança do `AGENTS.md`).
-- [x] **T-02 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5b sem "pendente".
+- [ ] **T-02 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5b sem "pendente".
+  Não feito: o portão 7b é criado por esta tarefa; vale da próxima em diante.
 
 ## Commit 1 · Registros trazidos da `feat/agenda` (plano §3.1)
 - [x] **T-10 · Documentador:** copia de `85501a0` `docs/BACKLOG.md`, `docs/STATUS.md` e as decisões, com a E26·1·B
