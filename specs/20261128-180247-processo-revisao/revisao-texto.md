@@ -78,3 +78,10 @@ Ressalvas por arquivo, uma linha cada (como o Gerente as passou ao Documentador)
 | `designer-produto` | limite do RF-15 (já corrigido em `ff0738c`) |
 | `CHANGELOG.md` | T8 |
 | `trazer-do-antigo` | fonte |
+
+## Auditor de risco (etapa 9)
+
+- **Norma:** OWASP ASVS 4.0.3 e ISO 31000 · **Gravado por:** Documentador, 28/11/2026, texto literal passado pelo
+  Gerente de projeto · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+
+> Papel: Auditor de risco · Norma: OWASP ASVS 4.0.3 e ISO 31000. 1ª rodada: Libera com ressalvas. Sem risco alto; nada aplica no banco remoto ou em produção; nenhum dado pessoal ou de saúde vai a registro, URL ou notificação. Ressalvas: (1) SECURITY.md: gatilho 'quando houver empresa no Brasil' restringia o pedido do dono; usar 'cada uso' e levar gatilho e alcance como pergunta ao dono; (2) ADR 0024: gitleaks com --redact para o segredo não cair no chat; (3) fonte dos 7 itens; (4) troca de chave em produção pede autorização do dono e mantém a E40·B; (5) o painel do Supabase é feito pelo dono, com link e cliques; (6) prazo de guarda sem limite até o estudo de retenção: fechar antes do primeiro estúdio real; (7) R2 na região da UE e arquivo de ficha de saúde é dado de saúde; (8) cabeçalho do SECURITY.md. Reconferência: Libera com ressalvas — 1, 2, 3, 4, 5, 7 e 8 corrigidas (5f4d7e3, acbae86, 219a413, 8b194ec); fica aberta a 6, que já está na fila antes do primeiro estúdio real. Não verificado: texto literal dos 7 itens na conversa; Marco Civil art. 11 e 15 §2, RGPD e Portugal na fonte; --redact no gitleaks 8.30.1.
