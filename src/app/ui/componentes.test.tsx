@@ -121,6 +121,14 @@ describe('Sem texto fixo de módulo (RC-23)', () => {
   })
 })
 
+describe('Ícones da Agenda (DESIGN.md §5)', () => {
+  it('menu, list-ordered, calendar-range e check estão no mapa do icone.tsx', () => {
+    for (const nome of ['menu', 'list-ordered', 'calendar-range', 'check', 'calendar-plus', 'users', 'user', 'lock']) {
+      expect(nomesIcones).toContain(nome)
+    }
+  })
+})
+
 describe('Campo de data (RC-7)', () => {
   it('mostra a data por extenso no idioma do estúdio, como na imagem 06', () => {
     expect(dataPorExtenso('2026-12-04', 'pt')).toBe('sex, 4 dez 2026')

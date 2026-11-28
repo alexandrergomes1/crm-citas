@@ -9,7 +9,9 @@ import {
   Calendar,
   CalendarDays,
   CalendarPlus,
+  CalendarRange,
   ChartColumn,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -28,8 +30,10 @@ import {
   Funnel,
   Heart,
   Hourglass,
+  ListOrdered,
   Lock,
   Megaphone,
+  Menu,
   MessageCircle,
   PanelLeft,
   Play,
@@ -49,7 +53,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-/** Ícones do DESIGN.md (§5 status, situação, etiquetas, senha, Sua conta; §8b menu principal e Agendar). */
+/** Ícones do DESIGN.md (§5 status, situação, etiquetas, senha, Sua conta, Agenda; §8b menu principal e botão do meio). */
 const nomeados = {
   clock: Clock,
   'thumbs-up': ThumbsUp,
@@ -78,7 +82,13 @@ const nomeados = {
   heart: Heart,
   briefcase: Briefcase,
   settings: Settings,
+  // botão do meio da barra de baixo (DESIGN.md §5 e §8b; E60·2)
   'calendar-plus': CalendarPlus,
+  // Agenda (DESIGN.md §5): Modo de ver no ☰ do celular · Lista de espera · Dia · horário escolhido na lista
+  menu: Menu,
+  'list-ordered': ListOrdered,
+  'calendar-range': CalendarRange,
+  check: Check,
   // Senha: Mostrar e Esconder (DESIGN.md §5; ficha E41·2·A)
   eye: Eye,
   'eye-off': EyeOff,
