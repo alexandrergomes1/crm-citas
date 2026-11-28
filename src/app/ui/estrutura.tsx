@@ -1,25 +1,36 @@
 // Estrutura das telas (spec RC-5, RC-18, RC-19; DESIGN.md §5, §8b). Só peça visual com itens recebidos
 // por propriedade: rotas e mapa de navegação ficam para as specs de módulo (Assumption 4 da spec).
-import { useState, type ReactNode } from 'react'
+import { useState, type ReactNode, type Ref } from 'react'
 import { BotaoIcone } from './botao'
 import { BuscaGeral, type BuscaGeralProps } from './campos'
 import { Contador } from './contador'
 import { Icone, type NomeIcone } from './icone'
 
-export interface AgendarProps {
-  /** "Agendar" */
+export interface BotaoAdicionarProps {
+  /** nome no leitor: "Adicionar" (bloco navegacao do arquivo de idioma) */
   rotulo: string
+  /** a folha "Adicionar" está aberta */
+  aberto: boolean
   onClick?: () => void
+  ref?: Ref<HTMLButtonElement>
 }
 
-/** Agendar da barra de baixo: círculo 52 preto, calendar-plus branco, nome 11 forte */
-export function Agendar({ rotulo, onClick }: Readonly<AgendarProps>) {
+/**
+ * Botão do meio da barra de baixo, em todo o app (DESIGN.md §5 e §8b; E60·2, E70·2·A; ADR 0006 · D18): círculo 52
+ * preto, só o ícone calendar-plus branco, sem nome escrito; o nome fica no leitor. Abre a folha "Adicionar".
+ */
+export function BotaoAdicionar({ rotulo, aberto, onClick, ref }: Readonly<BotaoAdicionarProps>) {
   return (
-    <button type="button" className="ds-agendar" onClick={onClick}>
-      <span className="ds-agendar__circulo">
-        <Icone nome="calendar-plus" tamanho="24" />
-      </span>
-      <span className="ds-agendar__nome">{rotulo}</span>
+    <button
+      ref={ref}
+      type="button"
+      className="ds-adicionar"
+      aria-label={rotulo}
+      aria-haspopup="dialog"
+      aria-expanded={aberto}
+      onClick={onClick}
+    >
+      <Icone nome="calendar-plus" tamanho="24" />
     </button>
   )
 }
@@ -157,14 +168,14 @@ export function CabecalhoCelular({ titulo, subtitulo, nomeVoltar, onVoltar, fim 
 
 export interface BarraBaixoProps {
   nome: string
-  /** Agenda, Clientes, Catálogo, Mais (o Agendar entra no meio) */
+  /** Agenda, Clientes, Catálogo, Mais (o botão do meio entra entre Clientes e Catálogo) */
   itens: readonly [ItemNavegacao, ItemNavegacao, ItemNavegacao, ItemNavegacao]
   atual: string
-  agendar: AgendarProps
+  adicionar: BotaoAdicionarProps
 }
 
 /** Barra de baixo do celular: 72; atual em --id com ponto */
-export function BarraBaixo({ nome, itens, atual, agendar }: Readonly<BarraBaixoProps>) {
+export function BarraBaixo({ nome, itens, atual, adicionar }: Readonly<BarraBaixoProps>) {
   const [a, b, c, d] = itens
   const item = (i: ItemNavegacao) => (
     <li key={i.id} className="ds-barra-baixo__celula">
@@ -181,7 +192,7 @@ export function BarraBaixo({ nome, itens, atual, agendar }: Readonly<BarraBaixoP
         {item(a)}
         {item(b)}
         <li className="ds-barra-baixo__celula">
-          <Agendar {...agendar} />
+          <BotaoAdicionar {...adicionar} />
         </li>
         {item(c)}
         {item(d)}

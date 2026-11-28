@@ -24,7 +24,7 @@ export const tokensTexto = [
 export const tokensEspaco = ['sp-4', 'sp-8', 'sp-12', 'sp-16', 'sp-20', 'sp-24', 'sp-32'] as const
 
 export const tokensRaio = [
-  'r-pilula', 'r-bloco', 'r-campo-multi', 'r-menu-recolhido', 'r-janelinha', 'r-folha', 'r-inicial', 'r-caixinha', 'r-contador',
+  'r-pilula', 'r-bloco', 'r-campo-multi', 'r-menu-recolhido', 'r-janelinha', 'r-folha', 'r-inicial', 'r-caixinha', 'r-contador', 'r-cartao',
 ] as const
 
 export const tokensSombra = ['sombra-flutua', 'sombra-escolhido', 'sombra-cabecalho'] as const
@@ -97,5 +97,14 @@ export const linhaDoTempo: readonly GrupoTempo[] = [
     itens: [{ id: 't3', icone: 'banknote', titulo: 'Pagamento recebido', detalhe: '45,00 €', hora: '18:03' }],
   },
 ]
+
+/** Folha "Adicionar" do botão do meio (DESIGN.md §6 e §7b; E60·5): os mesmos nomes do arquivo de idioma pt */
+export const textosAdicionar = {
+  adicionar: 'Adicionar',
+  novoAgendamento: 'Novo agendamento',
+  bloquearHorario: 'Bloquear horário',
+  emDesenvolvimento: 'em desenvolvimento',
+  fechar: 'Fechar',
+} as const
 
 export const acoesLinha = { editar: 'Editar', duplicar: 'Duplicar', arquivar: 'Arquivar', excluir: 'Excluir' } as const

@@ -10,6 +10,8 @@ import { EstadoVazio } from './estados'
 import { categoriaDaOrdem } from './bloco-lista'
 import { nomesIcones } from './icone'
 import { dataPorExtenso } from './campos'
+import { BarraBaixo, BotaoAdicionar } from './estrutura'
+import { FolhaAdicionar, OPCOES_ADICIONAR, opcoesVisiveis } from '@/app/paginas/adicionar'
 
 describe('Contador (RC-4)', () => {
   it('zero não desenha nada', () => {
@@ -138,5 +140,66 @@ describe('Campo de data (RC-7)', () => {
   it('data inválida ou vazia não mostra nada', () => {
     expect(dataPorExtenso('', 'pt-PT')).toBe('')
     expect(dataPorExtenso('04/12/2026', 'pt-PT')).toBe('')
+  })
+})
+
+describe('Botão do meio (E60·2; ADR 0006 · D18)', () => {
+  it('só o ícone, sem nome escrito, com o nome no leitor e o estado da folha', () => {
+    const html = renderToString(<BotaoAdicionar rotulo="Adicionar" aberto={false} />)
+    expect(html).toContain('aria-label="Adicionar"')
+    expect(html).toContain('aria-haspopup="dialog"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('class="ds-adicionar"')
+    expect([...html.matchAll(/>([^<>]+)</g)].map((m) => m[1]?.trim()).filter(Boolean)).toEqual([])
+    expect(renderToString(<BotaoAdicionar rotulo="Adicionar" aberto />)).toContain('aria-expanded="true"')
+  })
+
+  it('a barra de baixo põe o botão do meio entre Clientes e Catálogo; o Agendar saiu', () => {
+    const html = renderToString(
+      <BarraBaixo
+        nome="Navegação principal"
+        atual="agenda"
+        itens={[
+          { id: 'agenda', rotulo: 'Agenda' },
+          { id: 'clientes', rotulo: 'Clientes' },
+          { id: 'catalogo', rotulo: 'Catálogo' },
+          { id: 'mais', rotulo: 'Mais' },
+        ]}
+        adicionar={{ rotulo: 'Adicionar', aberto: false }}
+      />,
+    )
+    const ordem = [...html.matchAll(/<span>([^<]+)<\/span>|aria-label="(Adicionar)"/g)].map((m) => m[1] ?? m[2])
+    expect(ordem).toEqual(['Agenda', 'Clientes', 'Adicionar', 'Catálogo', 'Mais'])
+    expect(html).not.toContain('Agendar')
+  })
+})
+
+describe('Folha "Adicionar" com opções fixas (E70·2·A; ADR 0006 · D18)', () => {
+  const textos = {
+    adicionar: 'Adicionar',
+    novoAgendamento: 'Novo agendamento',
+    bloquearHorario: 'Bloquear horário',
+    emDesenvolvimento: 'em desenvolvimento',
+    fechar: 'Fechar',
+  }
+  const folha = (podeBloquear: boolean) =>
+    renderToString(<FolhaAdicionar aberta={false} onFechar={() => {}} textos={textos} podeBloquear={podeBloquear} onEscolher={() => {}} />)
+
+  it('uma constante só: Novo agendamento · Bloquear horário, nesta ordem', () => {
+    expect(OPCOES_ADICIONAR.map((o) => o.id)).toEqual(['novoAgendamento', 'bloquearHorario'])
+  })
+
+  it('título "Adicionar" e as duas opções; Novo agendamento em desenvolvimento', () => {
+    const html = folha(true)
+    expect(html).toContain('Adicionar')
+    expect(html.indexOf('Novo agendamento')).toBeLessThan(html.indexOf('Bloquear horário'))
+    expect(html).toMatch(/aria-disabled="true"[^>]*><span class="ds-folha-opcoes__nome">Novo agendamento<\/span><span class="ds-folha-opcoes__nota">em desenvolvimento</)
+    expect(html).not.toContain('Agendar')
+    expect(html).not.toMatch(/>Novo</)
+  })
+
+  it('sem coluna com pode.criar, "Bloquear horário" não aparece (RF-11)', () => {
+    expect(folha(false)).not.toContain('Bloquear horário')
+    expect(opcoesVisiveis(false).map((o) => o.id)).toEqual(['novoAgendamento'])
   })
 })

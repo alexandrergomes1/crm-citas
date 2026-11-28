@@ -238,6 +238,7 @@
 .vt-raio--r-inicial { border-radius: var(--r-inicial); }
 .vt-raio--r-caixinha { border-radius: var(--r-caixinha); }
 .vt-raio--r-contador { border-radius: var(--r-contador); }
+.vt-raio--r-cartao { border-radius: var(--r-cartao); }
 
 .vt-sombra--sombra-flutua { border-color: transparent; border-radius: var(--r-bloco); box-shadow: var(--sombra-flutua); }
 .vt-sombra--sombra-escolhido { border-color: transparent; border-radius: var(--r-pilula); box-shadow: var(--sombra-escolhido); }

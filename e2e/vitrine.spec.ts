@@ -7,7 +7,7 @@ const quadros = [
   'RC-2 · Botão de ícone',
   'RC-3 · Botão com ícone e nome',
   'RC-4 · Contador',
-  'RC-5 · Agendar',
+  'RC-5 · Adicionar',
   'RC-6 · Seletor',
   'RC-7 · Campos',
   'RC-8 · Busca',
@@ -109,7 +109,8 @@ test('CA-4 · medidas do DESIGN.md §4 e §8b', async ({ page }) => {
   expect((await caixa(seletor.getByRole('tab', { name: 'Resumo' }))).height).toBe(44)
   expect((await caixa(seletor.locator('.ds-seletor__desenho').first())).height).toBe(36)
 
-  expect((await caixa(quadro(page, 'RC-5 · Agendar').locator('.ds-agendar__circulo'))).height).toBe(52)
+  const meio = await caixa(quadro(page, 'RC-5 · Adicionar').getByRole('button', { name: 'Adicionar', exact: true }))
+  expect([meio.width, meio.height]).toEqual([52, 52])
   const pilula = await caixa(quadro(page, 'RC-4 · Contador').locator('.ds-contador').first())
   expect(pilula.height).toBe(20)
   expect(pilula.width).toBeGreaterThanOrEqual(20)
@@ -149,6 +150,40 @@ test('CA-4 · medidas do DESIGN.md §4 e §8b', async ({ page }) => {
     await page.keyboard.press('Escape')
     await quadro(page, 'RC-13 · Menu aberto').getByRole('button', { name: 'Opções', exact: true }).click()
     expect((await caixa(page.getByRole('menu', { name: 'Opções' }))).width).toBe(240)
+  }
+})
+
+test('RC-5 · botão do meio: só o ícone, nome "Adicionar" no leitor, abre a folha Adicionar (E60·2, E70·2·A)', async ({ page }) => {
+  const quadroMeio = quadro(page, 'RC-5 · Adicionar')
+  const meio = quadroMeio.getByRole('button', { name: 'Adicionar', exact: true })
+  await expect(meio).toHaveAttribute('aria-haspopup', 'dialog')
+  await expect(meio).toHaveAttribute('aria-expanded', 'false')
+  // nenhum texto à vista: o nome está só no aria-label
+  expect((await meio.innerText()).trim()).toBe('')
+  expect(await meio.evaluate((b) => getComputedStyle(b).borderRadius)).not.toBe('0px')
+  await meio.click()
+  const folha = page.getByRole('dialog', { name: 'Adicionar' })
+  await expect(folha).toBeVisible()
+  await expect(meio).toHaveAttribute('aria-expanded', 'true')
+  const opcoes = folha.locator('.ds-folha-opcoes__botao')
+  await expect(opcoes).toHaveCount(2)
+  await expect(opcoes.nth(0)).toContainText('Novo agendamento')
+  await expect(opcoes.nth(0)).toContainText('em desenvolvimento')
+  await expect(opcoes.nth(1)).toHaveText('Bloquear horário')
+  await expect(folha.getByRole('button', { name: /Novo agendamento/ })).toHaveAttribute('aria-disabled', 'true')
+  await expect(folha.getByRole('button', { name: /^(Novo|Agendar)$/ })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(folha).toBeHidden()
+  await expect(meio).toBeFocused()
+  await expect(meio).toHaveAttribute('aria-expanded', 'false')
+
+  if (ehCelular()) {
+    const barra = page.getByRole('navigation', { name: 'Navegação principal' })
+    const daBarra = barra.getByRole('button', { name: 'Adicionar', exact: true })
+    const c = await caixa(daBarra)
+    expect([c.width, c.height]).toEqual([52, 52])
+    expect((await daBarra.innerText()).trim()).toBe('')
+    await expect(barra.getByText('Agendar')).toHaveCount(0)
   }
 })
 

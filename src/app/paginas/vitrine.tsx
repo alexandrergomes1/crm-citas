@@ -19,7 +19,7 @@ import { Bloco, CabecalhoGrupo, LinhaLista, Lista, ResumoValores, Tabela, catego
 import { Aviso, Folha, Janelinha, LinhaQueAbre, MenuAcoes, MenuAcoesLinha, Painel } from '@/app/ui/camadas'
 import { Carregando, EstadoVazio, Erro, SemResultado } from '@/app/ui/estados'
 import {
-  Agendar,
+  BotaoAdicionar,
   BarraBaixo,
   BarraTopo,
   CabecalhoCelular,
@@ -28,6 +28,7 @@ import {
   Submenu,
 } from '@/app/ui/estrutura'
 import { Bolinha, InicialEstudio, LinhaDoTempo, SuaConta } from '@/app/ui/conteudo'
+import { FolhaAdicionar } from './adicionar'
 import {
   acoesLinha,
   barraBaixo,
@@ -37,6 +38,7 @@ import {
   secoesCatalogo,
   secoesFormularios,
   servicos,
+  textosAdicionar,
   tokensCor,
   tokensEspaco,
   tokensRaio,
@@ -130,6 +132,8 @@ export function Vitrine() {
   const [janelinha, setJanelinha] = useState(false)
   const [folha, setFolha] = useState(false)
   const [painel, setPainel] = useState(false)
+  const [adicionar, setAdicionar] = useState(false)
+  const [adicionarBarra, setAdicionarBarra] = useState(false)
 
   const conteudoFiltros = (
     <>
@@ -257,11 +261,18 @@ export function Vitrine() {
           </Fila>
         </Quadro>
 
-        <Quadro titulo="RC-5 · Agendar">
+        <Quadro titulo="RC-5 · Adicionar">
           <Fila>
-            <Agendar rotulo="Agendar" />
+            <BotaoAdicionar rotulo={textosAdicionar.adicionar} aberto={adicionar} onClick={() => setAdicionar(true)} />
           </Fila>
-          <Legenda>Círculo 52 preto, no meio da barra de baixo</Legenda>
+          <Legenda>Botão do meio da barra de baixo: círculo 52 preto, só o ícone; o nome fica no leitor. Abre a folha Adicionar.</Legenda>
+          <FolhaAdicionar
+            aberta={adicionar}
+            onFechar={() => setAdicionar(false)}
+            textos={textosAdicionar}
+            podeBloquear
+            onEscolher={() => undefined}
+          />
         </Quadro>
 
         <Quadro titulo="RC-6 · Seletor">
@@ -592,7 +603,14 @@ export function Vitrine() {
               nome="Navegação principal"
               itens={barraBaixo}
               atual="mais"
-              agendar={{ rotulo: 'Agendar' }}
+              adicionar={{ rotulo: textosAdicionar.adicionar, aberto: adicionarBarra, onClick: () => setAdicionarBarra(true) }}
+            />
+            <FolhaAdicionar
+              aberta={adicionarBarra}
+              onFechar={() => setAdicionarBarra(false)}
+              textos={textosAdicionar}
+              podeBloquear
+              onEscolher={() => undefined}
             />
           </div>
         </Quadro>
