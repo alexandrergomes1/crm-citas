@@ -37,9 +37,12 @@
 **[Código] · [tela]** (fala o Designer de produto · norma WCAG 2.2; já conferida pelo Revisor de design)
 - **▶ PRECISA DE VOCÊ:** até 4 decisões, cada uma com código, o que é, o que muda, opções e recomendação.
 - Imagens de antes e depois, nas larguras de teste do `DESIGN.md`.
+- Imagem principal só com o `DESIGN.md`; opção que muda regra aprovada vai ao lado, com o rótulo 'muda regra aprovada'
+  e o risco.
 - As referências do dono (ex.: Fresha) servem para avaliar e agregar, nunca para copiar fielmente.
 - "Decisão simples", que o Designer decide sozinho, é a que não cria peça, nome, ícone nem token e não muda regra
   aprovada. O resto pede o "sim" do dono.
+- **Revisado por:** Revisor de design, o veredito e o link clicável de `revisao-design.md`.
 - **Como voltar atrás** e **Responda**. Depois, **Só para informar**.
 
 ## Aprovação da spec

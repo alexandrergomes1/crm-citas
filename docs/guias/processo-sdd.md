@@ -25,7 +25,7 @@ a cada envio) · **prévia** (endereço onde o dono vê a mudança antes de ir p
 | 5b | Revisar spec e plano | Gerente de projeto | spec e plano conferidos antes da ficha visual e do dono, em todo tipo (ADR 0001; aprovado pelo dono, E17) | não |
 | 6 | Ficha visual (só tela) | Designer de produto + Revisor de design | `ficha-visual.md`: só imagens de antes e depois e até 4 decisões. Peça ou nome novo vai como proposta na decisão; entra no `DESIGN.md` só depois do 'sim' do dono. Comportamento vai à spec. A ficha não é fonte para construir | **sim** |
 | 7 | Aprovação | Dono; o Analista de requisitos grava | spec com "Status: Approved" e a linha "Aprovação do dono" (fala literal, data, link), gravada pelo Analista de requisitos (E16·3). Tela: só depois da ficha (etapa 6) | **sim** |
-| 7b | Portão | Gerente de projeto | spec, plano, tarefas, ficha e `DESIGN.md` com o mesmo 'Em dia com'; revisões 5, 5b, de design e ADRs sem 'pendente'; ficha com 'Sim do dono'. Falhou: não constrói | não |
+| 7b | Portão | Gerente de projeto | spec, plano, tarefas, ficha e `DESIGN.md` com o mesmo 'Em dia com'; revisões 5, 5b, de design e ADRs sem 'pendente' e sem 'Bloqueia'; relatório de design gravado antes de a ficha ir ao dono; ficha com 'Sim do dono'. Falhou: não constrói | não |
 | 8 | Construir | Engenheiro de software | só os arquivos do plano; testes junto | não |
 | 9 | Revisar | os revisores do tipo (§3) e o QA | relatórios e veredito; nada com "Bloqueia" | não |
 | 10 | Conferir o pedido | Analista de requisitos | o que o dono pediu foi cumprido, item por item | não |
