@@ -138,5 +138,5 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
   gerenciador de senhas. Antes de abrir a clientes: Sentry, UptimeRobot e Resend. Cada ferramenta é confirmada com
   o dono quando chegar a vez dela.
 - **Só serviços gratuitos (E23·3·A):** achou custo, o papel para e pergunta ao dono.
-- **Onde moram os dados:** todo o banco no Supabase; a Cloudflare R2 guarda a cópia do banco e também os arquivos
-  (ex.: assinaturas e fotos), dentro da cota gratuita.
+- **Onde moram os dados:** todo o banco no Supabase; a Cloudflare R2 guarda a cópia do banco e também os arquivos,
+  dentro da cota gratuita (o dono: "vamos usar cloudflare que tem serviços de armazenamento tbm nas cotas gratuitas").
