@@ -3,7 +3,7 @@
 - **Pasta:** `specs/20261128-180247-processo-revisao/` · **Branch:** `chore/processo-revisao` (a partir da `previas`)
 - **Tipo:** texto e regras (`docs/guias/processo-sdd.md` §3) · **Escrita por:** Analista de requisitos ·
   **Norma:** IEEE 29148 e BABOK
-- **Em dia com:** E68·A (28/11/2026)
+- **Em dia com:** E66·3 confirmada (28/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "E66: sim, e68a: Vamos guardar de acordo com o que a regra pede e, em paralelo, verificar qual que é o padrão de mercado adotado, para a gente também não entupir nosso banco, né, com informações que as empresas não costumam guardar por tanto tempo. Entendeu? Sei lá, 30 dias, um exemplo, alguns registros, mas o que for obrigatório, você vai me apresentar corretamente o que é o consumo disso para poder mensurarmos, entendeu? É uma decisão que não é tão simples como você está me apresentando. Em princípio, você vai gravar o que a lei pede, o restante disso você tem que fazer um estudo melhor. E66-2: ok, e66-3: me esclareça o que entendeu disso pra n haver entendimento errado nosso." · 28/11/2026 · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK · gravado pelo Analista de requisitos (E16·3).
 - **Aprovação do merge:** (pendente)
@@ -160,7 +160,7 @@ como item ou ideia, sem decidir) · **dúvida** (§5) · **fora** (outra branch,
 | 30 | 7 itens de segurança sem documento (ex.: encarregado de dados, prazo de resposta a quem avisa falha) | 7Rj 21:06 | `SECURITY.md` §7 | falta (o Engenheiro de segurança relê a conversa para listar os 7) |
 | 31 | Central de ajuda "como a da Cloudflare" | 7Rj 21:12 | `docs/produto/central-de-ajuda.md` | falta |
 | 32 | gitleaks também na sessão (proposta sem resposta) | 7Rj 21:12 | ADR do DevOps (decisão técnica) e `CONTRIBUTING.md` | falta |
-| 33 | Páginas antigas do canvas com nomes de teste | 7Rj 22:41; E66·3 | `docs/design/README.md` fica como está; fila: item no fim do projeto (avaliar a faxina), depois da confirmação | em confirmação com o dono (E66·3, §5a) |
+| 33 | Páginas antigas do canvas com nomes de teste | 7Rj 22:41; E66·3 | `docs/design/README.md` fica como está; fila: item no fim do projeto (avaliar a faxina), depois da confirmação | confirmada (E66·3, §5a) · fila |
 | 34 | Prévia online na Cloudflare (E23·2·A) | 9ep #18; 8F1 P2 | fila (item próprio; a ordem é do dono) | fila |
 | 35 | Só serviços gratuitos (E23·3·A), regra geral | 9ep #19 | `ARCHITECTURE.md` §12 | falta |
 | 36 | Opção de captcha no entrar (R-13) | 9ep B2 | fila "a decidir" (acesso) | fila |
@@ -246,12 +246,14 @@ Resposta de 28/11/2026 (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK)
 
 Segunda resposta, 28/11/2026 (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK), fala literal: "E66: sim, e68a: Vamos guardar de acordo com o que a regra pede e, em paralelo, verificar qual que é o padrão de mercado adotado, para a gente também não entupir nosso banco, né, com informações que as empresas não costumam guardar por tanto tempo. Entendeu? Sei lá, 30 dias, um exemplo, alguns registros, mas o que for obrigatório, você vai me apresentar corretamente o que é o consumo disso para poder mensurarmos, entendeu? É uma decisão que não é tão simples como você está me apresentando. Em princípio, você vai gravar o que a lei pede, o restante disso você tem que fazer um estudo melhor. E66-2: ok, e66-3: me esclareça o que entendeu disso pra n haver entendimento errado nosso."
 
+Terceira resposta, 28/11/2026 (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK), fala literal: "E66-3: certo".
+
 A spec foi aprovada ("E66: sim"). A E68·A substitui o "3 meses" da E66·1.
 
 | Código | O que fica | Onde entra |
 |---|---|---|
 | E66·2 | O sistema **terá** página de status. Avaliar se é construída ou se usa um serviço de uptime (serviço que vigia se o site está no ar). Fica para o fim do projeto | fila: item no fim do projeto (§3, linha 25). Nada muda no `ARCHITECTURE.md` agora |
-| E66·3 | **Em confirmação com o dono** ("me esclareça o que entendeu disso"). A leitura do papel vai a ele: as páginas antigas do canvas ficam durante o desenvolvimento, e no fim do projeto avalia-se uma faxina. Até a confirmação, nada muda | `docs/design/` não muda; a linha da fila (§3, linha 33) só entra depois da confirmação |
+| E66·3 | **Confirmada pelo dono** ("E66-3: certo"). As páginas antigas do canvas ficam durante o desenvolvimento, e no fim do projeto avalia-se uma faxina, decidida com o dono | `docs/design/` não muda; fila: item no fim do projeto (§3, linha 33) |
 | E66·1 → E68·A | Guarda-se **o que a lei exige**: data, hora e endereço de internet (IP) de cada entrada por 6 meses, quando houver empresa no Brasil (Marco Civil, art. 15). O resto (o registro do que cada pessoa fez e os demais registros) **não tem prazo definido**: vira o "Estudo de retenção de registros", com o padrão de mercado, o consumo de espaço estimado de cada registro (obrigatório e opcional) e uma proposta ao dono. O "3 meses" da E66·1 não vale | `SECURITY.md` §7 (só a regra da lei e a pendência do estudo); fila: "Estudo de retenção de registros", junto da spec de guardar o IP (§3, linhas 39, 57 e 58) |
 
 ## 6. Assumptions (o papel decidiu; recuse pelo número)
