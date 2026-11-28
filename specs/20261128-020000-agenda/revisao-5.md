@@ -208,3 +208,79 @@ Não verificado:
   ainda não feita ao dono, pela spec.md:247-248 e :290.
 - As versões de bibliotecas e a API citadas no plano (TanStack `ssr: false`, `useMatch`, `lucide-react`), que o
   Arquiteto diz ter lido. Não abri a documentação delas.
+
+## 3ª rodada · 28/11/2026
+
+Papel: Analista de requisitos · Norma: IEEE 29148 e BABOK
+
+**O que foi conferido:** `spec.md` (`f624ec8`), `plan.md`, `tasks.md` e ADRs 0006 e 0021 (`cbb43e5`), `ficha-visual.md`
+(`bb3ad5a`), juntos no `bc639f8`, pela análise do Spec Kit (só leitura), mais o `DESIGN.md` §7b. O critério da 2ª
+rodada continua: o que é "(a aprovar, E72)" ou "depende do dono (E71)" não é CRITICAL **se o que depende dele fica
+parado**.
+
+**Veredito: Passa** (nenhum CRITICAL). Sobram 1 MEDIUM novo, 2 LOW novos e os abertos de portão (G1, G2), que não
+são da etapa 5.
+
+### Achados pedidos
+
+| ID | Situação | Onde se vê |
+|---|---|---|
+| C2 | **Resolvido** | plan.md:188-189 (§3.1 item 7), :434 (`agenda.tsx` "espera a E72·2"), :468 (`agenda-e72.spec.ts`, CA-17); tasks.md:35 (T0b), :130 (T21 parada), :146-147 (T22b). O CA-05 do plano (plan.md:467) já não tem o "+ Adicionar" do topo |
+| M1 | **Resolvido** | plan.md:187-192, :484 (§8 "CA-01 a CA-17"), :584 (§11 CA-17); tasks.md:33-38, :139, :146-147, :159 (T28 até o CA-17) |
+| L1 | **Resolvido** | spec.md:247-249 (§10) e :293-296 (E72·3) citam o rótulo da hora repetida no dia de 25 h, com as palavras na E71 |
+| L2 | **Resolvido** | plan.md:467 e tasks.md:140-141: a dona como única coluna, sem o botão Equipe |
+| L3 | **Resolvido** | spec.md:343, commit `9e5722a` |
+| G2 | **Em andamento, parado à espera do dono (E71)** | ficha-visual.md:12-16 (o comportamento sai da ficha), :78-86 (tabela "Sim do dono", com a v4 inteira na **E71, pendente**), :12-15 (2ª rodada do Revisor de design pendente). A ficha tem 4 decisões, no limite da etapa 6. Até o "sim" da E71 e o Libera do Revisor, o portão 7b não passa para tela (`processo-sdd.md` etapa 7b) |
+| S9 | **Adiado, com dono e momento** | ficha-visual.md:33-34: fica para a T20 (Designer). O `DESIGN.md`:244 ainda diz "até a Agenda existir". Aceito como LOW aberto |
+
+### Ponto novo do plano §3.1 item 9: aviso de passar de 200 colunas
+
+- **O `DESIGN.md` §7b:187 não tem um texto que sirva.** O único texto de teto é "Este dia tem mais de 500 itens e
+  nem todos aparecem. Escolha menos pessoas em Equipe.", que é o aviso de **itens** (RN-08, ADR 0006 · D3). Para
+  colunas ele não serve por dois motivos:
+  1. O número e a coisa são outros (500 itens, e não 200 colunas).
+  2. O conselho não resolve. O teto de 200 se aplica às colunas que a pessoa pode ver (as M, plan.md:353), **antes**
+     das escondidas. Esconder pessoas em "Equipe" não tira a empresa do teto.
+- **A peça já existe:** a "linha de aviso do teto, acima da grade, com `circle-alert`" (`DESIGN.md` §7b·8). Falta
+  só a frase.
+- **Recomendação, sem pergunta nova ao dono:** a frase entra no pacote da E71 como **texto proposto, sem escolha**,
+  aprovado junto com o "sim" à v4 (como o rótulo do dia de 25 h), e não como 5ª decisão, porque a ficha já tem 4.
+  As palavras são do Designer. Até lá, a parte da T21 que mostra esse aviso fica parada, como o plano já diz
+  (plan.md:191, :193). O banco e o servidor seguem.
+- **Na spec (L4, abaixo):** a RN-08 fala só de teto de itens. O teto de colunas é regra nova que aparece na tela e
+  precisa de uma linha na spec.
+
+### Achados novos
+
+| ID | Categoria | Gravidade | Local | Resumo | Recomendação | Volta a |
+|---|---|---|---|---|---|---|
+| N1 | Inconsistência | MEDIUM | spec.md:293-296 (E72·3, "Junto, só para saber") contra ficha-visual.md:48 (E71·4) | A spec diz que, no dia de 25 h, cada hora repetida "leva um rótulo que a distingue da outra" e que "não há escolha aqui". A ficha oferece na E71·4 a opção **A**, "igual nas duas vezes", sem rótulo, como a que segue o `DESIGN.md`, e recomenda a B. Se o dono escolher A, a spec contradiz a resposta. Não é CRITICAL: as duas esperam o dono, e a parte fica parada pela T0b. | Alinhar antes de as mensagens irem ao dono. Ou a spec diz "o rótulo, ou a falta dele, é a E71·4", ou a ficha tira a A. Recomendo a primeira: a escolha é de tela e é do dono. | Analista (spec); Designer (ficha) |
+| N2 | Repetição | LOW | spec.md:287-291 (E72·3) contra ficha-visual.md:47 (E71·3) | O dono recebe duas perguntas sobre a mesma coluna sem nome. A E72·3 pergunta se o texto é igual para todas (A) ou leva um número (B). A E71·3 pergunta as palavras ("Sem nome" ou "Profissional"), e as duas opções dela já supõem a E72·3·A. Se o dono escolher a E72·3·B, a ficha não tem imagem. | Juntar numa pergunta só (a E71·3, com a regra "igual para todas" dentro), ou fazer a E71·3 citar que vale com a E72·3·A. | Analista; Designer |
+| L4 | Falta especificar | LOW | spec.md:177 (RN-08) contra plan.md:191, :353; ADR 0006 · D3 | A spec não tem o teto de 200 colunas, que o plano criou e que aparece na tela (aviso). A RN-08 diz só "teto de itens". | Na RN-08, acrescentar "e de colunas (200, plano)" e o aviso acima da grade, com o texto do `DESIGN.md` §7b (E71). | Analista |
+
+### Abertos que não são da etapa 5
+- **G1:** "Revisão: pendente" em plan.md:21, tasks.md:9, ADR 0006:3 e :26, ADR 0021:3 e :15. Esperado até a 5b.
+- **U1 e U2:** continuam parados à espera do dono (E72 e E71). Construção parada pela T0b.
+
+### Conferências desta rodada sem achado
+- **"Em dia com: E70"** continua igual em spec.md:3, plan.md:3, tasks.md:3, ficha-visual.md:3 e `DESIGN.md`:3.
+- **A ficha não é fonte:** ficha-visual.md:17-18 e :345-347; plan.md:56-59; tasks.md:6-8. A seção "Comportamento"
+  da ficha agora só aponta para a spec.
+- **Assumptions:** sem mudança e sem acesso, saúde, dinheiro ou produção.
+
+**Números:** 52 requisitos que pedem construção · 36 tarefas (T0, T0a, T0b, T1 a T31, T19a, T22b) · cobertura 100 %
+pelo nome (RF-23 a RF-25 e CA-17 na T0b, T21, T22b e T28, parados até a E72) · CRITICAL 0 · HIGH 0 · MEDIUM 1 novo
+(N1), mais o G1 · LOW 2 novos (N2, L4), mais o S9.
+
+### Próximos passos
+1. Analista de requisitos: N1 (spec), N2 (com o Designer) e L4.
+2. Designer: N1 e N2 (ficha) e a frase do teto de colunas no pacote da E71. Depois, a 2ª rodada do Revisor de design
+   e a mensagem E71 ao dono.
+3. Gerente de projeto: etapa 5b. O portão 7b ainda espera o G1, o G2 (E71) e a E72.
+
+Não verificado:
+- As imagens da ficha (`ficha/*.png`). Li só o texto da ficha.
+- As revisões dos outros papéis e se o plano aplicou cada ressalva delas (dados, segurança, risco, código e design).
+  Conferi só o que toca os meus achados e o item 9.
+- O ADR 0006 inteiro (D3 nova com o teto de colunas e a D19). Li só o cabeçalho e as linhas que citam o teto.
+- Se 200 colunas é um teto bom para o produto. Esse número é decisão técnica do Arquiteto (D3), e eu não o avaliei.
