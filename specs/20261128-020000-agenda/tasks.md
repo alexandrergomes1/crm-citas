@@ -1,11 +1,19 @@
 # Tarefas · Agenda (primeira versão)
 
 - **Em dia com:** E70 (28/11/2026)
-- **Spec:** `spec.md` (Approved; mudanças na tabela §14, até a reescrita limpa `27d81dd`) · **Plano:** `plan.md` ·
-  **ADR:** 0006 e 0021 (Arquiteto), 0007 (Engenheiro de dados, na T3) · **Tela:** `DESIGN.md` (inteiro; §5, §6, §7b,
-  §8, §8b) e a ficha v4 (`ficha-visual.md`), que é fonte: quem constrói lê os dois antes de cada tarefa de tela
+- **Spec:** `spec.md` (Approved; mudanças na tabela §14, até a reescrita limpa `27d81dd` e a E70 `c14fabe`) ·
+  **Plano:** `plan.md` · **ADR:** 0006 e 0021 (Arquiteto), 0007 (Engenheiro de dados, na T3; as ressalvas de
+  `revisao-dados.md` entram nele) · **Fontes de construção:** a spec (comportamento) e o `DESIGN.md` (inteiro; §5, §6,
+  §7b, §8, §8b). **A ficha visual não é fonte para construir** (`processo-sdd.md` etapa 6); só o Revisor de design a usa
+  para comparar as capturas (T27)
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR · **Revisão:** pendente (etapa 5 e 5b, refeitas
   depois das mudanças da spec §14 de 28/11/2026)
+- **Correções da revisão do portão 7b (28/11/2026):** pelos relatórios `revisao-5.md` (C1, I1, I3, E1, S5),
+  `revisao-codigo.md`, `revisao-design.md` (Parte 2), `revisao-seguranca.md`, `revisao-dados.md` e `revisao-risco.md`:
+  a ficha sai das fontes (cabeçalho, Fase 5); T0b nova (pontos de tela que dependem do dono); T3, T5, T13 a T17 e T19
+  a T22 com as provas e decisões novas do `plan.md` (só as colunas à vista, `ssr: false`, `pode` por coluna, folha com
+  opções fixas, `lista-horarios`, os 4 ícones da Agenda, regras de banco D19); T21 nomeia `filtros.tsx` e
+  `equipe-guardada.ts`; T22 com os dois itens do CA-05 que faltavam.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -17,6 +25,10 @@
   na spec. Pessoa que deixou de ser coluna: pendência da Equipe (spec §12).
 - [x] **T0a** · E63 respondida pela E70·3·A (ficha T7, 28/11/2026): ícone do Equipe `users`; `ICONE_EQUIPE = 'users'`
   (`plan.md` §5.6). Junto: E70·1·A, E70·2·A e E70·4·A.
+- [ ] **T0b** · **Depende da resposta do dono (Analista/Designer):** os pontos de tela do `plan.md` §3.1 (texto da
+  coluna sem nome de exibição; rótulo da hora repetida no dia de 25 h; canto do horário vazio escolhido; texto curto do
+  bloqueio e bloqueio sem motivo; corpo da janelinha de excluir; comportamento que só a ficha tem, U1). Cada um entra
+  na spec ou no `DESIGN.md` antes da parte da T19 a T22 que o usa; até lá essa parte não se constrói.
 - [ ] **T1** · Engenheiro de DevOps: conferir que a `feat/agenda` está em dia com a `previas` e abrir o PR de rascunho
   com base na `previas`.
 
@@ -24,28 +36,33 @@
 - [ ] **T2** · Designer de produto: **ficha v4 feita** (390 e 1440) com "+ Adicionar ▾" (Novo agendamento · Bloquear
   horário), botão do meio só com ícone e a folha "Adicionar", menu do horário vazio, linha do agora em `--id`, grade
   08–20 alargada, profissional sem "Equipe", botões claros `--btn` nos estados, os seis estados; `DESIGN.md` §7b gravado.
-  **Falta:** Revisor de design rever a v4 e o `DESIGN.md`; o texto de quem ainda não tem nome de
-  exibição e a hora repetida no dia de 25 h (D14, D15), se a v4 não os mostra.
+  **Falta:** os três Bloqueia da v4 inteira (`revisao-design.md` Parte 1) e o "sim" do dono à v4; os pontos da T0b.
 
 ## Fase 2 · Banco (Engenheiro de dados)
-- [ ] **T3** · **Decide** tabela por tabela (`plan.md` §4.1), a forma de `nome_exibicao` em `public.membros` (ADR 0006
-  · D14) e a de `public.bloqueios` (§4.3: condição "é coluna", gatilho do mesmo dia, `check` do passo de 15 min,
-  `btree_gist` ou gatilho, ligação sem cascata). Escreve `docs/adr/0007-agenda-tabelas-do-antigo.md`; leitura do antigo
-  só das migrations citadas na spec (nada copiado).
+- [ ] **T3** · **Decide** tabela por tabela (`plan.md` §4.1) e a forma das migrations de `nome_exibicao` e de
+  `public.bloqueios`, **aplicando as regras da ADR 0006 · D19** (`org_id default app.estudio_da_sessao()`; `grant
+  insert` e `grant update` por coluna; "é coluna" numa condição só no `with check`; passo por `extract(epoch …) % 900`;
+  teto de 25 h; "mesmo dia" só no domínio, sem gatilho; `btree_gist with schema extensions`; `revoke all` nas funções
+  de gatilho; ligação sem cascata; `nome_exibicao` com `btrim` e sem caractere de controle). Escreve
+  `docs/adr/0007-agenda-tabelas-do-antigo.md` com as ressalvas de `revisao-dados.md`; leitura do antigo só das
+  migrations citadas na spec (nada copiado).
 - [ ] **T4** · Migrations M1 (`agenda_nome_exibicao`), M2 (`agenda_permissoes`: chaves, 8 linhas,
   `app.acoes_que_gravam`) e M3 (`agenda_bloqueios`), com `pnpm exec supabase migration new`; data e hora depois de
   `20261128035000`.
 - [ ] **T5** · pgTAP `110_` (só a linha entre os marcadores, igual a `JSON.stringify(exportarMatriz())` da T6), `120_`
-  a `160_` e `010_` (se preciso); `pnpm db:start`, `pnpm db:test`, `pnpm db:stop` verdes. Numa cópia local, tirar uma
+  a `160_` como no `plan.md` §4.4 (passo em dois `TimeZone` da conexão; mover para outra coluna e de volta; política
+  sozinha recusando outras colunas) e `010_` (se preciso); `pnpm db:start`, `pnpm db:test`, `pnpm db:stop` verdes. Numa cópia local, tirar uma
   linha da M2 deixa o `110_` vermelho (visto e desfeito).
 
 ## Fase 3 · Matriz e domínio (Engenheiro de software; teste antes do código)
 - [ ] **T6** · `src/domain/acesso/chaves.ts` (`MODULOS.agenda` com `ver`, `criar`, `editar`, `remover`), `matriz.ts`
-  (8 linhas, resposta ao lado) e `matriz.test.ts`; `supabase/matriz/matriz.test.ts` verde com a linha nova do `110_`.
+  (8 linhas, resposta ao lado) e `matriz.test.ts` (com o caso explícito `profissional × agenda.ver → proprios`, citando a
+  ordem de 28/11 e a E58·A; ADR 0021); `supabase/matriz/matriz.test.ts` verde com a linha nova do `110_`.
 - [ ] **T7** · `tipos.ts`, `dia.ts` + `dia.test.ts` (RN-01, RN-02, `posicaoDoAgora` da RF-14; 23 h, 25 h, meia-noite
   que não existe).
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: opções em passos de 15 min nos dias de 23, 24 e 25 h,
-  `estaNoPasso`, `fimSugerido` com 1 h, acompanhar e parar no fim do dia).
+  `estaNoPasso`, `fimSugerido` com 1 h, acompanhar e parar no fim do dia; janela 2000-01-01 a 2099-12-31 e todo fuso
+  de `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela, ADR 0006 · D15).
 - [ ] **T9** · `bloqueio.ts` + teste (RN-03, RN-04, passo; encostar; Cancelado e Ausência; alterar ignora o próprio).
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
   `faixaVisivel` 08:00–20:00 que se alarga por item e, só no dia de hoje, até a hora atual, ADR 0006 · D17;
@@ -55,46 +72,65 @@
 - [ ] **T12** · Apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
 
 ## Fase 4 · Contrato, dados e servidor (Engenheiro de software)
-- [ ] **T13** · Contrato (`plan.md` §2.6 e §2.7): `alcances` no `ContextoEstudio` (`tipos.ts`, `executar.ts`,
-  `executar.test.ts`: mesma fonte da porta 3, ausente = não pode, fonte que lança = não pode); `orgId` em `SessaoLida`
-  (`acoes.ts`, `acoes.test.ts`, `tests/integracao/entrar.test.ts`, `SEM_SESSAO` em `__root.tsx`).
-- [ ] **T14** · `src/data/agenda/{colunas,bloqueios}.ts` (colunas com `nome_exibicao`; com `proprios`, só a própria);
-  o Engenheiro de dados confere as consultas.
-- [ ] **T15** · `src/server/agenda/esquemas.ts` e `ler-dia.ts` + teste (`agenda.ver`, `grava: false`; CA-04; CA-13: só
-  a própria coluna com `proprios`; ≤ 2 leituras; `alcances` na resposta).
-- [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; hora fora do passo → `entrada_invalida` sem ir ao
-  banco, CA-15; ≤ 1 leitura + 1 gravação; `23P01` → `conflito`; CA-09).
-- [ ] **T17** · `tests/integracao/agenda.test.ts` (CA-03, CA-04, CA-13, CA-15) com o banco local.
+- [ ] **T13** · Contrato (`plan.md` §2.6 e §2.7): `alcances: Readonly<Partial<Record<Chave, Alcance>>>` no
+  `ContextoEstudio` (`tipos.ts`, com o comentário "só para devolver à tela; autoriza só `alcance`"; `executar.ts` por
+  `alcanceDaSessao`; `executar.test.ts`: ausente = não pode, fonte que lança numa chave que não é a da ação → só essa
+  ausente e a ação segue); `orgId` em `SessaoLida` (`acoes.ts` com `comEstudio` derivado de `orgId` e o comentário novo;
+  `acoes.test.ts`: lista exata de chaves, `orgId` nulo sem sessão e sem estúdio; `tests/integracao/entrar.test.ts`,
+  `SEM_SESSAO` em `__root.tsx`).
+- [ ] **T14** · `src/data/agenda/{colunas,bloqueios}.ts` (colunas com `nome_exibicao`; com `proprios`, só a própria;
+  bloqueios só das colunas pedidas, por sobreposição com piso de 25 h, `order by inicio, id`, `limit 501`; criar sem
+  `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
+- [ ] **T15** · `src/server/agenda/esquemas.ts` e `ler-dia.ts` + teste (`agenda.ver`, `grava: false`; `{ dia?,
+  escondidas }` com no máximo 200 `uuid`; janela de datas; CA-04; CA-13: só a própria coluna com `proprios`; colunas
+  escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; ≤ 2 leituras contadas pelo
+  `fetch` falso de `criarCliente`).
+- [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; só `ctx.alcance` autoriza, com caso de `alcances`
+  divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora fora do passo ou da janela → `entrada_invalida`
+  sem ir ao banco, CA-15; ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
+- [ ] **T17** · `tests/integracao/agenda.test.ts` (CA-03, CA-04, CA-13, CA-15; "é coluna" igual em `ehColuna` e no
+  banco, ADR 0006 · D8) com o banco local.
 
-## Fase 5 · Telas (Engenheiro de software, pela ficha aprovada)
+## Fase 5 · Telas (Engenheiro de software; fontes: spec e `DESIGN.md`, nunca a ficha)
 - [ ] **T18** · Blocos `agenda` (com os 5 atalhos de motivo e os nomes do `DESIGN.md` §7b) e `navegacao` (Adicionar,
-  Novo agendamento, Bloquear horário, itens da barra) em `src/app/i18n/{pt,es,en}.ts`; `i18n.test.ts` verde.
-- [ ] **T19** · Peças do `DESIGN.md` §7b em `src/app/ui/` (`grade-agenda` com a faixa e a linha do agora em `--id`,
-  `seletor-data` e os ajustes que o §7b pede), com `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`.
+  Novo agendamento, Bloquear horário, itens da barra) em `src/app/i18n/{pt,es,en}.ts`; `i18n.test.ts` verde. Textos da
+  T0b só depois de gravados.
+- [ ] **T19** · Peças do `DESIGN.md` §7b em `src/app/ui/` (`plan.md` §5.6; ADR 0006 · D12): `grade-agenda` (faixa,
+  cabeçalho de coluna, cartões, "+N", aviso do teto, linha do agora em `--id`, horário vazio escolhido), `seletor-data`,
+  **`lista-horarios`** (peça nova, §7b·14), ajustes em `campos` (campo só leitura) e `botao` (atalho de 36, lupa
+  esmaecida), e **`icone.tsx` com `menu`, `list-ordered`, `calendar-range` e `check`** (`DESIGN.md` §5); com
+  `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`.
 - [ ] **T19a** · **Botão do meio em todo o app (E60·2; `plan.md` §5.6; ADR 0006 · D18):** em `src/app/ui/estrutura.tsx`
   e `estrutura.css`, trocar o `Agendar` pelo `BotaoAdicionar`: círculo 52 `--ink`, só o ícone `calendar-plus`, sem nome
   escrito, `aria-label="Adicionar"` (texto do bloco `navegacao`), `aria-haspopup="dialog"`, `aria-expanded`; `BarraBaixo`
   com `adicionar` no lugar de `agendar`. Vitrine: quadro "RC-5 · Adicionar" e barra de exemplo (`vitrine.tsx`,
   `vitrine-dados.ts`, `vitrine.css` se preciso); `e2e/vitrine.spec.ts` prova círculo 52, nenhum texto visível e o nome
   acessível; `componentes.test.tsx` prova os atributos. Comentário do `icone.tsx`. `--d-agendar` não muda de nome.
-  Folha "Adicionar" em `src/app/paginas/adicionar.tsx` (Novo agendamento · Bloquear horário; contexto do `_app.tsx`),
-  com teste.
-- [ ] **T20** · `src/app/navegacao.ts`, `src/app/routes/_app.tsx` (menu, barra de baixo com o `BotaoAdicionar` e a
-  folha "Adicionar"; contexto lido na documentação do TanStack Router antes), `src/app/routes/_app/agenda.tsx`
-  (`validateSearch` só `dia`; `loader` com `estudioDaTela`) e `src/app/routes/_app/index.tsx` redirecionando para `/agenda` (RF-12;
-  `redirect` lido na documentação do TanStack Router antes); apagar `src/app/paginas/inicio.tsx` e `inicio.test.tsx`;
-  `e2e/inicio.spec.ts` prova o redirecionamento.
+  Folha "Adicionar" em `src/app/paginas/adicionar.tsx` com **opções fixas** (Novo agendamento · Bloquear horário, uma
+  constante única; nenhuma tela entrega opções; E70·2·A, ADR 0006 · D18), com teste.
+- [ ] **T20** · `src/app/navegacao.ts`, `src/app/routes/_app.tsx` (menu, barra de baixo com o `BotaoAdicionar`, a folha
+  "Adicionar" e o pedido "abrir bloqueio" na memória; visibilidade de "Bloquear horário" por `useMatch({ from:
+  '/_app/agenda', shouldThrow: false })`), `src/app/routes/_app/agenda.tsx` (**`ssr: false`**; `validateSearch` só
+  `dia`; `loaderDeps` com `dia`; `loader` lê `equipe-guardada.ts` e chama `lerDia` com `estudioDaTela` e `{ dia,
+  escondidas }`; `pendingComponent` = `Carregando` com `pendingMs: 0`; ADR 0006 · D5) e `src/app/routes/_app/index.tsx`
+  com `throw redirect({ to: '/agenda' })` no `beforeLoad` (RF-12; D16); apagar `src/app/paginas/inicio.tsx` e
+  `inicio.test.tsx`; `e2e/inicio.spec.ts` prova o redirecionamento.
 - [ ] **T21** · `src/app/paginas/agenda/*` + `agenda.test.tsx`: "+ Adicionar ▾" em `adicionar.tsx` (Novo agendamento ·
-  Bloquear horário; RF-08, E60·1·A, E60·5) e as mesmas opções entregues à folha "Adicionar"; sem "+ Adicionar" no topo
-  do celular; grade na faixa 08–20 que se alarga (RN-11); linha do agora em `--id` (RF-14); menu do horário vazio
-  (RF-13); seletor de horários sem campo de digitar e 1 h (RF-15); atalhos (RF-22); nome de exibição (RF-21); "Equipe
-  N de M" com `ICONE_EQUIPE = 'users'` (E70·3·A) e **escondido para quem vê uma coluna só** (E70·4·A, pergunta da
-  ficha T7, spec §12); vazio com "Novo agendamento" (na v1, "Bloquear horário"; E70·1·A); botão do meio cria na
-  agenda (E70·2·A);
-  "Ver equipe", "Limpar filtros" e "Tentar de novo" em botão claro `--btn`; "Dia ▾" e lupa "em desenvolvimento"
-  (CA-16); ⋮ e entradas de bloqueio pelos `alcances` (RF-11). Nenhum botão "Novo" sozinho nem "Agendar".
+  Bloquear horário; RF-08, E60·1·A, E60·5), com a mesma constante de opções da folha "Adicionar"; a Agenda lê e limpa o
+  pedido "abrir bloqueio" do layout; sem "+ Adicionar" no topo do celular; grade na faixa 08–20 que se alarga (RN-11);
+  linha do agora em `--id` (RF-14); menu do horário vazio (RF-13); seletor de horários pela `lista-horarios`, sem campo
+  de digitar e 1 h (RF-15); atalhos (RF-22); nome de exibição (RF-21); "Equipe N de M" com `ICONE_EQUIPE = 'users'`
+  (E70·3·A) e **escondido para quem vê uma coluna só** (E70·4·A, spec §12; `DESIGN.md` §6) em `equipe.tsx`, com a
+  escolha guardada por **`equipe-guardada.ts`** (D5) e `router.invalidate()` ao mudar; **`filtros.tsx`** com status e
+  bloqueio, contador e "Limpar filtros" (RF-06); vazio com o nome do item do menu (na v1, "Bloquear horário"; E70·1·A);
+  botão do meio cria na agenda (E70·2·A); "Ver equipe", "Limpar filtros" e "Tentar de novo" em botão claro `--btn`;
+  "Dia ▾" e lupa "em desenvolvimento" (CA-16); ⋮ e entradas de bloqueio pelos booleanos `pode` de cada coluna (RF-11).
+  Nenhum botão "Novo" sozinho nem "Agendar". Os pontos da T0b só depois de gravados.
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
-  `plan.md` §7, com `page.clock.setFixedTime` para a hora atual; CA-09, CA-13, CA-15, CA-16), `e2e/agenda-estados.spec.ts` (CA-06), `e2e/agenda-acessibilidade.spec.ts` (CA-08); verdes em 390 e 1440.
+  `plan.md` §7, **inclusive a Agenda do celular sem "+ Adicionar" no topo**, a escolha do Equipe que volta depois de
+  recarregar, a rolagem sem salto ao alargar pelo "agora" e o `estudio_trocado` sem laço, com `page.clock.setFixedTime`
+  para a hora atual; CA-09, CA-13, CA-15, CA-16), `e2e/agenda-estados.spec.ts` (CA-06, **inclusive o vazio com o nome
+  do item do menu**, E70·1·A), `e2e/agenda-acessibilidade.spec.ts` (CA-08); verdes em 390 e 1440.
 - [ ] **T23** · Conferir o escopo: `git diff --name-only origin/previas...HEAD` contra o `plan.md` §10; todos os
   comandos verdes; CI verde no PR de rascunho.
 
@@ -104,8 +140,8 @@
   coluna `nome_exibicao`, ADR 0007 item por item (E16·1, CA-10, CA-11, CA-14).
 - [ ] **T26** · Engenheiro de segurança e Auditor de risco: chaves e alcance, só a própria coluna nas duas camadas,
   `alcances` e `orgId` na tela, nome de exibição (nunca e-mail), CA-03, CA-09, CA-13.
-- [ ] **T27** · Revisor de design: capturas 390 e 1440 contra a ficha v4 e o `DESIGN.md` §10 (CA-07), inclusive a
-  vitrine com o botão do meio novo.
+- [ ] **T27** · Revisor de design: capturas 390 e 1440 contra o `DESIGN.md` §10 (CA-07) e comparadas com a ficha v4
+  (o único uso da ficha), inclusive a vitrine com o botão do meio novo.
 - [ ] **T28** · QA: veredito CA-01 a CA-16, com os links da CI.
 
 ## Fase 7 · Fechar
