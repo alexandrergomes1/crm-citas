@@ -1,26 +1,26 @@
 // Tipos da Agenda (specs/20261128-020000-agenda, plan.md §5.2). TypeScript puro (ARCHITECTURE.md §3).
-// Tempo sempre como instante UTC; o fuso do estúdio chega por parâmetro (src/domain/AGENTS.md; ADR 0006 · D2).
+// Tempo na hora de parede do estúdio, fixa, sem fuso (E74 do dono, 28/11/2026): todo dia tem 24 h, de 00:00 a 24:00;
+// o fuso só serve para saber "hoje" e "agora" (dia.ts).
 
-/** Instante exato: milissegundos desde 1970-01-01T00:00:00Z (o mesmo número de `Date.getTime()`). */
-export type Instante = number
+/**
+ * Data e hora de parede do estúdio (a que se lê no relógio), sem fuso: milissegundos contados como se a hora de
+ * parede fosse UTC (`Date.UTC(ano, mes - 1, dia, hora, minuto)`). Não é instante UTC; só serve para comparar e somar
+ * na hora local, sem horário de verão (E74).
+ */
+export type MomentoLocal = number
 
 /** Intervalo meio aberto `[inicio, fim)`: encostar (fim de um = início do outro) não é cruzar (RN-04). */
 export type Intervalo = {
-  readonly inicio: Instante
-  readonly fim: Instante
+  readonly inicio: MomentoLocal
+  readonly fim: MomentoLocal
 }
 
-/** Data do calendário no fuso do estúdio, `AAAA-MM-DD`. */
+/** Data do calendário do estúdio, `AAAA-MM-DD`. */
 export type DataLocal = string
 
-/**
- * Um dia do estúdio (RN-01): de 00:00 a 24:00 no fuso, com 23, 24 ou 25 h. `inicio` é o primeiro instante que tem
- * aquela data no fuso (ADR 0006 · D2); `fim` é o início do dia seguinte.
- */
+/** Um dia do estúdio (RN-01; E74): de 00:00 a 24:00 da hora de parede, sempre 24 h. */
 export type DiaDoEstudio = Intervalo & {
   readonly data: DataLocal
-  /** Nome IANA do fuso do estúdio (ex.: `Europe/Lisbon`). */
-  readonly fuso: string
 }
 
 /** Status do agendamento, na ordem do `DESIGN.md` §5. A Agenda só os lê (spec do Agendamento). */
