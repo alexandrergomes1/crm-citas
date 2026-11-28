@@ -3,6 +3,19 @@
 
 ## Ainda não lançado
 
+### Em revisão (branch `chore/processo-revisao`) · item 4b da fila, revisão do processo
+Spec [`specs/20261128-180247-processo-revisao/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/specs/20261128-180247-processo-revisao)
+aprovada pelo dono (E66); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela, código ou banco.
+- Toda mensagem ao dono começa com o bloco "▶ PRECISA DE VOCÊ" e diz o que é e o que muda antes das opções, com
+  link clicável em todo arquivo para ler.
+- Sete das oito travas aprovadas (E65) nas regras e nos papéis: revisão de design item por item, ficha que não cria
+  regra, resposta do dono gravada no mesmo turno, portão antes de construir, spec reescrita limpa, um agente por
+  arquivo. A oitava (ficha de tela da Agenda) é uma parada própria quando a Agenda voltar.
+- Toda ideia para o futuro fica registrada na fila, numa seção sem ordem; a ordem continua do dono.
+- Regra do que fica em cada pasta (`docs/guias/pastas.md`); auditorias e revisões de conversa em `docs/auditorias/`.
+- O que as 4 conversas anteriores deixaram sem registro foi levado ao arquivo certo (fila, estado, decisões,
+  segurança, planta e produto).
+
 ### Em pedido de merge (PR #7) · item 4a da fila, Entrar e camada de serviço
 Spec [`specs/20261128-030000-entrar-servico/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/entrar-servico/specs/20261128-030000-entrar-servico)
 aprovada pelo dono; o merge ainda espera a autorização dele.
