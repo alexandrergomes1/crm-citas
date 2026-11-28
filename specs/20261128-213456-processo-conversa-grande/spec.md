@@ -102,8 +102,8 @@ sozinha (**compactação**) e detalhes podem se perder.
 ### 2.5 Onde a regra é escrita
 - **RF-15 (linha da fila: "aplicar em `AGENTS.md` §7, `falar-com-o-dono`, `gerente-projeto`").** A regra entra,
   curta, em:
-  - `AGENTS.md` §7: um item com o gatilho (RF-01), o aviso (RF-02), a revisão (RF-05), o prompt e a branch
-    (RF-09, RF-10). O topo do `AGENTS.md` passa a citar esta aprovação.
+  - `AGENTS.md` §7: um item com o gatilho (RF-01), o aviso (RF-02), a revisão (RF-05), a revisão do fechamento
+    pelo Gerente de projeto, que com "Bloqueia" segura o prompt (RF-06a), o prompt e a branch (RF-09, RF-10). O topo do `AGENTS.md` passa a citar esta aprovação.
   - `.claude/skills/falar-com-o-dono/SKILL.md`: um passo que aponta para o molde "Troca de conversa".
   - `.claude/agents/gerente-projeto.md`: em "Quando" e "Faz", conferir o sinal a cada parada, avisar e propor, e
     rever o fechamento antes do prompt (RF-06a).
@@ -122,8 +122,9 @@ sozinha (**compactação**) e detalhes podem se perder.
 
 ## 3. Critérios de aceite
 Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de outro papel, `AGENTS.md` §9).
-- **CA-01 (RF-01, RF-02, RF-15).** `AGENTS.md` §7 tem um item que diz o sinal escolhido na E73·1, que o Gerente
-  avisa e propõe, e que a troca só acontece com o dono.
+- **CA-01 (RF-01, RF-02, RF-06a, RF-15).** `AGENTS.md` §7 tem um item que diz o sinal escolhido na E73·1, que o
+  Gerente avisa e propõe, que o fechamento é revisto por outro papel (o Gerente) antes do prompt e, com "Bloqueia", o
+  prompt não sai, e que a troca só acontece com o dono.
 - **CA-02 (RF-15).** `.claude/agents/gerente-projeto.md` cita, em "Quando" e em "Faz", a conferência do sinal, o
   aviso e a revisão do fechamento antes do prompt; `.claude/agents/documentador.md` cita, em "Faz", a revisão antes da troca e o registro em `docs/STATUS.md`.
 - **CA-03 (RF-14, RF-15).** `docs/moldes/pergunta.md` tem a seção "Troca de conversa" com todos os campos do RF-14,
