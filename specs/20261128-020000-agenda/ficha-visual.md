@@ -83,6 +83,19 @@
 | U2: texto da coluna sem nome e hora repetida no dia de 25 h | Viram a E71·3 e a E71·4. |
 | G2: um lugar só com a fala do dono de cada parte | Tabela "Sim do dono", abaixo. |
 
+### Imagens das dúvidas E72 (spec)
+
+As perguntas e as recomendações estão na spec (§12, Analista de requisitos); aqui só as imagens.
+- **E72·1 · Profissional no "Bloquear horário" aberto sem hora tocada (RF-23).** A, vazio e obrigatório:
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e72-1-a-profissional-vazio-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e72-1-a-profissional-vazio-1440.png).
+  B, já com a 1ª pessoa à vista (Ana Souza): [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e72-1-b-primeira-pessoa-390.png) ·
+  [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e72-1-b-primeira-pessoa-1440.png). Agora 14:20, então Início 14:30 e Fim 15:30. A `bloqueio-criar-*`
+  não serve de A: abre pelo toque no horário vazio e já vem com a pessoa da coluna tocada.
+- **E72·2 · "+ Adicionar" no topo da Agenda do celular (RF-25).** A, sem ele (como hoje):
+  [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/agenda-dia-dona-390.png). B, com "+ Adicionar" de contorno no topo, abrindo a mesma folha "Adicionar"
+  do botão do meio: [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e72-2-b-adicionar-no-topo-390.png). **Para caber, a lupa e o funil saem do
+  cabeçalho** (o "+ Adicionar" ocupa o lugar deles); onde eles iriam não está decidido. No computador não muda.
+
 ### Sim do dono, parte por parte
 
 | Parte da v4 | Resposta do dono |
@@ -126,7 +139,7 @@ aparecem duas vezes na lista de horários. **O que muda:** o texto da 2ª vez.
 **Revisado por:** Revisor de design: Libera com ressalvas, corrigidas ([relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md)).
 **Como voltar atrás:** cada escolha é uma linha do livro de regras e uma imagem; uma nova resposta troca a linha, e o
 Designer refaz a imagem.
-**Responda:** os 4 códigos e o "sim", ex.: "E71·1·A, E71·2·A, E71·3·A, E71·4·B, sim à ficha".
+**Responda:** os 6 códigos e o "sim", ex.: "E71·1·A, E71·2·A, E71·3·A, E71·4·B, E72·1·A, E72·2·A, sim à ficha".
 **Junto com o "sim":** o aviso de quando há mais de 200 pessoas: "Há mais de 200 pessoas na agenda. Aparecem só as
 200 primeiras, em ordem de nome."
 **Só para informar:** corrigi sem perguntar o que só seguia o livro (o botão Equipe some quando não há ninguém; a folha
@@ -262,7 +275,7 @@ Designer refaz a imagem.
 
 ## Decisões do Designer (v4)
 - **Botão do topo com texto, não o "+" redondo (imagens 4 e 5 do dono):** no computador fica "+ Adicionar ▾" preto com nome (§5 e §6); o "+" redondo preto seria uma 2ª peça preta ao lado do botão da barra (§1) e ícone sozinho em ação não universal (§5); texto visível é mais claro (Nielsen 6; WCAG 2.5.3).
-- **Agenda no celular sem "+ Adicionar" no topo:** quem cria na Agenda é o botão do meio da barra; um segundo caminho igual no topo repetiria a ação e não cabe no cabeçalho (☰, título, lupa, funil, sininho, Sua conta). Nas outras telas, "+ Adicionar" com contorno no topo continua (§5).
+- **Agenda no celular sem "+ Adicionar" no topo:** quem cria na Agenda é o botão do meio da barra; um segundo caminho igual no topo repetiria a ação e não cabe no cabeçalho (☰, título, lupa, funil, sininho, Sua conta). Nas outras telas, "+ Adicionar" com contorno no topo continua (§5). **(a aprovar, E72·2)**
 - **Botão do meio só ícone:** círculo 52 preto, alvo ≥ 44 (WCAG 2.5.8), `aria-label="Adicionar"`, `aria-haspopup="dialog"` e `aria-expanded` (WCAG 4.1.2); o círculo fica centrado na barra de 72.
 - **Botões claros nos estados (imagem 6 do dono):** "Limpar filtros", "Tentar de novo" e "Ver equipe" em botão claro `--btn` (camada Controle sobre superfície, §2; é o que a imagem 06 aprovada mostra); a v3 tinha "Limpar filtros" e "Ver equipe" só com contorno, sobre branco. "Bloquear horário" e "Novo agendamento" dos vazios seguem com contorno, como o §8 manda para "Adicionar <coisa>" no vazio; trocar esse contorno por cinza muda regra aprovada e não foi feito.
 - **Grade alargada até a hora atual:** se agora é 21:40, a grade vai até 22:00 e abre rolada com a hora atual à vista; sem rolar além do fim da grade.
@@ -396,7 +409,7 @@ no celular e "Novo" sozinho (E60·2, E60·5). Nenhum texto diz "estúdio" (E47).
 
 ## Gravado no `DESIGN.md` nesta versão (ordem do dono: "toda decisao vai pros arquivos correspondentes")
 §3 `--id` (linha do agora, E60·3·A) · §5 Ação principal ("+ Adicionar ▾" da Agenda, botão do meio só ícone, "+"
-redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adicionar no celular (a Agenda não tem) · §5
+redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adicionar no celular (a Agenda não tem; a aprovar, E72·2) · §5
 ícone sozinho no botão do meio · §5 barra de baixo · §5 ícones (`users` no Equipe, E60·4 e E70·3·A; ícones da Agenda, E55·3·A) ·
 §6 "Adicionar ▾", "Novo agendamento · Bloquear horário" e Equipe · §7 Agenda · **§7b novo: peças e nomes da Agenda**
 (E55·3·A, E58·A, E59·A, E60·1 a E60·5) · §8 botões claros `--btn` nos estados (decisão do Designer) · §8b botão do meio
