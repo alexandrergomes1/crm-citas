@@ -31,9 +31,11 @@
 - **Crítica do dono à ficha da Agenda (28/11, 17:23)** respondida pela
   [auditoria do processo](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/auditorias/2026-11-28-processo-agenda.md),
   que deu as travas E65 (registro em `docs/decisoes/`).
-- **Agenda (item 5), retomada** na `feat/agenda` pelos passos do item 5 da fila: passo 1 (trazer a `previas`)
-  feito no commit `180376b`; passo 2 em curso (auditoria velha da pasta da Agenda apagada; a cópia oficial é a de
-  `docs/auditorias/`).
+- **Agenda (item 5), retomada** na `feat/agenda` pelos passos 1 a 4 da lista antiga, **todos feitos**: (1) trazer a
+  `previas`, commit `180376b`; (2) auditoria velha apagada e ideias movidas para
+  `docs/produto/avaliacao-crm-agenda/agenda-ideias.md`, commits `a7a5a76` e `e148c29`; (3) ficha T7, respondida
+  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b não passou**: faltam os passos a–f
+  (ponto acima).
   [Spec](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/spec.md) com
   "Status: Approved" e os ajustes E54 a E60. Sem código ainda.
 - **Planos da Agenda e do Agendamento voltam à etapa 5b** (conferência do Gerente de projeto), porque a 5b deles foi
