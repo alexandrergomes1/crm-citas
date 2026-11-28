@@ -6,7 +6,7 @@
 - **Em dia com:** E66·3 confirmada (28/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "E66: sim, e68a: Vamos guardar de acordo com o que a regra pede e, em paralelo, verificar qual que é o padrão de mercado adotado, para a gente também não entupir nosso banco, né, com informações que as empresas não costumam guardar por tanto tempo. Entendeu? Sei lá, 30 dias, um exemplo, alguns registros, mas o que for obrigatório, você vai me apresentar corretamente o que é o consumo disso para poder mensurarmos, entendeu? É uma decisão que não é tão simples como você está me apresentando. Em princípio, você vai gravar o que a lei pede, o restante disso você tem que fazer um estudo melhor. E66-2: ok, e66-3: me esclareça o que entendeu disso pra n haver entendimento errado nosso." · 28/11/2026 · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK · gravado pelo Analista de requisitos (E16·3).
-- **Aprovação do merge:** (pendente)
+- **Aprovação do merge:** "E69 juntar" · 28/11/2026 · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK · commit `c5ce04e` (PR #8), CI verde nos 5 jobs · gravado pelo Engenheiro de DevOps.
 - **Fontes:** fila da `feat/agenda` (item 4b) · `docs/decisoes/2026-11-27-fundacao.md` da `feat/agenda` (linhas
   "E65 (sim)", "Ordem (...)", "Pergunta do dono (pasta specs)", "Crítica do dono (E64)", "Pedido (links
   clicáveis)", "Pedido (seguir o aprovado...)", "Pedido (ler o DESIGN.md...)") ·
