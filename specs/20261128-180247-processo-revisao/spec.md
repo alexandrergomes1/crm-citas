@@ -303,11 +303,15 @@ ou C) · `CHANGELOG.md`.
 
 ## 10. Não verificado
 - As conversas inteiras: só as 4 tabelas do Documentador, que também deixam trechos "não verificado" (linha 56).
-- A resposta dada ao dono às 14:17 (linha 49) e os 7 itens de segurança de 27/11 (linha 30).
+- A resposta dada ao dono às 14:17 (linha 49).
 - Que o material da Fresha foi visto (linha 20): é informação da conversa principal, sem registro no repositório.
 - E66·1: o Engenheiro de segurança conferiu o Marco Civil (art. 15 e art. 5, VIII, na cópia oficial) e a LGPD
-  (art. 15 e 16), e viu que a Espanha não tem prazo mínimo para SaaS. A regra de Portugal e o texto do RGPD não
-  foram conferidos na fonte nesta sessão.
+  (art. 15 e 16), e viu que a Espanha não tem prazo mínimo para SaaS. Seguem não conferidos na fonte: a regra de
+  Portugal, o texto do RGPD e o Marco Civil art. 11 (empresa de fora que atende o Brasil) e art. 15 §2 (guarda por
+  mais tempo a pedido da autoridade).
+- Os 7 itens de segurança de 27/11 (linha 30) deixaram de ser "não verificado": um agente leu a conversa
+  session_018cV8b7RjDnCe1vNegjYzNy (27/11, por volta das 21:05 às 21:07 UTC) e trouxe o texto literal, gravado no
+  `SECURITY.md` §7.
 
 ## Anexo A · Texto exato das travas (`docs/auditorias/2026-11-28-processo-agenda.md` §4, cópia exata do `85501a0`)
 
