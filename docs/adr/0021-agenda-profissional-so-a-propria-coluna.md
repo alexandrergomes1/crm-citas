@@ -1,6 +1,9 @@
 # ADR 0021 · Agenda: a profissional vê só a própria coluna (substitui uma linha do ADR 0020)
 
-- **Status:** Proposto, até a revisão de outro papel (E16·1) · decisão técnica que aplica respostas do dono
+- **Status:** **Aceito** em 28/11/2026, pelas 2ªs rodadas da revisão E16·1 (`specs/20261128-020000-agenda/`):
+  `revisao-codigo.md` (Revisor de código: Libera), `revisao-seguranca.md` (Engenheiro de segurança: nenhum Bloqueia),
+  `revisao-dados.md` (Engenheiro de dados: Libera), `revisao-risco.md` (Auditor de risco: nenhum risco alto; R5
+  corrigido) e `revisao-design.md` (Revisor de design: 2ª rodada da ficha v4, que desenha a regra de tela das Consequências) · decisão técnica que aplica respostas do dono
   (`AGENTS.md` §5) · 28/11/2026, com a spec `specs/20261128-020000-agenda/spec.md` (§3, RF-10, CA-13; histórico na §14
   "Mudanças", commits `217a715` e `a0159f6`)
 - **Correções da revisão do portão 7b (28/11/2026):** pelos relatórios `revisao-codigo.md`, `revisao-seguranca.md`,
@@ -12,7 +15,7 @@
   pessoa pode ver" e o botão Equipe ausente também para a dona que é a única coluna, com o caso no e2e.
 - **Autor:** Arquiteto de software · **Norma:** modelo C4 e ADR; OWASP ASVS 4.0.3 V4.1.3 (menor privilégio), V4.1.5
   (falha fechada), V4.2.1 (dado de outra pessoa); RGPD art. 5(1)(c) (minimização)
-- **Revisão (E16·1):** pendente · Engenheiro de segurança e Auditor de risco (acesso) · Revisor de código (matriz)
+- **Revisão (E16·1):** feita (2ªs rodadas, acima) · Engenheiro de segurança e Auditor de risco (acesso) · Revisor de código (matriz)
 - **Substitui:** a linha 45 do `docs/adr/0020-permissao-por-chave-modulo-acao.md`, na tabela "Matriz padrão inicial":
   `| agenda.ver | todos | próprios (as outras colunas só "ocupado") | E26·1·B |`. O resto do ADR 0020 continua valendo.
   O ADR 0020 não é editado: ele diz "para desfazer qualquer linha: ADR novo que a substitui".

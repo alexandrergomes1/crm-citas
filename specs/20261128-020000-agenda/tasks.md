@@ -1,13 +1,13 @@
 # Tarefas · Agenda (primeira versão)
 
-- **Em dia com:** E70 (28/11/2026)
+- **Em dia com:** E72 (28/11/2026)
 - **Spec:** `spec.md` (Approved; mudanças na tabela §14, até a reescrita limpa `27d81dd` e a E70 `c14fabe`) ·
   **Plano:** `plan.md` · **ADR:** 0006 e 0021 (Arquiteto), 0007 (Engenheiro de dados, na T3; as ressalvas de
   `revisao-dados.md` entram nele) · **Fontes de construção:** a spec (comportamento) e o `DESIGN.md` (inteiro; §5, §6,
   §7b, §8, §8b). **A ficha visual não é fonte para construir** (`processo-sdd.md` etapa 6); só o Revisor de design a usa
   para comparar as capturas (T27)
-- **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR · **Revisão:** pendente (etapa 5 e 5b, refeitas
-  depois das mudanças da spec §14 de 28/11/2026)
+- **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR · **Revisão:** feita (etapa 5 do Analista de
+  requisitos, 3ª rodada, `revisao-5.md`; etapa 5b do Gerente de projeto, com as ressalvas R4 e R6 corrigidas)
 - **Correções da revisão do portão 7b (28/11/2026):** pelos relatórios `revisao-5.md` (C1, I1, I3, E1, S5),
   `revisao-codigo.md`, `revisao-design.md` (Parte 2), `revisao-seguranca.md`, `revisao-dados.md` e `revisao-risco.md`:
   a ficha sai das fontes (cabeçalho, Fase 5); T0b nova (pontos de tela que dependem do dono); T3, T5, T13 a T17 e T19
@@ -23,6 +23,8 @@
   da RF-23 limitado ao último passo do dia (ADR 0006 · D20).
 - **Ressalvas R4 e R6 da etapa 5b (28/11/2026):** T0b sem o texto curto do bloqueio (decisão do Designer, `DESIGN.md`
   §7b·4) e com os códigos E71·1 a E71·4; T2 com o que falta (o "sim" à E71).
+- **Respostas do dono de 28/11/2026:** T0b fechada (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha",
+  E72·1·A, E72·2·A); T8, T16 e T22b com a hora do dia de 25 h na 1ª passagem; T21 e T22b sem espera; T28 com o CA-17.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -34,14 +36,13 @@
   na spec. Pessoa que deixou de ser coluna: pendência da Equipe (spec §12).
 - [x] **T0a** · E63 respondida pela E70·3·A (ficha T7, 28/11/2026): ícone do Equipe `users`; `ICONE_EQUIPE = 'users'`
   (`plan.md` §5.6). Junto: E70·1·A, E70·2·A e E70·4·A.
-- [ ] **T0b** · **Depende da resposta do dono (Analista/Designer):** os pontos de tela do `plan.md` §3.1: **E72·1**
-  (RF-13 teclado, RF-15 lista do Fim, **RF-23** "Bloquear horário" sem hora tocada, **RF-24** controles esmaecidos sem
-  profissional); **E72·2** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo); **E71·3** (RF-21, texto e bolinha de quem
-  não tem nome de exibição); rótulo da hora repetida no dia de 25 h (**E71·4**); canto do horário vazio escolhido
-  (**E71·1**); corpo da janelinha de excluir (**E71·2**); texto do aviso do teto de 200 colunas (entra com o "sim" à
-  **E71**). O texto curto do bloqueio e o bloqueio sem motivo não esperam o dono: são decisão do Designer no
-  `DESIGN.md` §7b·4. A prova da E72 é o **CA-17** (T22b), que só vale com a resposta. Cada um entra
-  na spec ou no `DESIGN.md` antes da parte da T19 a T22 que o usa; até lá essa parte não se constrói.
+- [x] **T0b** · Respondida pelo dono em 28/11/2026 (`plan.md` §3.1, com a fala): **E72·1·A** (RF-13 teclado, RF-15
+  Fim depois do Início, **RF-23**, **RF-24**), **E72·2·A** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo),
+  **E71·3·A** ("Sem nome" com `user`), **E71·4·B com o ajuste** (uma entrada por hora local, 1ª passagem), **E71·1·B**
+  (horário vazio com canto 10), **E71·2·A** (janelinha só com o título) e o texto do teto de 200 colunas ("sim à
+  ficha"). O texto curto do bloqueio é decisão do Designer (`DESIGN.md` §7b·4). **Ainda em espera:** a confirmação da
+  leitura da E71·4 e, junto, o rótulo da coluna das horas da grade na 2ª passagem do dia de 25 h (Designer; `plan.md`
+  §3.1). Cada resposta entra na spec (Analista) e no `DESIGN.md` (Designer) antes da tarefa de tela que a usa.
 - [ ] **T1** · Engenheiro de DevOps: conferir que a `feat/agenda` está em dia com a `previas` e abrir o PR de rascunho
   com base na `previas`.
 
@@ -49,7 +50,8 @@
 - [ ] **T2** · Designer de produto: **ficha v4 feita** (390 e 1440) com "+ Adicionar ▾" (Novo agendamento · Bloquear
   horário), botão do meio só com ícone e a folha "Adicionar", menu do horário vazio, linha do agora em `--id`, grade
   08–20 alargada, profissional sem "Equipe", botões claros `--btn` nos estados, os seis estados; `DESIGN.md` §7b gravado.
-  **Falta:** só o "sim" do dono à E71 (E71·1 a E71·4 e o texto do teto de 200 colunas).
+  **Feito:** "sim à ficha" e E71 respondidos pelo dono em 28/11/2026. **Falta:** gravar no `DESIGN.md` a E71·1·B (§4 e
+  §7b·13, canto 10), a E71·3·A, a E71·4·B e o texto do teto (Designer).
 
 ## Fase 2 · Banco (Engenheiro de dados)
 - [ ] **T3** · **Decide** tabela por tabela (`plan.md` §4.1) e a forma das migrations de `nome_exibicao` e de
@@ -74,8 +76,9 @@
 - [ ] **T7** · `tipos.ts`, `dia.ts` + `dia.test.ts` (RN-01, RN-02, `posicaoDoAgora` da RF-14; 23 h, 25 h, meia-noite
   que não existe).
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: opções em passos de 15 min nos dias de 23, 24 e 25 h,
-  `estaNoPasso`, `fimSugerido` com 1 h, acompanhar e parar no fim do dia; `inicioPadrao` da RF-23 limitado ao último passo do dia, que
-  só se liga com a resposta da E72·1; janela 2000-01-01 a 2099-12-31 e todo fuso
+  **uma entrada por hora local, no 25 h com o instante da 1ª passagem e sem a 2ª** (E71·4·B; casos do `plan.md` §5.2),
+  `estaNoPasso`, `fimSugerido` (primeiro horário oferecido em ou depois de Início + 1 h, parar no fim do dia);
+  `inicioPadrao` da RF-23 (E72·1·A) limitado ao último passo do dia (D20); janela 2000-01-01 a 2099-12-31 e todo fuso
   de `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela, ADR 0006 · D15).
 - [ ] **T9** · `bloqueio.ts` + teste (RN-03, RN-04, passo; encostar; Cancelado e Ausência; alterar ignora o próprio).
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
@@ -102,14 +105,15 @@
   `fetch` falso de `criarCliente`).
 - [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; só `ctx.alcance` autoriza, com caso de `alcances`
   divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora fora do passo ou da janela → `entrada_invalida`
-  sem ir ao banco, CA-15; ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
+  sem ir ao banco, CA-15; instante fora de `horariosDoDia` (2ª passagem do 25 h) → `entrada_invalida`, salvo o valor já
+  gravado na mesma linha ao alterar sem mudá-lo (ADR 0006 · D15); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
 - [ ] **T17** · `tests/integracao/agenda.test.ts` (CA-03, CA-04, CA-13, CA-15; "é coluna" igual em `ehColuna` e no
   banco, ADR 0006 · D8) com o banco local.
 
 ## Fase 5 · Telas (Engenheiro de software; fontes: spec e `DESIGN.md`, nunca a ficha)
 - [ ] **T18** · Blocos `agenda` (com os 5 atalhos de motivo e os nomes do `DESIGN.md` §7b) e `navegacao` (Adicionar,
   Novo agendamento, Bloquear horário, itens da barra) em `src/app/i18n/{pt,es,en}.ts`; `i18n.test.ts` verde. Textos da
-  T0b só depois de gravados.
+  T0b ("Sem nome", aviso do teto) quando o Designer os gravar no `DESIGN.md` §7b.
 - [ ] **T19** · Peças do `DESIGN.md` §7b em `src/app/ui/` (`plan.md` §5.6; ADR 0006 · D12): `grade-agenda` (faixa,
   cabeçalho de coluna, cartões, "+N", aviso do teto, linha do agora em `--id`, horário vazio escolhido), `seletor-data`,
   **`lista-horarios`** (peça nova, §7b·14), ajustes em `campos` (campo só leitura) e `botao` (atalho de 36, lupa
@@ -133,7 +137,7 @@
   `inicio.test.tsx`; `e2e/inicio.spec.ts` prova o redirecionamento.
 - [ ] **T21** · `src/app/paginas/agenda/*` + `agenda.test.tsx`: "+ Adicionar ▾" em `adicionar.tsx` (Novo agendamento ·
   Bloquear horário; RF-08, E60·1·A, E60·5), com a mesma constante de opções da folha "Adicionar"; a Agenda lê e limpa o
-  pedido "abrir bloqueio" do layout; o "+ Adicionar" no topo do celular **fica parado até a E72·2** (RF-25, T0b); grade na faixa 08–20 que se alarga (RN-11);
+  pedido "abrir bloqueio" do layout; **sem "+ Adicionar" no topo do celular** (RF-25, E72·2·A); grade na faixa 08–20 que se alarga (RN-11);
   linha do agora em `--id` (RF-14); menu do horário vazio (RF-13); seletor de horários pela `lista-horarios`, sem campo
   de digitar e 1 h (RF-15); atalhos (RF-22); nome de exibição (RF-21); "Equipe N de M" (**M = colunas que a pessoa pode
   ver**, R5) com `ICONE_EQUIPE = 'users'`
@@ -142,15 +146,18 @@
   bloqueio, contador e "Limpar filtros" (RF-06); vazio com o nome do item do menu (na v1, "Bloquear horário"; E70·1·A);
   botão do meio cria na agenda (E70·2·A); "Ver equipe", "Limpar filtros" e "Tentar de novo" em botão claro `--btn`;
   "Dia ▾" e lupa "em desenvolvimento" (CA-16); ⋮ e entradas de bloqueio pelos booleanos `pode` de cada coluna (RF-11).
-  Nenhum botão "Novo" sozinho nem "Agendar". RF-23, RF-24, RF-25 e o resto da T0b só depois de gravados.
+  Nenhum botão "Novo" sozinho nem "Agendar". RF-13 teclado, RF-15, RF-23 e RF-24 (E72·1·A); "Sem nome" com `user` (E71·3·A); horário vazio com canto
+  10 (E71·1·B); janelinha só com o título (E71·2·A); aviso do teto de colunas; cada um depois de gravado na spec e no
+  `DESIGN.md`.
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
   `plan.md` §7, **inclusive o botão Equipe ausente para a profissional e para a dona que é a única coluna** (L2), M =
   colunas que a pessoa pode ver (R5), a profissional que escondeu a própria coluna continua vendo-a (R6), a escolha do
   Equipe que volta depois de recarregar, a rolagem sem salto ao alargar pelo "agora" e o `estudio_trocado` sem laço, com `page.clock.setFixedTime`
   para a hora atual; CA-09, CA-13, CA-15, CA-16), `e2e/agenda-estados.spec.ts` (CA-06, **inclusive o vazio com o nome
   do item do menu**, E70·1·A), `e2e/agenda-acessibilidade.spec.ts` (CA-08); verdes em 390 e 1440.
-- [ ] **T22b** · **Só com a resposta da E72:** `e2e/agenda-e72.spec.ts` (CA-17: RF-13 teclado, RF-15, RF-21 texto
-  neutro, RF-23, RF-24, RF-25) e a parte da T21 que ela libera; verdes em 390 e 1440.
+- [ ] **T22b** · `e2e/agenda-e72.spec.ts` (CA-17; E72·1·A, E72·2·A, E71·3·A, E71·4·B: RF-13 teclado, RF-15, RF-21
+  "Sem nome", RF-23, RF-24, RF-25 e a lista do dia de 25 h com a hora repetida uma vez, na 1ª passagem); verdes em
+  390 e 1440.
 - [ ] **T23** · Conferir o escopo: `git diff --name-only origin/previas...HEAD` contra o `plan.md` §10; todos os
   comandos verdes; CI verde no PR de rascunho.
 
@@ -162,8 +169,7 @@
   `alcances` e `orgId` na tela, nome de exibição (nunca e-mail), CA-03, CA-09, CA-13.
 - [ ] **T27** · Revisor de design: capturas 390 e 1440 contra o `DESIGN.md` §10 (CA-07) e comparadas com a ficha v4
   (o único uso da ficha), inclusive a vitrine com o botão do meio novo.
-- [ ] **T28** · QA: veredito CA-01 a CA-17 (CA-17 só com a resposta da E72; sem ela, "não verificado"), com os links
-  da CI.
+- [ ] **T28** · QA: veredito CA-01 a CA-17, com os links da CI.
 
 ## Fase 7 · Fechar
 - [ ] **T29** · Analista de requisitos: confere o pedido item por item (etapa 10).
