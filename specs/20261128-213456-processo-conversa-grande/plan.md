@@ -35,7 +35,7 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 | 10 | `specs/20261128-213456-processo-conversa-grande/spec.md` | "Em dia com" e §6 (casar com esta lista); "Aprovação do merge" na etapa 13 | RF-15, CA-10 | Analista (merge: Engenheiro de DevOps) | Gerente |
 | 11 | `specs/20261128-213456-processo-conversa-grande/plan.md`, `tasks.md` | estes arquivos | — | Arquiteto | Gerente (5b) |
 | 12 | `docs/adr/0026-conversa-grande-registros-em-duas-branches.md` (novo) | este commit; "Aceito" depois da 5b sem "Bloqueia" | spec §8 | Arquiteto | Gerente (5b) |
-| 13 | `specs/20261128-213456-processo-conversa-grande/revisao-5.md` (etapa 5, Analista), `revisao-5b.md` (etapa 5b, Gerente), `revisao-texto.md` (novo, etapa 9) | relatórios literais de quem revisa, uma seção por rodada | — | Documentador (o da etapa 5, o próprio Analista) | — |
+| 13 | `specs/20261128-213456-processo-conversa-grande/revisao-5.md` (etapa 5, Analista), `revisao-5b.md` (etapa 5b, Gerente), `revisao-7b.md` (portão 7b, Gerente), `revisao-texto.md` (novo, etapa 9) | relatórios literais de quem revisa, uma seção por rodada | — | Documentador (o da etapa 5, o próprio Analista) | — |
 | 14 | `docs/BACKLOG.md` | **só no caso B do §4.2** (a `feat/agenda` entrou antes na `previas`): sai a linha "Regra de conversa grande" da seção sem ordem | RF-16 | Documentador | Gerente |
 
 Fora da lista, nada muda. Não mudam: `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`, `.claude/settings.json`,
