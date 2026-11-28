@@ -11,7 +11,7 @@ em todo PR. Na conversa de 27/11 ficou recomendado rodá-lo também antes de env
 GitHub ([revisão da conversa](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/auditorias/conversas/2026-11-28-sessao-7Rj.md)). Fato conferido em 28/11: a sessão da IA não tem o gitleaks instalado.
 
 ## Decisão
-1. Quando a sessão tiver o gitleaks, quem envia roda `gitleaks git --no-banner` antes do `git push`; achou algo, não envia.
+1. Quando a sessão tiver o gitleaks, quem envia roda `gitleaks git --no-banner --redact` antes do `git push` (o `--redact` esconde o segredo na saída, que cai no chat e no registro da sessão; `AGENTS.md` §6); achou algo, não envia.
 2. Sem o gitleaks na sessão, vale a CI (job `segredos`), que continua obrigatória para o merge; o relatório diz
    "gitleaks na sessão: não verificado".
 3. Instalar o gitleaks na sessão é configuração do ambiente; não entra no repositório.
