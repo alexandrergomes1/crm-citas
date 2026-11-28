@@ -1,6 +1,6 @@
 # Plano · Agenda (primeira versão, item 5 da fila)
 
-- **Em dia com:** E70 (28/11/2026)
+- **Em dia com:** E72 (28/11/2026)
 - **Spec:** `specs/20261128-020000-agenda/spec.md` (Approved; mudanças na tabela §14, commits `217a715`, `a0159f6`,
   `de894bf`, a reescrita limpa `27d81dd` e a E70 `c14fabe`)
 - **Correções da revisão do portão 7b (28/11/2026):** pelos relatórios `revisao-5.md` (C1, I1, I3, I4, E1, S5, S6, U2
@@ -22,9 +22,12 @@
 - **Ressalvas R4 e R6 da etapa 5b (28/11/2026):** §3.1 sem o texto curto do bloqueio (decisão do Designer no
   `DESIGN.md` §7b·4), itens 1 e 8 juntos, códigos E71·1, E71·2 e E71·3/E71·4 citados; §8 com o que falta à ficha (o
   "sim" à E71); ADR 0006 até a D20.
+- **Respostas do dono de 28/11/2026 (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha", E72·1·A,
+  E72·2·A):** §3.1 solto; lista de horários com uma entrada por hora local também no dia de 25 h, valendo a 1ª
+  passagem (§5.2, §5.3; ADR 0006 · D15); CA-17 em vigor; ADRs 0006 e 0021 "Aceito".
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR (mais Clean Architecture, Twelve-Factor, WCAG 2.2,
-  OWASP ASVS 4.0.3 V4 e boas práticas do Postgres e do Supabase) · **Revisão:** pendente (etapa 5 Analista de
-  requisitos; 5b Gerente de projeto)
+  OWASP ASVS 4.0.3 V4 e boas práticas do Postgres e do Supabase) · **Revisão:** feita (etapa 5 do Analista
+  de requisitos, 3ª rodada, `revisao-5.md`; etapa 5b do Gerente de projeto, com as ressalvas R4 e R6 corrigidas)
 - **Revisão de 28/11/2026 (spec §14, linhas E54·1 a E55·4 e E54·3/E57·B/E58·A):** sai o "Ocupado" e toda leitura de "ocupados" (E58·A); saem RF-16 a RF-20
   (E57·B, só "em desenvolvimento"); entram RF-12 a RF-15, RF-21 e RF-22 (E54·1, ·2, ·3, ·4, E54·5 trocada, E55·1·A a
   E55·4); L-2 e L-4 resolvidas (E55·1·A, E55·2·A).
@@ -181,24 +184,30 @@ resposta (acrescentar `orgId`). A página já sai com `no-store` (`semCache`, `s
   atalhos de motivo): **gravadas no `DESIGN.md` §7b**; a construção segue o §7b (a ficha não é fonte). Onde mora cada
   peça: §5.6 e ADR 0006 · D12. A lista de horários do §7b·14 (itens 44, atual com `--btn`, forte e `check`) é **peça
   nova** `src/app/ui/lista-horarios.tsx`: `CampoSelecao` é um `<select>` do navegador (`campos.tsx`) e não desenha isso.
-- **Depende da resposta do dono (Analista/Designer); não decido e a construção não inventa:**
-  1. texto e bolinha que a coluna mostra quando a pessoa ainda não tem nome de exibição (RF-21, D14; **E71·3**, ficha
-     do Designer, a aprovar pelo dono; nunca o e-mail);
-  2. rótulo da hora repetida no dia de 25 h no seletor de horários (D15; **E71·4**);
-  3. canto do horário vazio escolhido (§7b·13; **E71·1**);
-  4. (saiu: o texto curto do bloqueio e o bloqueio sem motivo são decisão simples do Designer, que entra no
-     `DESIGN.md` §7b·4; a construção segue o §7b·4 quando estiver gravado);
-  5. texto do corpo da janelinha "Excluir este bloqueio?" (**E71·2**);
-  6. comportamento que hoje só a ficha tem (U1 da etapa 5): ↑/↓ de 15 em 15 min e Esc no horário vazio; Início e
-     Profissional quando "Bloquear horário" abre sem hora tocada; Fim só depois do Início; o que fica esmaecido no
-     estado "sem profissional" (RF-13 teclado, RF-15 lista do Fim, **RF-23** e **RF-24**, a aprovar na **E72·1**);
-  7. **a Agenda do celular sem "+ Adicionar" no topo (RF-25, a aprovar na E72·2)**: até a resposta, a T21 não
-     constrói nem tira esse botão por esta regra, e a prova é do **CA-17**, não do CA-05;
+- **Respondidas pelo dono em 28/11/2026** (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68: "E71·1·B, E71·2·A,
+  E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, [...] E71-4: deve exibir uma única vez e o horário marcado já deve
+  ser considerando o horário de verão."); a construção segue a spec e o `DESIGN.md` quando o Analista e o Designer
+  gravarem cada uma:
+  1. coluna sem nome de exibição: **"Sem nome"**, com o ícone `user` na bolinha, igual para todas, nos 5 lugares da
+     RF-21, nunca o e-mail (**E71·3·A**; D14);
+  2. hora repetida no dia de 25 h: **uma entrada só por hora local**, valendo a **1ª passagem** (horário de verão); a 2ª
+     passagem não é oferecida (**E71·4·B com o ajuste do dono**; ADR 0006 · D15; §5.2);
+  3. horário vazio escolhido com **canto 10**, igual ao cartão (**E71·1·B**; muda o `DESIGN.md` §4 e §7b·13, Designer);
+  4. texto curto do bloqueio e bloqueio sem motivo: decisão do Designer no `DESIGN.md` §7b·4 (não esperava o dono);
+  5. janelinha de excluir **só com o título** "Excluir este bloqueio?" (**E71·2·A**);
+  6. RF-13 teclado (↑/↓ de 15 em 15 min, Enter, Esc devolve o foco), RF-15 Fim só depois do Início, **RF-23**
+     ("Bloquear horário" sem hora tocada; D20) e **RF-24** (controles esmaecidos sem profissional) (**E72·1·A**);
+  7. **RF-25**: a Agenda do celular **sem "+ Adicionar" no topo** (**E72·2·A**);
   8. (junto com o item 1);
-  9. texto do aviso quando a empresa passa do teto de 200 colunas (ADR 0006 · D3; RN-08), que entra com o "sim" à
-     **E71**.
-  O **CA-17** (spec) prova os itens 1, 6 e 7 e só vale com as respostas da E72 e da E71·3.
-  Até a resposta estar na spec ou no `DESIGN.md`, a parte da T19 a T22 que depende dela fica parada; o resto segue.
+  9. aviso do teto de colunas: **"Há mais de 200 pessoas na agenda. Aparecem só as 200 primeiras, em ordem de nome."**
+     (entrou com o "sim à ficha").
+  O **CA-17** vale e prova os itens 1, 2, 6 e 7 (`e2e/agenda-e72.spec.ts`, T22b).
+- **Ainda em espera:** (a) a leitura da E71·4 (1ª passagem; sem rótulo) foi registrada **a confirmar com o dono** na
+  próxima mensagem do Gerente de projeto; se ele a corrigir, só `horariosDoDia` e o teste do 25 h mudam; (b) se a
+  coluna das horas da **grade** no dia de 25 h também mostra a hora repetida uma vez só (a E71·4 falou da lista de
+  horários): **depende do dono (Designer)**, vai na mesma confirmação; até lá a grade segue a RN-01 (25 h desenhadas
+  por instante) e só o rótulo da coluna das horas na 2ª passagem fica parado; (c) gravação no `DESIGN.md` (Designer) e
+  na spec (Analista) das respostas acima, antes da tarefa de tela que as usa.
   O "Agendar" da barra de baixo está resolvido (E60·2, E70·2·A, §5.6).
 
 ### 3.2 Grade da v1 · E59·A respondida (spec §14 e RN-11; ADR 0006 · D17)
@@ -338,7 +347,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 |---|---|---|
 | `tipos.ts` | `Instante`, `Intervalo`, `DiaDoEstudio`, `ItemDaGrade` (`bloqueio`, `agendamento`), `Coluna`, `MembroDaEquipe` | — |
 | `dia.ts` | limites do dia no fuso, hoje no fuso, dia anterior e seguinte, corte do item na borda, `posicaoDoAgora` | RN-01, RN-02, RF-01, RF-02, RF-14 |
-| `horarios.ts` | `PASSO_MINUTOS = 15`; `horariosDoDia(dia, fuso)` (instantes do início ao fim do dia em passos de 15 min, com o rótulo local, inclusive 23 h e 25 h); `estaNoPasso(instante, dia)`; `fimSugerido(inicio, fimAtual, dia)`; `inicioPadrao(dia, agora, fuso)` em `horarios.ts`: o próximo passo de 15 min depois de agora, **limitado ao último passo do dia** (23:45 local; também nos dias de 23 h e 25 h), com o Fim pelo `fimSugerido`, que para no fim do dia (RN-10); só vale com a resposta da E72·1 (RF-23; ADR 0006 · D20) | RN-03, RN-09, RN-10, RF-15, RF-23 |
+| `horarios.ts` | `PASSO_MINUTOS = 15`; `horariosDoDia(dia, fuso)` (instantes do início ao fim do dia em passos de 15 min, com o rótulo local, **uma entrada por hora local**: no dia de 23 h a hora que não existe não aparece; no dia de 25 h a hora repetida aparece uma vez, com o instante da **1ª passagem**, e a 2ª passagem não é oferecida; E71·4·B, ADR 0006 · D15); `estaNoPasso(instante, dia)`; `fimSugerido(inicio, fimAtual, dia)` (o primeiro horário **oferecido** em ou depois de Início + 1 h; no dia de 25 h, Início 01:15 dá Fim 02:00, porque 01:15 + 1 h cai na 2ª passagem); `inicioPadrao(dia, agora, fuso)` em `horarios.ts`: o próximo passo de 15 min depois de agora, **limitado ao último passo do dia** (23:45 local; também nos dias de 23 h e 25 h), com o Fim pelo `fimSugerido`, que para no fim do dia (RN-10); em vigor com a E72·1·A (RF-23; ADR 0006 · D20); "próximo passo" = próximo horário oferecido | RN-03, RN-09, RN-10, RF-15, RF-23 |
 | `bloqueio.ts` | validar (fim > início, ≥ 5 min, mesmo dia, no passo, motivo ≤ 200) e achar conflito `[início, fim)` na mesma coluna, ignorando Cancelado, Ausência e o próprio item ao alterar | RN-03, RN-04, RN-09 |
 | `grade.ts` | itens sobrepostos lado a lado (no máximo 3, o 3º vira "+N"); filtros (status, bloqueio; Cancelado escondido por padrão); contador; teto; `faixaVisivel` e `rolagemInicial` (§3.2) | RN-05, RN-06, RN-08, RN-11, RF-06 |
 | `acesso.ts` | `ehColuna`, `colunasVisiveis`, `podeGravarNa`, só por alcance e `usuarioId` | RN-07, RF-10, §2.3 a §2.5 |
@@ -346,7 +355,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 - Fuso e "agora" por parâmetro; cálculo do dia só com `Intl.DateTimeFormat` (ADR 0006 · D2).
 - Testes (CA-01, CA-15): `Europe/Lisbon` e `America/New_York` em dia de 23 h e de 25 h; meia-noite que não existe
   (`America/Santiago`; `America/Sao_Paulo` em 04/11/2018); cruzar a meia-noite; encostar; Cancelado e Ausência; teto;
-  `horariosDoDia` com 92, 96 e 100 opções nos dias de 23, 24 e 25 h (mais a borda final); `estaNoPasso` recusa :07 e
+  `horariosDoDia` com 92, 96 e 96 opções nos dias de 23, 24 e 25 h (mais a borda final), rótulos sem repetição; no 25 h, `Europe/Lisbon` em 25/10/2026: a entrada 01:00 é `2026-10-25T00:00:00Z` (01:00+01:00) e nenhuma entrada cai entre `01:00Z` e `01:45Z` (2ª passagem); `America/New_York` em 01/11/2026: 01:00 = `05:00Z` (01:00−04:00); `fimSugerido` e `inicioPadrao` nunca devolvem instante da 2ª passagem; `estaNoPasso` recusa :07 e
   segundos; **janela de datas** 2000-01-01 a 2099-12-31 (fora → recusa) e **todo fuso de
   `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela**, conferido nos dias 1 e 16 de
   cada mês (ADR 0006 · D15); `fimSugerido` (1 h, acompanha, para no fim do dia); `inicioPadrao` (hoje às 10:07 → 10:15; hoje às 23:50 → 23:45 com Fim 24:00, mesmo dia; outro dia → 08:00; dias de 23 h e 25 h); `faixaVisivel` (sem item = 08–20; item às 06:30 abre às 06:00;
@@ -359,8 +368,8 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 |---|---|
 | `esquemas.ts` | `z.strictObject` de cada ação: dia `{ dia? (AAAA-MM-DD, de 2000-01-01 a 2099-12-31; sem ele, hoje no fuso), escondidas (lista de uuid, no máximo 200, sem repetir) }` (ADR 0006 · D3, D15); bloqueio `{ profissionalId (uuid), inicio, fim (instantes ISO com fuso, na mesma janela), motivo? (≤ 200) }`; alterar = o mesmo + `id`; excluir `{ id }`. Sem campo de estúdio: campo a mais → `entrada_invalida` |
 | `ler-dia.ts` | `agenda.dia.ler`: limites do dia (`dia.ts`, `ctx.fuso`) → colunas que a pessoa pode ver, as M (1 ida; com `proprios`, só a própria; teto de **200**, lidas com `limit 201`, `order by` nome e `id`; passou, `passouDoTetoColunas`) → o servidor monta a **lista permitida** = M menos `escondidas` (`uuid` que não é coluna visível é ignorado; **com M ≤ 1, `escondidas` é ignorada inteira**, R6) → bloqueios **só dessa lista**, com `in.(...)` (`.in('profissional_id', permitidas)` do postgrest-js 2.119.2), **nunca `not.in` com a lista que veio do navegador**, por sobreposição com piso, `order by inicio, id`, `limit 501` (1 ida; §4.3) → `{ dia, colunas: [{ id, nome, pode: { criar, editar, remover } }], escondidas (as que valeram), itens, passouDoTeto, passouDoTetoColunas }`. `pode` por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`; nada de outra coluna com `proprios`; papel das colegas e `criado_por` nunca na resposta |
-| `bloqueios.ts` | três ações que gravam: `podeGravarNa` **só pelo `ctx.alcance`** (nunca `ctx.alcances`; falhou: `sem_permissao`, sem ir ao banco, nunca troca a pessoa) → `estaNoPasso`, janela e mesmo dia (falhou: `entrada_invalida`, sem ir ao banco; CA-15) → 1 leitura (linha antiga, ao alterar e excluir, e os itens da coluna no dia, num pedido só) → `bloqueio.ts` (falhou: `entrada_invalida` ou `conflito`) → 1 gravação |
-| `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; com M ≤ 1, `escondidas` com a própria coluna não a esconde (R6); o pedido de bloqueios usa `in` com a lista permitida e nunca `not.in`; 201 colunas → 200 e `passouDoTetoColunas`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
+| `bloqueios.ts` | três ações que gravam: `podeGravarNa` **só pelo `ctx.alcance`** (nunca `ctx.alcances`; falhou: `sem_permissao`, sem ir ao banco, nunca troca a pessoa) → `estaNoPasso`, janela, mesmo dia e **instante oferecido**: início e fim têm de ser instantes de `horariosDoDia(dia, ctx.fuso)` (a 2ª passagem do dia de 25 h não é), salvo o valor que já está gravado na mesma linha, ao alterar sem mudar aquele campo (falhou: `entrada_invalida`, sem ir ao banco; CA-15; ADR 0006 · D15) → 1 leitura (linha antiga, ao alterar e excluir, e os itens da coluna no dia, num pedido só) → `bloqueio.ts` (falhou: `entrada_invalida` ou `conflito`) → 1 gravação |
+| `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; com M ≤ 1, `escondidas` com a própria coluna não a esconde (R6); o pedido de bloqueios usa `in` com a lista permitida e nunca `not.in`; 201 colunas → 200 e `passouDoTetoColunas`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); dia de 25 h em `Europe/Lisbon` (25/10/2026): `2026-10-25T01:00:00+01:00` aceito e gravado como `00:00Z`, `2026-10-25T01:00:00+00:00` (2ª passagem) → `entrada_invalida`, alterar só o motivo de um bloqueio já gravado na 2ª passagem → aceito; motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
 
 O `molde.test.ts` já percorre todo arquivo com `acao({`: as ações da Agenda entram nele sem mudar o teste.
 
@@ -439,7 +448,7 @@ resultado é igual.
 
 | Arquivo | O que tem |
 |---|---|
-| `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; o "+ Adicionar" no topo do celular na Agenda **espera a E72·2** (RF-25, §3.1 item 7): nada se constrói por essa regra antes da resposta), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
+| `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; **sem "+ Adicionar" no topo do celular na Agenda**, RF-25, E72·2·A), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
 | `barra.tsx` | Hoje, setas, data, Dia ▾ (só Dia; os outros "em desenvolvimento", CA-16), **Equipe N de M com `ICONE_EQUIPE` e o nome, só quando a pessoa vê mais de uma coluna** (E70·4·A, pergunta da ficha T7, spec §12; `DESIGN.md` §6), Filtros ▾ com contador, Lista de espera e Opções (Exportar e Imprimir "em desenvolvimento"); no celular, a lupa esmaecida tocável "em desenvolvimento" |
 | `adicionar.tsx` | **+ Adicionar ▾** do computador pelo `MenuAcoes` (`aria-haspopup="menu"`), com a mesma constante de opções da folha "Adicionar" (`src/app/paginas/adicionar.tsx`): "Novo agendamento" ("em desenvolvimento" até o Agendamento) e "Bloquear horário" (escondido sem coluna com `pode.criar`). Nenhum botão com o nome "Novo" (E60·5) |
 | `grade.tsx` | grade pela peça `grade-agenda` na **faixa 08:00–20:00 que se alarga** (`faixaVisivel`) e com a `rolagemInicial` (§3.2); linha do "agora" em `--id` na coluna de hoje (RF-14, D17); horário vazio com menu por toque, Enter e Espaço (RF-13), "HH:MM · nome" no topo, escondido onde a coluna não tem `pode.criar`; ⋮ escondido pelo `pode.editar`/`pode.remover` da coluna; teclas a mais (↑/↓, Esc) só quando estiverem na spec (§3.1) |
@@ -473,7 +482,7 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 | Arquivo | Prova |
 |---|---|
 | `e2e/agenda.spec.ts` | CA-05: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone `users`, **M = colunas que a pessoa pode ver** (recepção vê M = todas as colunas; R5), e sem o botão para a profissional **e para a dona que é a única coluna da empresa** (L2); a profissional que escondeu a própria coluna num aparelho em que antes viu mais colunas continua vendo a dela (R6); esconder uma pessoa no Equipe tira a coluna e a escolha volta igual depois de recarregar a página (D5); filtros e "Limpar filtros"; "+ Adicionar ▾" (1440) e a folha "Adicionar" do botão do meio (390) com as duas opções, e nenhum botão "Novo" nem "Agendar"; botão do meio sem texto visível e com o nome acessível "Adicionar"; grade de 08:00 a 20:00 e alargada por item e pela hora atual (relógio do navegador fixado com `page.clock.setFixedTime`, lido nos tipos do Playwright 1.65.1 instalado); **alargar pelo "agora" depois de montar não faz a rolagem saltar** (D17); linha do agora com a cor de `--id`; menu do horário vazio por toque e por teclado; criar (só seletor, 1 h, atalho), alterar, conflito recusado, excluir com "Desfazer"; nome de exibição nas colunas; `estudio_trocado` recarrega a tela uma vez, sem laço (§2.7). CA-13: como profissional, só a própria coluna. CA-15: nenhum campo de digitar hora. CA-16: outros formatos do "Dia ▾" e lupa "em desenvolvimento". CA-09: a URL só tem `dia` |
-| `e2e/agenda-e72.spec.ts` | **CA-17, só com a resposta da E72** (até lá o arquivo não existe): horário vazio por teclado (RF-13); "Bloquear horário" sem hora tocada (RF-23); Fim depois do Início (RF-15); controles esmaecidos sem profissional (RF-24); Agenda do celular sem "+ Adicionar" no topo (RF-25); texto neutro de quem não tem nome de exibição, nenhum e-mail (RF-21) |
+| `e2e/agenda-e72.spec.ts` | **CA-17** (E72·1·A, E72·2·A, E71·3·A, E71·4·B): horário vazio por teclado (RF-13); "Bloquear horário" sem hora tocada (RF-23); Fim depois do Início (RF-15); controles esmaecidos sem profissional (RF-24); Agenda do celular sem "+ Adicionar" no topo (RF-25); "Sem nome" com `user` na bolinha nos 5 lugares, nenhum e-mail (RF-21); no dia de 25 h (`page.clock.setFixedTime` em 25/10/2026, empresa em `Europe/Lisbon`), a lista de horários mostra 01:00 uma vez só e o bloqueio salvo às 01:00 começa em `00:00Z` |
 | `e2e/agenda-estados.spec.ts` | CA-06: carregando, vazio **com o nome do item do menu** (E70·1·A, CA-05): na v1, "Bloquear horário", o mesmo texto do item do "+ Adicionar ▾"; "Novo agendamento" no vazio só quando o Agendamento existir (prova na spec dele), sem resultado, sem profissional, erro |
 | `e2e/agenda-acessibilidade.spec.ts` | CA-08: `AxeBuilder` com `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, com painel, folha, menus e janelinha abertos; grade e menu do horário vazio por teclado |
 
@@ -481,7 +490,7 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 | Etapa | Papel |
 |---|---|
 | Branch e PR de rascunho (T1) | Engenheiro de DevOps |
-| Ficha visual e peças novas do `DESIGN.md` (T2; v4 e ficha T7 feitas; T7 revisada e E70 respondida; v4 inteira revista; falta só o "sim" do dono à E71) | Designer de produto; confere o Revisor de design; aprova o dono |
+| Ficha visual e peças novas do `DESIGN.md` (T2; v4 e ficha T7 feitas; T7 revisada e E70 respondida; v4 inteira revista; "sim à ficha" e E71 respondidos em 28/11) | Designer de produto; confere o Revisor de design; aprova o dono |
 | Decisão por tabela, migrations, pgTAP (T3 a T5) | Engenheiro de dados |
 | Matriz, domínio, servidor, dados, telas, idiomas, e2e (T6 a T22) | Engenheiro de software |
 | Revisar código | Revisor de código |
@@ -489,7 +498,7 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 | Revisar banco e o ADR 0007 item por item (E16·1) | Engenheiro de dados (outra instância) e Auditor de risco |
 | Revisar acesso e privacidade (chaves, alcance, só a própria coluna, nome de exibição, CA-09, CA-13) | Engenheiro de segurança e Auditor de risco |
 | Revisar a tela | Revisor de design |
-| Veredito CA-01 a CA-17 (CA-17 só com a resposta da E72) | Analista de qualidade (QA) |
+| Veredito CA-01 a CA-17 | Analista de qualidade (QA) |
 | Conferir o pedido · registros · pedido de merge | Analista de requisitos · Documentador · Gerente de projeto |
 
 ## 9. Branch (Engenheiro de DevOps)
@@ -546,7 +555,7 @@ e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esma
 `src/app/paginas/sua-conta.tsx` e `sua-conta.css` (se o `DESIGN.md` mudar o lugar de Sua conta).
 
 **Testes de tela:** `e2e/preparo-global.ts` (só as contas da Agenda e o nome de exibição) · `e2e/agenda.spec.ts` ·
-`e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (só com a resposta da E72).
+`e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (CA-17).
 
 **Ficha visual (Designer de produto; não é fonte para construir):** `specs/20261128-020000-agenda/ficha-visual.md` e
 `ficha/*.png`.
@@ -589,7 +598,7 @@ fica como está; vale o ADR 0021).
 | CA-14 | pgTAP 130 e 140 (cada regra ao criar e ao alterar) | Engenheiro de dados revisor |
 | CA-15 | `horarios.test.ts`, `bloqueio.test.ts`, `bloqueios.test.ts`, `tests/integracao/agenda.test.ts`; `agenda.test.tsx` (sem campo de digitar hora) | QA; Revisor de código |
 | CA-16 | `git diff` × spec (nenhum arquivo de RF-16 a RF-20) e `e2e/agenda.spec.ts` | Revisor de código; QA |
-| CA-17 | `e2e/agenda-e72.spec.ts` nos 2 projetos, **só com a resposta da E72** (RF-13, RF-15, RF-21, RF-23 a RF-25) | QA; Revisor de design |
+| CA-17 | `e2e/agenda-e72.spec.ts` nos 2 projetos (RF-13, RF-15, RF-21, RF-23 a RF-25; E72·1·A, E72·2·A, E71·3·A, E71·4·B); `horarios.test.ts` e `bloqueios.test.ts` no dia de 25 h | QA; Revisor de design |
 | Escopo | `git diff --name-only origin/previas...HEAD` comparado com o §10 | Revisor de código |
 
 ## 12. Riscos e não verificado
@@ -598,8 +607,8 @@ fica como está; vale o ADR 0021).
   (`explain`, T14); o `Intl` do Node e do Chromium na meia-noite que não existe e nos rótulos repetidos do dia de 25 h
   (o teste do CA-01 prova); `Temporal` no Cloudflare Workers (por isso não se usa); o teste de todos os fusos na janela
   2000–2099 usa o `Intl` do Node, não o tzdata do Postgres, e o tempo dele na CI não foi medido.
-- **Pontos de tela que dependem do dono (§3.1):** se não chegarem antes da T19, as partes da T19 a T22 que os usam
-  esperam; o resto da construção não para.
+- **Respostas do dono gravadas (§3.1):** se a confirmação da leitura da E71·4 mudar algo, mudam só `horariosDoDia`, o
+  teste do 25 h e o e2e; o rótulo da coluna das horas da grade na 2ª passagem espera essa confirmação.
 - **Botão do meio em todo o app (D18):** muda uma peça já juntada (`Agendar`, item 4); nenhuma tela juntada a usa
   (`_app.tsx` ainda não desenha a barra), só a vitrine e o `e2e/vitrine.spec.ts`. Não verificado: se quem usa entende o
   botão sem nome escrito.
