@@ -8,7 +8,7 @@ Receita: só aponta. A regra vale onde está escrita: `AGENTS.md` §3 a §5 e §
 
 1. **Tarefa:** chame `gerente-projeto`. Só o primeiro item livre de `docs/BACKLOG.md` ou o pedido literal do dono (`AGENTS.md` §5).
 2. **Branch:** chame `engenheiro-devops`: `tipo/area-assunto`, a partir da `previas` (`AGENTS.md` §8).
-3. **Spec:** chame `analista-requisitos`: `spec.md` com critérios de aceite, até 3 dúvidas com recomendação e "Assumptions" (`AGENTS.md` §4).
+3. **Spec:** chame `analista-requisitos`: `spec.md` com critérios de aceite, até 3 dúvidas com recomendação e "Assumptions" (`AGENTS.md` §4). Em módulo, antes lê a parte do antigo daquele módulo (leitura autorizada pela E44; copiar, só item por item), e cada ideia volta ao dono na aprovação, item por item (E44).
 4. **Plano:** chame `arquiteto-software`: `plan.md` (como e quais arquivos podem mudar), `tasks.md` e ADR em `docs/adr/` se houver decisão técnica, avisada ao dono em uma linha (`AGENTS.md` §3 item 3).
 5. **Conferir os três:** chame `analista-requisitos` para a análise do Spec Kit, sem problema crítico (`processo-sdd.md` §2, etapa 5).
 5b. **Revisar spec e plano:** chame `gerente-projeto`, em todo tipo, antes da ficha visual e do dono (`processo-sdd.md` §2, etapa 5b) (ADR 0001; aprovado pelo dono, E17).

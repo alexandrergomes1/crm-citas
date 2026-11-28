@@ -1,6 +1,6 @@
 # AGENTS.md · regras de trabalho do crm-citas
 
-> **Aprovado pelo dono em 27/11/2026 (E7).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
+> **Aprovado pelo dono em 27/11/2026 (E7); mudança aprovada em 28/11/2026 (E66).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
 > Este arquivo não guarda estado nem histórico. Mudança só com aprovação do dono, registrada em `docs/decisoes/`.
 
 ## 1. O projeto
@@ -55,6 +55,9 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
   "Assumptions", à vista na aprovação. Acesso, dado de cliente ou de saúde, dinheiro e produção nunca vão para
   "Assumptions"; passou de 3 dúvidas desse tipo, a tarefa se divide ou para.
 - O que a spec não cobre vira pergunta ao dono, e o trabalho para.
+- Spec aprovada que muda: o corpo é reescrito para dizer só o que vale; o histórico fica numa tabela 'Mudanças'
+  (data, código, fala literal, o que mudou, commit). Nada de seções 'Ajustes N'. Mudança em tela, acesso, dado,
+  dinheiro ou produção leva nova linha 'Aprovação do dono'.
 
 ## 5. Quem decide
 - **Qual tarefa:** só o primeiro item livre de `docs/BACKLOG.md` ou um pedido literal do dono. A IA não escolhe nem
@@ -65,12 +68,17 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - **Pergunta ao dono** só sobre: o que aparece na tela, dinheiro, dado de cliente ou de saúde, acesso, produção e a
   ordem da fila.
 - Resposta registrada não volta como pergunta; só o dono reabre.
+- **Proposta para o futuro**, dita pelo dono ou recomendada por um papel, fica registrada no mesmo turno: na fila
+  (`docs/BACKLOG.md`, seção sem ordem) ou no arquivo da área. Nunca fica só na conversa. A ordem da fila continua do
+  dono.
 
 ## 6. Travas contra erro
 - **Proibido adivinhar:** biblioteca, API, esquema do banco, comando ou ferramenta só depois de lido no código ou na
   documentação oficial.
 - **Escopo estrito:** só os arquivos que o plano permite.
 - **Falhou:** refaça e confira, ou relate como pendente. O mesmo erro duas vezes: pare e relate.
+- Um arquivo, um agente por vez: só se roda em paralelo quando os arquivos de cada um não se cruzam. Cada agente faz
+  commit do que é seu antes de devolver. Proibido `git stash`, `git reset --hard` e `git checkout -- <arquivo>`.
 - **Segredo** (senha, chave, token) nunca no código, no chat, em registro ou no repositório.
 - **Dado pessoal e de saúde** nunca em registro de erro, endereço (URL) ou notificação; um estúdio nunca vê o outro.
 - **Exceções declaradas pelo dono** no `ARCHITECTURE.md` valem como estão; não se corrigem nem se contornam sem
@@ -82,7 +90,11 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 ## 7. Como falar com o dono
 - Português simples. Termo técnico com uma linha de explicação na primeira vez.
 - **Uma mensagem por parada**, curta e legível no celular, no molde `docs/moldes/pergunta.md`: o que é, como está,
-  opções com código (ex.: E7·A), o que acontece em cada uma, como se desfaz, recomendação.
+  opções com código (ex.: E7·A), o que acontece em cada uma, como voltar atrás, recomendação.
+- **Logo depois do título, toda mensagem traz o bloco "▶ PRECISA DE VOCÊ"**, separado: só o que o dono precisa ler
+  e decidir; sem nada, "▶ Nada para você". Depois vem "Só para informar".
+- **Link clicável** em todo arquivo citado para o dono ler: do Claude, quando houver, ou do GitHub
+  (`https://github.com/alexandrergomes1/crm-citas/blob/<branch>/<caminho>`). Caminho solto, nunca.
 - **Nunca mandar lista ou documento longo para o dono ler.** O detalhe fica no arquivo; a mensagem resume.
 - Toda vez que parar esperando o dono, avisa no celular em uma linha, sem dado pessoal, pelo meio de aviso da
   ferramenta em uso; sem ele, diz ao dono em uma linha que não pôde avisar.
@@ -110,6 +122,6 @@ controle atualizados no mesmo PR · merge autorizado pelo dono e gravado na spec
 ## 10. Mapa
 Planta `ARCHITECTURE.md` · aparência `DESIGN.md` · segurança `SECURITY.md` · como contribuir `CONTRIBUTING.md` ·
 fila `docs/BACKLOG.md` · estado `docs/STATUS.md` · decisões do dono `docs/decisoes/` · decisões técnicas `docs/adr/` ·
-guias `docs/guias/` · moldes `docs/moldes/` · produto `docs/produto/` · specs `specs/` · versões `CHANGELOG.md` ·
-regras de cada pasta `src/*/AGENTS.md` · testes de tela `e2e/` · CI `.github/` · papéis e receitas do Claude Code
-`.claude/` (só apontam para os guias).
+guias `docs/guias/` · pastas `docs/guias/pastas.md` · auditorias `docs/auditorias/` · moldes `docs/moldes/` ·
+produto `docs/produto/` · specs `specs/` · versões `CHANGELOG.md` · regras de cada pasta `src/*/AGENTS.md` ·
+testes de tela `e2e/` · CI `.github/` · papéis e receitas do Claude Code `.claude/` (só apontam para os guias).

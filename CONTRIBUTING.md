@@ -1,6 +1,6 @@
 # Como contribuir com o crm-citas
 
-> Rascunho para o dono aprovar (E14). Escrito por: Engenheiro de DevOps · Revisado por: Gerente de projeto ·
+> Aprovado pelo dono em 27/11/2026 (E14). Escrito por: Engenheiro de DevOps · Revisado por: Gerente de projeto ·
 > Norma: trunk-based development, Conventional Commits e DORA. Este arquivo só resume e aponta: a regra
 > vale onde está escrita (`AGENTS.md`, `ARCHITECTURE.md`, `docs/guias/processo-sdd.md`, `docs/moldes/pergunta.md`).
 
@@ -45,9 +45,13 @@ Regras: `AGENTS.md` §8 e `docs/guias/processo-sdd.md` §2 (etapas 12 e 13).
 - Pôr segredo, dado pessoal ou de saúde onde o `AGENTS.md` §6 proíbe.
 - Mexer fora dos arquivos que o plano permite, ou adivinhar biblioteca, API, esquema ou comando (`AGENTS.md` §6).
 - Enviar outra mudança depois do pedido de merge sem refazer a revisão e o pedido.
+- Anexar o projeto antigo (`crm-agenda`) à sessão sem autorização do dono para aquela leitura: as regras e skills
+  dele não valem aqui (`AGENTS.md` §3 regra 4).
+- Enviar sem rodar o gitleaks (procura senha ou chave no código) na sessão, quando a ferramenta existir nela; a CI
+  roda de novo em todo PR ([ADR 0024](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/adr/0024-gitleaks-na-sessao.md)).
 
 ## 9. Como rodar
-Os comandos são os scripts do [`package.json`](https://github.com/alexandrergomes1/crm-citas/blob/feat/entrar-servico/package.json)
+Os comandos são os scripts do [`package.json`](https://github.com/alexandrergomes1/crm-citas/blob/previas/package.json)
 (lista no `AGENTS.md` §1). Só o banco **local**: nada aqui liga ao banco remoto.
 
 1. `pnpm install`.
@@ -58,11 +62,11 @@ Os comandos são os scripts do [`package.json`](https://github.com/alexandrergom
    - `pnpm test:integracao`: testes de `tests/integracao/`;
    - `pnpm test:e2e`: telas em 390 e 1440 px. O servidor do app sobe sozinho e nunca reaproveita um já ligado.
 
-Os dois passam por [`scripts/banco-local.mjs`](https://github.com/alexandrergomes1/crm-citas/blob/feat/entrar-servico/scripts/banco-local.mjs):
+Os dois passam por [`scripts/banco-local.mjs`](https://github.com/alexandrergomes1/crm-citas/blob/previas/scripts/banco-local.mjs):
 ele lê `supabase status`, recusa endereço que não seja `127.0.0.1`/`localhost`, gera chaves novas a cada execução
 (nunca impressas nem gravadas em arquivo) e as passa ao comando. A chave local de administração só vai para
 `tests/` e para o preparo do `e2e/` (opção `--com-admin`); o servidor do app roda sem ela. Se o banco estiver
 fora do ar, o script para e pede `pnpm db:start`.
 
 Chromium instalado fora do lugar padrão: ponha o caminho do executável em `PLAYWRIGHT_CHROMIUM`
-([`playwright.config.ts`](https://github.com/alexandrergomes1/crm-citas/blob/feat/entrar-servico/playwright.config.ts)).
+([`playwright.config.ts`](https://github.com/alexandrergomes1/crm-citas/blob/previas/playwright.config.ts)).

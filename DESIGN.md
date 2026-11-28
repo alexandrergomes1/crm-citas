@@ -1,6 +1,8 @@
 # DESIGN.md · design system do crm-citas
 
-> **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia). Fonte única de aparência e comportamento
+> **Em dia com:** E66·3 (28/11/2026)
+>
+> **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra
 > aqui primeiro, com aprovação do dono. Escrito pelo Designer de produto; normas: WCAG 2.2, Material Design, Apple HIG.
 > **Atualizado em 28/11/2026 com as respostas do dono da Agenda** (E55·3·A, E58·A, E59·A, E60·1·A, E60·2, E60·3·A,
@@ -259,3 +261,4 @@ Contraste AA; toque 44/40; foco visível (anel de 2 px); nada só por cor (estad
 6. Título da tela segue a regra do §6?
 7. Toque, contraste e nomes acessíveis conferidos? Estados vazio, sem resultado, carregando e erro existem?
 8. Alguma peça, cor ou nome **fora** deste arquivo? Se sim, a tela para e a peça entra aqui primeiro.
+9. Toda peça, nome, ícone e token da ficha está neste arquivo, com o código da resposta do dono ou marcado 'decisão do Designer'? A imagem principal mostra só o que está aqui; opção que muda regra aprovada vai ao lado, com o rótulo 'muda regra aprovada'. Algum 'não': Bloqueia.

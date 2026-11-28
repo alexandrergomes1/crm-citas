@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Receita: só aponta. A regra vale onde está escrita: `AGENTS.md` §3, §6, §8 e §9, `docs/guias/processo-sdd.md` §2 a §4.
 
-0. **Confira a spec:** sem "Status: Approved" e "Aprovação do dono", pare e use `planejar-tarefa` (`AGENTS.md` §3 item 1) (dedução).
+0. **Confira a spec:** sem "Status: Approved" e "Aprovação do dono", pare e use `planejar-tarefa` (`AGENTS.md` §3 item 1) (dedução); e o portão 7b do `gerente-projeto` passou (E65·4).
 8. **Construir:** só os arquivos do plano, com testes (`AGENTS.md` §6). Tela e o resto: `engenheiro-software` (`processo-sdd.md` §2, etapa 8). Banco: `engenheiro-dados`. Integração: `engenheiro-integracoes`. Antes de enviar: checagem de tipos, lint e testes (`AGENTS.md` §1).
 9. **Revisar:** os revisores do tipo (`processo-sdd.md` §3), nunca quem construiu (`AGENTS.md` §3 item 2):
    - Código: `revisor-codigo` · Banco: `engenheiro-dados` (outra instância, que não fez) e `auditor-risco` · Tela: `revisor-design` · Texto e regras: outro papel que não escreveu (`processo-sdd.md` §3).
