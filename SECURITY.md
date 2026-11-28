@@ -1,9 +1,10 @@
 # Política de segurança do crm-citas
 
-> Aprovado pelo dono em 27/11/2026 (E14; ajustes E14·1, E14·2 e E14·3). Escrito por: Engenheiro de segurança · Revisado por: Auditor de risco ·
+> Aprovado pelo dono em 27/11/2026 (E14; ajustes E14·1, E14·2 e E14·3) e em 28/11/2026 (E66, com a guarda E68·A;
+> `specs/20261128-180247-processo-revisao/spec.md`). Escrito por: Engenheiro de segurança · Revisado por: Auditor de risco ·
 > Norma: OWASP ASVS 4.0.3 (nível 2 no sistema todo; requisitos de nível 3 aplicados ao módulo da ficha de saúde),
 > RGPD e LGPD.
-> Fonte: `AGENTS.md`, `ARCHITECTURE.md` e `docs/decisoes/2026-11-27-fundacao.md` (até o E14).
+> Fonte: `AGENTS.md`, `ARCHITECTURE.md`, `docs/decisoes/2026-11-27-fundacao.md` (até o E14) e a spec acima (E66 e E68·A).
 
 ## 1. Como avisar uma falha de segurança (E14·1)
 - Avise diretamente o dono do projeto, em particular. Quando o sistema tiver domínio próprio, um e-mail de segurança
@@ -79,3 +80,23 @@ Nada disto está construído; cada item entra por spec própria (`ARCHITECTURE.m
 - [ ] Cópia diária cifrada e restauração testada.
 - [ ] Exportar, cancelar e apagar dados; pedidos de "apagar os meus dados".
 - [ ] Monitoramento sem dado pessoal (Sentry e UptimeRobot, como proposta E2b, confirmados com o dono na vez deles).
+- [ ] Termos de uso e política de privacidade (RGPD e LGPD), publicados antes do primeiro estúdio real (lista "o que
+  falta" do E4, 27/11/2026).
+- [ ] Banco online, antes da produção: hash da chave do servidor e chave de assinatura assimétrica, cada um pela sua
+  spec. Nada se aplica no banco remoto sem autorização: a migration só pela CI, e a configuração no painel do Supabase
+  só com autorização do dono; a IA nunca aplica (`AGENTS.md` §1).
+- [ ] Guarda dos registros (E68·A, que substitui o "3 meses" da E66·1):
+  - O que a lei exige: data, hora e endereço de internet (IP) de cada entrada no sistema, por **6 meses**, quando
+    houver empresa no Brasil (Marco Civil da Internet, art. 15; o que é esse registro: art. 5, VIII). Guardado em
+    sigilo, com acesso restrito (só quem a função exige) e apagado ao fim do prazo (LGPD art. 16). O IP é dado
+    pessoal: nunca em registro de erro, endereço (URL) ou notificação. Entra por spec própria (mudança de banco), que
+    confere também o alcance diante da exceção E4·2b (§5), sem mudá-la.
+  - O resto (o registro do que cada pessoa fez e os demais registros): **sem prazo definido** até o "Estudo de
+    retenção de registros" da fila (padrão de mercado, espaço que cada registro ocupa, obrigatório e opcional, e
+    proposta ao dono). Até lá, nenhum prazo é escolhido pela IA.
+- [ ] Itens de segurança sem documento, listados pelo Engenheiro de segurança em 27/11/2026 (7 no total; relidos na
+  revisão da conversa 7Rj, `docs/auditorias/conversas/2026-11-28-sessao-7Rj.md`):
+  - Prazo para responder a quem avisa uma falha (completa o §1).
+  - Contato do encarregado de dados (DPO; RGPD art. 37 a 39, LGPD art. 41).
+  - Os outros 5: **não verificado** (a revisão da conversa só cita estes dois exemplos). Entram aqui depois de
+    relidos na conversa original; não se completam por suposição.
