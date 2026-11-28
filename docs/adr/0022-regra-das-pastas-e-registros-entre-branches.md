@@ -1,9 +1,9 @@
 # ADR 0022 · Regra das pastas (specs × docs) e como os registros passam entre branches
 
-- **Status:** Proposto (vira Aceito com a "Aprovação do dono" da spec `specs/20261128-180247-processo-revisao/`)
+- **Status:** Aceito (spec `specs/20261128-180247-processo-revisao/` aprovada pelo dono, E66 sim, 28/11/2026)
 - **Autor:** Arquiteto de software · **Norma:** modelo C4 (nível de documentação), ADR (Nygard), Diátaxis (tipo de
   documento), trunk-based development (integração)
-- **Revisão:** pendente (Gerente de projeto, etapa 5b)
+- **Revisão:** feita (Gerente de projeto, etapa 5b, `specs/20261128-180247-processo-revisao/revisao-5b.md`; ajustes em `ae2812d` e `a565fed`)
 - **Aviso ao dono:** uma linha na mensagem de aprovação da spec (`AGENTS.md` §3 item 3; RF-20)
 
 ## Contexto
