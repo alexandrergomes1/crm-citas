@@ -3,9 +3,13 @@
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
 ## Onde estamos (28/11, conversa nova `session_018cV8b7dZ8LuQJTZX4sMo68`; a anterior foi fechada pelo dono depois das 21:14)
+- **E74 e E75·A respondidas** (28/11): E74 substitui a leitura da 1ª passagem registrada na E71·4·B (hora de parede
+  fixa, todo dia com 24 h; ponto da Agenda abaixo); E75·A: o PR da regra de conversa grande entra antes da Agenda
+  (ponto dessa regra abaixo). Falas em
+  [`docs/decisoes/`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/decisoes/2026-11-27-fundacao.md).
 - **E71 a E73 respondidas** (28/11): E71·1·B (canto 10 no horário vazio escolhido; muda `DESIGN.md` §4 e §7b·13),
-  E71·2·A, E71·3·A, E71·4·B com o ajuste do dono (cada hora uma vez só no dia de 25 h, valendo o horário de verão;
-  leitura a confirmar), "sim" à ficha v4 com o texto do teto, E72·1·A, E72·2·A e E73·1·A a E73·3·A. Falas em
+  E71·2·A, E71·3·A, E71·4·B com o ajuste do dono (cada hora uma vez só; a leitura da 1ª passagem foi substituída
+  pela E74), "sim" à ficha v4 com o texto do teto, E72·1·A, E72·2·A e E73·1·A a E73·3·A. Falas em
   [`docs/decisoes/`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/decisoes/2026-11-27-fundacao.md).
 - **E70 respondida** (28/11): ficha visual T7 da Agenda com E70·1·A, E70·2·A, E70·3·A (ícone `users` no botão
   Equipe, exceção decidida pelo dono; responde à E63) e E70·4·A. Falas em
@@ -15,8 +19,13 @@
   Agendamento. Nada a relatar de manhã.
 - **Portão 7b da Agenda: passou** (Gerente de projeto, passo f, 28/11/2026,
   [`revisao-7b.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-7b.md)),
-  **com o dia de 25 h parado (E74)**: lista de horários, Fim, grade, recusa da 2ª passagem e o caso do e2e nesse dia
-  (T8, T10, T16, T19, T21, T22b; T0c). **Construção: em curso.** A lista a–f foi leitura do Documentador e o Gerente a
+  com o dia de 25 h que estava parado (T8, T10, T16, T19, T21, T22b; T0c) **destravado pela E74 (28/11): hora de
+  parede fixa**. A agenda trabalha na hora do relógio do estúdio: o que foi marcado às 01:00 fica às 01:00, sempre,
+  e a troca do horário de verão não move nada; todo dia tem 24 h (96 horários de 15 min), sem dia de 23 h ou 25 h,
+  sem 1ª/2ª passagem; cada hora uma vez na lista e na grade; Fim = Início + 1 h (RN-10), D20 continua; "agora" = hora
+  de parede atual no fuso do estúdio. Direção técnica (Arquiteto formaliza no ADR 0006 · D15): data e hora local
+  sem fuso, sem conversão para UTC na regra da agenda. Spec, plano, tarefas, ADR 0006 e `DESIGN.md` (marca "a
+  confirmar, E74") ainda por ajustar pelos papéis de cada área. **Construção: em curso.** A lista a–f foi leitura do Documentador e o Gerente a
   confirmou no passo (f). (a) etapa 5 **passou na 3ª rodada** (`2850aa3`,
   [`revisao-5.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-5.md));
   (b) etapa 5b **Libera com ressalvas, corrigidas** (`revisao-5b.md`; R1/R3 `cf6ce8a`, R4/R6 `c05580e`, R5/R7
@@ -26,7 +35,7 @@
   aplicadas em `dc9e505`); (d) ficha v4 inteira **Libera com ressalvas, corrigidas** (2ª rodada, `revisao-design.md`);
   a gravação da resposta E71 no `DESIGN.md` **liberada na 4ª rodada de design** (os 2 Bloqueia da 3ª rodada, §7b·14
   e as imagens do dia de 25 h, saíram com a marca "a confirmar, E74", `c29726d`); (e) **feito:** E71·1·B a E71·4·B, "sim" à ficha v4,
-  E72·1·A e E72·2·A (28/11); (f) **passou**, com o dia de 25 h parado (E74); ressalvas do Gerente corrigidas pelo
+  E72·1·A e E72·2·A (28/11); (f) **passou**, com o dia de 25 h parado (depois destravado pela E74); ressalvas do Gerente corrigidas pelo
   Arquiteto (`6adae28`) e pelo Analista
   ([fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), item 5).
   - *Nota do Documentador (28/11/2026, 21:14; saiu de `docs/decisoes/` porque não é decisão do dono e a trava
@@ -38,7 +47,8 @@
 - **Regra nova pedida (28/11, 21:14):** conversa grande → o Gerente avisa e propõe conversa nova, com revisão do que
   foi gravado e prompt pronto. A aplicar por PR de processo: **spec aprovada (E73·1·A a E73·3·A)**, segue para
   plano e construção na branch `chore/processo-conversa-grande` (spec liberada antes pelo Gerente de projeto na 2ª
-  rodada, `ae1db50`). Revisão da conversa anterior, com a revisão de texto do Gerente de projeto:
+  rodada, `ae1db50`). **E75·A (28/11): esse PR entra antes da Agenda**; quando a `feat/agenda` trouxer a `previas`,
+  o Documentador junta as linhas (caso A do plano dessa branch) e o Gerente de projeto confere. Revisão da conversa anterior, com a revisão de texto do Gerente de projeto:
   [parte 2](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md).
 - **Na `previas`:** PRs #1 a #4, o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
   E69·A, "E69 juntar"), e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
@@ -58,8 +68,8 @@
 - **Agenda (item 5), retomada** na `feat/agenda` pelos passos 1 a 4 da lista antiga, **todos feitos**: (1) trazer a
   `previas`, commit `180376b`; (2) auditoria velha apagada e ideias movidas para
   `docs/produto/avaliacao-crm-agenda/agenda-ideias.md`, commits `a7a5a76` e `e148c29`; (3) ficha T7, respondida
-  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b passou** (ponto acima), com o dia de
-  25 h parado (E74); construção em curso.
+  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b passou** (ponto acima); dia de 25 h
+  destravado pela E74 (hora de parede fixa); construção em curso.
   [Spec](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/spec.md) com
   "Status: Approved", Em dia com E72; histórico na §14 "Mudanças". Sem código ainda.
 - **Planos da Agenda e do Agendamento voltam à etapa 5b** (conferência do Gerente de projeto), porque a 5b deles foi
@@ -77,13 +87,8 @@
 
 ## Esperando o dono
 Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
-0. **E74 · dia de 25 h** (troca do horário de verão; a fala da E71·4·B pede "uma única vez" e "considerando o horário
-   de verão"): (1) confirmar a leitura da 1ª passagem do relógio (a 2ª passagem, ex.: 01:00–01:45 de inverno em
-   25 out 2026 em Europe/Lisbon, não é oferecida); (2) o Fim de um bloqueio que começa entre 01:00 e 01:45; (3) se a
-   grade também mostra a hora uma vez só. Só a lista de horários e a grade do dia de 25 h ficam paradas; o resto da
-   construção segue. Vai na próxima mensagem ao dono.
 
-Seguem abertos, de antes, fora desta resposta:
+Seguem abertos, de antes:
 1. **Ordem da fila:** quando entram as 2 propostas novas de 28/11 que seguem sem ordem (custo medido antes das
    opções, autonomia do Designer; a regra de conversa grande já segue pela E73), [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem.
 2. **D2:** pedido ainda não feito ao dono sobre o que fazer com os PRs abertos do Dependabot e com a `main`
@@ -144,9 +149,11 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 | E66, E67·A, E68·A | spec do item 4b (revisão do processo), branch `chore/processo-revisao`, guarda do que a lei exige e estudo de retenção; E66·2 página de status no fim; E66·3 canvas fica, faxina no fim |
 | E69·A | merge do PR #8 (item 4b) na `previas`, commit `bb0d07a` |
 | E70·1·A a E70·4·A | ficha visual T7 da Agenda: vazio "Novo agendamento" e 4 acertos; botão do meio × "+ Adicionar"; `users` no Equipe (exceção, responde à E63); profissional sem o botão Equipe |
-| E71·1·B a E71·4·B, "sim" (ficha v4) | ficha v4 da Agenda aprovada: canto 10 no horário vazio escolhido (exceção no `DESIGN.md` §4); excluir só com o título; "Sem nome" com ícone `user`; dia de 25 h com cada hora uma vez (leitura a confirmar); texto do teto de 200 |
+| E71·1·B a E71·4·B, "sim" (ficha v4) | ficha v4 da Agenda aprovada: canto 10 no horário vazio escolhido (exceção no `DESIGN.md` §4); excluir só com o título; "Sem nome" com ícone `user`; cada hora uma vez (a leitura da 1ª passagem foi substituída pela E74); texto do teto de 200 |
 | E72·1·A, E72·2·A | spec da Agenda: os 4 comportamentos (setas e Esc, "Bloquear horário", Fim depois do Início, esmaecidos sem profissional; D20 vale); Agenda do celular sem "+ Adicionar" |
 | E73·1·A a E73·3·A | spec da regra de conversa grande aprovada (sinal da ferramenta ou PR juntado; termina o passo atual com commit; uma parada só), branch `chore/processo-conversa-grande` |
+| E74 | Agenda na hora de parede fixa do estúdio: o marcado não muda com o horário de verão; todo dia tem 24 h (96 horários), cada hora uma vez; Fim = Início + 1 h; substitui a leitura da 1ª passagem da E71·4·B |
+| E75·A | o PR da regra de conversa grande entra antes da Agenda; o Documentador junta as linhas quando a `feat/agenda` trouxer a `previas` e o Gerente confere |
 
 E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70·3·A).
 
