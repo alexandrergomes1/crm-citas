@@ -37,16 +37,7 @@ que o veredito manda tirar; o resto é literal.
 | Portugal | não verificado na fonte |
 | RGPD | não verificado na fonte |
 
-## Etapa 9 · Revisor de design · 2ª rodada
-
-- **Norma:** WCAG 2.2, heurísticas de Nielsen · **Gravado por:** Documentador, 28/11/2026, texto literal passado pelo
-  Gerente de projeto · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
-
-> Tudo foi corrigido, e não restou 'Bloqueia'. designer-produto.md: Libera; revisor-design.md: Libera; pergunta.md
-> (Ficha visual): Libera; DESIGN.md: Libera; gerente-projeto.md e guia 7b: Libera. Pergunta-chave: sim, desde que o
-> fluxo seja seguido; o erro de 28/11 para em três pontos (o Designer não cria a peça; o Revisor bloqueia pelo item
-> 9; a ficha não chega ao dono sem relatório). Riscos fora desta tarefa: sem trava automática (E38·A1); contradição
-> 'Novo agendamento' × 'Adicionar' no DESIGN.md (ficha T7 da Agenda).
+Revisor de design: as rodadas estão em [`revisao-design.md`](revisao-design.md) (plano §7).
 
 ## Etapa 9 · Arquiteto de software · ADRs
 
@@ -78,6 +69,17 @@ Ressalvas por arquivo, uma linha cada (como o Gerente as passou ao Documentador)
 | `designer-produto` | limite do RF-15 (já corrigido em `ff0738c`) |
 | `CHANGELOG.md` | T8 |
 | `trazer-do-antigo` | fonte |
+
+## Etapa 9 · Gerente de projeto · 2ª rodada
+
+- **Norma:** Scrum Guide, Kanban · **Gravado por:** Documentador, 28/11/2026, texto literal passado pelo Gerente de
+  projeto · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+
+> Papel: Gerente de projeto · Norma: Scrum Guide e Kanban (reconferência da etapa 9; não escrevi nenhum destes arquivos). O bloqueio caiu: todos os arquivos que tinham achado agora liberam. falar-com-o-dono: Libera ('▶ Nada para você' logo depois do título; 'como voltar atrás'; link do Claude). processo-sdd etapa 3, analista-requisitos, planejar-tarefa: Libera (leitura autorizada pela E44; copiar, só item por item). AGENTS.md §7: Libera. pergunta.md: Libera. gerente-projeto.md: Libera (etapa 9). designer-produto.md: Libera (limite da RF-15). trazer-do-antigo: Libera. SECURITY.md: Libera com ressalva (revisão do Auditor de risco antes do merge; plano linha 15 com o Auditor). decisoes: Libera (E58·A linha 164; complemento E26·1·B linha 165). CHANGELOG.md: Libera. Não verificado: fala 'E58-A' na origem; trava da CI; resto do CHANGELOG.
+
+Nota do Documentador: a ressalva do `SECURITY.md` foi fechada pela revisão do Auditor de risco (seção abaixo, gravada
+em `89f128e`) e pelo `a92a7b9` (plano linha 15: Auditor de risco revisa o `SECURITY.md`). Os commits `c18fecd`,
+`8b194ec` e `a6fb4f3` vieram depois desta reconferência e vão à revisão final do QA.
 
 ## Auditor de risco (etapa 9)
 
