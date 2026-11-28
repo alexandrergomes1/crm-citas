@@ -102,7 +102,11 @@ nunca "estúdio" nem "clínica" (E47·1·A, `DESIGN.md` §6). Nesta spec, "estú
 - **Celular (390):** cabeçalho com ☰ (abre as visões da Agenda), data, **lupa** ("em desenvolvimento"; a busca vai
   para a spec seguinte, E57·B), funil, sininho e Sua conta (nível 1); faixa da grade com ‹ Hoje › · Equipe N de M · ⋮
   (E55·3·A: Hoje fica na faixa, não no cabeçalho); barra de baixo com o botão do meio **só com ícone, sem nome**
-  (E60·2), Agenda atual em azul. Filtros em folha de baixo. Duas colunas à vista e as outras rolando para o lado
+  (E60·2), Agenda atual em azul. **O botão do meio só com ícone vale para a barra de todo o app**, não só da Agenda:
+  a pergunta da E60·2 mostrou "vale para a barra de todo o app" (`ficha-visual.md`, E60·2) e o dono respondeu
+  "E60-2: imagem anexo. sem nome, apenas icone" (mesmo escopo no `DESIGN.md` §5, no `plan.md` §5.6 e ADR 0006 · D18,
+  e na T19a). O que esse botão e o "+ Adicionar" do topo fazem nas outras telas é a **E70·2** da ficha T7, que ainda
+  espera o dono. Filtros em folha de baixo. Duas colunas à vista e as outras rolando para o lado
   (E55·3·A). A forma do botão do meio e a do "Adicionar" do topo nas telas do celular (com nome ou só "+"), a partir das
   imagens do dono, o Designer avalia e mostra na ficha. **A Agenda no celular não tem "+ Adicionar" no topo:** quem
   cria é o botão do meio da barra (E60·2; ficha v4 e `DESIGN.md` §5, "Adicionar no celular"). O ícone do botão Equipe
@@ -248,7 +252,7 @@ valem também para o Agendamento:
 - **E26·3 · Quem aparece como coluna:** "E26·3·A": quem tem papel profissional, mais a dona; a recepção não.
 
 **Aberta, vai ao dono na ficha T7 (E65·7, Designer de produto), junto com a E63:**
-- **A profissional vê o botão "Equipe N de M"?** Ela só tem a própria coluna (E58·A, RF-10), então o botão não teria
+- **E70·4 · A profissional vê o botão "Equipe N de M"?** Ela só tem a própria coluna (E58·A, RF-10), então o botão não teria
   escolha a fazer. O que ela vê da agenda já está fechado; aqui é só o que aparece na tela dela. A ficha mostra as duas
   telas. **Recomendo: não vê; botão sem escolha confunde.** Até a resposta, RF-03 e CA-05 ficam sem decidir este
   ponto.
@@ -290,9 +294,10 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | — (revisão 5b do Gerente de projeto) | — | pendência para a spec da Equipe (pessoa que deixa de ser coluna); códigos E54 nas ideias | `509b3b7` |
 | 28/11/2026 | E54·1, ·2, ·4, ·5, ·6, ·7, ·8; E55·1·A, ·2·A, ·3·A, ·4; ordem da profissional | "E54-1, e54-2, e54-4, e54-5: tem de ser um seletor com horários predefinidos e não para preencher. [...] E55-4: Retirar o novo agendamento fixo e tem de ser um botão +novo com opções de agendamento, bloqueio de horário etc... [...] Nas colunas dos profissionais mostrar o nome de exibição da profissional. E cada profissional só vê o dela e não dos demais. Salvo se tiver no perfil liberar pra ver ou ver ocupação [...] E55-2a, e55-3a" | RF-12 a RF-15 e RF-21; RN-09, RN-10; CA-15; botão de criar com opções; profissional só com a própria coluna (no lugar da E26·1·B); formatos de visão, grade no horário de funcionamento e lupa no celular entraram como ampliação (RF-16 a RF-20) | `217a715` |
 | 28/11/2026 | E54·3, E57·B, E58·A | "E54·3: OK / E57: NAO entendi sobre "grade so no horario de funcionamento" / E57-B / E56-3: nao entendi como ficara isso / E58-A / segue os exemplos fresha para ajudar a enriquecer o nosso." | RF-22 (atalhos de motivo, sem "Médico"); RF-16 a RF-20 e E56·1/E56·2 para a spec seguinte; CA-16; sem "Ocupado" nem chave de ocupação | `a0159f6` |
-| 28/11/2026 | E59·A, E60·1·A, E60·2, E60·3·A, E60·4, E60·5 | "E59-A, E60-A, E60-2: imagem anexo. sem nome, apenas icone. E60-3A, E60-4: icone deve ser dos bonequinhos, E60-5: pode ser adicionar ao inves de novo. [...]" | grade 08:00–20:00 que se alarga (RN-11); bloqueio só dentro do "+ Adicionar ▾" e no horário vazio; botão do meio só com ícone; linha da hora em azul; ícone de pessoas no Equipe; nome "+ Adicionar ▾" | `de894bf` |
+| 28/11/2026 | E59·A, E60·1·A, E60·2, E60·3·A, E60·4, E60·5 | "E59-A, E60-A, E60-2: imagem anexo. sem nome, apenas icone. E60-3A, E60-4: icone deve ser dos bonequinhos, E60-5: pode ser adicionar ao inves de novo. [...]" | grade 08:00–20:00 que se alarga (RN-11); bloqueio só dentro do "+ Adicionar ▾" e no horário vazio; botão do meio só com ícone, na barra de todo o app (a pergunta mostrou "vale para a barra de todo o app", `ficha-visual.md`; o que ele faz nas outras telas é a E70·2, esperando o dono); linha da hora em azul; ícone de pessoas no Equipe; nome "+ Adicionar ▾" | `de894bf` |
 | 28/11/2026 | — (auditoria do Gerente de projeto) | — | vazio da v1 com "Bloquear horário"; Agenda do celular sem "+ Adicionar" no topo; ícone do Equipe espera a E63 | `daf9bd2` |
 | 28/11/2026 | ADR 0022 (E66) | — | ideias do antigo movidas para `docs/produto/avaliacao-crm-agenda/agenda-ideias.md` | `a7a5a76` |
 | 28/11/2026 | E64·A | "E64a, isso entra ajustes de perfil qdo chegar a tela de perfis tbm." | só cita na §3 e na §12 que a regra da profissional vale também no Agendamento; nenhum requisito da Agenda muda | `27d81dd` |
 | 28/11/2026 | E65·5, E65·7 | "E65 sim" | spec reescrita limpa: §14 a §19 viram esta tabela, sem mudar requisito; "Aprovação do dono" numa linha só (trava); "Em dia com" no topo; Assumption 6 vira pergunta da ficha T7 (§12), e RF-03 e CA-05 esperam a resposta | `27d81dd` |
 | 28/11/2026 | — (revisão do Gerente de projeto, com ressalvas) | — | recomendação na pergunta do botão Equipe (§12); "Em dia com: E65·7"; linha "Aprovações seguintes" apontando para esta tabela; esta tabela em ordem de data e commit | `555af9d` |
+| 28/11/2026 | — (achado do Arquiteto) | — | §4 e esta tabela dizem que o botão do meio só com ícone (E60·2) vale para a barra de todo o app, com a E70·2 da ficha T7 em aberto; §12 cita a E70·4 | (pendente: SHA no commit seguinte) |
