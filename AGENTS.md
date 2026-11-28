@@ -68,6 +68,9 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - **Pergunta ao dono** só sobre: o que aparece na tela, dinheiro, dado de cliente ou de saúde, acesso, produção e a
   ordem da fila.
 - Resposta registrada não volta como pergunta; só o dono reabre.
+- **Proposta para o futuro**, dita pelo dono ou recomendada por um papel, fica registrada no mesmo turno: na fila
+  (`docs/BACKLOG.md`, seção sem ordem) ou no arquivo da área. Nunca fica só na conversa. A ordem da fila continua do
+  dono.
 
 ## 6. Travas contra erro
 - **Proibido adivinhar:** biblioteca, API, esquema do banco, comando ou ferramenta só depois de lido no código ou na
@@ -87,7 +90,11 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 ## 7. Como falar com o dono
 - Português simples. Termo técnico com uma linha de explicação na primeira vez.
 - **Uma mensagem por parada**, curta e legível no celular, no molde `docs/moldes/pergunta.md`: o que é, como está,
-  opções com código (ex.: E7·A), o que acontece em cada uma, como se desfaz, recomendação.
+  opções com código (ex.: E7·A), o que acontece em cada uma, como voltar atrás, recomendação.
+- **Toda mensagem começa com o bloco "▶ PRECISA DE VOCÊ"**, separado: só o que o dono precisa ler e decidir; sem
+  nada, "▶ Nada para você". Depois vem "Só para informar".
+- **Link clicável** em todo arquivo citado para o dono ler: do Claude, quando houver, ou do GitHub
+  (`https://github.com/alexandrergomes1/crm-citas/blob/<branch>/<caminho>`). Caminho solto, nunca.
 - **Nunca mandar lista ou documento longo para o dono ler.** O detalhe fica no arquivo; a mensagem resume.
 - Toda vez que parar esperando o dono, avisa no celular em uma linha, sem dado pessoal, pelo meio de aviso da
   ferramenta em uso; sem ele, diz ao dono em uma linha que não pôde avisar.
@@ -115,6 +122,6 @@ controle atualizados no mesmo PR · merge autorizado pelo dono e gravado na spec
 ## 10. Mapa
 Planta `ARCHITECTURE.md` · aparência `DESIGN.md` · segurança `SECURITY.md` · como contribuir `CONTRIBUTING.md` ·
 fila `docs/BACKLOG.md` · estado `docs/STATUS.md` · decisões do dono `docs/decisoes/` · decisões técnicas `docs/adr/` ·
-guias `docs/guias/` · moldes `docs/moldes/` · produto `docs/produto/` · specs `specs/` · versões `CHANGELOG.md` ·
-regras de cada pasta `src/*/AGENTS.md` · testes de tela `e2e/` · CI `.github/` · papéis e receitas do Claude Code
+guias `docs/guias/` · pastas `docs/guias/pastas.md` · auditorias `docs/auditorias/` · moldes `docs/moldes/` ·
+produto `docs/produto/` · specs `specs/` · versões `CHANGELOG.md` · regras de cada pasta `src/*/AGENTS.md` · testes de tela `e2e/` · CI `.github/` · papéis e receitas do Claude Code
 `.claude/` (só apontam para os guias).
