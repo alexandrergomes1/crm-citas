@@ -80,6 +80,8 @@
   --r-inicial: 10px;
   --r-caixinha: 7px;
   --r-contador: 10px;
+  /* cartão da Agenda (agendamento e bloqueio) e horário vazio escolhido: canto 10 (DESIGN.md §4; E70·1·A, E71·1·B) */
+  --r-cartao: 10px;
 
   /* RT-6 · Sombras e linha (DESIGN.md §8b) */
   --sombra-flutua: 0 16px 40px rgba(22,24,29,.18);
@@ -127,6 +129,16 @@
   --w-faixa: 4px;
   --w-linha-tempo: 2px;
 
+  /* RT-7b · Agenda (DESIGN.md §7b): grade, cabeçalho da coluna, linha do agora, atalho e lista de horários */
+  --w-horas: 44px;
+  --h-hora: 64px;
+  --w-coluna-agenda: 160px;
+  --h-cab-coluna: 44px;
+  --d-bolinha-coluna: 24px;
+  --w-linha-agora: 2px;
+  --h-atalho: 36px;
+  --h-item-horario: 44px;
+
   /* RT-8 · Foco e estados (DESIGN.md §8, §8b) */
   --foco-cor: var(--ink3);
   --foco-largura: 2px;
@@ -154,6 +166,7 @@
     --mostra-celular: none;
     --mostra-computador: flex;
     --w-busca-tela-atual: var(--w-busca-tela);
+    --w-horas: 56px;
   }
 }
 
