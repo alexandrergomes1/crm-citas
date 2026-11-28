@@ -19,6 +19,8 @@
   RF-23 a RF-25 e o CA-17; T22b nova (CA-17); T28 até o CA-17; dona única coluna sem o Equipe no e2e; teto de 200
   colunas; `in.(...)` com a lista permitida; `service_role` sem privilégio em `bloqueios`; trava de sessão fora do
   `beforeLoad` de `/agenda`; R5 e R6.
+- **Acerto de 28/11/2026 (spec `8bfac31`):** coluna sem nome na **E71·3** (não mais E72·3); T8 com o `inicioPadrao`
+  da RF-23 limitado ao último passo do dia (ADR 0006 · D20).
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -32,8 +34,8 @@
   (`plan.md` §5.6). Junto: E70·1·A, E70·2·A e E70·4·A.
 - [ ] **T0b** · **Depende da resposta do dono (Analista/Designer):** os pontos de tela do `plan.md` §3.1: **E72·1**
   (RF-13 teclado, RF-15 lista do Fim, **RF-23** "Bloquear horário" sem hora tocada, **RF-24** controles esmaecidos sem
-  profissional); **E72·2** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo); **E72·3** (RF-21, texto de quem
-  não tem nome de exibição, palavras do Designer na E71); rótulo da hora repetida no dia de 25 h; canto do horário
+  profissional); **E72·2** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo); **E71·3** (RF-21, texto de quem
+  não tem nome de exibição, palavras do Designer na E71); rótulo da hora repetida no dia de 25 h (**E71·4**); canto do horário
   vazio escolhido; texto curto do bloqueio e bloqueio sem motivo; corpo da janelinha de excluir; texto do aviso do teto
   de 200 colunas. A prova da E72 é o **CA-17** (T22b), que só vale com a resposta. Cada um entra
   na spec ou no `DESIGN.md` antes da parte da T19 a T22 que o usa; até lá essa parte não se constrói.
@@ -69,7 +71,8 @@
 - [ ] **T7** · `tipos.ts`, `dia.ts` + `dia.test.ts` (RN-01, RN-02, `posicaoDoAgora` da RF-14; 23 h, 25 h, meia-noite
   que não existe).
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: opções em passos de 15 min nos dias de 23, 24 e 25 h,
-  `estaNoPasso`, `fimSugerido` com 1 h, acompanhar e parar no fim do dia; janela 2000-01-01 a 2099-12-31 e todo fuso
+  `estaNoPasso`, `fimSugerido` com 1 h, acompanhar e parar no fim do dia; `inicioPadrao` da RF-23 limitado ao último passo do dia, que
+  só se liga com a resposta da E72·1; janela 2000-01-01 a 2099-12-31 e todo fuso
   de `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela, ADR 0006 · D15).
 - [ ] **T9** · `bloqueio.ts` + teste (RN-03, RN-04, passo; encostar; Cancelado e Ausência; alterar ignora o próprio).
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
