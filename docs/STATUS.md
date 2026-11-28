@@ -139,6 +139,10 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 - Respostas do dono: `docs/decisoes/2026-11-27-fundacao.md`.
 - Projeto antigo (`crm-agenda`): **só se lê com autorização do dono, item por item** (`AGENTS.md` §3 regra 4).
 
+**Branch de início: `feat/agenda`**
+
+Regra (ordem do dono de 28/11): toda troca de conversa registra aqui o prompt e a branch de início.
+
 **Prompt pronto para o dono colar**
 
 ```
