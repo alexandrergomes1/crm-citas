@@ -126,3 +126,94 @@ Não verificado:
 - A forma final do banco (ADR 0007, do Engenheiro de dados).
 - Que nenhum fuso moderno tenha deslocamento fora do múltiplo de 15 min.
 - O ponto de segurança da D10/D11 fica com o Engenheiro de segurança e o Auditor de risco.
+
+## ADR 0006 e ADR 0021 · 2ª rodada · 28/11/2026
+
+Papel: Revisor de código · Norma: guia de revisão de código do Google
+
+**Revisão dos ADRs 0006 e 0021, portão 7b da Agenda, passo (c), 2ª rodada, E16·1**
+
+Li os ADRs 0006 e 0021 e o `plan.md` no commit `484a2e2` (juntado em `02c9f05`). Conferi as APIs citadas no código e em `node_modules`. Nada foi editado.
+
+**Resumo:** os 3 Bloqueia da 1ª rodada (D3 com D5, D12, D18) estão resolvidos. Todas as decisões, D1 a D19, saem Libera; não sobra Bloqueia nem ressalva. Ficam só duas notas para quem constrói (D11 e D15).
+
+## ADR 0006 (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md`)
+
+**D1 (L48) · Libera**
+- A ressalva foi atendida: o ADR agora cita os dois blocos, `agenda` e `navegacao`, como o `plan.md` §5.6.
+
+**D2 (L49) · Libera**
+- Sem mudança.
+
+**D3 (L50) · Libera (era Bloqueia)**
+- A entrada agora é `{ dia?, escondidas }`, com no máximo 200 uuid, sem repetir (`plan.md:338`). Só os bloqueios das colunas à vista são lidos (`plan.md:339`). Isso cumpre a RN-08, a RF-03 e a RF-04, e o aviso "Escolha menos pessoas em Equipe" do `DESIGN.md` §7b passa a funcionar.
+- `order by inicio, id` deixa o corte do teto sempre igual.
+- A busca por sobreposição tem um piso de 25 h, que o `check` de duração da D19·5 garante.
+- A contagem de idas tem caminho real: `criarCliente({ ..., fetch })` aceita a opção `fetch` "só para teste" (`src/data/cliente.ts`, `OpcoesDoCliente`), com um contador nos pedidos a `/rest/v1/` (`plan.md:341`).
+- Há caso de teste para 201 itens e para uuid inválido.
+
+**D5 (L52) · Libera (era Bloqueia)**
+- Tudo o que a D5 usa existe na versão instalada:
+  - `ssr` (`boolean | 'data-only'`), `loaderDeps`, `pendingComponent` e `pendingMs` em `router-core` 1.171.39 (`route.d.ts:252`, `:254`, `:313`, `:328`; `router.d.ts:42`);
+  - `router.invalidate` (`router.d.ts:766`);
+  - o exemplo `05-ssr-false-browser-loader.tsx` em `@tanstack/react-start` 1.169.7, que lê `localStorage` num `loader` com `ssr: false`;
+  - a seção "Selective SSR" do `start-core/deployment/SKILL.md`: com `ssr: false`, `beforeLoad` e `loader` não rodam no servidor.
+- `Carregando` existe (`estados.tsx:97`).
+- `loaderDeps` só com `dia`, mais `invalidate()` ao mudar a escolha, é coerente: o `loader` lê de novo o que está guardado.
+
+**D4, D6, D7, D9, D13, D14, D16, D17 · Libera**
+- As ressalvas foram atendidas, ou não havia nenhuma.
+- D10 está em item próprio, logo abaixo.
+- D16: o "não verificado" saiu.
+- D17: há prova no e2e de que a rolagem não salta.
+
+**D8 (L55) · Libera**
+- Há prova de que os dois lados dizem o mesmo: `tests/integracao/agenda.test.ts` passa o mesmo conjunto de membros por `ehColuna` e pela gravação no banco.
+- `ler-dia.test.ts` confere a forma exata da resposta: cada coluna com `{ id, nome, pode }` e nenhum `criado_por`.
+
+**D10 (L57) · Libera**
+- `comEstudio` passa a ser derivado de `orgId`, com teste.
+- `semCache` está conferido em `src/app/start.ts:7` e `src/server/http/middleware.ts:21`.
+
+**D11 (L58) · Libera**
+- O formato está definido: `Readonly<Partial<Record<Chave, Alcance>>>`.
+- Cada chave passa pela rotina protegida `alcanceDaSessao` (`executar.ts:44`). Se a fonte falhar numa chave, só ela fica ausente, e há teste disso.
+- `alcances` serve só para a tela; quem autoriza é `ctx.alcance`, e há teste da R4.
+- A tela recebe `pode` por coluna, calculado no servidor, então a regra não vai para `src/app`.
+- Nota para quem constrói: `podeGravarNa` vai receber `ctx.alcances[chave]`, que pode vir `undefined`. A assinatura tem de aceitar `undefined` e devolver `false`, com um caso no `acesso.test.ts`.
+
+**D12 (L59) · Libera (era Bloqueia)**
+- Os ícones `Menu`, `ListOrdered`, `CalendarRange` e `Check` existem no `lucide-react` 1.79.0 (`dist/lucide-react.d.ts`).
+- O §10 do plano agora deixa mexer em `icone.tsx` para esses 4 ícones (`plan.md:514`) e inclui `lista-horarios.tsx` e `.css` (`plan.md:511`), conforme o `DESIGN.md` §7b·14 (`DESIGN.md:170`).
+- O ADR registra que a ficha não é fonte para construir.
+
+**D15 (L62) · Libera**
+- A janela de datas vai de 2000-01-01 a 2099-12-31.
+- `Intl.supportedValuesOf('timeZone')` existe no TypeScript com `lib` ES2022 (`lib.es2022.intl.d.ts:142`) e no Node v22.23.5, que lista 418 fusos.
+- Nota para quem constrói: o teste dos fusos faz cerca de 418 × 100 anos × 24 consultas. Criar um único `Intl.DateTimeFormat` por fuso, em vez de um a cada consulta, para o tempo na CI não crescer.
+
+**D18 (L78) · Libera (era Bloqueia)**
+- Segue a E70·2·A: as opções são fixas, numa constante do layout, e nenhuma tela entrega opções. As Consequências (L106-110) também foram alinhadas.
+- `useMatch` com `shouldThrow` existe (`react-router` 1.170.46, `useMatch.d.ts:9`).
+- Fica simples: um único valor no estado do `_app.tsx`, nada na URL.
+
+**D19 (L84) · Libera**
+- Vale no que toca o código. A forma das migrations é do Engenheiro de dados.
+- `app.estudio_da_sessao()` existe (`20261128002043_trava_por_estudio.sql:5`).
+- `src/data/erros.ts:30` traduz `23P01` como `conflito`. `23514` e `23503` não aparecem lá, o que bate com o `erro_interno` que o ADR declara.
+
+## ADR 0021 (`docs/adr/0021-agenda-profissional-so-a-propria-coluna.md`), parte da matriz · Libera
+
+- A ressalva foi atendida: o ADR cita a E64·A (L28-30, L67-68).
+- O teste `matriz.test.ts` passa a ter o caso explícito `profissional × agenda.ver → proprios` (L62-64).
+- A linha da matriz continua batendo com `spec.md` §3 e `plan.md` §2.1.
+
+Não verificado:
+- Não rodei nenhum teste, typecheck nem lint, porque não há código novo; só li.
+- O que o servidor desenha numa rota com `ssr: false` antes do `loader` (o `pendingComponent` ou nada): não rodei; o e2e de carregando vai provar.
+- O caminho exato de `useMatch({ from: '/_app/agenda' })` com a árvore de rotas que ainda vai ser gerada.
+- O tempo do teste dos fusos da D15 na CI, e se o tzdata do Postgres da imagem do Supabase dá o mesmo resultado que o `Intl` do Node.
+- O plano de consulta com o piso de 25 h (`explain`), `btree_gist` no schema `extensions` do banco local e a forma final das migrations (ADR 0007, do Engenheiro de dados).
+- O `max_rows` do banco remoto.
+- Que a chave do servidor feche mesmo a API direta (ADR 0018 · D16).
+- O lado de segurança de D10 e D11 fica com o Engenheiro de segurança e o Auditor de risco.

@@ -65,3 +65,67 @@ Não verificado:
 - Conferi os fusos com o tzdata do sistema, não com o do Postgres da imagem do Supabase.
 - Não medi o custo de `app.pode` em cada política.
 - Não li os moldes `supabase/moldes/isolamento_tabela_test.sql` e `registro_tabela_test.sql` para confirmar que servem à tabela `bloqueios`.
+
+## ADR 0006 e ADR 0021 · 2ª rodada · 28/11/2026
+
+Papel: Engenheiro de dados · Norma: boas práticas oficiais do Postgres e do Supabase
+
+**2ª rodada: Libera com ressalvas.** Revisei como revisor, sem editar nada (commit `484a2e2`, juntado em `02c9f05`). Seis das sete ressalvas da 1ª rodada estão resolvidas. Ficam duas falhas novas, as duas pequenas e só de texto. Nada bloqueia. As duas voltam ao Arquiteto.
+
+**D3 · tetos, leitura por sobreposição e lista "escondidas": Libera com ressalvas** (volta ao Arquiteto)
+- A ressalva da 1ª rodada está resolvida.
+  - A busca do dia é `inicio < fimDoDia and fim > inicioDoDia` com o piso `inicio >= inicioDoDia - 25 h` (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:50`; `plan.md:278-280`).
+  - O piso está garantido pelo teto de 25 h da D19·5 (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:84`). Assim o índice `(org_id, profissional_id, inicio)` limita os dois lados da busca.
+  - O `order by inicio, id` junto com o `limit 501` está escrito.
+  - A busca continua certa mesmo se a dona mudar o fuso do estúdio: um bloqueio nunca passa de 25 h.
+- A lista "escondidas" está boa: só `uuid`, no máximo 200, sem repetir, e o servidor ignora quem não é coluna visível. Ela não vai ao banco e não gera tabela.
+- Ressalva nova: a leitura das colunas (as M pessoas) não tem `limit`.
+  - Por isso a lista de colunas à vista que o servidor manda ao banco também não tem tamanho máximo. Ela vai no endereço do pedido, e cada `uuid` ocupa 37 caracteres.
+  - Isso contraria "listas sempre paginadas" (`ARCHITECTURE.md` §5).
+  - Recomendo fixar um teto para as colunas (por exemplo 200, o mesmo das escondidas), lidas com `limit` teto + 1 e com aviso quando passar. Hoje `plan.md:339` e `:348` não dizem isso.
+
+**D7 · bloqueios das outras colunas em duas camadas: Libera**
+- A exceção de `membros`, que só tem a camada do servidor, está escrita com o gatilho de revisão (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:54`).
+
+**D14 · `nome_exibicao`: Libera**
+- A regra agora exige igualdade com `btrim`, de 1 a 60 caracteres, e barra caracteres de controle (D19·10).
+- O ADR diz que a coluna nasce legível por todo membro do estúdio (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:61`).
+- Não há novo `grant`, como confere com `20261128002045_politicas_base.sql:21-22`.
+
+**D15 · passo de 15 min: Libera**
+- A regra do banco usa `extract(epoch …) % 900` e proíbe `extract(minute …)` (D19·4).
+- O ADR registra que quebrar a regra dá `23514`, que vira `erro_interno`, como defesa atrás do servidor (bate com `src/data/erros.ts:39-46`).
+- A janela de datas 2000–2099 e o teste dos fusos fecham a premissa do passo.
+- O pgTAP 130 testa em duas configurações de fuso da conexão (`plan.md:296`).
+
+**D4 · "Desfazer" por recriação: Libera**
+- Os custos estão escritos em `docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:51`:
+  - outro `id`, e duas linhas sem ligação no registro;
+  - `criado_por` e `criado_em` passam a ser de quem desfez;
+  - a recriação passa por todas as travas de novo.
+
+**D19 e o resto do banco: Libera com ressalvas** (volta ao Arquiteto)
+- Itens corretos:
+  - `org_id default app.estudio_da_sessao()`: `authenticated` executa a função (`20261128002043_trava_por_estudio.sql:70`).
+  - "É coluna" numa condição só, que lê `membros` com a trava valendo (o `membros_ler` entrega o próprio estúdio).
+  - `btree_gist` no esquema `extensions`: o `010_` só confere `public` e `app` (`010_base_estrutura_test.sql:93-125`).
+  - Toda função de gatilho nova com `revoke all`.
+  - Nenhum gatilho de "mesmo dia" no banco.
+  - O custo da ligação sem cascata (o apagar travado com `23503`, inclusive o pedido de apagar dados do RGPD) está nas Consequências (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:99-103`).
+- Ressalva nova: a D19·2 começa com `revoke all` e só concede `insert` e `update` por coluna. Faltam `grant select` e `grant delete` em `public.bloqueios` (`docs/adr/0006-agenda-tempo-idiomas-e-tetos.md:84`; `plan.md:261-262` e `:287`).
+  - As políticas de ler e de apagar existem, mas sem esses privilégios ler e apagar dão `42501`.
+  - O `update` também precisa de `select` nas colunas que o filtro usa (`id`, `profissional_id`).
+  - Basta acrescentar à D19·2: `grant select, delete on public.bloqueios to authenticated`.
+
+**ADR 0021 · filtro da própria coluna: Libera**
+- Os bloqueios das colegas são filtrados nas duas camadas, provadas separadamente: o pgTAP 140 mostra a política recusando mesmo quando a consulta pede todas as colunas (`docs/adr/0021-agenda-profissional-so-a-propria-coluna.md:39-42`).
+- A lista de colegas é filtrada só no servidor, com o risco aceito e o gatilho de revisão escritos (`docs/adr/0021-agenda-profissional-so-a-propria-coluna.md:43-47`).
+
+Não verificado:
+- Não rodei nenhuma migration, nem `pnpm db:test`, nem o banco local.
+- Não vi o plano de consulta (`explain`) da busca com o piso de 25 h.
+- Não confirmei que o `btree_gist` está disponível na imagem local.
+- Não confirmei como `[[:cntrl:]]` se comporta no idioma e codificação do banco do Supabase.
+- Não medi o tamanho máximo que o endereço do pedido ao banco aceita com a lista de colunas.
+- Conferi os fusos com o tzdata do sistema (2026–2030), não com o do Postgres da imagem do Supabase.
+- Não comparei o resto do `plan.md` e o `tasks.md` com a D19, linha a linha, além das linhas citadas.

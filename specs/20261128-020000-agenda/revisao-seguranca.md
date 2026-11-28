@@ -67,3 +67,58 @@ Não verificado:
 - Não conferi se `btree_gist` existe no banco local.
 - Não conferi, para todos os fusos aceitos, que o deslocamento atual é múltiplo de 15 min.
 - Não conferi se outros caminhos (`estudios_da_pessoa`) expõem campos da tabela de membros.
+
+## ADR 0006 e ADR 0021 · 2ª rodada · 28/11/2026
+
+Papel: Engenheiro de segurança · Norma: OWASP ASVS 4.0.3, RGPD e LGPD
+
+**2ª rodada da revisão E16·1 · ADRs 0006 e 0021 depois do commit `484a2e2` (juntado em `02c9f05`)**
+
+Nenhuma decisão bloqueia. As ressalvas da 1ª rodada foram atendidas no texto; ficam quatro observações menores, todas para a construção, e nenhuma é decisão de acesso do dono.
+
+Conferi no código o que os ADRs citam:
+- O cabeçalho sem cache sai em toda página e em toda ação (`src/app/start.ts:4-7`, `src/server/http/middleware.ts:2,21-23`).
+- `criarCliente` já aceita `fetch` falso, "só para teste" (`src/data/cliente.ts:96-100`), como a D3 diz.
+- A trava de sessão e de estúdio continua na rota `/_app` (`src/app/routes/_app.tsx:10-13`), que é desenhada no servidor (SSR).
+- O exemplo de `ssr: false` citado na D5 existe no pacote instalado (`@tanstack/react-start` 1.169.7, `skills/react-start/server-components/examples/05-ssr-false-browser-loader.tsx`).
+
+Arquivos revistos:
+- `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md`
+- `/home/user/crm-citas/docs/adr/0021-agenda-profissional-so-a-propria-coluna.md`
+- `/home/user/crm-citas/specs/20261128-020000-agenda/plan.md` (§2, §4.3 e linhas 338-364)
+
+### Ressalvas da 1ª rodada
+
+- **D6 · Libera.** O ADR agora diz que o servidor recusa com `sem_permissao`, sem ir ao banco, e nunca troca a pessoa calado (ADR 0006:53). O teste "mover para outra coluna e de volta" está pedido no servidor e no banco (pgTAP 140, `plan.md:341`).
+- **D7 · Libera.** A exceção da lista de colegas (`membros_ler`, uma camada só, a do servidor) está escrita, com o risco aceito e o gatilho de revisão (ADR 0006:54; ADR 0021:43-47). As regras de banco foram fixadas na D19.
+  - Fica pendente: o ADR 0007, do Engenheiro de dados na T3, ainda não existe. A segunda camada só passa a valer de fato quando ele existir e o pgTAP 140 rodar.
+- **D10 · Libera.** O comentário de `SessaoLida` vai ser corrigido, `comEstudio` passa a vir de `orgId`, e há teste de `orgId` vazio sem sessão ou sem estúdio (ADR 0006:57).
+- **D11 · Libera.** Fica escrito que os alcances de cada chave são calculados pela rotina protegida `alcanceDaSessao`, que uma chave que falha fica ausente e que servem só para a tela; quem autoriza é só `ctx.alcance` (ADR 0006:58). Há prova pedida para os dois casos: fonte que falha numa chave, e gravação que segue `alcance` quando `alcances` diz outra coisa.
+- **D14 · Libera.** A regra do nome ganhou "sem caractere de controle" e "igual a ele mesmo sem espaço nas pontas" (D19·10). A coluna nasce legível por todo membro, pela exceção da D7. O texto da coluna sem nome foi encaminhado ao dono pelo Designer e Analista, como pedi.
+- **D15 · Libera.** Ficou a janela de datas 2000–2099, um teste que percorre os fusos e o passo de 15 min sempre no banco, com `epoch % 900`, que não depende do fuso da conexão (ADR 0006:62; D19·4).
+- **ADR 0021 · Libera.** Cita a E64·A e a E70·4·A e aponta a §14 da spec; a exceção de `membros` está escrita e há o caso explícito no `matriz.test.ts`.
+
+### Novidades
+
+- **Entrada `{ dia?, escondidas }`, até 200 uuid (D3) · Libera com ressalva.** O desenho está certo: as colunas lidas são as que a pessoa pode ver menos as escondidas. A lista só tira colunas, nunca acrescenta, e uuid desconhecido é ignorado sem revelar nada. Com "próprios", o resultado nunca passa da própria coluna. Há teto, validação de formato e recusa sem repetição (ASVS V5.1.3 e V5.1.4).
+  - Ressalva (volta ao Engenheiro de software, confere o Revisor de código): a consulta ao banco deve ser montada com a **lista permitida** já calculada no servidor (`in.(...)`), nunca com um filtro de exclusão feito com a lista que veio do navegador (`not.in.(...)`). Assim, um erro na conta não abre as outras colunas.
+  - Observação: os uuid das colegas guardados no aparelho são identificadores pseudônimos (RGPD, considerando 26). Na v1 só a recepção os guarda, porque a profissional não tem o botão Equipe. Recomendo limpar o armazenamento local ao sair, por causa do aparelho dividido da recepção. É decisão técnica de quem constrói; fica registrada como recomendação.
+- **Rota `/agenda` com `ssr: false` (D5) · Libera com ressalva.** O que o servidor manda antes do `loader` é o layout `/_app`, com a inicial e o número de estúdios, mais a tela de "carregando". Nenhum dado da Agenda vai no HTML. A trava de sessão e de estúdio continua no `beforeLoad` da rota mãe, que roda no servidor, e a trava real segue sendo a porta 1 de cada ação.
+  - Ressalva (volta ao Engenheiro de software): a trava de sessão nunca pode ser movida para `beforeLoad` da rota `/agenda`, que agora só roda no navegador.
+  - O que de fato sai do servidor não foi rodado (ver abaixo).
+- **`pode` por coluna, calculado no servidor (D11) · Libera.** Os valores saem de `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`, e a resposta leva só `{ id, nome, pode }`, sem papel e sem `criado_por`. Com "próprios", só a própria coluna aparece, então nada sobre as outras vaza. Isso tira a regra da tela (`ARCHITECTURE.md` §3), e esconder continua não protegendo.
+  - Observação para a D18: quando o layout não tiver os dados do `loader` da Agenda, "Bloquear horário" deve ficar escondido, que é falhar fechado na tela. O Revisor de código confere.
+- **D19 · Libera com ressalvas.** Está certo: o estúdio e o autor vêm da sessão, nenhum dos dois pode ser gravado, os privilégios são dados por coluna, "é coluna" fica numa condição só dentro do `with check`, o passo vale em qualquer fuso, a duração tem teto, não há sobreposição, as funções de gatilho recebem `revoke`, e a ligação não apaga em cascata.
+  - Ressalva 1 (volta ao Engenheiro de dados, no ADR 0007): a D19·2 tira privilégio só de `anon` e `authenticated`. Pelo padrão do ADR 0019 (D1, D17), vale tirar também de `service_role` em `bloqueios`. O app nunca usa essa chave, mas sem o `revoke` o acesso fica aberto por padrão.
+  - Ressalva 2 (vai ao dono, na spec da Equipe e na da vida do estúdio, não agora): a ligação sem cascata trava o "apagar os meus dados" (RGPD art. 17, LGPD art. 18), e mudar papel ou `ativo` não reconfere os bloqueios. A pendência está registrada nas Consequências do ADR 0006 e precisa virar pergunta nessas specs. É dado pessoal, então a decisão é do dono.
+
+### Decisões do dono
+Nenhuma nova nesta rodada. Continuam com ele, pelos papéis já indicados, o texto da coluna sem nome (D14) e, nas specs futuras, a ligação sem cascata diante do "apagar os meus dados" (D19).
+
+Não verificado:
+- O ADR 0007 não existe ainda, e não rodei nenhum pgTAP (140, 160) nem conferi `btree_gist`.
+- Não rodei o que o servidor serve para `/agenda` com `ssr: false`. Li o código e a documentação; não vi uma resposta real nem o cabeçalho `no-store` medido.
+- Não conferi o comportamento de `useMatch` sem os dados do `loader` (D18).
+- Não verifiquei se `extract(epoch …) % 900` funciona com o tipo `numeric` na versão do Postgres local.
+- Não conferi no ambiente que a chave do servidor fecha a API direta (ADR 0018 · D16); só li os documentos.
+- Não rodei nenhum teste de unidade.

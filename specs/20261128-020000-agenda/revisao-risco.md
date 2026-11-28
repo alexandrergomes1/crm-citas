@@ -80,3 +80,78 @@ Não verificado:
 - O cabeçalho de cache da página renderizada no servidor (R3).
 - Que os revisores de D10/D11 não tenham construído o Entrar: o histórico do git não mostra o papel de quem fez cada commit.
 - O comportamento da tela ao receber `estudio_trocado` (laço de recarga).
+
+## ADR 0006 e ADR 0021 · 2ª rodada · 28/11/2026
+
+Papel: Auditor de risco · Norma: OWASP ASVS e ISO 31000
+
+# 2ª rodada de risco do portão 7b da Agenda: ADRs 0006 e 0021 corrigidos
+
+**Nenhum risco alto.** Nada fica bloqueado. As 4 ressalvas da 1ª rodada estão fechadas no texto. Achei 2 riscos novos, ambos médios, e o ponto do botão Equipe precisa de uma linha no pedido de merge.
+
+Probabilidade e impacto seguem a ISO 31000: B = baixo, M = médio, A = alto. Conferido no commit `484a2e2`, juntado em `02c9f05`.
+
+## Ressalvas da 1ª rodada
+| # | O que pedi | Situação |
+|---|---|---|
+| R1 | Citar a E64·A no ADR 0021 | **Fechada.** O ADR 0021 cita a E64·A no Contexto e nas Consequências, e manda substituir `agendamento.ver` no ADR da spec do Agendamento |
+| R2 | Trocar a "Assumption 6" pela E70·4·A | **Fechada.** O ADR 0021 já cita a E70·4·A |
+| R3 | Página sem cache | **Fechada.** `src/app/start.ts:7` liga `semCache`, e `src/server/http/middleware.ts:2` diz que vale para "toda resposta de página e de ação". O cabeçalho foi lido no código, não medido numa resposta |
+| R4 | `alcances` só para a tela | **Fechada no texto.** O ADR 0006 · D11 e o plano §2.6 dizem que só `ctx.alcance` autoriza. A tela recebe só `pode: { criar, editar, remover }` por coluna, nunca o alcance cru. As provas estão previstas em `executar.test.ts` e `bloqueios.test.ts` |
+
+O ADR 0021 também deixou escrito que a lista de colegas (`membros_ler`) tem só uma camada de proteção, a do servidor, com gatilho de revisão. Isso responde ao ponto da `membros_ler` da 1ª rodada.
+
+## Botão Equipe: plano §2.6 contra a E70·4·A
+O plano §2.6 e a linha `barra.tsx` do §5.6 escondem o botão "quando a pessoa vê uma coluna só". A E70·4·A diz "a profissional não vê".
+
+- **Na profissional, o resultado é o mesmo.** Ela tem só uma coluna, então o botão some. A regra também não lê o papel, o que respeita o ADR 0020 · D5.
+- **É mais largo que a fala do dono.** A dona ou a recepção num estúdio com uma coluna só também ficam sem o botão. É regra de tela, não de acesso, mas o dono precisa saber disso.
+- **R5 (prob. M, impacto M):** "vê uma coluna só" pode ser lido como as colunas que a pessoa pode ver (M) ou as que estão à vista (N). Se a construção usar N, a dona que esconde todas menos uma perde o botão e não consegue mostrar as outras de volta. **Mitigação:** escrever "M = colunas que a pessoa pode ver" no §2.6 e no §5.6, e pôr esse caso no e2e. Hoje não basta.
+- **Veredito: Libera com ressalvas.** O pedido de merge deve dizer ao dono, em uma linha, que o botão some para quem tem uma coluna só, seja quem for. O Revisor de design confere.
+
+## Novidades
+**D5 · rota `/agenda` com `ssr: false`. Veredito: Libera.**
+
+`ssr: false` quer dizer que o servidor não desenha a tela da Agenda; ela é montada só no navegador.
+
+| Risco | Prob. | Impacto | Mitigação e se basta |
+|---|---|---|---|
+| Alguma decisão de acesso ir parar no `beforeLoad` ou no `loader`, que agora rodam no navegador | B | M | O dado só vem pela ação `POST` com as 6 portas e a proteção contra pedido forjado (`protecaoCsrf`). A camada `_app` continua desenhada no servidor, com a sessão e os redirecionamentos. Basta, desde que o código não ponha regra de acesso nessa rota |
+| Tela sem dado antes do `loader` | B | B | `pendingComponent` com `Carregando`. É assunto de tela, provado no e2e. Basta |
+
+**D3 · entrada `{ dia?, escondidas }`. Veredito: Libera com ressalvas.**
+
+| Risco | Prob. | Impacto | Mitigação e se basta |
+|---|---|---|---|
+| Usar `escondidas` para ler mais do que pode | B | A | `escondidas` só reduz a leitura. O servidor ignora identificador que não é coluna visível. Lista com no máximo 200 itens, sem repetir, todos `uuid` (ASVS V5.1.4). A regra do banco continua por trás. Basta |
+| `dia` fora da janela | B | B | Só de 2000-01-01 a 2099-12-31; fora disso, `entrada_invalida`. Basta |
+| **R6.** Aparelho compartilhado: a escolha fica guardada por estúdio, não por pessoa | M | M | Hoje nenhuma. Se a dona esconde a coluna de uma profissional no tablet da recepção e depois essa profissional entra no mesmo aparelho, o `loader` manda a coluna dela em `escondidas`. Ela vê zero colunas e não tem o botão Equipe para desfazer. Fica sem a própria agenda até alguém limpar o navegador. Só passam identificadores, sem dado pessoal, então não é vazamento: é a pessoa perder o acesso à própria agenda. **Mitigação:** guardar por estúdio e pessoa (`orgId` + `usuarioId`), ou ignorar `escondidas` quando M ≤ 1. Precisa de caso no e2e. Não basta |
+
+## Veredito por decisão
+| Decisão | Veredito |
+|---|---|
+| ADR 0021 | Libera |
+| ADR 0006 · D6, D7, D8, D9 | Libera |
+| ADR 0006 · D10 | Libera |
+| ADR 0006 · D11 | Libera. As provas previstas são condição para o merge |
+| ADR 0006 · D5 (`ssr: false`) | Libera |
+| ADR 0006 · D3 (`escondidas`) | Libera com ressalvas (R6) |
+| Botão Equipe (plano §2.6 e §5.6) | Libera com ressalvas (R5 e a linha ao dono) |
+
+## Para o dono
+Nada para decidir agora. R5 e R6 ficam com o Arquiteto, antes da construção. No pedido de merge vai uma linha avisando que o botão Equipe some para quem tem uma coluna só.
+
+Arquivos lidos nesta rodada:
+- /home/user/crm-citas/docs/adr/0021-agenda-profissional-so-a-propria-coluna.md
+- /home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md
+- /home/user/crm-citas/specs/20261128-020000-agenda/plan.md (§2.6, §5.5, §5.6)
+- /home/user/crm-citas/src/app/start.ts
+- /home/user/crm-citas/src/server/http/middleware.ts
+
+Não verificado:
+- Ainda não existe código, migration ou teste da Agenda, e nenhum teste foi rodado. As provas de D3, D5, D6, D8 e D11 existem só como plano.
+- O cabeçalho `no-store` foi lido no código, não medido numa resposta real.
+- O que o servidor desenha para a rota com `ssr: false` antes do `loader` não foi rodado.
+- Que a chave do servidor feche mesmo a API direta (ADR 0018 · D16) não foi conferido no ambiente.
+- Não li o `tasks.md` corrigido nem os outros relatórios de revisão citados no commit.
+- Que os revisores de D10 e D11 não tenham construído o Entrar: o histórico do git não mostra o papel de quem fez cada commit.

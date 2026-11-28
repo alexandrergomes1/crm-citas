@@ -103,3 +103,113 @@ O `DESIGN.md` §4 (linha 59) dá canto 10 só ao "cartão da Agenda (agendamento
 - Imagens da T7: mantive a 2ª rodada, sem reabrir uma por uma.
 
 Arquivos: `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/` · `/home/user/crm-citas/DESIGN.md` · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Ficha v4 inteira · 2ª rodada da v4 (4ª da T7) e ADR 0006 D12, D17, D18 · 2ª rodada · 28/11/2026
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## Parte 1 · Ficha v4 inteira · 2ª rodada da v4 (4ª da T7) · 28/11/2026
+
+**Veredito da ficha: Libera com ressalvas.** Os 3 Bloqueia da 1ª rodada estão resolvidos, e as ressalvas daquela rodada também.
+
+**A ficha ainda não pode ir ao dono.** Há duas contradições com a spec (ficam fora da ficha, voltam ao Analista de requisitos) e três acertos curtos de texto. A lista do que falta está no fim desta parte.
+
+Material conferido:
+- `ficha-visual.md` (topo, seção E71, decisões v3, nomes).
+- As imagens refeitas: `agenda-horario-vazio-390/1440`, `bloqueio-criar-1440`, `bloqueio-excluir-confirmar-390/1440`, `agenda-sem-profissional-390/1440`, `agenda-vazio-v1-390`, `agenda-vazio-1440`, `agenda-sem-resultado-390` e `bloqueio-editar-390`.
+- As novas: `e71-1-b-canto-10-390`, `e71-2-antes-390`, `e71-3-a-*`, `e71-3-b-*` e `e71-4-a/b-*` (390 e 1440).
+- Spec §5 e §12 (E72).
+
+### Os 3 Bloqueia da 1ª rodada
+
+| Bloqueia | Agora | Situação |
+|---|---|---|
+| Canto 10 no horário vazio | Virou a E71·1. A imagem principal mostra pílula (`agenda-horario-vazio-390/1440`, `bloqueio-criar-1440`). O canto 10 fica ao lado, com o rótulo e o risco (`e71-1-b-canto-10-390`; o 1440 é o `e71-1-antes-1440`). A decisão 6 (`ficha-visual.md:325-327`) foi corrigida. | resolvido |
+| "Equipe 0 de 0" | O botão saiu nas duas larguras (`agenda-sem-profissional-390/1440`), como manda o §6. | resolvido na ficha (a spec ainda diverge, ver abaixo) |
+| Texto da janelinha de excluir | Virou a E71·2. A imagem principal mostra só "Excluir este bloqueio?". O texto novo fica ao lado, com o rótulo. | resolvido |
+
+As ressalvas da 1ª rodada também estão resolvidas:
+- A folha do horário vazio já não traz a data.
+- O bloco do vazio ocupa faixas de hora inteiras e não corta a linha do agora.
+- O ⋮ do bloqueio no celular abre a folha "Opções" com Excluir em vermelho.
+- O texto da janelinha "sobre o painel" foi corrigido.
+- O comportamento saiu da ficha (`ficha-visual.md:345-347`).
+- As linhas "Revisado por" e "Não verificado" foram atualizadas.
+
+### Itens 1 a 9 do §10 (ficha inteira, com a E71)
+
+1. **Uma peça preta:** sim. Nas telas novas, as peças pretas são o botão do meio, "+ Adicionar ▾" e o Salvar da camada aberta.
+2. **Controle direto sobre o fundo cinza:** não há.
+3. **Tipos e nomes do §5 e §6:** sim. O Equipe some no sem profissional. O ⋮ do celular abre uma folha (§8). A lista de horários segue o §7b·14.
+4. **Azul, âmbar e contadores:** sim. Nada mudou aqui.
+5. **Busca, filtros, ordenar, categoria:** sim.
+6. **Título:** sim.
+7. **Toque, contraste, nomes acessíveis; estados:** em parte. Os estados existem. Toque, leitor de tela e contraste não dá para conferir em imagem.
+8. **Peça, cor ou nome fora do `DESIGN.md`:** só nas opções ao lado, todas rotuladas: canto 10, o texto da janelinha, "Sem nome", "Profissional" e "(2ª vez)". As imagens principais não têm nada fora. Na E71·3, nenhuma opção segue o livro, e as duas estão marcadas, como pede o §10 item 9.
+9. **Tudo com código ou rótulo:** sim, com uma ressalva. O `user` na bolinha da coluna sem nome é um uso novo de um ícone que já existe. O §5 diz "um ícone por coisa; o mapa de ícones entra aqui com aprovação do dono". A tabela (`ficha-visual.md:47`) e a mensagem (`:105-108`) falam só em "texto novo". O rótulo deve dizer também "ícone `user` num lugar novo (§5)". Volta ao **Designer de produto**.
+
+### Veredito por seção
+
+| Seção (linhas da `ficha-visual.md`) | Veredito | Achado e a quem volta |
+|---|---|---|
+| Topo (1–23) | Libera | "Em dia com: E70" igual no `DESIGN.md`, spec, plano e ficha. As linhas 12–15 ainda dizem "2ª rodada: pendente": trocar pelo veredito desta rodada. **Designer**. |
+| E71·1 canto (45) | Libera | Pílula na principal, canto 10 ao lado com o rótulo e o risco. |
+| E71·2 janelinha (46) | Libera | — |
+| E71·3 coluna sem nome (47) | Libera com ressalvas | (1) O rótulo do ícone `user` (item 9). (2) A RF-21 (`spec.md:161`) põe o texto em 5 lugares: topo da coluna, topo do menu do horário vazio, campo Profissional, lista do Equipe e leitor de tela. As imagens só mostram o topo da coluna. Basta dizer na decisão que vale nos 5 lugares. (3) Depende da E72·3 (ver abaixo). **Designer**. |
+| E71·4 hora repetida (48) | Libera com ressalvas | A opção B diz que vale também na coluna das horas da grade, mas isso não foi desenhado (o próprio "Não verificado" da ficha, linha 424, admite). A mensagem (`:111-115`) também não fala da grade, e o molde proíbe "resumo que esconde o que muda". **Designer**: desenhar a grade, ou tirar a grade da B e deixar só a lista. |
+| Corrigido sem pergunta (60–76) | Libera | A ressalva do sem profissional vai na coerência com a spec, abaixo. |
+| Sim do dono (78–86) | Libera | — |
+| Mensagem E71 (88–123) | Libera com ressalvas | O molde "Ficha visual" está cumprido: código e tela, papel e norma, "▶ PRECISA DE VOCÊ", 4 decisões com o que é, o que muda, opções e recomendação, links 390 e 1440, "Como voltar atrás", "Responda" e "Só para informar". Faltam três coisas: (1) o "Revisado por" com este veredito (`:117`); (2) a grade na E71·4·B; (3) juntar com a E72 numa mensagem só (ver abaixo). **Designer** e **Gerente de projeto**. |
+| Imagens refeitas e novas | Libera | Conferidas uma a uma. Nenhuma precisa ser refeita para ir ao dono, salvo a grade da E71·4·B, se o Designer mantiver a grade nessa opção. |
+| Decisões v3 (318–343) e Nomes (349 em diante) | Libera | — |
+
+### Coerência da ficha com a spec (E71 × E72)
+
+- **E71·3 × E72·3 (`spec.md:288-292`): as duas não se contradizem, mas tratam do mesmo ponto.**
+  - A E72·3 pergunta "texto igual para todas" × "com número".
+  - A E71·3 pergunta quais palavras ("Sem nome" × "Profissional") e já supõe "igual para todas": nenhuma imagem mostra número.
+  - Se o dono escolher E72·3·B, as imagens e o texto da E71·3 deixam de valer.
+  - Ir em duas mensagens repete a pergunta e fere o molde ("uma mensagem por parada").
+  - **Volta ao Analista de requisitos e ao Designer**, com o Gerente de projeto. Recomendo juntar numa pergunta só, na mesma mensagem: primeiro "igual × com número", depois as palavras. Também serve juntar tudo na E71·3.
+- **Nota "só para saber" da E72·3 × E71·4: contradizem-se.**
+  - A spec diz, em `spec.md:293-296`: "cada uma leva um rótulo que a distingue da outra… Não há escolha aqui".
+  - Mas a E71·4·A, que é a opção que segue o `DESIGN.md`, deixa "01:00" igual nas duas vezes.
+  - Se o dono escolher A, a spec fica errada.
+  - **Bloqueia na spec, não na ficha. Volta ao Analista de requisitos.** A nota deve dizer que o rótulo depende da E71·4.
+- **RF-24 (`spec.md:164`) e E72·1(d) (`spec.md:278-279`) × §6 e a imagem refeita: contradizem-se.**
+  - A spec propõe "Hoje, Dia ▾, **Equipe**, Filtros e o funil esmaecidos" no sem profissional.
+  - O §6 (E70·4·A) e a imagem refeita tiram o Equipe.
+  - Além disso, em `agenda-sem-profissional-390.png` o funil não aparece esmaecido.
+  - Com o "sim" à E72·1·A, o dono aprovaria um texto contra o §6 e contra a imagem.
+  - **Bloqueia na spec. Volta ao Analista de requisitos:** tirar "Equipe" da RF-24, da E72·1(d) e da CA-17. Quanto ao funil, o Designer acerta a imagem ou o Analista tira o funil da RF-24.
+
+### A ficha pode ir ao dono?
+
+**Ainda não.** Vai assim que estas 4 coisas estiverem feitas:
+1. O Analista corrige a RF-24, a E72·1(d) e a CA-17 (sem o Equipe), e a nota da E72·3 sobre a hora repetida.
+2. A E71·3 e a E72·3 vão juntas, numa mensagem só, com a ordem certa.
+3. A E71·4·B desenha a grade ou deixa de citá-la.
+4. O "Revisado por" traz este veredito e o link do `revisao-design.md`; as linhas 12–15 também.
+
+Nenhuma imagem principal precisa ser refeita.
+
+## Parte 2 · ADR 0006 · D12, D17, D18 · 2ª rodada
+
+| Decisão | Veredito | Achado (arquivo:linha) |
+|---|---|---|
+| D12 (`0006:59`) | Libera | A ficha saiu das fontes (agora só a spec e o `DESIGN.md`). A lista cobre as peças do §7b que faltavam: "+N", aviso do teto, campo só leitura, atalhos, lupa e Lista de espera. A `lista-horarios.tsx` virou peça nova, com o motivo. Três peças dependem de respostas do dono: o canto do horário vazio (E71·1), o rótulo "(2ª vez)" na lista (E71·4) e o `user` na bolinha da coluna sem nome (E71·3). A D14 e a D15 já dizem isso; a D12 pode citar as três numa linha. |
+| D17 (`0006:72`) | Libera | A regra da rolagem do §7b·2 entrou na D17, com a função pura e a prova sem salto. A E60·3·A está citada. Confere com a RF-14 e a RN-11 (`spec.md:154`, `:180`). |
+| D18 (`0006:78`, `0006:106-110`) | Libera | O Bloqueia saiu. As opções são fixas no layout, "nenhuma tela entrega opções à folha", e o "+ Adicionar" do topo cria o item da tela (E70·2·A). A consequência da linha 106 foi reescrita no mesmo sentido. O botão segue o §8b, e não há nada na URL. |
+
+**Não verificado:**
+- Não abri as imagens de antes da E71 (`e71-1-antes-*`, `e71-2-antes-1440`): por nome e por legenda, são as imagens antigas que vi na 1ª rodada.
+- `agenda-vazio-v1-1440`, `agenda-vazio-390` e `agenda-sem-resultado-1440` refeitas: não abertas. Conferi só os pares delas.
+- Se o Filtros do 1440 no sem profissional está esmaecido (na captura, a diferença de tom não se decide).
+- Canto e sombra medidos no CSS: tudo foi conferido a olho, na captura 2×.
+- Toque de 44/40, ordem do Tab, leitor de tela, o "segunda vez" para o leitor e o axe.
+- Contraste medido.
+- Se o `user` já está em `icone.tsx` (E47·2·A).
+- Se os commits bb3ad5a, 484a2e2, 9e5722a e f624ec8 são os que estão na pasta: li o estado atual dos arquivos, sem `git`.
+- Teste com quem usa.
+
+Arquivos: `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/spec.md` · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
