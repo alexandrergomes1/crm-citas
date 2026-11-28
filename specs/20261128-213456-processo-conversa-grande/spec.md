@@ -4,8 +4,7 @@
   (a partir da `previas`, pasta de trabalho própria, ADR 0023)
 - **Tipo:** texto e regras (`docs/guias/processo-sdd.md` §3) · **Escrita por:** Analista de requisitos ·
   **Norma:** IEEE 29148 e BABOK
-- **Em dia com:** "Ordem (revisão do fechamento e PR da conversa grande)" (28/11/2026, reserva o código E73;
-  `docs/decisoes/2026-11-27-fundacao.md` l. 178 da `feat/agenda`, commit `23d4e6a`)
+- **Em dia com:** E73·3·A (28/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "E73·1·A, E73·2·A, E73·3·A" (parte E73 da resposta do dono, que trouxe junto E71 e E72 da Agenda) · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · gravado pelo Analista de requisitos (E16·3)
 - **Aprovação do merge:** (vazio; gravada pelo Engenheiro de DevOps na etapa 13)
@@ -114,9 +113,14 @@ sozinha (**compactação**) e detalhes podem se perder.
 - **RF-16 (registro na `previas`).** As 4 linhas "Ordem" de 28/11 (l. 174, 176, 177 e 178 da `feat/agenda`) e a
   linha da fila "Regra de conversa grande" existem hoje só na `feat/agenda`.
   - O Documentador grava neste PR, na `previas`, as 4 linhas em `docs/decisoes/` e a resposta do dono a esta spec.
-  - A linha da fila **não existe na `previas`**, então este PR não a tira. Quem a tira é a `feat/agenda`, quando
-    trouxer a `previas` para dentro dela; nessa hora o **Documentador** resolve o conflito (fica a regra cumprida,
-    sai a linha da fila).
+  - A linha da fila "Regra de conversa grande" depende da ordem dos merges, que é do dono (E75, já perguntada;
+    `plan.md` §4.3):
+    - **Caso A (este PR entra primeiro na `previas`):** este PR não mexe na fila, porque a linha não está na
+      `previas`. Ela sai na `feat/agenda`, quando trouxer a `previas` para dentro dela; nessa hora o
+      **Documentador** resolve o conflito e tira a linha num commit próprio.
+    - **Caso B (a `feat/agenda` entra primeiro):** a linha chega à `previas` com a Agenda. Antes do pedido de merge
+      deste PR, o **Documentador** traz a `previas` para esta branch, resolve o conflito e este PR tira a linha da
+      fila.
   - As l. 174 e 178 têm link para `blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md`,
     arquivo que a `previas` não tem. **O link fica como está** (a `feat/agenda` existe no GitHub e o link abre); o
     arquivo chega à `previas` com o merge da `feat/agenda`. Copiar o arquivo neste PR é a alternativa, não
@@ -144,8 +148,10 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   que a troca é uma parada só (E73·3·A) e que só o dono abre a conversa nova.
 - **CA-08 (RF-12).** O molde diz que o prompt não leva segredo nem dado pessoal ou de saúde.
 - **CA-09 (RF-16).** Na `previas`, depois do merge: as 4 linhas "Ordem" (l. 174, 176, 177, 178 da `feat/agenda`) e
-  a resposta a esta spec estão em `docs/decisoes/`, com os links das l. 174 e 178 como estão. Este PR não mexe na
-  fila da `previas` por causa da linha "Regra de conversa grande" (ela não está lá).
+  a resposta a esta spec estão em `docs/decisoes/`, com os links das l. 174 e 178 como estão. Caso A: este PR não
+  muda `docs/BACKLOG.md`, e depois a `feat/agenda` fica sem a linha "Regra de conversa grande" na fila. Caso B: este
+  PR tira essa linha, e na `previas` `grep -c "Regra de conversa grande" docs/BACKLOG.md` dá 0. O caso vale pela
+  resposta do dono à E75.
 - **CA-10 (escopo).** O PR só muda os arquivos que o `plan.md` permitir; nenhum arquivo de `src/`, `supabase/`,
   `e2e/` ou `.github/`.
 - **CA-11 (primeiro uso).** Na primeira troca de conversa depois do merge, o prompt enviado ao dono é igual, letra
@@ -208,3 +214,4 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 | Data | Código | Fala literal | O que mudou | Commit |
 |---|---|---|---|---|
 | 28/11/2026 | E73·1·A, E73·2·A, E73·3·A | "E73·1·A, E73·2·A, E73·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Status: Approved" e linha "Aprovação do dono"; RF-01 com o sinal da ferramenta ou um PR juntado, o que vier primeiro; RF-04 termina só o passo atual, com commit; RF-14 uma parada só; CA-01 e CA-07; §4 com as respostas no lugar das dúvidas; §8 sem a saída da E73·1·B | (este commit) |
+| 28/11/2026 | revisão 5 (I1, I2) | — (acerto da análise do Spec Kit, `revisao-5.md`, `d8bc827`; sem fala nova do dono) | "Em dia com" igual ao do plano e das tarefas (E73·3·A); RF-16 e CA-09 com os casos A e B do `plan.md` §4.3 para a linha da fila, a escolha fica com o dono na E75 | (este commit) |
