@@ -2,7 +2,7 @@
 
 > Aprovado pelo dono em 27/11/2026 (E14; ajustes E14·1, E14·2 e E14·3) e em 28/11/2026 (E66, com a guarda E68·A;
 > `specs/20261128-180247-processo-revisao/spec.md`). Escrito por: Engenheiro de segurança · Revisado por: Auditor de risco
-> (§7 de 28/11/2026: revisão do Auditor de risco pendente) ·
+> (§7 de 28/11/2026: revisado pelo Auditor de risco em 28/11/2026: Libera com ressalvas (corrigidas)) ·
 > Norma: OWASP ASVS 4.0.3 (nível 2 no sistema todo; requisitos de nível 3 aplicados ao módulo da ficha de saúde),
 > RGPD e LGPD.
 > Fonte: `AGENTS.md`, `ARCHITECTURE.md`, `docs/decisoes/2026-11-27-fundacao.md` (até o E14) e a spec acima (E66 e E68·A).
@@ -85,11 +85,12 @@ Nada disto está construído; cada item entra por spec própria (`ARCHITECTURE.m
   falta" do E4, 27/11/2026).
 - [ ] Banco online, antes da produção: hash da chave do servidor e chave de assinatura assimétrica, cada um pela sua
   spec. Nada se aplica no banco remoto sem autorização: a migration só pela CI, e a configuração no painel do Supabase
-  só com autorização do dono; a IA nunca aplica (`AGENTS.md` §1).
+  o dono faz, com link e cliques (`AGENTS.md` §7); a IA nunca aplica (`AGENTS.md` §1).
 - [ ] Guarda dos registros (E68·A, que substitui o "3 meses" da E66·1):
-  - O que a lei exige: data, hora e endereço de internet (IP) de cada entrada no sistema, por **6 meses**, quando
-    houver empresa no Brasil (Marco Civil da Internet, art. 15; o que é esse registro: art. 5, VIII). Guardado em
-    sigilo, com acesso restrito (só quem a função exige) e apagado ao fim do prazo (LGPD art. 16). Ressalva: a
+  - O que a lei exige: data, hora e endereço de internet (IP) de cada uso do sistema (Marco Civil da Internet, art. 5,
+    VIII), por **6 meses** (art. 15). Gatilho e alcance da lei (art. 15: pessoa jurídica com fins econômicos; art. 11:
+    empresa de fora que atende o Brasil): a conferir na fonte, e vão como pergunta ao dono na spec de guardar o IP.
+    Guardado em sigilo, com acesso restrito (só quem a função exige) e apagado ao fim do prazo (LGPD art. 16). Ressalva: a
     autoridade pode pedir que um registro seja guardado por mais tempo (Marco Civil art. 15 §2; a conferir na fonte).
     O IP é dado pessoal: nunca em registro de erro, endereço (URL) ou notificação. Entra por spec própria (mudança de
     banco), que confere também o alcance diante da exceção E4·2b (§5), sem mudá-la; se houver conflito, vira pergunta
@@ -97,18 +98,22 @@ Nada disto está construído; cada item entra por spec própria (`ARCHITECTURE.m
   - O resto (o registro do que cada pessoa fez e os demais registros): **sem prazo definido** até o "Estudo de
     retenção de registros" da fila (padrão de mercado, espaço que cada registro ocupa, obrigatório e opcional, e
     proposta ao dono). Até lá, nenhum prazo é escolhido pela IA.
-- [ ] Itens de segurança sem documento, listados pelo Engenheiro de segurança em 27/11/2026 (conversa 7Rj, por volta
-  das 21:06; revisão em `docs/auditorias/conversas/2026-11-28-sessao-7Rj.md`). O dono ainda não respondeu a nenhum (a
+- [ ] Itens de segurança sem documento, listados pelo Engenheiro de segurança em 27/11/2026. Fonte conferida: um
+  agente leu a conversa session_018cV8b7RjDnCe1vNegjYzNy (27/11, por volta das 21:05 às 21:07 UTC) e trouxe o texto
+  literal (revisão da conversa em `docs/auditorias/conversas/2026-11-28-sessao-7Rj.md`). O dono ainda não respondeu a nenhum (a
   E14 não os levou a ele). Texto da conversa entre aspas:
   1. "Prazo para responder a quem avisar de uma falha e prazo para corrigir." **Pendente**; os prazos: **a decidir
      com o dono** (completa o §1).
-  2. "Quais versões têm suporte de segurança." **Pendente**; decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
+  2. "Quais versões têm suporte de segurança." **Pendente**; decisão técnica do Engenheiro de segurança (ou
+     do DevOps), com ADR e aviso ao dono em uma linha.
   3. "Varredura de segredos com o gitleaks como trava na CI." **Coberto** (E14·3; lista acima).
   4. "Política de atualização do Dependabot." **Em parte**: o Dependabot está na lista acima (E14·3), sem a regra de
-     quando e como cada atualização entra: decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
+     quando e como cada atualização entra: decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e
+     aviso ao dono em uma linha.
   5. "Prazos concretos de guarda dos registros e dos dados." **Em parte**: a guarda da lei está acima (E68·A); os
      demais prazos: **a decidir com o dono**, depois do "Estudo de retenção de registros".
-  6. "Troca de chave depois de um vazamento." **Pendente**; entra no roteiro de incidente (§6);
-     decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
+  6. "Troca de chave depois de um vazamento." **Pendente**; entra no roteiro de incidente (§6). O
+     procedimento: decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
+     Trocar a chave em produção precisa de autorização do dono, e isso não muda a E40·B (§5).
   7. "Contato do encarregado de dados (DPO)." **Pendente**; quem é e qual o contato: **a decidir com o dono**
      (RGPD art. 37 a 39, LGPD art. 41).
