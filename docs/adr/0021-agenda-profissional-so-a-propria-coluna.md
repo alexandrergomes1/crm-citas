@@ -8,6 +8,8 @@
   lugar de "não foi perguntado"; cita a E70·4·A no lugar da "Assumption 6, a confirmar"; cita a §14 da spec no lugar
   das antigas §16 e §17; escreve que a lista de colegas (`public.membros`) tem só a camada do servidor, com o gatilho de
   revisão; pede o caso explícito no `matriz.test.ts`.
+- **Correções da 2ª rodada (28/11/2026):** pela revisão de risco (R5) e pela `revisao-5.md` (L2): "M = colunas que a
+  pessoa pode ver" e o botão Equipe ausente também para a dona que é a única coluna, com o caso no e2e.
 - **Autor:** Arquiteto de software · **Norma:** modelo C4 e ADR; OWASP ASVS 4.0.3 V4.1.3 (menor privilégio), V4.1.5
   (falha fechada), V4.2.1 (dado de outra pessoa); RGPD art. 5(1)(c) (minimização)
 - **Revisão (E16·1):** pendente · Engenheiro de segurança e Auditor de risco (acesso) · Revisor de código (matriz)
@@ -63,7 +65,9 @@ também.
   (`plan.md` §2.1); `matriz.test.ts` tem o caso explícito `profissional × agenda.ver → proprios`, citando a ordem de
   28/11 e a E58·A. A cópia no banco (migration M2) e o teste de divergência (ADR 0020 · D8) ficam iguais a ela.
 - A tela da profissional tem uma coluna só e não mostra o botão "Equipe N de M" (E70·4·A, spec §12; `DESIGN.md` §6).
-  Isso é regra de tela, não de acesso.
+  No "Equipe N de M", **M = colunas que a pessoa pode ver** (para a profissional, 1), nunca o total do estúdio. O botão
+  some para quem vê uma coluna só, inclusive a dona que é a única coluna da empresa (CA-05; e2e em
+  `e2e/agenda.spec.ts`). Isso é regra de tela, não de acesso.
 - **Agendamento:** a E64·A já respondeu que a mesma regra vale lá. Este ADR **não** muda a linha `agendamento.*` do ADR
   0020; a linha `agendamento.ver` é substituída no ADR da spec do Agendamento, citando a E64·A.
 - Para desfazer: ADR novo que substitui este, com o motivo.
