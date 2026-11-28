@@ -68,6 +68,8 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
   banco por tela.
 - O sistema fica preparado (pela norma) para planos ligarem e desligarem módulos e para medir o uso de cada
   estúdio; quais planos e preços é decisão futura do dono.
+- Módulo opcional por estúdio (E31·1): o estúdio pode não usar um módulo (ex.: Caixa); quando usa, valem todas as
+  regras dele. Sem o Caixa, o pagamento em dinheiro é registrado normalmente, sem gaveta (E45·A).
 
 ## 6. Pessoas e acesso
 - Cada pessoa tem um papel em cada estúdio (dona, recepção, profissional; papéis configuráveis depois).
@@ -77,6 +79,9 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
   sensível. Alcance (E6·1 e E6·2): nada fica registrado, nem a entrada nem o que o dono muda dentro do estúdio, e
   ele pode abrir as fichas de saúde nesse modo. Risco aceito pelo dono: o estúdio pode atribuir a uma funcionária uma
   mudança feita pelo suporte, e não há prova de acesso à ficha de saúde nesse modo.
+- **Outras exceções declaradas pelo dono:** a lista completa, com a norma e o risco aceito, fica no `SECURITY.md` §5.
+  Entre elas: a sessão cai depois de 1 h parada (E39·3·B, risco aceito na E39·3·i) e a chave que cifra as fichas de
+  saúde fica como segredo da Cloudflare (E40·B).
 
 ## 7. Dados e privacidade
 - Todos os dados na União Europeia (E5·1); rever se o Brasil ficar lento. Cópias e fornecedores (cópia do banco,
@@ -107,6 +112,8 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
 ## 9. Recuperação e incidente
 - Produção: perda máxima de 24 h de dados e até 4 h fora do ar (E5·3). Para cumprir isso: cópia diária cifrada e
   restauração testada. Desenvolvimento: sem meta.
+- Opção futura, paga: recuperação a qualquer momento (voltar o banco a um minuto escolhido), quando houver muitos
+  estúdios. Não entra agora (§12, só gratuito); quando chegar a vez, é decisão do dono (dinheiro).
 - Roteiro de incidente escrito. Vazamento: aviso à autoridade em até 72 h na UE (RGPD art. 33) e em até 3 dias
   úteis no Brasil (ANPD); aviso às pessoas afetadas quando o risco é alto.
 
@@ -130,3 +137,6 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
   B2; canvas Design do claude.ai para fichas visuais; Claude Code (o Cursor pode ser usado também); gitleaks;
   gerenciador de senhas. Antes de abrir a clientes: Sentry, UptimeRobot e Resend. Cada ferramenta é confirmada com
   o dono quando chegar a vez dela.
+- **Só serviços gratuitos (E23·3·A):** achou custo, o papel para e pergunta ao dono.
+- **Onde moram os dados:** todo o banco no Supabase; a Cloudflare R2 guarda a cópia do banco e também os arquivos
+  (ex.: assinaturas e fotos), dentro da cota gratuita.
