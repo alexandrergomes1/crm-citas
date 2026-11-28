@@ -4,20 +4,24 @@
   (a partir da `previas`, pasta de trabalho própria, ADR 0023)
 - **Tipo:** texto e regras (`docs/guias/processo-sdd.md` §3) · **Escrita por:** Analista de requisitos ·
   **Norma:** IEEE 29148 e BABOK
-- **Em dia com:** E70·4·A e as ordens de 28/11 da `feat/agenda` (`docs/decisoes/2026-11-27-fundacao.md`, linhas
-  "Ordem (parar o pacote e trocar de conversa)", "Ordem (prompt e branch de início registrados)" e "Ordem (prompt
-  num bloco de copiar)", commit `f371769`)
+- **Em dia com:** "Ordem (revisão do fechamento e PR da conversa grande)" (28/11/2026, reserva o código E73;
+  `docs/decisoes/2026-11-27-fundacao.md` l. 178 da `feat/agenda`, commit `23d4e6a`)
 - **Status:** Draft
 - **Aprovação do dono:** (vazio; gravada pelo Analista de requisitos na etapa 7, E16·3)
 - **Aprovação do merge:** (vazio; gravada pelo Engenheiro de DevOps na etapa 13)
-- **Fontes (só leitura):** na `feat/agenda` (`f371769`): `docs/decisoes/2026-11-27-fundacao.md` (as 3 linhas
-  "Ordem" acima e, como precedentes, "Pedido (conferência)" e "Pedido (conversa nova)"); `docs/BACKLOG.md`, seção
+- **Fontes (só leitura):** na `feat/agenda` (`23d4e6a`): `docs/decisoes/2026-11-27-fundacao.md` (linhas "Ordem
+  (parar o pacote e trocar de conversa)" l. 174, "Ordem (prompt e branch de início registrados)" l. 176, "Ordem
+  (prompt num bloco de copiar)" l. 177, "Ordem (revisão do fechamento e PR da conversa grande)" l. 178 e,
+  como precedentes, "Pedido (conferência)" e "Pedido (conversa nova)"); `docs/BACKLOG.md`, seção
   sem ordem, linha "Regra de conversa grande"; `docs/STATUS.md` §Como continuar numa conversa nova (o prompt de
   21:14, exemplo de forma); `docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md` (falas 17 a 20).
   Modelo de forma: `specs/20261128-180247-processo-revisao/spec.md`.
 
 ## 1. Pedido literal do dono
-- **Pedido desta spec (28/11/2026):** "proponha o PR de processo da regra de conversa grande".
+- **Pedido desta spec (28/11/2026, l. 178, https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68):** "Antes do
+  portão da Agenda: peça a revisão de outro papel dos textos de fechamento da conversa anterior (decisões, STATUS e
+  fila) e proponha o PR de processo da regra de conversa grande. E prossiga." Repetido ao Analista: "proponha o PR
+  de processo da regra de conversa grande".
 - **Regra (28/11, 21:14):** "Pare. Notei que esse contexto está muito grande. Tem de pôr regra tbm para analisar
   contexto grande e propor nova conversa. Antes de irmos para nova, deves revisar para garantir que nada daqui se
   perdeu e está devidamente anotado nos arquivos necessários e então me envie o necessário para iniciar nova
@@ -30,7 +34,8 @@
   devida orientação e com prompt, desde que você tenha registrado tudo para não se perder...") e "Pedido (conversa
   nova)" ("O contexto dessa conversa está grande. Grave oque tiver de gravar e vamos iniciar uma nova").
 
-Link das falas de 28/11: https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+Link das falas "Regra", "Prompt e branch" e "Bloco de copiar" (28/11): https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK ·
+link do pedido desta spec: https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68
 
 ## 2. O que muda (requisitos)
 Cada requisito diz de onde vem. O "como" e a lista final de arquivos são do Arquiteto, no `plan.md`.
@@ -56,7 +61,14 @@ sozinha (**compactação**) e detalhes podem se perder.
 - **RF-06 (mesma fala, "devidamente anotado").** O que a revisão achar como "não registrado" ou "incompleto" é
   gravado no arquivo certo **antes** do prompt, por cada papel no seu arquivo (E65·3). O que não pode ser gravado
   sem o dono (resposta que não existe) vai como pendência no prompt e no `docs/STATUS.md`.
-- **RF-07.** A revisão fica em `docs/auditorias/conversas/` e entra num commit na branch de início.
+- **RF-06a (l. 178, "revisão de outro papel dos textos de fechamento"; `AGENTS.md` §3 item 2).** O Documentador
+  grava e por isso não confere o próprio fechamento. Depois do RF-05 e do RF-06, o **Gerente de projeto** revê o
+  fechamento (a revisão da conversa, as linhas novas em decisões, `docs/STATUS.md` e fila, e o prompt do RF-09)
+  contra as falas do dono e dá o veredito "Aprovado" ou "Bloqueia". Com "Bloqueia", o prompt **não sai**: o achado
+  volta ao Documentador, e o Gerente confere de novo (`docs/guias/processo-sdd.md` §2, E16·2). O Documentador grava
+  o relatório literal do Gerente.
+- **RF-07.** A revisão da conversa e o relatório do Gerente ficam em `docs/auditorias/conversas/` e entram num
+  commit na branch de início.
 
 ### 2.3 O prompt e a branch de início
 - **RF-08 (fala "prompt de início de forma clara e qual branch inicia").** O dono recebe o prompt pronto para a
@@ -72,7 +84,9 @@ sozinha (**compactação**) e detalhes podem se perder.
   mensagem é idêntico ao gravado. A seção diz só o que vale agora (o anterior fica no histórico do git).
 - **RF-11.** A branch de início citada existe no GitHub e contém o commit da revisão (RF-07) e do `docs/STATUS.md`
   (RF-10); senão a conversa nova não acha o que foi gravado. O envio da branch segue `AGENTS.md` §8 (nunca direto à
-  `previas` ou à `main`).
+  `previas` ou à `main`). Por isso a `previas` **só serve de branch de início se não houver nenhum registro do
+  fechamento esperando merge**; havendo, a branch de início é a branch da tarefa (ou do fechamento) que tem esses
+  commits.
 - **RF-12 (`AGENTS.md` §6).** O prompt não leva segredo (senha, chave, token) nem dado pessoal ou de saúde.
 - **RF-13 (fala "me envie o necessário para iniciar").** A conversa nova é aberta pelo dono, colando o prompt. A IA
   não abre conversa por conta própria.
@@ -82,7 +96,8 @@ sozinha (**compactação**) e detalhes podem se perder.
   conversa", em `docs/moldes/pergunta.md`, com: título com código e papel (Gerente de projeto · norma Kanban); bloco
   "▶ PRECISA DE VOCÊ"; o que é (o sinal que apareceu); o resultado da revisão em uma linha (quantas falas, quantas
   faltavam e foram gravadas) com link clicável; o prompt no bloco de copiar; as opções (trocar ou continuar aqui);
-  recomendação; como voltar atrás; aviso no celular. As paradas seguem a E73·3.
+  recomendação; **"Revisado por: Gerente de projeto"** com o veredito do RF-06a e o link do relatório; como voltar
+  atrás; aviso no celular. A mensagem só sai com o veredito "Aprovado". As paradas seguem a E73·3.
 
 ### 2.5 Onde a regra é escrita
 - **RF-15 (linha da fila: "aplicar em `AGENTS.md` §7, `falar-com-o-dono`, `gerente-projeto`").** A regra entra,
@@ -90,32 +105,43 @@ sozinha (**compactação**) e detalhes podem se perder.
   - `AGENTS.md` §7: um item com o gatilho (RF-01), o aviso (RF-02), a revisão (RF-05), o prompt e a branch
     (RF-09, RF-10). O topo do `AGENTS.md` passa a citar esta aprovação.
   - `.claude/skills/falar-com-o-dono/SKILL.md`: um passo que aponta para o molde "Troca de conversa".
-  - `.claude/agents/gerente-projeto.md`: em "Quando" e "Faz", conferir o sinal a cada parada, avisar e propor.
+  - `.claude/agents/gerente-projeto.md`: em "Quando" e "Faz", conferir o sinal a cada parada, avisar e propor, e
+    rever o fechamento antes do prompt (RF-06a).
   - `.claude/agents/documentador.md`: em "Faz", a revisão (RF-05 a RF-07) e o registro do prompt e da branch (RF-10).
   - `docs/moldes/pergunta.md`: o molde "Troca de conversa" (RF-14).
-- **RF-16 (registro na `previas`).** As 3 linhas "Ordem" de 28/11 e a linha da fila existem hoje só na
-  `feat/agenda`. O Documentador grava neste PR, na `previas`, as 3 linhas em `docs/decisoes/` e a resposta do dono a
-  esta spec, e tira a linha da fila (cumprida). Como evitar conflito com a `feat/agenda` é do Arquiteto (§8).
+- **RF-16 (registro na `previas`).** As 4 linhas "Ordem" de 28/11 (l. 174, 176, 177 e 178 da `feat/agenda`) e a
+  linha da fila "Regra de conversa grande" existem hoje só na `feat/agenda`.
+  - O Documentador grava neste PR, na `previas`, as 4 linhas em `docs/decisoes/` e a resposta do dono a esta spec.
+  - A linha da fila **não existe na `previas`**, então este PR não a tira. Quem a tira é a `feat/agenda`, quando
+    trouxer a `previas` para dentro dela; nessa hora o **Documentador** resolve o conflito (fica a regra cumprida,
+    sai a linha da fila).
+  - As l. 174 e 178 têm link para `blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md`,
+    arquivo que a `previas` não tem. **O link fica como está** (a `feat/agenda` existe no GitHub e o link abre); o
+    arquivo chega à `previas` com o merge da `feat/agenda`. Copiar o arquivo neste PR é a alternativa, não
+    recomendada (o mesmo arquivo em dois PRs aumenta o conflito).
 
 ## 3. Critérios de aceite
 Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de outro papel, `AGENTS.md` §9).
 - **CA-01 (RF-01, RF-02, RF-15).** `AGENTS.md` §7 tem um item que diz o sinal escolhido na E73·1, que o Gerente
   avisa e propõe, e que a troca só acontece com o dono.
-- **CA-02 (RF-15).** `.claude/agents/gerente-projeto.md` cita, em "Quando" e em "Faz", a conferência do sinal e o
-  aviso; `.claude/agents/documentador.md` cita, em "Faz", a revisão antes da troca e o registro em `docs/STATUS.md`.
+- **CA-02 (RF-15).** `.claude/agents/gerente-projeto.md` cita, em "Quando" e em "Faz", a conferência do sinal, o
+  aviso e a revisão do fechamento antes do prompt; `.claude/agents/documentador.md` cita, em "Faz", a revisão antes da troca e o registro em `docs/STATUS.md`.
 - **CA-03 (RF-14, RF-15).** `docs/moldes/pergunta.md` tem a seção "Troca de conversa" com todos os campos do RF-14,
   e `.claude/skills/falar-com-o-dono/SKILL.md` tem um passo que aponta para ela.
 - **CA-04 (RF-09).** O molde mostra o prompt dentro de um bloco de código cuja primeira linha começa com
   `Branch de início:` e lista os campos mínimos do RF-09.
 - **CA-05 (RF-10).** `docs/STATUS.md` §Como continuar numa conversa nova diz a regra (prompt e branch sempre
   gravados ali, bloco de copiar, branch na primeira linha) e que a seção é reescrita a cada troca.
-- **CA-06 (RF-05 a RF-07).** O texto do Documentador diz: revisão desde a última gravada, no formato da revisão
-  958 parte 2, gravada em `docs/auditorias/conversas/`, lacunas gravadas antes do prompt.
+- **CA-06 (RF-05 a RF-07, RF-06a).** O texto do Documentador diz: revisão desde a última gravada, no formato da
+  revisão 958 parte 2, gravada em `docs/auditorias/conversas/`, lacunas gravadas antes do prompt. O texto do Gerente
+  e o molde dizem: o Gerente revê o fechamento antes do prompt; com "Bloqueia", o prompt não sai; o molde tem a linha
+  "Revisado por: Gerente de projeto" com o veredito e o link do relatório.
 - **CA-07 (RF-04, RF-13).** O texto diz o que acontece com o trabalho em curso (E73·2) e que só o dono abre a
   conversa nova.
 - **CA-08 (RF-12).** O molde diz que o prompt não leva segredo nem dado pessoal ou de saúde.
-- **CA-09 (RF-16).** Na `previas`, depois do merge: as 3 linhas "Ordem" e a resposta a esta spec estão em
-  `docs/decisoes/`; a linha "Regra de conversa grande" não está mais na fila como pendente.
+- **CA-09 (RF-16).** Na `previas`, depois do merge: as 4 linhas "Ordem" (l. 174, 176, 177, 178 da `feat/agenda`) e
+  a resposta a esta spec estão em `docs/decisoes/`, com os links das l. 174 e 178 como estão. Este PR não mexe na
+  fila da `previas` por causa da linha "Regra de conversa grande" (ela não está lá).
 - **CA-10 (escopo).** O PR só muda os arquivos que o `plan.md` permitir; nenhum arquivo de `src/`, `supabase/`,
   `e2e/` ou `.github/`.
 - **CA-11 (primeiro uso).** Na primeira troca de conversa depois do merge, o prompt enviado ao dono é igual, letra
@@ -128,7 +154,8 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 - **O que é:** o sinal que faz o Gerente avisar você. Hoje não há regra: quem notou foi você.
 - **O que muda:** com um sinal fixo, o aviso vem antes de a ferramenta resumir a conversa e perder detalhe.
 - **Opções:** **E73·1·A** sinal da ferramenta (ela resumiu a conversa ou avisou que a memória está perto do limite)
-  **ou** um PR juntado nesta conversa, o que vier primeiro → aviso cedo, a cada marco · **E73·1·B** só o sinal da
+  **ou** um PR juntado nesta conversa, o que vier primeiro → aviso cedo, a cada marco; se a ferramenta não mostrar
+  esse sinal à IA, vale só "um PR juntado nesta conversa" (a dúvida não volta a você) · **E73·1·B** só o sinal da
   ferramenta → menos avisos, mas pode vir tarde (o resumo já aconteceu) · **E73·1·C** número fixo de mensagens suas
   (ex.: 40) → fácil de contar, mas não mede o tamanho real.
 - **Recomendo A:** Kanban pede limite explícito e verificável; a revisão 958 parte 2 achou 4 falas sem registro
@@ -168,7 +195,7 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 ## 6. Arquivos que mudam (lista provável; a final é do plano)
 `AGENTS.md` (§7 e o topo) · `.claude/skills/falar-com-o-dono/SKILL.md` · `.claude/agents/gerente-projeto.md` ·
 `.claude/agents/documentador.md` · `docs/moldes/pergunta.md` · `docs/STATUS.md` (§Como continuar, só a regra) ·
-`docs/decisoes/2026-11-27-fundacao.md` (RF-16) · `docs/BACKLOG.md` (RF-16) · esta pasta (`spec.md`, `plan.md`,
+`docs/decisoes/2026-11-27-fundacao.md` (RF-16) · esta pasta (`spec.md`, `plan.md`,
 `tasks.md`). Talvez `docs/guias/processo-sdd.md` (Assumption 6).
 
 ## 7. O que não muda
@@ -178,19 +205,25 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   molde novo só as usa.
 
 ## 8. Dependências e riscos (para o Arquiteto)
-- **Conflito com a `feat/agenda`:** as 3 linhas "Ordem", a linha da fila e o §Como continuar do `docs/STATUS.md`
-  estão lá e não na `previas`. Este PR grava na `previas`; o merge da `feat/agenda` depois pode conflitar nessas
-  linhas. O Arquiteto decide a forma (ex.: mesmo texto, letra por letra, para o git juntar sem conflito).
+- **Conflito de git com a `feat/agenda` (achado 4 da revisão do Gerente, 5b):** as 4 linhas "Ordem", a linha da
+  fila e o §Como continuar do `docs/STATUS.md` estão lá e não na `previas`. Este PR grava na `previas`; trazer a
+  `previas` para a `feat/agenda` depois pode conflitar nessas linhas. O Arquiteto decide a forma no plano (ex.: mesmo
+  texto, letra por letra, para o git juntar sem conflito); na hora, quem resolve o conflito é o Documentador (RF-16).
+- **Paradas do dono (achado 7 da revisão do Gerente, 5b):** o Arquiteto decide no plano se
+  `docs/guias/processo-sdd.md` §4 ("Paradas do dono por tarefa") ganha uma linha para a troca de conversa (1 ou 2
+  paradas, conforme a E73·3).
 - **Sinal da ferramenta (E73·1·A e B):** se a IA consegue ver que a conversa foi resumida ou que a memória está perto
   do limite depende do Claude Code; o Arquiteto confere na documentação oficial antes do plano (`AGENTS.md` §6,
-  proibido adivinhar). Se não der para ver, a E73·1 volta ao dono.
+  proibido adivinhar). Se não der para ver, com a E73·1·A vale só "um PR juntado nesta conversa", sem nova pergunta;
+  com a E73·1·B, a E73·1 volta ao dono.
 - **Mudança no `AGENTS.md`:** só com a aprovação do dono gravada em `docs/decisoes/` (topo do `AGENTS.md`).
 
 ## 9. Não verificado
 - Se o Claude Code mostra à IA, de forma confiável, que a conversa foi resumida ou está perto do limite (§8).
 - CA-11: só se verifica na primeira troca de conversa depois do merge.
-- Que a `feat/agenda` (`f371769`) não mudou as 3 linhas "Ordem" depois desta leitura.
-- A análise do Spec Kit (etapa 5) e a revisão do Gerente (etapa 5b) ainda não foram feitas.
+- Que a `feat/agenda` (`23d4e6a`) não mudou as 4 linhas "Ordem" depois desta leitura.
+- A análise do Spec Kit (etapa 5) não foi feita. A revisão do Gerente (etapa 5b) bloqueou a primeira versão; esta
+  versão ainda não foi conferida de novo por ele.
 
 ## Mudanças
 | Data | Código | Fala literal | O que mudou | Commit |
