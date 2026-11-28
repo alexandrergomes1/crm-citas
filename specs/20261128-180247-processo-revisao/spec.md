@@ -276,9 +276,9 @@ A spec foi aprovada ("E66: sim"). A E68·A substitui o "3 meses" da E66·1.
 `AGENTS.md` · `docs/guias/processo-sdd.md` · `docs/moldes/pergunta.md` · `DESIGN.md` (§10) ·
 `ARCHITECTURE.md` (§9, §11, §12 e exceções) · `SECURITY.md` (§7) · `CONTRIBUTING.md` · `src/app/AGENTS.md` ·
 `.claude/agents/` (`revisor-design.md`, `designer-produto.md`, `analista-requisitos.md`, `documentador.md`,
-`revisor-codigo.md`) · `.claude/skills/` (`falar-com-o-dono`, `construir-tarefa`, `planejar-tarefa`,
+`revisor-codigo.md`, `gerente-projeto.md`) · `.claude/skills/` (`falar-com-o-dono`, `construir-tarefa`, `planejar-tarefa`,
 `trazer-do-antigo`) · `docs/produto/` (`README.md`, `cadastro-de-estudio-e-assinatura.md`, `equipe.md`, `caixa.md`,
-`central-de-ajuda.md`) · `docs/adr/` (novas, do DevOps e do Arquiteto) · o arquivo da regra das pastas ·
+`central-de-ajuda.md`) · `docs/adr/` (novas, do DevOps e do Arquiteto) · o arquivo da regra das pastas · `docs/auditorias/` (auditoria e revisões de conversa) ·
 `docs/BACKLOG.md`, `docs/STATUS.md`, `docs/decisoes/` (Documentador) · `docs/design/README.md` (só se E66·3 for B
 ou C) · `CHANGELOG.md`.
 
