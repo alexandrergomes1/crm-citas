@@ -219,3 +219,4 @@ Contraste AA; toque 44/40; foco visível (anel de 2 px); nada só por cor (estad
 6. Título da tela segue a regra do §6?
 7. Toque, contraste e nomes acessíveis conferidos? Estados vazio, sem resultado, carregando e erro existem?
 8. Alguma peça, cor ou nome **fora** deste arquivo? Se sim, a tela para e a peça entra aqui primeiro.
+9. Toda peça, nome, ícone e token da ficha está neste arquivo, com o código da resposta do dono ou marcado 'decisão do Designer'? A imagem principal mostra só o que está aqui; opção que muda regra aprovada vai ao lado, com o rótulo 'muda regra aprovada'. Algum 'não': Bloqueia.
