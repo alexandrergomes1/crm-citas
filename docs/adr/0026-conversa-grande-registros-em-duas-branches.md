@@ -10,11 +10,11 @@
   que fica depende de qual branch entra primeiro (Decisão 2).
 
 ## Contexto
-1. As 4 linhas "Ordem" de 28/11 e as respostas E73·1·A a E73·3·A estão só na `feat/agenda` (`23d4e6a`, iguais no
-   `ff9e9a3`). A spec (RF-16) manda gravá-las também na `previas`, por este PR.
+1. As 4 linhas "Ordem" de 28/11 e as respostas E73·1·A a E73·3·A estão só na `feat/agenda` (texto igual desde o
+   `ff9e9a3`, primeiro commit com as 3 linhas E73; lido de novo no `a103614`, onde a numeração mudou). A spec (RF-16) manda gravá-las também na `previas`, por este PR.
 2. A spec §8 sugeria "mesmo texto, letra por letra, para o git juntar sem conflito". A revisão 5b (achado 4) mostrou
    que o exemplo engana. Fato conferido com git nesta sessão: a `feat/agenda` já contém a `previas` (`bb0d07a` é a
-   base comum) e acrescenta 23 linhas no fim das decisões; este PR acrescenta 7 no mesmo ponto. Os dois lados mudam o
+   base comum) e acrescenta 22 linhas no fim das decisões; este PR acrescenta 7 no mesmo ponto. Os dois lados mudam o
    mesmo trecho, então o git **sempre** marca conflito ali. O mesmo vale para `docs/STATUS.md` §Como continuar, que
    os dois lados reescrevem.
 3. A trava "Aprovações com prova" (`decisao-com-prova.mjs`, ADR 0003) lê as linhas das decisões como conjunto: toda
@@ -30,7 +30,8 @@
 
 ## Decisão
 1. **Cópia letra por letra, por comando.** As 7 linhas entram no fim das decisões da `previas` copiadas da
-   `feat/agenda` por `git show … | sed -n …` (plano §3.8), sem edição à mão. O objetivo não é evitar o conflito
+   `feat/agenda` achadas pelo código da 1ª coluna (`grep -F`), nunca pelo número da linha, e conferidas com
+   `grep -Fx` contra a `feat/agenda` (plano §3.8), sem edição à mão. O objetivo não é evitar o conflito
    (ele vai existir), e sim que a resolução seja **escolher um lado inteiro** e que a trava passe.
 2. **Quem, quando e qual texto fica** (plano §4.3). Quem: o Documentador (RF-16), na pasta de trabalho dele; o
    Gerente de projeto confere.
@@ -64,9 +65,8 @@
 - O merge entre `previas` e `feat/agenda` terá conflito esperado em `docs/decisoes/2026-11-27-fundacao.md` e
   `docs/STATUS.md` (e, no caso B, a linha da fila a tirar). Conferência: `grep -Fxc` de cada linha copiada e a trava
   com saída 0.
-- Simulação das funções da trava (pasta temporária): `previas` + 7 linhas passa; a `feat/agenda` sobre isso reprova
-  só pela linha "Nota (portão 7b da Agenda)" (sem resposta literal), que é da Agenda e reprova com ou sem este PR
-  (plano §8).
+- Simulação das funções da trava (pasta temporária, `feat/agenda` no `a103614`): `previas` + 7 linhas passa, e a
+  `feat/agenda` sobre isso (caso A) também passa.
 - Até os dois merges, na `feat/agenda` ninguém edita as 7 linhas nem o parágrafo "Regra" do `docs/STATUS.md`.
 - Os links das linhas E73 apontam para a branch `chore/processo-conversa-grande`; se ela for apagada depois do merge,
   o Documentador acrescenta uma "Nota" com o link na `previas` (a linha não se edita).
