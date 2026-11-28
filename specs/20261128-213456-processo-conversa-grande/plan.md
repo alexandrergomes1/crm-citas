@@ -1,7 +1,7 @@
 # Plano · Regra de conversa grande (troca de conversa com revisão e prompt pronto)
 
-- **Em dia com:** E73·3·A (28/11/2026), o mesmo da spec · achados 4 e 7 da revisão 5b (`revisao-5b.md`, 2ª rodada) e
-  achados da etapa 5 (`revisao-5.md`, 1ª rodada: C1, C2, I1, D1, L1 a L4, L6) · `feat/agenda` lida em `a103614`
+- **Em dia com:** E75·A (28/11/2026), o mesmo da spec · achados 4 e 7 da revisão 5b (`revisao-5b.md`, 2ª rodada) e
+  achados da etapa 5 (`revisao-5.md`, 1ª rodada: C1, C2, I1, D1, L1 a L4, L6) · `feat/agenda` lida em `a103614` e, para a E75·A, em `ba799aa` · portão 7b (1ª tentativa, não passou)
 - **Spec:** `specs/20261128-213456-processo-conversa-grande/spec.md` (Approved, commit `94ab491`) · **Branch:**
   `chore/processo-conversa-grande` (a partir da `previas`, `bb0d07a`; pasta de trabalho própria, ADR 0023)
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR · **Revisa:** Gerente de projeto (etapa 5b)
@@ -23,7 +23,7 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 
 | # | Arquivo | O que muda | Requisito | Escreve | Revisa |
 |---|---|---|---|---|---|
-| 1 | `docs/decisoes/2026-11-27-fundacao.md` | 7 linhas no fim, cópia letra por letra (§3.8) | RF-16, CA-09 | Documentador | Gerente |
+| 1 | `docs/decisoes/2026-11-27-fundacao.md` | 8 linhas no fim, cópia letra por letra (§3.8) | RF-16, CA-09 | Documentador | Gerente |
 | 2 | `AGENTS.md` | topo (§3.1a) e um item no §7 (§3.1b). **Só depois da linha 1 gravada** (topo do `AGENTS.md`) | RF-01 a RF-04, RF-06a, RF-09, RF-10, RF-13, RF-15; CA-01, CA-07 | Analista de requisitos | Gerente |
 | 3 | `docs/moldes/pergunta.md` | topo e a seção "Troca de conversa"; uma linha em "Proibido" (§3.2) | RF-09, RF-11, RF-12, RF-14; CA-03, CA-04, CA-06, CA-07, CA-08 | Analista de requisitos | Gerente |
 | 4 | `docs/guias/processo-sdd.md` | §4: uma linha (§3.3; decisão do achado 7) | E73·3·A, Assumption 6 | Analista de requisitos | Gerente |
@@ -206,19 +206,20 @@ O resto do `docs/STATUS.md` da `previas` não muda neste PR (está velho, mas a 
 só aumenta o conflito).
 
 ### 3.8 `docs/decisoes/2026-11-27-fundacao.md`
-No fim da tabela (depois da linha 165 da `previas`), nesta ordem, **cópia letra por letra** das 7 linhas da
+No fim da tabela (depois da linha 165 da `previas`), nesta ordem, **cópia letra por letra** das 8 linhas da
 `feat/agenda`, achadas **pelo código da 1ª coluna, nunca pelo número da linha** (a numeração já mudou uma vez:
-no `a103614` elas estão nas l. 174 a 177 e 185 a 187; o texto é o mesmo desde o `ff9e9a3`, primeiro commit com as
-3 linhas E73). Os 7 códigos, nesta ordem: "Ordem (parar o pacote e trocar de conversa)", "Ordem (prompt e branch de
+no `a103614` as 7 primeiras estão nas l. 174 a 177 e 185 a 187; o texto delas é o mesmo desde o `ff9e9a3`, primeiro
+commit com as 3 linhas E73; a 8ª, E75·A, a ordem dos merges escolhida pelo dono, está na l. 189 do `ba799aa`). Os 8
+códigos, nesta ordem: "Ordem (parar o pacote e trocar de conversa)", "Ordem (prompt e branch de
 início registrados)", "Ordem (prompt num bloco de copiar)", "Ordem (revisão do fechamento e PR da conversa grande)",
-"E73·1·A", "E73·2·A", "E73·3·A". Comando de cópia (sem editar à mão):
+"E73·1·A", "E73·2·A", "E73·3·A", "E75·A". Comando de cópia (sem editar à mão):
 
 ~~~bash
 F=docs/decisoes/2026-11-27-fundacao.md
 git show origin/feat/agenda:$F > /tmp/agenda-decisoes.md
 for c in 'Ordem (parar o pacote e trocar de conversa)' 'Ordem (prompt e branch de início registrados)' \
          'Ordem (prompt num bloco de copiar)' 'Ordem (revisão do fechamento e PR da conversa grande)' \
-         'E73·1·A' 'E73·2·A' 'E73·3·A'; do
+         'E73·1·A' 'E73·2·A' 'E73·3·A' 'E75·A'; do
   [ "$(grep -cF "| $c |" /tmp/agenda-decisoes.md)" = 1 ] || { echo "código não achado 1 vez: $c"; exit 1; }
   grep -F "| $c |" /tmp/agenda-decisoes.md >> $F
 done
@@ -227,9 +228,9 @@ done
 (`/tmp/agenda-decisoes.md` é só o nome de exemplo: usa-se a pasta temporária da sessão.) Se um código não aparece
 uma vez só, o comando para e o Documentador relata; não se escolhe a linha à mão.
 
-**Conferência, que não depende do comando:** (1) cada um dos 7 códigos aparece 1 vez nas últimas 7 linhas do arquivo
-da `previas`, nesta ordem; (2) cada uma dessas 7 linhas aparece igual, inteira, no arquivo da `feat/agenda`
-(`tail -7 $F | while IFS= read -r l; do grep -Fxc -- "$l" /tmp/agenda-decisoes.md; done` dá sete vezes "1"); (3) as
+**Conferência, que não depende do comando:** (1) cada um dos 8 códigos aparece 1 vez nas últimas 8 linhas do arquivo
+da `previas`, nesta ordem; (2) cada uma dessas 8 linhas aparece igual, inteira, no arquivo da `feat/agenda`
+(`tail -8 $F | while IFS= read -r l; do grep -Fxc -- "$l" /tmp/agenda-decisoes.md; done` dá oito vezes "1"); (3) as
 165 linhas de antes não mudaram (`git diff origin/previas -- $F` só com linhas acrescentadas); (4) a trava
 `decisao-com-prova.mjs origin/previas` com saída 0.
 
@@ -252,8 +253,8 @@ aprovada pelo dono (E73); o merge ainda espera a autorização dele. Só muda te
 ## 4. Conflito com a `feat/agenda` (achado 4)
 ### 4.1 Fato (conferido com git nesta sessão)
 - A `feat/agenda` (`a103614`) já contém a `previas` (`bb0d07a` é a base comum).
-- `docs/decisoes/`: a `feat/agenda` tem as 165 linhas da `previas` e mais 22 no fim; as 7 linhas do §3.8 estão entre
-  essas 22, com outras no meio (as linhas E71, "Sim (ficha v4)" e E72).
+- `docs/decisoes/`: a `feat/agenda` (`ba799aa`) tem as 165 linhas da `previas` e mais 25 no fim; as 8 linhas do §3.8
+  estão entre essas 25, com outras no meio (as linhas E71, "Sim (ficha v4)", E72 e E74).
 - `docs/STATUS.md`: a `feat/agenda` reescreveu §Como continuar; este PR também. `docs/BACKLOG.md`: só a
   `feat/agenda` mudou (a linha "Regra de conversa grande" e outras). `AGENTS.md`, molde, guia, `.claude/` e
   `CHANGELOG.md`: a `feat/agenda` não mudou nenhum; sem conflito.
@@ -262,7 +263,7 @@ aprovada pelo dono (E73); o merge ainda espera a autorização dele. Só muda te
 
 ### 4.2 Por que "mesmo texto, letra por letra" não evita o conflito, e para que serve
 O git junta sem conflito só quando as mudanças de cada lado caem em trechos diferentes. Aqui os dois lados
-acrescentam no mesmo ponto (fim da tabela) com blocos diferentes (7 linhas × 22 linhas): **o conflito é certo** em
+acrescentam no mesmo ponto (fim da tabela) com blocos diferentes (8 linhas × 25 linhas): **o conflito é certo** em
 `docs/decisoes/`. Em `docs/STATUS.md` também é certo (os dois lados reescrevem §Como continuar). A cópia letra por
 letra não evita o conflito; ela serve para que **a resolução seja escolher um lado inteiro** e para que a trava passe
 (as linhas da `previas` existem iguais no resultado). É isso que este plano usa, e não o exemplo da spec §8.
@@ -276,7 +277,7 @@ que a `feat/agenda` trouxer a `previas` (`git merge origin/previas`), e sempre a
 
 | Arquivo | Qual texto fica | Como confere |
 |---|---|---|
-| `docs/decisoes/2026-11-27-fundacao.md` | o da `feat/agenda` inteiro (ele já tem as 7 linhas da `previas`, iguais, e as outras 15) | cada uma das 7 linhas acrescentadas pela `previas` aparece 1 vez no resultado (`grep -Fxc`); `node specs/20261128-005000-fundacao-tecnica/travas-claude-propostas/decisao-com-prova.mjs origin/previas` com saída 0 |
+| `docs/decisoes/2026-11-27-fundacao.md` | o da `feat/agenda` inteiro (ele já tem as 8 linhas da `previas`, iguais, e as outras 17) | cada uma das 8 linhas acrescentadas pela `previas` aparece 1 vez no resultado (`grep -Fxc`); `node specs/20261128-005000-fundacao-tecnica/travas-claude-propostas/decisao-com-prova.mjs origin/previas` com saída 0 |
 | `docs/STATUS.md` §Como continuar | o parágrafo da regra vem da `previas` (§3.7); "Onde estão as coisas", a branch de início e o prompt vêm da `feat/agenda` (o registro mais novo) | `git diff origin/previas HEAD -- docs/STATUS.md`: o parágrafo da regra não aparece; na seção, só a parte variável pode aparecer |
 | resto do `docs/STATUS.md` | o da `feat/agenda` | sem conflito fora da seção |
 | `docs/BACKLOG.md` | sem conflito. Num commit próprio, logo depois do merge, sai a linha "Regra de conversa grande" da seção sem ordem (regra cumprida; RF-16) | `grep -c "Regra de conversa grande" docs/BACKLOG.md` = 0 |
@@ -286,7 +287,7 @@ origin/previas`); se o pedido já saiu, a revisão e o pedido são refeitos (`AG
 
 | Arquivo | Qual texto fica | Como confere |
 |---|---|---|
-| `docs/decisoes/2026-11-27-fundacao.md` | o da `previas` inteiro (já tem as 7 linhas desta branch) | as 7 linhas desta branch aparecem 1 vez; trava com saída 0 |
+| `docs/decisoes/2026-11-27-fundacao.md` | o da `previas` inteiro (já tem as 8 linhas desta branch) | as 8 linhas desta branch aparecem 1 vez; trava com saída 0 |
 | `docs/STATUS.md` §Como continuar | o parágrafo da regra desta branch; a parte variável da `previas` | como no caso A, ao contrário |
 | `docs/BACKLOG.md` | o da `previas`, menos a linha "Regra de conversa grande" (linha 14 do §2) | `grep -c` = 0 |
 
@@ -294,7 +295,7 @@ origin/previas`); se o pedido já saiu, a revisão e o pedido são refeitos (`AG
 mais nova (`git log -1 -- docs/STATUS.md` de cada lado). Nenhuma linha das decisões se edita para resolver: só se
 escolhe o lado (a trava só aceita acrescentar).
 
-**Congelamento até os dois merges:** na `feat/agenda`, ninguém muda as 7 linhas do §3.8 (resposta nova vai em linha
+**Congelamento até os dois merges:** na `feat/agenda`, ninguém muda as 8 linhas do §3.8 (resposta nova vai em linha
 nova) nem o parágrafo "Regra (ordens do dono de 28/11)" do `docs/STATUS.md`. Se mudar, o Documentador leva a mudança
 para esta branch, como linha nova, antes do pedido de merge.
 
@@ -338,14 +339,14 @@ primeiro; plano §8).
 | Risco | Como se trata |
 |---|---|
 | Conflito no merge com a `feat/agenda` | esperado e com regra (§4.3); só em 2 arquivos. **O dono escolheu E75·A: este PR entra primeiro na `previas` (caso A do §4.3).** O caso B fica só como saída se a ordem mudar por nova decisão do dono |
-| Alguém edita, na `feat/agenda`, uma das 7 linhas antes dos merges | congelamento (§4.3); a trava da CI da Agenda reprova se a linha mudar depois de estar na `previas` |
+| Alguém edita, na `feat/agenda`, uma das 8 linhas antes dos merges | congelamento (§4.3); a trava da CI da Agenda reprova se a linha mudar depois de estar na `previas` |
 | O sinal da ferramenta não chega à IA | vale só "um PR juntado nesta conversa" (E73·1·A); ver ADR 0026 §Sinal |
 | Os links das linhas E73 apontam para `blob/chore/processo-conversa-grande/...` | abrem enquanto a branch existir no GitHub; depois do merge, o mesmo arquivo está na `previas`. A linha não se edita (trava); se a branch for apagada, o Documentador acrescenta uma "Nota" com o link novo |
 | Dono ausente na construção de `.claude/` | os 3 arquivos ficam "pendentes" (§5) |
-| A trava reprova o resultado do merge | simulei a trava com as funções do `decisao-com-prova.mjs` numa pasta temporária, com a `feat/agenda` no `a103614`: as 165 linhas da `previas` mais as 7 do §3.8 passam, e o arquivo da `feat/agenda` sobre esse resultado (caso A) também passa (lista vazia nos dois). O erro da linha "Nota (portão 7b da Agenda)" visto no `ff9e9a3` já saiu (o `00fbccd` tirou a linha) |
+| A trava reprova o resultado do merge | simulei a trava com as funções do `decisao-com-prova.mjs` numa pasta temporária, com a `feat/agenda` no `ba799aa`: as 165 linhas da `previas` mais as 8 do §3.8 (com a E75·A) passam, e o arquivo da `feat/agenda` sobre esse resultado (caso A) também passa (lista vazia nos dois). O erro da linha "Nota (portão 7b da Agenda)" visto no `ff9e9a3` já saiu (o `00fbccd` tirou a linha) |
 
 ## 9. Decisões técnicas deste plano (uma linha cada; ADR 0026)
-1. As 7 linhas entram por cópia letra por letra, achadas pelo código e conferidas com `grep -Fx` (§3.8), para a resolução do conflito ser "escolher um lado"
+1. As 8 linhas (as 7 da spec e a E75·A) entram por cópia letra por letra, achadas pelo código e conferidas com `grep -Fx` (§3.8), para a resolução do conflito ser "escolher um lado"
    e a trava passar; o conflito em si é esperado.
 2. §Como continuar na `previas` copia a parte variável da `feat/agenda`, para o conflito ficar só no parágrafo da regra.
 3. Quem resolve: Documentador; quando e qual texto fica: §4.3 (casos A e B). O dono escolheu o caso A (E75·A).
@@ -359,7 +360,7 @@ primeiro; plano §8).
 ## 10. Não verificado
 - Que a IA vê, de forma confiável e sem gancho, que a conversa foi resumida (ADR 0026 §Sinal). Por isso vale o PR juntado.
 - Que um subagente consegue pedir ao dono a permissão de `.claude/`.
-- Que a `feat/agenda` não mude as 7 linhas nem a §Como continuar entre esta leitura (`a103614`) e o commit 1 (o comando para se um código não for achado 1 vez).
-- O resultado real do merge (calculado pela forma dos arquivos e por simulação das funções da trava no `a103614`,
+- Que a `feat/agenda` não mude as 8 linhas nem a §Como continuar entre esta leitura (`ba799aa`) e o commit 1 (o comando para se um código não for achado 1 vez).
+- O resultado real do merge (calculado pela forma dos arquivos e por simulação das funções da trava no `ba799aa`,
   sem rodar o merge nem a CI; confere-se na hora, §4.3).
 - CA-11 (primeira troca depois do merge).

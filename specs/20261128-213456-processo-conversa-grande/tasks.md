@@ -1,6 +1,6 @@
 # Tarefas · Regra de conversa grande
 
-- **Em dia com:** E73·3·A (28/11/2026), o mesmo da spec · achados 4 e 7 da revisão 5b e da etapa 5 (`revisao-5.md`)
+- **Em dia com:** E75·A (28/11/2026), o mesmo da spec · achados 4 e 7 da revisão 5b e da etapa 5 (`revisao-5.md`)
 - **Spec:** `spec.md` (`94ab491`) · **Plano:** `plan.md` · **ADR:** 0026 · **Escrito por:** Arquiteto de software ·
   **Norma:** modelo C4 e ADR
 - **Regra:** um arquivo, um agente por vez; cada agente na sua pasta de trabalho (ADR 0023) e com commit só dos seus
@@ -12,18 +12,18 @@
 ## Antes da construção (etapas 5, 5b e 7b)
 - [x] **T-00 · Analista de requisitos (5):** análise do Spec Kit de spec, plano e tarefas, sem problema crítico
   (`revisao-5.md`, 1ª rodada, "Passa", `d8bc827`; achados do Arquiteto corrigidos neste plano).
-- [ ] **T-01 · Gerente de projeto (5b):** revisa plano, tarefas e ADR 0026 (só lê); o **Documentador** grava o
+- [x] **T-01 · Gerente de projeto (5b):** revisa plano, tarefas e ADR 0026 (só lê); o **Documentador** grava o
   relatório literal em `revisao-5b.md`, 3ª rodada.
-- [ ] **T-02 · Arquiteto:** com a 5b sem "Bloqueia", ADR 0026 passa a "Aceito".
-- [ ] **T-02a · Analista de requisitos (antes da T-03):** spec com "Em dia com: E73·3·A" (achado I1), RF-16 e CA-09
+- [x] **T-02 · Arquiteto:** com a 5b sem "Bloqueia", ADR 0026 passa a "Aceito".
+- [x] **T-02a · Analista de requisitos (antes da T-03):** spec com "Em dia com: E73·3·A" (achado I1), RF-16 e CA-09
   com o caso B (I2), RF-03 num CA (C2) e §9 em dia (L5), com linha em "Mudanças".
 - [ ] **T-03 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
   sem "Bloqueia". Falhou: não se constrói.
 
 ## Commit 1 · Decisões (plano §3.8)
-- [ ] **T-10 · Documentador:** roda o comando do plano §3.8, que acha as 7 linhas na `feat/agenda` pelo código (nunca
-  pelo número) e para se um código não aparece 1 vez. Confere pelos 4 passos do plano §3.8: os 7 códigos no fim, em
-  ordem; cada linha igual na `feat/agenda` (`grep -Fx`, sete vezes "1"); diff só com acréscimos; trava
+- [ ] **T-10 · Documentador:** roda o comando do plano §3.8, que acha as 8 linhas na `feat/agenda` (as 7 da spec e a E75·A) pelo código (nunca
+  pelo número) e para se um código não aparece 1 vez. Confere pelos 4 passos do plano §3.8: os 8 códigos no fim, em
+  ordem; cada linha igual na `feat/agenda` (`grep -Fx`, oito vezes "1"); diff só com acréscimos; trava
   `decisao-com-prova.mjs origin/previas` com saída 0.
 
 ## Commit 2 · Regra, molde e guia (plano §3.1 a §3.3)
@@ -49,10 +49,11 @@
 - [ ] **T-91 · QA:** veredito com a CI verde e a trava de aprovações com saída 0.
 - [ ] **T-92 · Analista de requisitos (10), numa instância que não fez a T-20 nem a T-41 (plano §6, D1):** RF-01 a
   RF-16 e CA-01 a CA-10, com o RF-03 conferido pela frase do `AGENTS.md` §7; CA-11 "não verificado" se não houve troca.
-- [ ] **T-93 · Gerente de projeto (12):** pedido de merge no molde, com o commit, a recomendação de ordem (caso A do
-  plano §4.3) e o aviso de uma linha do ADR 0026.
+- [ ] **T-93 · Gerente de projeto (12):** pedido de merge no molde, com o commit e o aviso de uma linha do ADR 0026.
+  A ordem dos merges já foi decidida pelo dono (E75·A, caso A): não vai como recomendação.
 - [ ] **T-94 · Engenheiro de DevOps (13):** grava "Aprovação do merge" e junta só o commit autorizado.
-- **Caso B** (a `feat/agenda` entrou antes): antes da T-93, o **Documentador** traz a `previas` para esta branch e
+- **Caso B** (só vale se a ordem mudar por nova decisão do dono, que hoje é a E75·A, caso A; a `feat/agenda` entraria
+  antes): antes da T-93, o **Documentador** traz a `previas` para esta branch e
   resolve pelo plano §4.3, caso B (inclui tirar a linha da fila, linha 14 do plano §2); o Gerente confere.
 
 ## Depois do merge (caso A; na `feat/agenda`, fora deste PR)
