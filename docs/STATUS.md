@@ -3,24 +3,30 @@
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
 ## Onde estamos (28/11, conversa nova `session_018cV8b7dZ8LuQJTZX4sMo68`; a anterior foi fechada pelo dono depois das 21:14)
+- **E71 a E73 respondidas** (28/11): E71·1·B (canto 10 no horário vazio escolhido; muda `DESIGN.md` §4 e §7b·13),
+  E71·2·A, E71·3·A, E71·4·B com o ajuste do dono (cada hora uma vez só no dia de 25 h, valendo o horário de verão;
+  leitura a confirmar), "sim" à ficha v4 com o texto do teto, E72·1·A, E72·2·A e E73·1·A a E73·3·A. Falas em
+  [`docs/decisoes/`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/decisoes/2026-11-27-fundacao.md).
 - **E70 respondida** (28/11): ficha visual T7 da Agenda com E70·1·A, E70·2·A, E70·3·A (ícone `users` no botão
   Equipe, exceção decidida pelo dono; responde à E63) e E70·4·A. Falas em
   [`docs/decisoes/`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/decisoes/2026-11-27-fundacao.md).
 - **Pacote da madrugada 28→29/11: parado** (ordem do dono, 21:14, "Pare."): o dono mandou seguir ("ok, siga com
   o pacote") e logo mandou parar para trocar de conversa. Não houve construção da Agenda nem trabalho no
   Agendamento. Nada a relatar de manhã.
-- **Portão 7b da Agenda: a–d feitos; esperando o dono (e)** (lista a–f: leitura do Documentador; o Gerente de
+- **Portão 7b da Agenda: a–e feitos; (f) em curso** (lista a–f: leitura do Documentador; o Gerente de
   projeto confirma no passo f). (a) etapa 5 **passou na 3ª rodada** (`2850aa3`,
   [`revisao-5.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-5.md));
   (b) etapa 5b **Libera com ressalvas, corrigidas** (`revisao-5b.md`; R1/R3 `cf6ce8a`, R4/R6 `c05580e`, R5/R7
   `920cff6`); (c) ADRs 0006 e 0021 **liberados na 2ª rodada** por código, segurança, dados e risco (os 3 Bloqueia da
   1ª rodada saíram; status passa a "Aceito" depois do "sim", pelo Arquiteto); (d) ficha v4 inteira **Libera com
-  ressalvas, corrigidas** (2ª rodada, `revisao-design.md`); (e) **esperando o dono:** E71·1 a E71·4 e o "sim" à
-  ficha v4, mais as dúvidas E72·1 e E72·2 da spec; (f) novo portão 7b depois. Até lá, não se constrói
+  ressalvas, corrigidas** (2ª rodada, `revisao-design.md`); (e) **feito:** E71·1·B a E71·4·B, "sim" à ficha v4,
+  E72·1·A e E72·2·A (28/11); (f) **em curso:** novo portão 7b pelo Gerente de projeto; a construção vem depois
+  dele. Até lá, não se constrói
   ([fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), item 5).
 - **Regra nova pedida (28/11, 21:14):** conversa grande → o Gerente avisa e propõe conversa nova, com revisão do que
-  foi gravado e prompt pronto. A aplicar por PR de processo: spec em rascunho na branch
-  `chore/processo-conversa-grande` (E73), liberada pelo Gerente de projeto na 2ª rodada (`ae1db50`). Revisão da conversa anterior, com a revisão de texto do Gerente de projeto:
+  foi gravado e prompt pronto. A aplicar por PR de processo: **spec aprovada (E73·1·A a E73·3·A)**, segue para
+  plano e construção na branch `chore/processo-conversa-grande` (spec liberada antes pelo Gerente de projeto na 2ª
+  rodada, `ae1db50`). Revisão da conversa anterior, com a revisão de texto do Gerente de projeto:
   [parte 2](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md).
 - **Na `previas`:** PRs #1 a #4, o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
   E69·A, "E69 juntar"), e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
@@ -40,8 +46,8 @@
 - **Agenda (item 5), retomada** na `feat/agenda` pelos passos 1 a 4 da lista antiga, **todos feitos**: (1) trazer a
   `previas`, commit `180376b`; (2) auditoria velha apagada e ideias movidas para
   `docs/produto/avaliacao-crm-agenda/agenda-ideias.md`, commits `a7a5a76` e `e148c29`; (3) ficha T7, respondida
-  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b não passou**: faltam os passos a–f
-  (ponto acima).
+  (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b ainda não passou**: a–e feitos, (f) em
+  curso (ponto acima).
   [Spec](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/spec.md) com
   "Status: Approved", Em dia com E70; histórico na §14 "Mudanças". Sem código ainda.
 - **Planos da Agenda e do Agendamento voltam à etapa 5b** (conferência do Gerente de projeto), porque a 5b deles foi
@@ -59,16 +65,16 @@
 
 ## Esperando o dono
 Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
-0. **E71 · "Sim" à ficha v4 da Agenda:** E71·1 a E71·4 e o texto do aviso de 200 colunas, já revistos pelo Revisor
-   de design (2ª rodada) e pelo Gerente (5b).
-1. **E72 · mudanças de tela na spec da Agenda:** E72·1 e E72·2 (a E72·3 saiu; a coluna sem nome é a E71·3).
-2. **E73 · spec da regra de conversa grande** (PR de processo), branch `chore/processo-conversa-grande`, `ae1db50`,
-   liberada pelo Gerente de projeto (2ª rodada).
-3. **Ordem da fila:** quando entram as 3 propostas novas de 28/11 (regra de conversa grande, custo medido antes das
-   opções, autonomia do Designer), [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem.
-4. **D2:** pedido ainda não feito ao dono sobre o que fazer com os PRs abertos do Dependabot e com a `main`
+0. **Confirmar a leitura da E71·4·B** (dia de 25 h): cada hora aparece uma vez só na lista; a hora escolhida vale
+   pelo horário de verão (a 1ª passagem do relógio); a 2ª passagem (ex.: 01:00–01:45 de inverno, 25 out 2026 em
+   Europe/Lisbon) não é oferecida. Vai na próxima mensagem ao dono.
+
+Seguem abertos, de antes, fora desta resposta:
+1. **Ordem da fila:** quando entram as 2 propostas novas de 28/11 que seguem sem ordem (custo medido antes das
+   opções, autonomia do Designer; a regra de conversa grande já segue pela E73), [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem.
+2. **D2:** pedido ainda não feito ao dono sobre o que fazer com os PRs abertos do Dependabot e com a `main`
    (vem do estado de 27/11, sem linha nas decisões; irá com os cliques exatos).
-5. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
+3. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
 
 A E38·A1 (travas em `.claude/`) já foi respondida: é o item 2 da fila, sem esperar o dono.
 
@@ -124,6 +130,9 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 | E66, E67·A, E68·A | spec do item 4b (revisão do processo), branch `chore/processo-revisao`, guarda do que a lei exige e estudo de retenção; E66·2 página de status no fim; E66·3 canvas fica, faxina no fim |
 | E69·A | merge do PR #8 (item 4b) na `previas`, commit `bb0d07a` |
 | E70·1·A a E70·4·A | ficha visual T7 da Agenda: vazio "Novo agendamento" e 4 acertos; botão do meio × "+ Adicionar"; `users` no Equipe (exceção, responde à E63); profissional sem o botão Equipe |
+| E71·1·B a E71·4·B, "sim" (ficha v4) | ficha v4 da Agenda aprovada: canto 10 no horário vazio escolhido (exceção no `DESIGN.md` §4); excluir só com o título; "Sem nome" com ícone `user`; dia de 25 h com cada hora uma vez (leitura a confirmar); texto do teto de 200 |
+| E72·1·A, E72·2·A | spec da Agenda: os 4 comportamentos (setas e Esc, "Bloquear horário", Fim depois do Início, esmaecidos sem profissional; D20 vale); Agenda do celular sem "+ Adicionar" |
+| E73·1·A a E73·3·A | spec da regra de conversa grande aprovada (sinal da ferramenta ou PR juntado; termina o passo atual com commit; uma parada só), branch `chore/processo-conversa-grande` |
 
 E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70·3·A).
 
