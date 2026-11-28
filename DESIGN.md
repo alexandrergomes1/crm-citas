@@ -1,6 +1,8 @@
 # DESIGN.md · design system do crm-citas
 
-> **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia). Fonte única de aparência e comportamento
+> **Em dia com:** E66·3 (28/11/2026)
+>
+> **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra
 > aqui primeiro, com aprovação do dono. Escrito pelo Designer de produto; normas: WCAG 2.2, Material Design, Apple HIG.
 > Imagens: `docs/design/imagens/`. **Se texto e imagem divergirem, vale este texto; a imagem é corrigida.** Canvas com todas as versões, para consulta: `docs/design/README.md`.
