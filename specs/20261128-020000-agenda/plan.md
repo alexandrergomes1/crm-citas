@@ -11,6 +11,12 @@
   lista de horários como peça nova e os 4 ícones da Agenda no `icone.tsx` (§5.6, §10; D12); regras de banco como
   decisão (§4.3; D19); `pode` por coluna e `alcances` só para a tela (§2.6; D11); pontos de tela que dependem do dono
   (§3.1); provas novas (§5.2 a §5.5, §7); relatórios de revisão no §10.
+- **Correções da 2ª rodada (28/11/2026; spec com a E72, commit `58404c2`):** `revisao-5.md` 2ª rodada (C2, M1, L2) e
+  as ressalvas da 2ª rodada de dados, segurança e risco: a Agenda do celular sem "+ Adicionar" no topo (RF-25, E72·2)
+  fica parada até a resposta e a prova passa ao CA-17; RF-23 a RF-25 e CA-17 citados pelo nome (§3.1, §7, §11, T28);
+  e2e da dona que é a única coluna sem o botão Equipe; teto de 200 colunas; `grant select, delete`; `revoke` de
+  `service_role`; lista permitida com `in.(...)`; trava de sessão fora do `beforeLoad` de `/agenda`; "M = colunas que a
+  pessoa pode ver" (R5); `escondidas` ignorada com M ≤ 1 (R6).
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR (mais Clean Architecture, Twelve-Factor, WCAG 2.2,
   OWASP ASVS 4.0.3 V4 e boas práticas do Postgres e do Supabase) · **Revisão:** pendente (etapa 5 Analista de
   requisitos; 5b Gerente de projeto)
@@ -145,7 +151,8 @@ para devolver à tela:** o trabalho e o domínio autorizam só por `ctx.alcance`
 remover }`, calculado no servidor por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, coluna.id)`, e não os alcances
 crus; a tela só lê esses booleanos para esconder o ⋮, o "Bloquear horário" do "+ Adicionar ▾" (computador) e da folha
 "Adicionar" do botão do meio (celular; visível se alguma coluna tem `pode.criar`) e o menu do horário vazio (RF-13)
-onde a pessoa não grava. O botão "Equipe N de M" some quando a pessoa vê uma coluna só (E70·4·A, pergunta da
+onde a pessoa não grava. **No "Equipe N de M", M = colunas que a pessoa pode ver** (com `agenda.ver` `proprios`, só a
+própria; nunca o total de colunas do estúdio; R5 da revisão de risco) e N = as de M que estão à vista. O botão "Equipe N de M" some quando a pessoa vê uma coluna só (E70·4·A, pergunta da
 ficha T7, spec §12; regra de tela, não de acesso: o que ela vê já está fechado pela E58·A). Esconder não protege: quem decide é a
 porta 3 e o banco. **Revisores de D10/D11:** Revisor de código, Engenheiro de segurança e Auditor de risco, ninguém que
 construiu o Entrar.
@@ -177,7 +184,12 @@ resposta (acrescentar `orgId`). A página já sai com `no-store` (`semCache`, `s
   5. texto do corpo da janelinha "Excluir este bloqueio?" (`revisao-design.md` Parte 1);
   6. comportamento que hoje só a ficha tem (U1 da etapa 5): ↑/↓ de 15 em 15 min e Esc no horário vazio; Início e
      Profissional quando "Bloquear horário" abre sem hora tocada; Fim só depois do Início; o que fica esmaecido no
-     estado "sem profissional".
+     estado "sem profissional" (RF-13 teclado, RF-15 lista do Fim, **RF-23** e **RF-24**, a aprovar na **E72·1**);
+  7. **a Agenda do celular sem "+ Adicionar" no topo (RF-25, a aprovar na E72·2)**: até a resposta, a T21 não
+     constrói nem tira esse botão por esta regra, e a prova é do **CA-17**, não do CA-05;
+  8. texto pessoa sem nome de exibição (RF-21, a aprovar na **E72·3**, palavras do Designer na E71) = item 1;
+  9. texto do aviso quando a empresa passa do teto de 200 colunas (ADR 0006 · D3; Designer).
+  O **CA-17** (spec) prova os itens 6 a 8 e só vale com a resposta da E72.
   Até a resposta estar na spec ou no `DESIGN.md`, a parte da T19 a T22 que depende dela fica parada; o resto segue.
   O "Agendar" da barra de baixo está resolvido (E60·2, E70·2·A, §5.6).
 
@@ -245,7 +257,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 |---|---|---|
 | M1 | `agenda_nome_exibicao` | `alter table public.membros add column nome_exibicao ...` (§4.1); `comment on column`; sem novo `grant` |
 | M2 | `agenda_permissoes` | `insert` em `app.chaves_permissao` (4 chaves `agenda.*`) e em `app.matriz_permissoes` (8 linhas do §2.1), no molde de `20261128035000_matriz_permissoes.sql`; `insert` em `app.acoes_que_gravam` das 3 ações que gravam |
-| M3 | `agenda_bloqueios` | `create extension if not exists btree_gist with schema extensions` (D19·7); tabela, RLS ligada e forçada, `revoke all` de `anon` e `authenticated`, `grant insert` e `grant update` por coluna (D19·2), políticas por `app.pode(...)`, índices, restrições e o gatilho `create trigger bloqueios_registro after insert or update or delete on public.bloqueios for each row execute function app.registrar_mudanca('id')`; função de gatilho nova, se houver, com `revoke all … from public, anon, authenticated, service_role` (D19·8) |
+| M3 | `agenda_bloqueios` | `create extension if not exists btree_gist with schema extensions` (D19·7); tabela, RLS ligada e forçada, `revoke all` de `public`, `anon`, `authenticated` e `service_role`, `grant select, delete` e `grant insert`/`grant update` por coluna (D19·2), políticas por `app.pode(...)`, índices, restrições e o gatilho `create trigger bloqueios_registro after insert or update or delete on public.bloqueios for each row execute function app.registrar_mudanca('id')`; função de gatilho nova, se houver, com `revoke all … from public, anon, authenticated, service_role` (D19·8) |
 
 ### 4.3 `public.bloqueios` (regras D19; forma final no ADR 0007)
 | Coluna | Tipo e regra |
@@ -258,8 +270,10 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 | `criado_por` | `uuid not null default auth.uid()` |
 | `criado_em` | `timestamptz not null default now()` |
 
-- **Privilégio por coluna (D19·2):** `grant insert (profissional_id, inicio, fim, motivo)` e `grant update
-  (profissional_id, inicio, fim, motivo)`; ninguém grava `id`, `org_id`, `criado_por` nem `criado_em`.
+- **Privilégio (D19·2):** `revoke all on public.bloqueios from public, anon, authenticated, service_role` (padrão do ADR
+  0019 · D1); depois `grant select, delete on public.bloqueios to authenticated`, `grant insert (profissional_id,
+  inicio, fim, motivo)` e `grant update (profissional_id, inicio, fim, motivo)`; ninguém grava `id`, `org_id`,
+  `criado_por` nem `criado_em`; `service_role` sem privilégio nenhum.
 - **Ligação composta (RN-07; D19·9):** `foreign key (org_id, profissional_id) references public.membros (org_id,
   user_id)`, **sem** `on delete cascade` (§3.3; apagar em cascata dispararia o gatilho de registro sem `x-acao`, que
   recusa). Custo: `23503` → `erro_interno` ao apagar membro com bloqueio, conta ou estúdio; trava o "apagar os meus
@@ -336,9 +350,9 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 | Arquivo | O que tem |
 |---|---|
 | `esquemas.ts` | `z.strictObject` de cada ação: dia `{ dia? (AAAA-MM-DD, de 2000-01-01 a 2099-12-31; sem ele, hoje no fuso), escondidas (lista de uuid, no máximo 200, sem repetir) }` (ADR 0006 · D3, D15); bloqueio `{ profissionalId (uuid), inicio, fim (instantes ISO com fuso, na mesma janela), motivo? (≤ 200) }`; alterar = o mesmo + `id`; excluir `{ id }`. Sem campo de estúdio: campo a mais → `entrada_invalida` |
-| `ler-dia.ts` | `agenda.dia.ler`: limites do dia (`dia.ts`, `ctx.fuso`) → colunas que a pessoa pode ver, as M (1 ida; com `proprios`, só a própria) → bloqueios **só das colunas à vista** (M menos `escondidas`; `uuid` que não é coluna visível é ignorado), por sobreposição com piso, `order by inicio, id`, `limit 501` (1 ida; §4.3) → `{ dia, colunas: [{ id, nome, pode: { criar, editar, remover } }], escondidas (as que valeram), itens, passouDoTeto }`. `pode` por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`; nada de outra coluna com `proprios`; papel das colegas e `criado_por` nunca na resposta |
+| `ler-dia.ts` | `agenda.dia.ler`: limites do dia (`dia.ts`, `ctx.fuso`) → colunas que a pessoa pode ver, as M (1 ida; com `proprios`, só a própria; teto de **200**, lidas com `limit 201`, `order by` nome e `id`; passou, `passouDoTetoColunas`) → o servidor monta a **lista permitida** = M menos `escondidas` (`uuid` que não é coluna visível é ignorado; **com M ≤ 1, `escondidas` é ignorada inteira**, R6) → bloqueios **só dessa lista**, com `in.(...)` (`.in('profissional_id', permitidas)` do postgrest-js 2.119.2), **nunca `not.in` com a lista que veio do navegador**, por sobreposição com piso, `order by inicio, id`, `limit 501` (1 ida; §4.3) → `{ dia, colunas: [{ id, nome, pode: { criar, editar, remover } }], escondidas (as que valeram), itens, passouDoTeto, passouDoTetoColunas }`. `pode` por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`; nada de outra coluna com `proprios`; papel das colegas e `criado_por` nunca na resposta |
 | `bloqueios.ts` | três ações que gravam: `podeGravarNa` **só pelo `ctx.alcance`** (nunca `ctx.alcances`; falhou: `sem_permissao`, sem ir ao banco, nunca troca a pessoa) → `estaNoPasso`, janela e mesmo dia (falhou: `entrada_invalida`, sem ir ao banco; CA-15) → 1 leitura (linha antiga, ao alterar e excluir, e os itens da coluna no dia, num pedido só) → `bloqueio.ts` (falhou: `entrada_invalida` ou `conflito`) → 1 gravação |
-| `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
+| `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; com M ≤ 1, `escondidas` com a própria coluna não a esconde (R6); o pedido de bloqueios usa `in` com a lista permitida e nunca `not.in`; 201 colunas → 200 e `passouDoTetoColunas`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
 
 O `molde.test.ts` já percorre todo arquivo com `acao({`: as ações da Agenda entram nele sem mudar o teste.
 
@@ -359,7 +373,9 @@ resultado é igual.
 
 ### 5.6 `src/app/` (Engenheiro de software; fontes: spec e `DESIGN.md`, nunca a ficha)
 - **Rota** `src/app/routes/_app/agenda.tsx` (ADR 0006 · D5): **`ssr: false`**, então `beforeLoad` e `loader` desta rota
-  rodam só no navegador (a camada `_app` segue com SSR). `validateSearch` só `dia`; sem `dia`, o servidor usa hoje no
+  rodam só no navegador (a camada `_app` segue com SSR). **A trava de sessão (sem sessão → Entrar; sem estúdio →
+  Escolher empresa) fica no `beforeLoad` do `_app.tsx` e nunca vai para o `beforeLoad` de `/agenda`**, que com `ssr:
+  false` não roda no servidor; quem decide de fato é a porta 1 em cada ação. `validateSearch` só `dia`; sem `dia`, o servidor usa hoje no
   fuso. `loaderDeps` só com `dia`. O `loader` lê as colunas escondidas de `equipe-guardada.ts` (por `orgId`) e chama
   `lerDia` com `estudioDaTela = context.sessao.orgId` (§2.7) e `{ dia, escondidas }`. `pendingComponent` = `Carregando`
   (que já espera 0,3 s) com `pendingMs: 0`; `errorComponent` = o estado de erro. Ao mudar o "Equipe", a tela guarda a
@@ -415,13 +431,13 @@ resultado é igual.
 
 | Arquivo | O que tem |
 |---|---|
-| `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; **sem "+ Adicionar" no topo do celular na Agenda**, `DESIGN.md` §5), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
+| `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; o "+ Adicionar" no topo do celular na Agenda **espera a E72·2** (RF-25, §3.1 item 7): nada se constrói por essa regra antes da resposta), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
 | `barra.tsx` | Hoje, setas, data, Dia ▾ (só Dia; os outros "em desenvolvimento", CA-16), **Equipe N de M com `ICONE_EQUIPE` e o nome, só quando a pessoa vê mais de uma coluna** (E70·4·A, pergunta da ficha T7, spec §12; `DESIGN.md` §6), Filtros ▾ com contador, Lista de espera e Opções (Exportar e Imprimir "em desenvolvimento"); no celular, a lupa esmaecida tocável "em desenvolvimento" |
 | `adicionar.tsx` | **+ Adicionar ▾** do computador pelo `MenuAcoes` (`aria-haspopup="menu"`), com a mesma constante de opções da folha "Adicionar" (`src/app/paginas/adicionar.tsx`): "Novo agendamento" ("em desenvolvimento" até o Agendamento) e "Bloquear horário" (escondido sem coluna com `pode.criar`). Nenhum botão com o nome "Novo" (E60·5) |
 | `grade.tsx` | grade pela peça `grade-agenda` na **faixa 08:00–20:00 que se alarga** (`faixaVisivel`) e com a `rolagemInicial` (§3.2); linha do "agora" em `--id` na coluna de hoje (RF-14, D17); horário vazio com menu por toque, Enter e Espaço (RF-13), "HH:MM · nome" no topo, escondido onde a coluna não tem `pode.criar`; ⋮ escondido pelo `pode.editar`/`pode.remover` da coluna; teclas a mais (↑/↓, Esc) só quando estiverem na spec (§3.1) |
 | `bloqueio-painel.tsx` | criar e alterar: `Painel` (1440) ou `Folha` (390); início e fim pela peça `lista-horarios` com as opções de `horariosDoDia`, sem campo de digitar; nasce com 1 h e o fim acompanha (`fimSugerido`); atalhos Almoço · Folga · Reunião · Curso · Pessoal preenchem o motivo; com `proprios`, profissional só a própria pessoa (campo só leitura); Excluir no ⋮ com `Janelinha` e `Aviso` com "Desfazer" |
 | `filtros.tsx` | `Painel`/`Folha`: status e bloqueio, contador de filtros ligados, "Limpar filtros" (RF-06) |
-| `equipe.tsx`, `equipe-guardada.ts` | escolha de colunas (M = colunas que a pessoa vê) com `Caixinha`; `equipe-guardada.ts` lê e grava no armazenamento local só os identificadores escondidos, por estúdio, e é lido pelo `loader` (D3, D5); mudou a escolha → guarda e `router.invalidate()` |
+| `equipe.tsx`, `equipe-guardada.ts` | escolha de colunas (**M = colunas que a pessoa pode ver**, R5) com `Caixinha`; `equipe-guardada.ts` lê e grava no armazenamento local só os identificadores escondidos, por estúdio (o servidor ignora a lista com M ≤ 1, R6), e é lido pelo `loader` (D3, D5); mudou a escolha → guarda e `router.invalidate()` |
 | `agenda.css` | só `var(--...)` |
 | `agenda.test.tsx` | `renderToString`: uma só ação preta ("+ Adicionar ▾" ou o botão do meio); nenhum botão com o nome "Novo" sozinho nem "Agendar"; "Equipe" ausente com uma coluna só; status com nome acessível; nenhum campo de digitar hora; nenhum texto fixo fora do arquivo de idioma; nome de exibição no topo da coluna, nunca o e-mail |
 
@@ -448,7 +464,8 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 
 | Arquivo | Prova |
 |---|---|
-| `e2e/agenda.spec.ts` | CA-05: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone `users`, e a profissional sem o botão; esconder uma pessoa no Equipe tira a coluna e a escolha volta igual depois de recarregar a página (D5); filtros e "Limpar filtros"; "+ Adicionar ▾" (1440) e a folha "Adicionar" do botão do meio (390) com as duas opções, e nenhum botão "Novo" nem "Agendar"; botão do meio sem texto visível e com o nome acessível "Adicionar"; **a Agenda do celular sem "+ Adicionar" no topo**; grade de 08:00 a 20:00 e alargada por item e pela hora atual (relógio do navegador fixado com `page.clock.setFixedTime`, lido nos tipos do Playwright 1.65.1 instalado); **alargar pelo "agora" depois de montar não faz a rolagem saltar** (D17); linha do agora com a cor de `--id`; menu do horário vazio por toque e por teclado; criar (só seletor, 1 h, atalho), alterar, conflito recusado, excluir com "Desfazer"; nome de exibição nas colunas; `estudio_trocado` recarrega a tela uma vez, sem laço (§2.7). CA-13: como profissional, só a própria coluna. CA-15: nenhum campo de digitar hora. CA-16: outros formatos do "Dia ▾" e lupa "em desenvolvimento". CA-09: a URL só tem `dia` |
+| `e2e/agenda.spec.ts` | CA-05: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone `users`, **M = colunas que a pessoa pode ver** (recepção vê M = todas as colunas; R5), e sem o botão para a profissional **e para a dona que é a única coluna da empresa** (L2); a profissional que escondeu a própria coluna num aparelho em que antes viu mais colunas continua vendo a dela (R6); esconder uma pessoa no Equipe tira a coluna e a escolha volta igual depois de recarregar a página (D5); filtros e "Limpar filtros"; "+ Adicionar ▾" (1440) e a folha "Adicionar" do botão do meio (390) com as duas opções, e nenhum botão "Novo" nem "Agendar"; botão do meio sem texto visível e com o nome acessível "Adicionar"; grade de 08:00 a 20:00 e alargada por item e pela hora atual (relógio do navegador fixado com `page.clock.setFixedTime`, lido nos tipos do Playwright 1.65.1 instalado); **alargar pelo "agora" depois de montar não faz a rolagem saltar** (D17); linha do agora com a cor de `--id`; menu do horário vazio por toque e por teclado; criar (só seletor, 1 h, atalho), alterar, conflito recusado, excluir com "Desfazer"; nome de exibição nas colunas; `estudio_trocado` recarrega a tela uma vez, sem laço (§2.7). CA-13: como profissional, só a própria coluna. CA-15: nenhum campo de digitar hora. CA-16: outros formatos do "Dia ▾" e lupa "em desenvolvimento". CA-09: a URL só tem `dia` |
+| `e2e/agenda-e72.spec.ts` | **CA-17, só com a resposta da E72** (até lá o arquivo não existe): horário vazio por teclado (RF-13); "Bloquear horário" sem hora tocada (RF-23); Fim depois do Início (RF-15); controles esmaecidos sem profissional (RF-24); Agenda do celular sem "+ Adicionar" no topo (RF-25); texto neutro de quem não tem nome de exibição, nenhum e-mail (RF-21) |
 | `e2e/agenda-estados.spec.ts` | CA-06: carregando, vazio **com o nome do item do menu** (E70·1·A, CA-05): na v1, "Bloquear horário", o mesmo texto do item do "+ Adicionar ▾"; "Novo agendamento" no vazio só quando o Agendamento existir (prova na spec dele), sem resultado, sem profissional, erro |
 | `e2e/agenda-acessibilidade.spec.ts` | CA-08: `AxeBuilder` com `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, com painel, folha, menus e janelinha abertos; grade e menu do horário vazio por teclado |
 
@@ -464,7 +481,7 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 | Revisar banco e o ADR 0007 item por item (E16·1) | Engenheiro de dados (outra instância) e Auditor de risco |
 | Revisar acesso e privacidade (chaves, alcance, só a própria coluna, nome de exibição, CA-09, CA-13) | Engenheiro de segurança e Auditor de risco |
 | Revisar a tela | Revisor de design |
-| Veredito CA-01 a CA-16 | Analista de qualidade (QA) |
+| Veredito CA-01 a CA-17 (CA-17 só com a resposta da E72) | Analista de qualidade (QA) |
 | Conferir o pedido · registros · pedido de merge | Analista de requisitos · Documentador · Gerente de projeto |
 
 ## 9. Branch (Engenheiro de DevOps)
@@ -521,7 +538,7 @@ e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esma
 `src/app/paginas/sua-conta.tsx` e `sua-conta.css` (se o `DESIGN.md` mudar o lugar de Sua conta).
 
 **Testes de tela:** `e2e/preparo-global.ts` (só as contas da Agenda e o nome de exibição) · `e2e/agenda.spec.ts` ·
-`e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts`.
+`e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (só com a resposta da E72).
 
 **Ficha visual (Designer de produto; não é fonte para construir):** `specs/20261128-020000-agenda/ficha-visual.md` e
 `ficha/*.png`.
@@ -564,6 +581,7 @@ fica como está; vale o ADR 0021).
 | CA-14 | pgTAP 130 e 140 (cada regra ao criar e ao alterar) | Engenheiro de dados revisor |
 | CA-15 | `horarios.test.ts`, `bloqueio.test.ts`, `bloqueios.test.ts`, `tests/integracao/agenda.test.ts`; `agenda.test.tsx` (sem campo de digitar hora) | QA; Revisor de código |
 | CA-16 | `git diff` × spec (nenhum arquivo de RF-16 a RF-20) e `e2e/agenda.spec.ts` | Revisor de código; QA |
+| CA-17 | `e2e/agenda-e72.spec.ts` nos 2 projetos, **só com a resposta da E72** (RF-13, RF-15, RF-21, RF-23 a RF-25) | QA; Revisor de design |
 | Escopo | `git diff --name-only origin/previas...HEAD` comparado com o §10 | Revisor de código |
 
 ## 12. Riscos e não verificado
