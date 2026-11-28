@@ -35,7 +35,7 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 | 10 | `specs/20261128-213456-processo-conversa-grande/spec.md` | "Em dia com" e §6 (casar com esta lista); "Aprovação do merge" na etapa 13 | RF-15, CA-10 | Analista (merge: Engenheiro de DevOps) | Gerente |
 | 11 | `specs/20261128-213456-processo-conversa-grande/plan.md`, `tasks.md` | estes arquivos | — | Arquiteto | Gerente (5b) |
 | 12 | `docs/adr/0026-conversa-grande-registros-em-duas-branches.md` (novo) | este commit; "Aceito" depois da 5b sem "Bloqueia" | spec §8 | Arquiteto | Gerente (5b) |
-| 13 | `specs/20261128-213456-processo-conversa-grande/revisao-5b.md`, `revisao-texto.md` (novo) | relatórios literais de quem revisa | — | Documentador | — |
+| 13 | `specs/20261128-213456-processo-conversa-grande/revisao-5.md` (etapa 5, Analista), `revisao-5b.md` (etapa 5b, Gerente), `revisao-texto.md` (novo, etapa 9) | relatórios literais de quem revisa, uma seção por rodada | — | Documentador (o da etapa 5, o próprio Analista) | — |
 | 14 | `docs/BACKLOG.md` | **só no caso B do §4.2** (a `feat/agenda` entrou antes na `previas`): sai a linha "Regra de conversa grande" da seção sem ordem | RF-16 | Documentador | Gerente |
 
 Fora da lista, nada muda. Não mudam: `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`, `.claude/settings.json`,
@@ -298,8 +298,8 @@ escolhe o lado (a trava só aceita acrescentar).
 nova) nem o parágrafo "Regra (ordens do dono de 28/11)" do `docs/STATUS.md`. Se mudar, o Documentador leva a mudança
 para esta branch, como linha nova, antes do pedido de merge.
 
-**A ordem dos merges é do dono** (ordem da fila, `AGENTS.md` §5). Recomendo o caso A: este PR é pequeno e já
-aprovado, e a Agenda ainda está no portão 7b; o Gerente leva a recomendação no pedido de merge.
+**A ordem dos merges é do dono** (ordem da fila, `AGENTS.md` §5). **Decidida: E75·A, caso A** (este PR entra
+primeiro; plano §8).
 
 ## 5. Arquivos de `.claude/` (E38·A: permissão do dono na hora)
 - Os 3 arquivos (linhas 5 a 7 do §2) são feitos juntos, num bloco só (tarefa T-C do `tasks.md`), na conversa
@@ -337,7 +337,7 @@ aprovado, e a Agenda ainda está no portão 7b; o Gerente leva a recomendação 
 ## 8. Riscos
 | Risco | Como se trata |
 |---|---|
-| Conflito no merge com a `feat/agenda` | esperado e com regra (§4.3); só em 2 arquivos (3 no caso B) |
+| Conflito no merge com a `feat/agenda` | esperado e com regra (§4.3); só em 2 arquivos. **O dono escolheu E75·A: este PR entra primeiro na `previas` (caso A do §4.3).** O caso B fica só como saída se a ordem mudar por nova decisão do dono |
 | Alguém edita, na `feat/agenda`, uma das 7 linhas antes dos merges | congelamento (§4.3); a trava da CI da Agenda reprova se a linha mudar depois de estar na `previas` |
 | O sinal da ferramenta não chega à IA | vale só "um PR juntado nesta conversa" (E73·1·A); ver ADR 0026 §Sinal |
 | Os links das linhas E73 apontam para `blob/chore/processo-conversa-grande/...` | abrem enquanto a branch existir no GitHub; depois do merge, o mesmo arquivo está na `previas`. A linha não se edita (trava); se a branch for apagada, o Documentador acrescenta uma "Nota" com o link novo |
@@ -348,7 +348,7 @@ aprovado, e a Agenda ainda está no portão 7b; o Gerente leva a recomendação 
 1. As 7 linhas entram por cópia letra por letra, achadas pelo código e conferidas com `grep -Fx` (§3.8), para a resolução do conflito ser "escolher um lado"
    e a trava passar; o conflito em si é esperado.
 2. §Como continuar na `previas` copia a parte variável da `feat/agenda`, para o conflito ficar só no parágrafo da regra.
-3. Quem resolve: Documentador; quando e qual texto fica: §4.3 (casos A e B). Recomendação ao dono: caso A.
+3. Quem resolve: Documentador; quando e qual texto fica: §4.3 (casos A e B). O dono escolheu o caso A (E75·A).
 4. `docs/guias/processo-sdd.md` §4 ganha uma linha: "Troca de conversa: 1 parada" (achado 7, E73·3·A).
 5. Sinal da ferramenta: a documentação oficial do Claude Code descreve a compactação (resumo automático) e um gancho
    que avisaria a IA depois dela; o gancho fica para o PR das travas (E38·A1) como proposta, não entra aqui.

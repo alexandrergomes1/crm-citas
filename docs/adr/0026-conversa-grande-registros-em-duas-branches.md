@@ -1,10 +1,13 @@
 # ADR 0026 · Regra de conversa grande: registros que já estão em outra branch, conflito de git e sinal da ferramenta
 
-- **Status:** Proposto (spec `specs/20261128-213456-processo-conversa-grande/` aprovada pelo dono, E73·1·A a
-  E73·3·A, 28/11/2026; passa a "Aceito" depois da revisão 5b sem "Bloqueia")
+- **Status:** Aceito (spec `specs/20261128-213456-processo-conversa-grande/` aprovada pelo dono, E73·1·A a
+  E73·3·A, 28/11/2026; etapa 5 "Passa" e 5b "Libera com ressalvas", sem "Bloqueia"). Ordem dos merges: E75·A
+  (caso A, este PR primeiro)
 - **Autor:** Arquiteto de software · **Norma:** ADR (Nygard), modelo C4 (nível de documentação), trunk-based
   development (integração)
-- **Revisão:** pendente (Gerente de projeto, etapa 5b, `specs/20261128-213456-processo-conversa-grande/revisao-5b.md`)
+- **Revisão:** feita · etapa 5, Analista de requisitos (`specs/20261128-213456-processo-conversa-grande/revisao-5.md`,
+  "Passa"; achados corrigidos em `959a157`) · etapa 5b, Gerente de projeto
+  (`specs/20261128-213456-processo-conversa-grande/revisao-5b.md`, "Libera com ressalvas")
 - **Aviso ao dono:** uma linha no pedido de merge (`AGENTS.md` §3 item 3)
 - **Complementa:** ADR 0022 (registros entre branches). Lá a resolução era "fica a versão da `previas`"; aqui o lado
   que fica depende de qual branch entra primeiro (Decisão 2).
@@ -35,7 +38,7 @@
    (ele vai existir), e sim que a resolução seja **escolher um lado inteiro** e que a trava passe.
 2. **Quem, quando e qual texto fica** (plano §4.3). Quem: o Documentador (RF-16), na pasta de trabalho dele; o
    Gerente de projeto confere.
-   - **Caso A (recomendado): este PR entra primeiro.** Quando a `feat/agenda` trouxer a `previas`: decisões = lado da
+   - **Caso A (escolhido pelo dono, E75·A): este PR entra primeiro.** Quando a `feat/agenda` trouxer a `previas`: decisões = lado da
      `feat/agenda` (contém as 7 linhas iguais); §Como continuar = parágrafo da regra da `previas` + parte variável da
      `feat/agenda`; fila: sai a linha "Regra de conversa grande", num commit próprio.
    - **Caso B: a `feat/agenda` entra primeiro.** Nesta branch, antes do pedido de merge: decisões = lado da
