@@ -1,6 +1,6 @@
 # Spec · Agenda (primeira versão)
 
-- **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+- **Em dia com:** E70 (28/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "Aprovo as specs: Entrar e camada de serviço, Trava por estúdio no banco, Design system no código, Agenda, Agendamento, Clientes, Formulários, Catálogo, Checkout, Caixa." com as respostas "E26·1·B", "E26·2·A" e "E26·3·A" · 28/11/2026 · https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN (`docs/decisoes/2026-11-27-fundacao.md`, linha "Aprovação das specs") · gravado pelo Analista de requisitos (E16·3)
 - **Aprovações seguintes:** ver §14 "Mudanças"; cada mudança de tela, acesso, dado, dinheiro ou produção tem ali a sua linha com fala literal, data, link e commit (`AGENTS.md` §4). A linha "Aprovação do dono" acima é única e fica como a primeira aprovação, porque a trava `decisao-com-prova` lê só a primeira linha do campo.
@@ -98,19 +98,19 @@ nunca "estúdio" nem "clínica" (E47·1·A, `DESIGN.md` §6). Nesta spec, "estú
   da ficha) · **+ Adicionar ▾** (preto, única ação principal; abre as opções "Novo agendamento" e "Bloquear
   horário", E60·1·A e E60·5; nome do `DESIGN.md` §6, "Novo" não é nome de botão) · ajuda · Notificações · Sua conta.
   Barra da grade: Hoje · seta de dia anterior e seguinte · data em pílula com calendário · **Dia ▾** · **Equipe N de
-  M** (ícone de pessoas, E60·4) · **Filtros ▾** · **Lista de espera** ("em desenvolvimento").
+  M** (ícone `users`, E60·4 e E70·3·A; a profissional não o vê, E70·4·A) · **Filtros ▾** · **Lista de espera** ("em desenvolvimento").
 - **Celular (390):** cabeçalho com ☰ (abre as visões da Agenda), data, **lupa** ("em desenvolvimento"; a busca vai
   para a spec seguinte, E57·B), funil, sininho e Sua conta (nível 1); faixa da grade com ‹ Hoje › · Equipe N de M · ⋮
   (E55·3·A: Hoje fica na faixa, não no cabeçalho); barra de baixo com o botão do meio **só com ícone, sem nome**
   (E60·2), Agenda atual em azul. **O botão do meio só com ícone vale para a barra de todo o app**, não só da Agenda:
   a pergunta da E60·2 mostrou "vale para a barra de todo o app" (`ficha-visual.md`, E60·2) e o dono respondeu
   "E60-2: imagem anexo. sem nome, apenas icone" (mesmo escopo no `DESIGN.md` §5, no `plan.md` §5.6 e ADR 0006 · D18,
-  e na T19a). O que esse botão e o "+ Adicionar" do topo fazem nas outras telas é a **E70·2** da ficha T7, que ainda
-  espera o dono. Filtros em folha de baixo. Duas colunas à vista e as outras rolando para o lado
+  e na T19a). Em todo o app, **o botão do meio cria na agenda** (abre "Novo agendamento · Bloquear horário") e **o
+  "+ Adicionar" do topo cria o item da tela** (E70·2·A). Filtros em folha de baixo. Duas colunas à vista e as outras rolando para o lado
   (E55·3·A). A forma do botão do meio e a do "Adicionar" do topo nas telas do celular (com nome ou só "+"), a partir das
   imagens do dono, o Designer avalia e mostra na ficha. **A Agenda no celular não tem "+ Adicionar" no topo:** quem
-  cria é o botão do meio da barra (E60·2; ficha v4 e `DESIGN.md` §5, "Adicionar no celular"). O ícone do botão Equipe
-  espera a resposta do dono à E63 (`DESIGN.md` §5).
+  cria é o botão do meio da barra (E60·2; ficha v4 e `DESIGN.md` §5, "Adicionar no celular"). O ícone do botão Equipe é
+  `users` (E70·3·A, que responde a E63; `DESIGN.md` §5).
 - **Topo de cada coluna:** o **nome de exibição** da pessoa e as iniciais (E55·1·A, RF-21).
 - **Grade:** faixa de **08:00 a 20:00** que se alarga quando há item fora dela e, no dia de hoje, até a hora atual
   (E59·A, RN-11; ADR 0006 · D17), com rolagem (Assumption 1). Grade no horário de funcionamento: spec seguinte
@@ -130,7 +130,7 @@ nunca "estúdio" nem "clínica" (E47·1·A, `DESIGN.md` §6). Nesta spec, "estú
 (sem o Agendamento construído; dia sem bloqueio: grade à vista, "Ainda não há bloqueios neste dia", "Bloqueie um
 horário quando alguém não puder atender." e "Bloquear horário" com contorno; ficha v4 e `DESIGN.md` §7b) · vazio com o
 Agendamento (dia sem agendamento nem bloqueio: grade à vista, "Ainda não há agendamentos neste dia" e "Novo
-agendamento" com contorno) · sem resultado (filtro esconde tudo: o que foi filtrado e "Limpar filtros") · sem
+agendamento" com contorno, o mesmo nome do menu, E70·1·A) · sem resultado (filtro esconde tudo: o que foi filtrado e "Limpar filtros") · sem
 profissional (estúdio sem ninguém que seja coluna pela E26·3·A, o que só acontece sem dona ativa: frase e caminho para
 a Equipe, "em desenvolvimento" até o módulo existir) · erro (o que houve e "Tentar de novo") · sucesso (aviso depois
 de salvar ou excluir bloqueio, com "Desfazer" no excluir).
@@ -140,7 +140,7 @@ de salvar ou excluir bloqueio, com "Desfazer" no excluir).
 |---|---|---|
 | RF-01 | A Agenda abre no dia de hoje, no fuso do estúdio. | `ARCHITECTURE.md` §11 |
 | RF-02 | A pessoa troca de dia (anterior, seguinte, calendário) e volta com **Hoje**. | `DESIGN.md` §6 e §7 |
-| RF-03 | Há uma coluna para cada pessoa ativa com papel profissional e para a dona; a recepção não é coluna (E26·3·A). **Equipe N de M** escolhe quais aparecem; N é o número à vista e M o total **das colunas que a pessoa pode ver** (§3: a profissional tem só a dela). O botão usa o ícone de pessoas (E60·4). Se a profissional vê esse botão: pergunta ao dono na ficha T7 (§12). | `DESIGN.md` §6 e §7; E26·3·A; ordem de 28/11; E60·4 |
+| RF-03 | Há uma coluna para cada pessoa ativa com papel profissional e para a dona; a recepção não é coluna (E26·3·A). **Equipe N de M** escolhe quais aparecem; N é o número à vista e M o total **das colunas que a pessoa pode ver** (§3: a profissional tem só a dela). O botão usa o ícone `users` (E60·4, E70·3·A). A profissional não vê esse botão (E70·4·A). | `DESIGN.md` §6 e §7; E26·3·A; ordem de 28/11; E60·4; E70·3·A; E70·4·A |
 | RF-04 | A grade mostra os agendamentos e os bloqueios do dia de cada coluna à vista. | `docs/produto/agenda.md` |
 | RF-05 | O cartão mostra o status com o ícone do `DESIGN.md` §5 e o nome acessível. | `DESIGN.md` §5 e §9 |
 | RF-06 | **Filtros** por status e por bloqueio (mostrar ou esconder), com a pílula de contador de filtros ligados e "Limpar filtros". | `DESIGN.md` §5 e §7 |
@@ -209,7 +209,7 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 | CA-02 | O estúdio A não lê, cria, altera nem apaga bloqueio do estúdio B; bloqueio com profissional de outro estúdio é recusado. | isolamento, CI verde |
 | CA-03 | Sem login e sem papel no estúdio: nada é lido nem gravado; cada papel lê e grava só o que a §3 permite (ordem de 28/11 e E58·A no lugar da E26·1·B, E26·2·A, E26·3·A), pela chave e pelo alcance, iguais no servidor e no banco (ADR 0020 · D7 e D8). | teste de banco e do servidor, CI verde |
 | CA-04 | Pedido que traz estúdio é recusado (`estudio_trocado`, contrato da camada de serviço, spec Entrar RF-15/CA-05), sem ler nem gravar nada. | teste do servidor |
-| CA-05 | Em 390 e 1440: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone de pessoas e, para a profissional, como o dono responder na ficha T7 (§12); filtros e "Limpar filtros"; "+ Adicionar ▾" com as duas opções e nenhum botão com o nome "Novo"; botão do meio da barra do celular só com ícone e nome acessível, e a Agenda do celular sem "+ Adicionar" no topo; grade de 08:00 a 20:00 e alargada (RN-11); linha da hora atual em azul; menu do horário vazio por toque e por teclado; criar (só por seletor, nascendo com 1 h, atalho de motivo), alterar, conflito recusado e excluir bloqueio com "Desfazer"; nome de exibição no topo das colunas. | e2e, CI verde |
+| CA-05 | Em 390 e 1440: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone `users`, e a profissional sem esse botão (E70·4·A); vazio com o nome do menu (E70·1·A); filtros e "Limpar filtros"; "+ Adicionar ▾" com as duas opções e nenhum botão com o nome "Novo"; botão do meio da barra do celular só com ícone e nome acessível, e a Agenda do celular sem "+ Adicionar" no topo; grade de 08:00 a 20:00 e alargada (RN-11); linha da hora atual em azul; menu do horário vazio por toque e por teclado; criar (só por seletor, nascendo com 1 h, atalho de motivo), alterar, conflito recusado e excluir bloqueio com "Desfazer"; nome de exibição no topo das colunas. | e2e, CI verde |
 | CA-06 | Em 390 e 1440: estados carregando, vazio, sem resultado, sem profissional e erro aparecem como na §4. | e2e |
 | CA-07 | Uma só peça preta de ação por tela; nenhuma peça, cor ou nome fora do `DESIGN.md`. | checklist §10 do `DESIGN.md`, Revisor de design |
 | CA-08 | Checagem automática de acessibilidade sem falha nas duas larguras e status com nome acessível. | e2e |
@@ -232,7 +232,8 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 - **Spec do Agendamento:** tabela e status dos agendamentos, fluxo de marcar e painel. Sem ela, a grade mostra só
   bloqueios e os botões ficam "em desenvolvimento" (RF-08).
 - **E22·B:** construção em PR de rascunho; banco só local; nada juntado sem o dono.
-- **Ficha T7 (E65·7, Designer):** responde a pergunta da §12 e a E63 antes da construção das telas.
+- **Ficha T7 (E65·7, Designer):** respondida pelo dono (E70·1·A a E70·4·A); o `DESIGN.md` recebe as linhas da ficha
+  antes da construção das telas (Designer).
 
 ## 11. Fora de escopo
 Os recursos "depois" da §2.1; marcar, remarcar, mudar status e cancelar agendamento (Agendamento); cadastro de
@@ -251,11 +252,9 @@ valem também para o Agendamento:
   só nos próprios.
 - **E26·3 · Quem aparece como coluna:** "E26·3·A": quem tem papel profissional, mais a dona; a recepção não.
 
-**Aberta, vai ao dono na ficha T7 (E65·7, Designer de produto), junto com a E63:**
-- **E70·4 · A profissional vê o botão "Equipe N de M"?** Ela só tem a própria coluna (E58·A, RF-10), então o botão não teria
-  escolha a fazer. O que ela vê da agenda já está fechado; aqui é só o que aparece na tela dela. A ficha mostra as duas
-  telas. **Recomendo: não vê; botão sem escolha confunde.** Até a resposta, RF-03 e CA-05 ficam sem decidir este
-  ponto.
+**Respondida na ficha T7 (E65·7), junto com a E63 (E70·3·A: ícone `users`):**
+- **E70·4 · A profissional vê o botão "Equipe N de M"?** "E70·4·A": não vê (RF-03, CA-05). Ela só tem a própria
+  coluna (E58·A, RF-10), e um botão sem escolha confunde.
 
 **Pendência para a spec da Equipe (não é dúvida da Agenda):** quando uma pessoa deixar de ser coluna (perder o papel
 profissional ou ser desativada) e ainda tiver bloqueios ou agendamentos marcados, eles não podem sumir da Agenda sem
@@ -278,7 +277,7 @@ E54·3 (RF-22) e não volta.
 4. Ferramenta de acessibilidade automática, teto de itens por dia e teto de idas ao banco: o Arquiteto fixa no plano,
    depois de lida a documentação oficial.
 5. ADRs na numeração de `docs/adr/`; uma migration por tabela.
-6. (Saiu: virou pergunta ao dono na ficha T7, §12. O número fica reservado.)
+6. (Saiu: virou a pergunta E70·4 da ficha T7, respondida "E70·4·A", §12. O número fica reservado.)
 7. O botão do meio da barra do celular tem nome para o leitor de tela (WCAG 2.2, 4.1.2), embora sem nome à vista
    (E60·2).
 
@@ -301,3 +300,4 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | E65·5, E65·7 | "E65 sim" | spec reescrita limpa: §14 a §19 viram esta tabela, sem mudar requisito; "Aprovação do dono" numa linha só (trava); "Em dia com" no topo; Assumption 6 vira pergunta da ficha T7 (§12), e RF-03 e CA-05 esperam a resposta | `27d81dd` |
 | 28/11/2026 | — (revisão do Gerente de projeto, com ressalvas) | — | recomendação na pergunta do botão Equipe (§12); "Em dia com: E65·7"; linha "Aprovações seguintes" apontando para esta tabela; esta tabela em ordem de data e commit | `555af9d` |
 | 28/11/2026 | — (achado do Arquiteto) | — | §4 e esta tabela dizem que o botão do meio só com ícone (E60·2) vale para a barra de todo o app, com a E70·2 da ficha T7 em aberto; §12 cita a E70·4 | `982703b` |
+| 28/11/2026 | E70·1·A, E70·2·A, E70·3·A, E70·4·A (ficha T7) | "E70-1a, e70-2a, e70-3 a, e70-4a" (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK) | vazio da Agenda com "Novo agendamento", o nome do menu (§4); em todo o app, o botão do meio cria na agenda e o "+ Adicionar" do topo cria o item da tela (§4); ícone `users` no Equipe, E63 respondida (§4, RF-03, CA-05); a profissional não vê o botão Equipe (RF-03, CA-05, §12) | (pendente: SHA no commit seguinte) |
