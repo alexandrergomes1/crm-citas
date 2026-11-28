@@ -27,6 +27,9 @@
   E72·1·A, E72·2·A); T8, T16 e T22b com a hora do dia de 25 h na 1ª passagem; T21 e T22b sem espera; T28 com o CA-17.
 - **Ressalvas do Revisor de código, 3ª rodada:** T8 com Santiago 04/04/2026 e o quarto de hora exato; T16 com a ordem
   ao criar e ao alterar; dia de 25 h esperando a E74 (T0c, com a marca nas tarefas).
+- **Regra de tempo do dono, E74 (28/11/2026):** hora de parede fixa, todo dia com 24 h e 96 horários, `timestamp
+  without time zone`, `tsrange`, fuso só para "hoje" e "agora" (`plan.md` §3.1, §4.3, §5; ADR 0006). T0c fechada; T3,
+  T5, T7, T8, T10, T14, T16, T21 e T22b reescritas; saem os dias de 23 e 25 h, a 2ª passagem e Santiago.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -40,14 +43,13 @@
   (`plan.md` §5.6). Junto: E70·1·A, E70·2·A e E70·4·A.
 - [x] **T0b** · Respondida pelo dono em 28/11/2026 (`plan.md` §3.1, com a fala): **E72·1·A** (RF-13 teclado, RF-15
   Fim depois do Início, **RF-23**, **RF-24**), **E72·2·A** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo),
-  **E71·3·A** ("Sem nome" com `user`), **E71·4·B com o ajuste** (uma entrada por hora local, 1ª passagem), **E71·1·B**
+  **E71·3·A** ("Sem nome" com `user`), **E71·4·B com o ajuste** (cada hora uma vez; a parte de horário de verão foi trocada pela E74), **E71·1·B**
   (horário vazio com canto 10), **E71·2·A** (janelinha só com o título) e o texto do teto de 200 colunas ("sim à
-  ficha"). O texto curto do bloqueio é decisão do Designer (`DESIGN.md` §7b·4). O que sobrou do dia de 25 h está na T0c. Cada
+  ficha"). O texto curto do bloqueio é decisão do Designer (`DESIGN.md` §7b·4). O dia de troca de horário ficou com a E74 (T0c). Cada
   resposta entra na spec (Analista) e no `DESIGN.md` (Designer) antes da tarefa de tela que a usa.
-- [ ] **T0c** · **Espera a resposta E74 do dono** (dia de 25 h; `plan.md` §3.1; ADR 0006 · D15): (1) confirmar a leitura
-  da 1ª passagem; (2) o Fim de um bloqueio que começa entre 01:00 e 01:45 da 1ª passagem (hoje o `fimSugerido` dá
-  02:00, 1 h 45); (3) se a coluna das horas da grade também mostra a hora repetida uma vez só. **Só a lista de horários
-  e a grade do dia de 25 h ficam paradas** (partes marcadas **[espera a E74, T0c]** na T8, T10, T16, T21 e T22b); o resto segue.
+- [x] **T0c** · **E74 respondida** (28/11/2026, `plan.md` §3.1): "Se agendou as 01:00, vai continuar as 01:00. Nosso
+  calendário não regride de horário de verão e é fixo." Hora de parede fixa; todo dia com 24 h e 96 horários; cada hora
+  uma vez na lista e na grade; Fim = Início + 1 h, parando às 24:00. Nada mais fica parado.
 - [ ] **T1** · Engenheiro de DevOps: conferir que a `feat/agenda` está em dia com a `previas` e abrir o PR de rascunho
   com base na `previas`.
 
@@ -61,8 +63,9 @@
 ## Fase 2 · Banco (Engenheiro de dados)
 - [ ] **T3** · **Decide** tabela por tabela (`plan.md` §4.1) e a forma das migrations de `nome_exibicao` e de
   `public.bloqueios`, **aplicando as regras da ADR 0006 · D19** (`org_id default app.estudio_da_sessao()`; `revoke all` de `public`, `anon`,
-  `authenticated` e `service_role`; `grant select, delete` e `grant insert`/`grant update` por coluna; "é coluna" numa condição só no `with check`; passo por `extract(epoch …) % 900`;
-  teto de 25 h; "mesmo dia" só no domínio, sem gatilho; `btree_gist with schema extensions`; `revoke all` nas funções
+  `authenticated` e `service_role`; `grant select, delete` e `grant insert`/`grant update` por coluna; "é coluna" numa condição só no `with check`; `inicio` e `fim` em `timestamp without time zone` (E74);
+  passo por `extract(epoch …) % 900`; "mesmo dia" também no banco, por `check (fim <= date_trunc('day', inicio) +
+  interval '1 day')`, sem gatilho; exclusão com `tsrange`; `btree_gist with schema extensions`; `revoke all` nas funções
   de gatilho; ligação sem cascata; `nome_exibicao` com `btrim` e sem caractere de controle). Escreve
   `docs/adr/0007-agenda-tabelas-do-antigo.md` com as ressalvas de `revisao-dados.md`; leitura do antigo só das
   migrations citadas na spec (nada copiado).
@@ -70,7 +73,8 @@
   `app.acoes_que_gravam`) e M3 (`agenda_bloqueios`), com `pnpm exec supabase migration new`; data e hora depois de
   `20261128035000`.
 - [ ] **T5** · pgTAP `110_` (só a linha entre os marcadores, igual a `JSON.stringify(exportarMatriz())` da T6), `120_`
-  a `160_` como no `plan.md` §4.4 (passo em dois `TimeZone` da conexão; mover para outra coluna e de volta; política
+  a `160_` como no `plan.md` §4.4 (passo e valor lido iguais em dois `TimeZone` da conexão; `check` de mesmo dia; mudar o fuso do estúdio não move
+  nenhum bloqueio; mover para outra coluna e de volta; política
   sozinha recusando outras colunas) e `010_` (se preciso); `pnpm db:start`, `pnpm db:test`, `pnpm db:stop` verdes. Numa cópia local, tirar uma
   linha da M2 deixa o `110_` vermelho (visto e desfeito).
 
@@ -78,20 +82,19 @@
 - [ ] **T6** · `src/domain/acesso/chaves.ts` (`MODULOS.agenda` com `ver`, `criar`, `editar`, `remover`), `matriz.ts`
   (8 linhas, resposta ao lado) e `matriz.test.ts` (com o caso explícito `profissional × agenda.ver → proprios`, citando a
   ordem de 28/11 e a E58·A; ADR 0021); `supabase/matriz/matriz.test.ts` verde com a linha nova do `110_`.
-- [ ] **T7** · `tipos.ts`, `dia.ts` + `dia.test.ts` (RN-01, RN-02, `posicaoDoAgora` da RF-14; 23 h, 25 h, meia-noite
-  que não existe).
-- [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: opções em passos de 15 min nos dias de 23, 24 e 25 h,
-  **uma entrada por hora local, no 25 h com o instante da 1ª passagem e sem a 2ª** (E71·4·B; casos do `plan.md` §5.2),
-  `estaNoPasso`, `fimSugerido` (primeiro horário oferecido em ou depois de Início + 1 h, parar no fim do dia);
-  `inicioPadrao` da RF-23 (E72·1·A) limitado ao último passo do dia (D20; 10:00:00 e 10:00:30 → 10:15; Santiago às
-  23:50 da 2ª passagem → 23:45 da 1ª, Fim 24:00); `America/Santiago` 04/04/2026 (23:45 = `02:45Z`, nada entre `03:00Z` e
-  `03:45Z`, `fimSugerido(23:45)` = 24:00); a parte do dia de 25 h **[espera a E74, T0c]**; janela 2000-01-01 a 2099-12-31 e todo fuso
-  de `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela, ADR 0006 · D15).
+- [ ] **T7** · `tipos.ts` (`HoraLocal`), `dia.ts` + `dia.test.ts` (RN-01 com todo dia de 24 h em hora de parede, também
+  29/03/2026 e 25/10/2026; RN-02; `posicaoDoAgora` da RF-14; `hojeEAgoraNoFuso` como o único uso de `Intl`, com os
+  casos do `plan.md` §5.2; E74).
+- [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: **96 horários** de 15 em 15 min em todo dia, cada hora
+  uma vez, também nos dias de troca de horário, mais a borda 24:00 só para o Fim (E71·4·B, E74); `estaNoPasso`;
+  `fimSugerido` = Início + 1 h em hora de parede, parando às 24:00; `inicioPadrao` da RF-23 (E72·1·A; D20: 10:00:00 e
+  10:00:30 → 10:15; 23:50 → 23:45, Fim 24:00; outro dia → 08:00); janela 2000-01-01 a 2099-12-31; ADR 0006 · D15). O
+  teste de todos os fusos com deslocamento múltiplo de 15 min sai (não há UTC na regra).
 - [ ] **T9** · `bloqueio.ts` + teste (RN-03, RN-04, passo; encostar; Cancelado e Ausência; alterar ignora o próprio).
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
   `faixaVisivel` 08:00–20:00 que se alarga por item e, só no dia de hoje, até a hora atual, ADR 0006 · D17;
-  `rolagemInicial`; casos do `plan.md` §5.2). **[espera a E74, T0c]** a grade do dia de 25 h (o rótulo da hora repetida na
-  coluna das horas).
+  `rolagemInicial`; casos do `plan.md` §5.2; faixa nunca passa de 00:00–24:00, também nos dias de troca de horário,
+  E74).
 - [ ] **T11** · `acesso.ts` + teste: `ehColuna`, `colunasVisiveis`, `podeGravarNa` (linha antiga e nova); só alcance e
   `usuarioId`, nunca papel.
 - [ ] **T12** · Apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
@@ -105,17 +108,16 @@
   `SEM_SESSAO` em `__root.tsx`).
 - [ ] **T14** · `src/data/agenda/{colunas,bloqueios}.ts` (colunas com `nome_exibicao`; com `proprios`, só a própria;
   colunas com teto de 200, `limit 201`; bloqueios só da lista permitida montada no servidor, com `in.(...)`, nunca
-  `not.in` com a lista do navegador, por sobreposição com piso de 25 h, `order by inicio, id`, `limit 501`; criar sem
-  `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
+  `not.in` com a lista do navegador, por sobreposição em hora de parede com o piso `inicioDoDia`, `order by inicio, id`, `limit 501`;
+  `inicio`/`fim` enviados e lidos como texto sem fuso, sem `Date`; criar sem `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
 - [ ] **T15** · `src/server/agenda/esquemas.ts` e `ler-dia.ts` + teste (`agenda.ver`, `grava: false`; `{ dia?,
   escondidas }` com no máximo 200 `uuid`, ignorada com M ≤ 1 (R6); teto de 200 colunas; janela de datas; CA-04; CA-13: só a própria coluna com `proprios`; colunas
   escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; ≤ 2 leituras contadas pelo
   `fetch` falso de `criarCliente`).
 - [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; só `ctx.alcance` autoriza, com caso de `alcances`
-  divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora fora do passo ou da janela → `entrada_invalida`
-  sem ir ao banco, CA-15; ao criar, instante fora de `horariosDoDia` (2ª passagem do 25 h) → `entrada_invalida` antes do
-  banco **[espera a E74, T0c]**; ao alterar, passo, janela e dia antes do banco e o instante fora da lista só aceito depois da leitura, se igual
-  ao gravado; a exceção nunca vale para passo nem dia (ADR 0006 · D15); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
+  divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora com deslocamento
+  ou `Z`, fora do passo, fora da janela ou de outro dia → `entrada_invalida` sem ir ao banco, ao criar e ao alterar
+  (CA-15; ADR 0006 · D15); `2026-10-25T01:00` gravado e lido igual (E74); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
 - [ ] **T17** · `tests/integracao/agenda.test.ts` (CA-03, CA-04, CA-13, CA-15; "é coluna" igual em `ehColuna` e no
   banco, ADR 0006 · D8) com o banco local.
 
@@ -148,7 +150,7 @@
   Bloquear horário; RF-08, E60·1·A, E60·5), com a mesma constante de opções da folha "Adicionar"; a Agenda lê e limpa o
   pedido "abrir bloqueio" do layout; **sem "+ Adicionar" no topo do celular** (RF-25, E72·2·A); grade na faixa 08–20 que se alarga (RN-11);
   linha do agora em `--id` (RF-14); menu do horário vazio (RF-13); seletor de horários pela `lista-horarios`, sem campo
-  de digitar e 1 h (RF-15; **[espera a E74, T0c]** a lista e a grade do dia de 25 h); atalhos (RF-22); nome de exibição (RF-21); "Equipe N de M" (**M = colunas que a pessoa pode
+  de digitar e 1 h (RF-15; 96 horários em todo dia, E74; grade sempre de 24 h); atalhos (RF-22); nome de exibição (RF-21); "Equipe N de M" (**M = colunas que a pessoa pode
   ver**, R5) com `ICONE_EQUIPE = 'users'`
   (E70·3·A) e **escondido para quem vê uma coluna só** (E70·4·A, spec §12; `DESIGN.md` §6) em `equipe.tsx`, com a
   escolha guardada por **`equipe-guardada.ts`** (D5) e `router.invalidate()` ao mudar; **`filtros.tsx`** com status e
@@ -164,8 +166,9 @@
   Equipe que volta depois de recarregar, a rolagem sem salto ao alargar pelo "agora" e o `estudio_trocado` sem laço, com `page.clock.setFixedTime`
   para a hora atual; CA-09, CA-13, CA-15, CA-16), `e2e/agenda-estados.spec.ts` (CA-06, **inclusive o vazio com o nome
   do item do menu**, E70·1·A), `e2e/agenda-acessibilidade.spec.ts` (CA-08); verdes em 390 e 1440.
-- [ ] **T22b** · `e2e/agenda-e72.spec.ts` (CA-17; E72·1·A, E72·2·A, E71·3·A, E71·4·B: RF-13 teclado, RF-15, RF-21
-  "Sem nome", RF-23, RF-24, RF-25; **[espera a E74, T0c]** a lista do dia de 25 h com a hora repetida uma vez, na 1ª passagem); verdes em
+- [ ] **T22b** · `e2e/agenda-e72.spec.ts` (CA-17; E72·1·A, E72·2·A, E71·3·A, E71·4·B, E74: RF-13 teclado, RF-15, RF-21
+  "Sem nome", RF-23, RF-24, RF-25; no dia de troca de horário, 96 horários, cada hora uma vez, grade de 24 h e o
+  bloqueio das 01:00 continua às 01:00 depois de recarregar); verdes em
   390 e 1440.
 - [ ] **T23** · Conferir o escopo: `git diff --name-only origin/previas...HEAD` contra o `plan.md` §10; todos os
   comandos verdes; CI verde no PR de rascunho.
