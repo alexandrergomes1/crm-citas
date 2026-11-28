@@ -5,8 +5,9 @@
   segurança: nenhum Bloqueia; observações para a construção), `revisao-dados.md` (Engenheiro de dados: Libera; as duas
   ressalvas, teto de colunas e `grant select, delete`, corrigidas na D3 e na D19·2), `revisao-risco.md` (Auditor de
   risco: nenhum risco alto; R5 e R6 corrigidos) e `revisao-design.md` Parte 2 (Revisor de design: D12, D17 e D18
-  Libera). A D20 e a D15 nova (E71·4·B) entram depois dessas rodadas e são conferidas pelo Revisor de código na etapa 9
-  (T24) · decisões técnicas (`AGENTS.md` §5) · 28/11/2026, com a spec
+  Libera). A D20 e a D15 nova (E71·4·B) entraram depois dessas rodadas e já foram conferidas pelo Revisor de código na
+  3ª rodada (`revisao-codigo.md`, "ADR 0006 · D15 e D20 · 3ª rodada": Libera com ressalvas, corrigidas em `dc9e505`);
+  o dia de 25 h espera a E74 do dono · decisões técnicas (`AGENTS.md` §5) · 28/11/2026, com a spec
   `specs/20261128-020000-agenda/spec.md` aprovada (commit `4e5b364`). Revisto em 28/11/2026 (tarefa MP1 de
   `specs/20261128-030000-entrar-servico/tasks.md`): D6 substituída; D7 a D13 novas. **Revisto de novo em 28/11/2026**
   (spec §14, commits `217a715` e `a0159f6`): D3 e D7 substituídas, D8 e D12 ajustadas, D14 a D16 novas.
