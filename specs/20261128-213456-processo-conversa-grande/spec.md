@@ -113,12 +113,13 @@ sozinha (**compactação**) e detalhes podem se perder.
 - **RF-16 (registro na `previas`).** As 4 linhas "Ordem" de 28/11 (l. 174, 176, 177 e 178 da `feat/agenda`) e a
   linha da fila "Regra de conversa grande" existem hoje só na `feat/agenda`.
   - O Documentador grava neste PR, na `previas`, as 4 linhas em `docs/decisoes/` e a resposta do dono a esta spec.
-  - A linha da fila "Regra de conversa grande" depende da ordem dos merges, que é do dono (E75, já perguntada;
-    `plan.md` §4.3):
-    - **Caso A (este PR entra primeiro na `previas`):** este PR não mexe na fila, porque a linha não está na
+  - A linha da fila "Regra de conversa grande" depende da ordem dos merges, que é do dono (`plan.md` §4.3). **O dono
+    escolheu a E75·A: este PR entra primeiro na `previas` (caso A).** O caso B fica só como saída se a ordem mudar
+    por nova decisão do dono.
+    - **Caso A (vale, E75·A; este PR entra primeiro na `previas`):** este PR não mexe na fila, porque a linha não está na
       `previas`. Ela sai na `feat/agenda`, quando trouxer a `previas` para dentro dela; nessa hora o
-      **Documentador** resolve o conflito e tira a linha num commit próprio.
-    - **Caso B (a `feat/agenda` entra primeiro):** a linha chega à `previas` com a Agenda. Antes do pedido de merge
+      **Documentador** resolve o conflito e tira a linha num commit próprio; o **Gerente de projeto** confere.
+    - **Caso B (só se a ordem mudar; a `feat/agenda` entra primeiro):** a linha chega à `previas` com a Agenda. Antes do pedido de merge
       deste PR, o **Documentador** traz a `previas` para esta branch, resolve o conflito e este PR tira a linha da
       fila.
   - As l. 174 e 178 têm link para `blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md`,
@@ -144,14 +145,15 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   revisão 958 parte 2, gravada em `docs/auditorias/conversas/`, lacunas gravadas antes do prompt. O texto do Gerente
   e o molde dizem: o Gerente revê o fechamento antes do prompt; com "Bloqueia", o prompt não sai; o molde tem a linha
   "Revisado por: Gerente de projeto" com o veredito e o link do relatório.
-- **CA-07 (RF-04, RF-13, RF-14).** O texto diz que o trabalho em curso termina só o passo atual, com commit (E73·2·A),
-  que a troca é uma parada só (E73·3·A) e que só o dono abre a conversa nova.
+- **CA-07 (RF-03, RF-04, RF-13, RF-14).** O texto diz que, se o dono pede a troca, vale o mesmo procedimento, sem o
+  aviso (RF-03); que o trabalho em curso termina só o passo atual, com commit (E73·2·A); que a troca é uma parada só
+  (E73·3·A); e que só o dono abre a conversa nova.
 - **CA-08 (RF-12).** O molde diz que o prompt não leva segredo nem dado pessoal ou de saúde.
 - **CA-09 (RF-16).** Na `previas`, depois do merge: as 4 linhas "Ordem" (l. 174, 176, 177, 178 da `feat/agenda`) e
   a resposta a esta spec estão em `docs/decisoes/`, com os links das l. 174 e 178 como estão. Caso A: este PR não
   muda `docs/BACKLOG.md`, e depois a `feat/agenda` fica sem a linha "Regra de conversa grande" na fila. Caso B: este
-  PR tira essa linha, e na `previas` `grep -c "Regra de conversa grande" docs/BACKLOG.md` dá 0. O caso vale pela
-  resposta do dono à E75.
+  PR tira essa linha, e na `previas` `grep -c "Regra de conversa grande" docs/BACKLOG.md` dá 0. Vale o caso A
+  (E75·A); o caso B só se a ordem mudar por nova decisão do dono.
 - **CA-10 (escopo).** O PR só muda os arquivos que o `plan.md` permitir; nenhum arquivo de `src/`, `supabase/`,
   `e2e/` ou `.github/`.
 - **CA-11 (primeiro uso).** Na primeira troca de conversa depois do merge, o prompt enviado ao dono é igual, letra
@@ -207,11 +209,12 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 - Se o Claude Code mostra à IA, de forma confiável, que a conversa foi resumida ou está perto do limite (§8).
 - CA-11: só se verifica na primeira troca de conversa depois do merge.
 - Que a `feat/agenda` (`23d4e6a`) não mudou as 4 linhas "Ordem" depois desta leitura.
-- A análise do Spec Kit (etapa 5) não foi feita. A revisão do Gerente (etapa 5b) bloqueou a primeira versão; esta
-  versão ainda não foi conferida de novo por ele.
+- A etapa 5 passou na 1ª rodada (`revisao-5.md`, "Passa") e a 5b do Gerente liberou com ressalvas na 2ª rodada
+  (`revisao-5b.md`); esta versão, com a T-02a, ainda não foi conferida de novo por eles.
 
 ## Mudanças
 | Data | Código | Fala literal | O que mudou | Commit |
 |---|---|---|---|---|
-| 28/11/2026 | E73·1·A, E73·2·A, E73·3·A | "E73·1·A, E73·2·A, E73·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Status: Approved" e linha "Aprovação do dono"; RF-01 com o sinal da ferramenta ou um PR juntado, o que vier primeiro; RF-04 termina só o passo atual, com commit; RF-14 uma parada só; CA-01 e CA-07; §4 com as respostas no lugar das dúvidas; §8 sem a saída da E73·1·B | (este commit) |
-| 28/11/2026 | revisão 5 (I1, I2) | — (acerto da análise do Spec Kit, `revisao-5.md`, `d8bc827`; sem fala nova do dono) | "Em dia com" igual ao do plano e das tarefas (E73·3·A); RF-16 e CA-09 com os casos A e B do `plan.md` §4.3 para a linha da fila, a escolha fica com o dono na E75 | (este commit) |
+| 28/11/2026 | E73·1·A, E73·2·A, E73·3·A | "E73·1·A, E73·2·A, E73·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Status: Approved" e linha "Aprovação do dono"; RF-01 com o sinal da ferramenta ou um PR juntado, o que vier primeiro; RF-04 termina só o passo atual, com commit; RF-14 uma parada só; CA-01 e CA-07; §4 com as respostas no lugar das dúvidas; §8 sem a saída da E73·1·B | `94ab491` |
+| 28/11/2026 | revisão 5 (I1, I2) | — (acerto da análise do Spec Kit, `revisao-5.md`, `d8bc827`; sem fala nova do dono) | "Em dia com" igual ao do plano e das tarefas (E73·3·A); RF-16 e CA-09 com os casos A e B do `plan.md` §4.3 para a linha da fila, a escolha fica com o dono na E75 | `ebba2c4` |
+| 28/11/2026 | E75·A; T-02a (revisão 5: C2, I2, L5; ressalva 3 da 5b) | "E75a" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | RF-16 e CA-09: vale o caso A (este PR entra primeiro na `previas`; o Documentador junta as linhas na `feat/agenda` e o Gerente confere); o caso B fica só se a ordem mudar por nova decisão do dono; RF-03 entra no CA-07; §9 com o estado das etapas 5 e 5b; SHAs das duas linhas acima | (SHA no commit seguinte, que só o grava) |
