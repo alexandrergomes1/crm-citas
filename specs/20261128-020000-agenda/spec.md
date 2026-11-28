@@ -4,7 +4,7 @@
 - **Status:** Approved
 - **Aprovação do dono:** "Aprovo as specs: Entrar e camada de serviço, Trava por estúdio no banco, Design system no código, Agenda, Agendamento, Clientes, Formulários, Catálogo, Checkout, Caixa." com as respostas "E26·1·B", "E26·2·A" e "E26·3·A" · 28/11/2026 · https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN (`docs/decisoes/2026-11-27-fundacao.md`, linha "Aprovação das specs") · gravado pelo Analista de requisitos (E16·3)
 - **Aprovações seguintes:** ver §14 "Mudanças"; cada mudança de tela, acesso, dado, dinheiro ou produção tem ali a sua linha com fala literal, data, link e commit (`AGENTS.md` §4). A linha "Aprovação do dono" acima é única e fica como a primeira aprovação, porque a trava `decisao-com-prova` lê só a primeira linha do campo.
-- **Propostas a aprovar:** E72·1, E72·2 e E72·3 (§12). Tudo o que está marcado "(a aprovar, E72)" é proposta de
+- **Propostas a aprovar:** E72·1 e E72·2 (§12). Tudo o que está marcado "(a aprovar, E72)" é proposta de
   tela, ainda sem a fala do dono, e não se constrói antes da resposta dele, gravada na §14 (`AGENTS.md` §4).
 - **Aprovação do merge:** (pendente)
 - **Pasta:** `specs/20261128-020000-agenda/` · **Branch:** `feat/agenda`, a partir da `previas`, que já tem a trava por
@@ -158,10 +158,10 @@ com "Desfazer" no excluir).
 | RF-14 | Na coluna de hoje, uma linha marca a hora atual, no fuso do estúdio, com a hora na coluna das horas, em **azul ardósia `--id`** (`DESIGN.md` §3 e §7b·12; E60·3·A). Se a hora atual está fora de 08:00–20:00, a grade se alarga até ela (RN-11). | E54·2; E60·3·A e E59·A; ADR 0006 · D17 |
 | RF-15 | No bloqueio, início e fim se escolhem só num seletor de horários predefinidos (RN-09); novo bloqueio nasce com 1 h e o fim anda junto quando o início passa dele (RN-10). **(a aprovar, E72·1)** A lista do Fim mostra só horários depois do Início. | E54·4, E54·5 trocada |
 | RF-16 a RF-20 | **Não são desta spec** (formatos de visão em cards e modo "Lista", resumo da coluna, dias marcados no calendário, grade no horário de funcionamento, lupa no celular): vão para a spec seguinte **"Agenda · visões e horário de funcionamento"**. Aqui, o "Dia ▾" (outros formatos) e a lupa do celular aparecem "em desenvolvimento" (`DESIGN.md` §7 e §8). Os IDs ficam reservados. | E57·B |
-| RF-21 | O topo de cada coluna mostra o **nome de exibição** da pessoa, campo novo só para isto; sem tela de edição na v1 (módulo Equipe); em desenvolvimento, nomes fictícios. **Nunca o e-mail**, nem parte dele (nem nas iniciais). **Pessoa sem nome de exibição (a aprovar, E72·3):** em todo lugar onde o nome aparece (topo da coluna, topo do menu do horário vazio, campo Profissional, lista do Equipe e nome lido pelo leitor de tela), a tela mostra um **texto neutro, igual para todas**; as palavras e o que vai na bolinha ficam no `DESIGN.md` §7b (Designer, E71). | E55·1·A; ADR 0006 · D14 (revisão de segurança, ressalva 1) |
+| RF-21 | O topo de cada coluna mostra o **nome de exibição** da pessoa, campo novo só para isto; sem tela de edição na v1 (módulo Equipe); em desenvolvimento, nomes fictícios. **Nunca o e-mail**, nem parte dele (nem nas iniciais). **Pessoa sem nome de exibição:** em todo lugar onde o nome aparece (topo da coluna, topo do menu do horário vazio, campo Profissional, lista do Equipe e nome lido pelo leitor de tela), **texto neutro, igual para todas as pessoas sem nome, nunca o e-mail; as palavras são a E71·3** (ficha, Designer; a aprovar pelo dono), e o que vai na bolinha também. | E55·1·A; ADR 0006 · D14 (revisão de segurança, ressalva 1) |
 | RF-22 | No bloqueio, os atalhos **Almoço · Folga · Reunião · Curso · Pessoal** preenchem o motivo com um toque; o texto continua editável (RN-03). Nenhum atalho de saúde (sem "Médico"). Textos dos atalhos nos três idiomas (RNF-05). | E54·3 |
 | RF-23 | **(a aprovar, E72·1)** "+ Adicionar ▾" › "Bloquear horário", aberto sem hora tocada: Data = o dia à vista; Início = o próximo quarto de hora depois de agora, se o dia à vista é hoje, ou 08:00 (início da faixa da E59·A), em outro dia; Fim = Início + 1 h (RN-10); Profissional **vazio e obrigatório** para quem tem alcance "todos" (dona e recepção), para não bloquear a pessoa errada; com "próprios", a própria pessoa (§4). | E54·4; E60·1·A; E59·A |
-| RF-24 | **(a aprovar, E72·1)** No estado "sem profissional", Hoje, Dia ▾, Equipe, Filtros e o funil aparecem esmaecidos e sem efeito (`DESIGN.md` §8, "desativado esmaecido"), porque não há coluna em que agir. | `DESIGN.md` §8 |
+| RF-24 | **(a aprovar, E72·1)** No estado "sem profissional", Hoje, Dia ▾, Filtros e o funil aparecem esmaecidos e sem efeito (`DESIGN.md` §8, "desativado esmaecido"), porque não há coluna em que agir. O botão Equipe não aparece, porque ninguém vê mais de uma coluna (`DESIGN.md` §6, E70·4·A). | `DESIGN.md` §8 |
 | RF-25 | **(a aprovar, E72·2)** A Agenda no celular não tem "+ Adicionar" no topo; quem cria nela é o botão do meio da barra (§4). | E60·2; E70·2·A; `DESIGN.md` §5 (decisão do Designer) |
 
 ## 6. Regras de negócio (verificáveis)
@@ -174,7 +174,7 @@ com "Desfazer" no excluir).
 | RN-05 | Itens sobrepostos na mesma coluna aparecem lado a lado, sem esconder nenhum. |
 | RN-06 | Cancelados não aparecem por padrão; o filtro de status os mostra. |
 | RN-07 | O estúdio de toda leitura e gravação vem da sessão, nunca do pedido; a profissional do bloqueio tem de ser do mesmo estúdio e ser coluna (E26·3·A). |
-| RN-08 | A consulta de um dia traz só o dia e as colunas à vista, com teto de itens; passou do teto, a tela avisa em vez de cortar calado. |
+| RN-08 | A consulta de um dia traz só o dia e as colunas à vista, com dois tetos: **500 itens** por dia e **200 colunas** que a pessoa pode ver (`plan.md` §3.1 item 9 e §6; ADR 0006 · D3). Passou de um deles, a tela avisa numa linha acima da grade em vez de cortar calado. A frase do aviso das 200 colunas é texto proposto pelo Designer na E71 (a aprovar pelo dono); a dos 500 itens já está no `DESIGN.md` §7b. |
 | RN-09 | O seletor de hora oferece só horários em passos fixos (15 min, Assumption 1) dentro do dia do estúdio; o servidor recusa hora fora do passo. Não há campo de digitar hora. |
 | RN-10 | Novo bloqueio: fim = início + 1 h. Se o início passa do fim, o fim vira início + 1 h. O fim nunca passa do fim do dia do estúdio (RN-03): se passaria, para no fim do dia, e a pessoa vê o fim mudado no seletor. |
 | RN-11 | A grade mostra de 08:00 a 20:00. Item que começa antes ou termina depois alarga a faixa até a hora cheia antes do primeiro ou depois do último; no dia de hoje, a hora atual fora da faixa também a alarga, até a hora cheia anterior ou seguinte. Nenhum item fica fora da tela, e a faixa nunca passa do dia do estúdio (RN-01). Em outro dia, a hora atual não conta. |
@@ -228,7 +228,7 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 | CA-14 | Cada regra do bloqueio no banco (RN-03, RN-04, RN-07, chave e alcance) é testada ao criar **e** ao alterar. | teste de banco, CI verde (E43·A, `regras-do-banco.md` #54) |
 | CA-15 | Hora fora do passo, ou digitada, é recusada pelo servidor; a tela não tem campo de digitar hora. | unidade e teste do servidor |
 | CA-16 | Nada de RF-16 a RF-20 é construído nesta spec; em 390 e 1440, os outros formatos do "Dia ▾" e a lupa do celular aparecem "em desenvolvimento". | spec × PR; e2e |
-| CA-17 | **(a aprovar, E72; vale só com a resposta do dono)** Em 390 e 1440: horário vazio por teclado (Tab, ↑ e ↓ de 15 em 15 min, Enter, Esc devolve o foco; RF-13); "Bloquear horário" sem hora tocada com Data, Início, Fim e Profissional da RF-23, e Salvar recusado com Profissional vazio; lista do Fim só depois do Início (RF-15); estado "sem profissional" com os controles da RF-24 esmaecidos; Agenda do celular sem "+ Adicionar" no topo (RF-25); pessoa sem nome de exibição com o texto neutro do `DESIGN.md` §7b em todos os lugares da RF-21, e nenhum e-mail na tela nem no nome do leitor (RF-21). | e2e, CI verde |
+| CA-17 | **(a aprovar, E72; vale só com a resposta do dono)** Em 390 e 1440: horário vazio por teclado (Tab, ↑ e ↓ de 15 em 15 min, Enter, Esc devolve o foco; RF-13); "Bloquear horário" sem hora tocada com Data, Início, Fim e Profissional da RF-23, e Salvar recusado com Profissional vazio; lista do Fim só depois do Início (RF-15); estado "sem profissional" com os controles da RF-24 esmaecidos; Agenda do celular sem "+ Adicionar" no topo (RF-25); pessoa sem nome de exibição com o texto neutro da E71·3, gravado no `DESIGN.md` §7b, em todos os lugares da RF-21, e nenhum e-mail na tela nem no nome do leitor (RF-21; vale com a resposta da E71·3). | e2e, CI verde |
 
 ## 10. Dependências
 - **Item 2** (fundação técnica): app, pnpm, Vitest, Playwright, CI, banco local, Spec Kit.
@@ -244,8 +244,9 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
   E70). A ficha não é fonte para construir (`docs/guias/processo-sdd.md`, etapa 6): o comportamento está nesta spec e
   a aparência no `DESIGN.md`.
 - **Resposta do dono à E72 (§12):** sem ela, nada marcado "(a aprovar, E72)" se constrói.
-- **Textos da E71 (Designer):** as palavras da pessoa sem nome de exibição (RF-21) e o rótulo da hora repetida no
-  dia de 25 h (RN-01, RN-09; ADR 0006 · D15) entram no `DESIGN.md` §7b, com o "sim" do dono, antes da construção das
+- **Respostas do dono à E71 (ficha, Designer):** E71·3, as palavras da pessoa sem nome de exibição (RF-21); E71·4, se
+  a hora que se repete no dia de 25 h (RN-01, RN-09; ADR 0006 · D15) leva rótulo ou fica igual nas duas vezes; e a
+  frase do aviso do teto de 200 colunas (RN-08). O que o dono escolher entra no `DESIGN.md` §7b antes da construção das
   telas (CA-07).
 
 ## 11. Fora de escopo
@@ -269,14 +270,14 @@ valem também para o Agendamento:
 - **E70·4 · A profissional vê o botão "Equipe N de M"?** "E70·4·A": não vê (RF-03, CA-05). Ela só tem a própria
   coluna (E58·A, RF-10), e um botão sem escolha confunde.
 
-**Em aberto: E72 (até 3, juntas; etapa 5, 1ª rodada, `revisao-5.md` U1, U2 e I5; revisão de segurança D14).** São
+**Em aberto: E72 (2 dúvidas, juntas; etapa 5, `revisao-5.md` U1 e I5).** São
 comportamentos de tela que só a ficha mostrava, ou que estão no `DESIGN.md` como "decisão do Designer", sem fala do
 dono. Até a resposta, valem como proposta (marcados "(a aprovar, E72)") e não se constroem.
 - **E72·1 · Quatro comportamentos do bloqueio e da grade (RF-13, RF-15, RF-23, RF-24).** O que é: (a) no horário
   vazio, ↑ e ↓ andam de 15 em 15 min e Esc devolve o foco; (b) "Bloquear horário" aberto pelo "+ Adicionar ▾" já vem
   com o dia à vista, o próximo quarto de hora (hoje) ou 08:00 (outro dia), 1 h de duração e o Profissional **vazio e
   obrigatório** para dona e recepção; (c) a lista do Fim só mostra horários depois do Início; (d) sem nenhuma coluna,
-  Hoje, Dia ▾, Equipe, Filtros e funil esmaecidos. O que muda: só o comportamento da tela. **A** grava os quatro como
+  Hoje, Dia ▾, Filtros e funil esmaecidos. O que muda: só o comportamento da tela. **A** grava os quatro como
   acima. **B** igual a A, mas o Profissional já vem preenchido com a primeira coluna à vista. **Recomendo A:** com o
   campo vazio a pessoa escolhe de propósito e não bloqueia a agenda de outra por engano (Nielsen 5, prevenir erro);
   (a) e (c) seguem WCAG 2.1.1, 2.4.3 e Nielsen 5.
@@ -285,15 +286,8 @@ dono. Até a resposta, valem como proposta (marcados "(a aprovar, E72)") e não 
   agenda (E70·2·A). Não há fala do dono sobre isso. **A** sem "+ Adicionar" no topo da Agenda. **B** com "+ Adicionar"
   de contorno no topo, abrindo a mesma folha do botão do meio. **Recomendo A:** um caminho só para a mesma ação, e o
   cabeçalho já tem ☰, data, lupa, funil, sininho e Sua conta (Nielsen 8; WCAG 2.5.8, alvo de toque).
-- **E72·3 · Coluna de quem não tem nome de exibição (RF-21).** O que é: o nome de exibição pode estar vazio (na v1
-  não há tela para preenchê-lo); o e-mail nunca entra no lugar (revisão de segurança, D14). **A** um texto neutro,
-  igual para todas as pessoas sem nome. **B** um texto neutro com um número pela ordem da coluna, para distinguir
-  duas sem nome. As palavras são do Designer (E71). **Recomendo A:** o número muda quando a equipe muda e confunde
-  (Nielsen 4, consistência); durante o desenvolvimento só o dono usa (E42·A), com nomes fictícios. **Junto, só
-  para saber:** no dia de 25 h (troca de horário de verão, RN-01), a mesma hora aparece duas vezes na lista de
-  Início e de Fim (RN-09); cada uma leva um rótulo que a distingue da outra, com as palavras também na E71
-  (ADR 0006 · D15; `plan.md` §3, "Depende da resposta do dono", item 2). Não há escolha aqui: o "sim" vem com o texto
-  da E71.
+- **Coluna sem nome e hora repetida no dia de 25 h:** não são dúvida da E72. São a E71·3 e a E71·4 da ficha, que
+  têm as imagens (Designer); a resposta do dono é gravada aqui (RF-21, RN-09) e no `DESIGN.md` §7b.
 
 **Pendência para a spec da Equipe (não é dúvida da Agenda):** quando uma pessoa deixar de ser coluna (perder o papel
 profissional ou ser desativada) e ainda tiver bloqueios ou agendamentos marcados, eles não podem sumir da Agenda sem
@@ -342,3 +336,4 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | E70·1·A, E70·2·A, E70·3·A, E70·4·A (ficha T7) | "E70-1a, e70-2a, e70-3 a, e70-4a" (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK) | vazio da Agenda com "Novo agendamento", o nome do menu (§4); em todo o app, o botão do meio cria na agenda e o "+ Adicionar" do topo cria o item da tela (§4); ícone `users` no Equipe, E63 respondida (§4, RF-03, CA-05); a profissional não vê o botão Equipe (RF-03, CA-05, §12) | `c14fabe` |
 | 28/11/2026 | — (etapa 5, 1ª rodada, `revisao-5.md`; revisão de segurança D14, ressalva 1) · E72 proposta | — · **Aprovação do dono: pendente (E72)** | **Alinha a regra já aprovada, sem pergunta:** RF-03 e CA-05, o botão Equipe só para quem vê mais de uma coluna (`DESIGN.md` §6, aprovado na E70; I2); §4, a regra do botão do meio e do "+ Adicionar" do topo do celular pelo `DESIGN.md` §5 e §8b (E60·2, E70·2·A; S1), Opções com Exportar e Imprimir "em desenvolvimento" (`DESIGN.md` §7b; S8), uma menção só do ícone `users` e da regra do botão do meio (A1), o vazio da v1 com "Bloquear horário" citando a E70·1·A, a fala que o aprovou (I5), e a ficha fora das fontes (etapa 6, E65·5 e E66); RF-14 com `--id` (`DESIGN.md` §3 e §7b·12, E60·3·A; S2); §10, a ficha T7 já gravada no `DESIGN.md` (S3); Assumption 4 com os valores do `plan.md` §6 e §7 (S4). **Proposta de tela, a aprovar (E72):** RF-13 teclado no horário vazio, RF-15 lista do Fim depois do Início, RF-23 valores iniciais de "Bloquear horário" sem hora tocada, RF-24 controles esmaecidos sem profissional (E72·1; U1); RF-25 e §4, Agenda do celular sem "+ Adicionar" no topo, que estava como "decisão do Designer", sem fala do dono, e na linha `daf9bd2` (E72·2; I5); RF-21, texto neutro para quem não tem nome de exibição, nunca o e-mail, palavras do Designer na E71 (E72·3; U2); CA-17; §10 e §12 | `9e5722a` |
 | 28/11/2026 | — (etapa 5, 2ª rodada, `revisao-5.md` L1 e L3) | — · **Aprovação do dono: pendente (E72)** | E72·3 (§12) e §10 citam o rótulo da hora repetida no dia de 25 h (ADR 0006 · D15), com as palavras na E71 do Designer; o commit da linha anterior gravado | commit seguinte ao `9e5722a` |
+| 28/11/2026 | — (etapa 5, 3ª rodada, `revisao-5.md` N1, N2 e L4; 2ª rodada do Revisor de design) | — · **Aprovação do dono: pendente (E72·1, E72·2 e E71·3)** | sai a E72·3: a coluna sem nome é uma pergunta só, a E71·3 da ficha, e a RF-21 diz "texto neutro, igual para todas as pessoas sem nome, nunca o e-mail; as palavras são a E71·3"; a hora repetida no dia de 25 h deixa de "levar rótulo" por certo: rótulo ou não é a E71·4 (§10, §12); RN-08 com o teto de 200 colunas e aviso na tela, frase na E71 (`plan.md` §3.1 item 9; ADR 0006 · D3); "Equipe" sai dos controles esmaecidos no estado sem profissional (RF-24, E72·1(d)), pelo `DESIGN.md` §6 (E70·4·A); CA-17 | commit seguinte ao `f624ec8` |
