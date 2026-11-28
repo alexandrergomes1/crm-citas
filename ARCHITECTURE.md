@@ -140,3 +140,5 @@ A **API pública** usa a mesma camada e abre só quando o marketplace ou um parc
 - **Só serviços gratuitos (E23·3·A):** achou custo, o papel para e pergunta ao dono.
 - **Onde moram os dados:** todo o banco no Supabase; a Cloudflare R2 guarda a cópia do banco e também os arquivos,
   dentro da cota gratuita (o dono: "vamos usar cloudflare que tem serviços de armazenamento tbm nas cotas gratuitas").
+  O armazenamento R2 é criado na região da União Europeia (§7, E5·1). Arquivo ligado à ficha de saúde é dado de
+  saúde: a cifra e o acesso entram pela spec do módulo (§7).
