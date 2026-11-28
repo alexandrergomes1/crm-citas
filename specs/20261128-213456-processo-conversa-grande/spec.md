@@ -6,8 +6,8 @@
   **Norma:** IEEE 29148 e BABOK
 - **Em dia com:** "Ordem (revisão do fechamento e PR da conversa grande)" (28/11/2026, reserva o código E73;
   `docs/decisoes/2026-11-27-fundacao.md` l. 178 da `feat/agenda`, commit `23d4e6a`)
-- **Status:** Draft
-- **Aprovação do dono:** (vazio; gravada pelo Analista de requisitos na etapa 7, E16·3)
+- **Status:** Approved
+- **Aprovação do dono:** "E73·1·A, E73·2·A, E73·3·A" (parte E73 da resposta do dono, que trouxe junto E71 e E72 da Agenda) · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · gravado pelo Analista de requisitos (E16·3)
 - **Aprovação do merge:** (vazio; gravada pelo Engenheiro de DevOps na etapa 13)
 - **Fontes (só leitura):** na `feat/agenda` (`23d4e6a`): `docs/decisoes/2026-11-27-fundacao.md` (linhas "Ordem
   (parar o pacote e trocar de conversa)" l. 174, "Ordem (prompt e branch de início registrados)" l. 176, "Ordem
@@ -43,15 +43,16 @@ Palavras: **contexto** = tudo o que a IA tem na memória da conversa; quando enc
 sozinha (**compactação**) e detalhes podem se perder.
 
 ### 2.1 Quando trocar
-- **RF-01 (fala 21:14, "analisar contexto grande"; medida na E73·1).** A conversa conta como "grande" quando
-  acontece o sinal objetivo escolhido na E73·1. O Gerente de projeto confere esse sinal a cada parada e a cada
-  entrega ao dono.
+- **RF-01 (fala 21:14, "analisar contexto grande"; E73·1·A).** A conversa conta como "grande" no que vier primeiro:
+  (a) o sinal da ferramenta (ela resumiu a conversa ou avisou que a memória está perto do limite) ou (b) um PR
+  juntado nesta conversa. Se a ferramenta não mostrar o sinal (a) à IA, vale só o (b), sem nova pergunta ao dono. O
+  Gerente de projeto confere o sinal a cada parada e a cada entrega ao dono.
 - **RF-02 (fala 21:14, "propor nova conversa").** Com o sinal, o Gerente de projeto **avisa o dono e propõe**
   conversa nova. A IA não troca de conversa sozinha: quem decide é o dono.
 - **RF-03 (fala 21:14, "Pare.").** Se o próprio dono pede a troca, vale o mesmo procedimento (RF-05 a RF-10), sem
   o aviso do RF-02.
-- **RF-04 (trabalho em curso; E73·2).** O que acontece com o trabalho em curso quando o sinal aparece segue a
-  E73·2. Em todo caso, nada fica sem commit na pasta de trabalho de quem fez (`AGENTS.md` §6).
+- **RF-04 (trabalho em curso; E73·2·A).** Quando o sinal aparece, a IA termina só o passo atual, faz o commit dele e
+  avisa; nada fica pela metade nem sem commit na pasta de trabalho de quem fez (`AGENTS.md` §6).
 
 ### 2.2 Revisão antes de trocar
 - **RF-05 (fala 21:14, "antes de irmos para nova, deves revisar").** Antes de mandar o prompt, o **Documentador**
@@ -92,12 +93,13 @@ sozinha (**compactação**) e detalhes podem se perder.
   não abre conversa por conta própria.
 
 ### 2.4 A mensagem ao dono
-- **RF-14 (`AGENTS.md` §7; quantas paradas na E73·3).** A troca de conversa ganha um molde próprio, "Troca de
+- **RF-14 (`AGENTS.md` §7; uma parada, E73·3·A).** A troca de conversa ganha um molde próprio, "Troca de
   conversa", em `docs/moldes/pergunta.md`, com: título com código e papel (Gerente de projeto · norma Kanban); bloco
   "▶ PRECISA DE VOCÊ"; o que é (o sinal que apareceu); o resultado da revisão em uma linha (quantas falas, quantas
   faltavam e foram gravadas) com link clicável; o prompt no bloco de copiar; as opções (trocar ou continuar aqui);
   recomendação; **"Revisado por: Gerente de projeto"** com o veredito do RF-06a e o link do relatório; como voltar
-  atrás; aviso no celular. A mensagem só sai com o veredito "Aprovado". As paradas seguem a E73·3.
+  atrás; aviso no celular. A mensagem só sai com o veredito "Aprovado". É **uma parada só** (E73·3·A): aviso, resultado da revisão e prompt
+  pronto juntos; o dono copia o prompt ou responde "continuar aqui".
 
 ### 2.5 Onde a regra é escrita
 - **RF-15 (linha da fila: "aplicar em `AGENTS.md` §7, `falar-com-o-dono`, `gerente-projeto`").** A regra entra,
@@ -122,7 +124,8 @@ sozinha (**compactação**) e detalhes podem se perder.
 
 ## 3. Critérios de aceite
 Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de outro papel, `AGENTS.md` §9).
-- **CA-01 (RF-01, RF-02, RF-06a, RF-15).** `AGENTS.md` §7 tem um item que diz o sinal escolhido na E73·1, que o
+- **CA-01 (RF-01, RF-02, RF-06a, RF-15).** `AGENTS.md` §7 tem um item que diz o sinal da E73·1·A (sinal da
+  ferramenta ou um PR juntado, o que vier primeiro), que o
   Gerente avisa e propõe, que o fechamento é revisto por outro papel (o Gerente) antes do prompt e, com "Bloqueia", o
   prompt não sai, e que a troca só acontece com o dono.
 - **CA-02 (RF-15).** `.claude/agents/gerente-projeto.md` cita, em "Quando" e em "Faz", a conferência do sinal, o
@@ -137,8 +140,8 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   revisão 958 parte 2, gravada em `docs/auditorias/conversas/`, lacunas gravadas antes do prompt. O texto do Gerente
   e o molde dizem: o Gerente revê o fechamento antes do prompt; com "Bloqueia", o prompt não sai; o molde tem a linha
   "Revisado por: Gerente de projeto" com o veredito e o link do relatório.
-- **CA-07 (RF-04, RF-13).** O texto diz o que acontece com o trabalho em curso (E73·2) e que só o dono abre a
-  conversa nova.
+- **CA-07 (RF-04, RF-13, RF-14).** O texto diz que o trabalho em curso termina só o passo atual, com commit (E73·2·A),
+  que a troca é uma parada só (E73·3·A) e que só o dono abre a conversa nova.
 - **CA-08 (RF-12).** O molde diz que o prompt não leva segredo nem dado pessoal ou de saúde.
 - **CA-09 (RF-16).** Na `previas`, depois do merge: as 4 linhas "Ordem" (l. 174, 176, 177, 178 da `feat/agenda`) e
   a resposta a esta spec estão em `docs/decisoes/`, com os links das l. 174 e 178 como estão. Este PR não mexe na
@@ -149,36 +152,12 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   por letra, ao gravado em `docs/STATUS.md`, e a branch da primeira linha existe no GitHub (conferido pelo Analista
   na etapa 10 só se a troca acontecer antes; senão fica "não verificado").
 
-## 4. Dúvidas (3, juntas, para a aprovação)
-
-**E73·1 · Quando a conversa conta como "grande"**
-- **O que é:** o sinal que faz o Gerente avisar você. Hoje não há regra: quem notou foi você.
-- **O que muda:** com um sinal fixo, o aviso vem antes de a ferramenta resumir a conversa e perder detalhe.
-- **Opções:** **E73·1·A** sinal da ferramenta (ela resumiu a conversa ou avisou que a memória está perto do limite)
-  **ou** um PR juntado nesta conversa, o que vier primeiro → aviso cedo, a cada marco; se a ferramenta não mostrar
-  esse sinal à IA, vale só "um PR juntado nesta conversa" (a dúvida não volta a você) · **E73·1·B** só o sinal da
-  ferramenta → menos avisos, mas pode vir tarde (o resumo já aconteceu) · **E73·1·C** número fixo de mensagens suas
-  (ex.: 40) → fácil de contar, mas não mede o tamanho real.
-- **Recomendo A:** Kanban pede limite explícito e verificável; a revisão 958 parte 2 achou 4 falas sem registro
-  numa conversa longa, depois de vários merges.
-
-**E73·2 · O trabalho em curso quando o sinal aparece**
-- **O que é:** o que a IA faz com a tarefa que está no meio.
-- **O que muda:** decide se a troca espera ou corta o trabalho.
-- **Opções:** **E73·2·A** termina só o passo atual, com commit, e avisa → nada pela metade · **E73·2·B** para na hora
-  → mais rápido, mas pode ficar mudança sem commit · **E73·2·C** termina a etapa inteira do processo → menos
-  quebras, mas a conversa cresce mais.
-- **Recomendo A:** `AGENTS.md` §6 (cada agente faz commit do que é seu antes de devolver) e §8 (commits
-  pequenos): a conversa nova parte de um estado conhecido.
-
-**E73·3 · Quantas paradas para trocar**
-- **O que é:** se o aviso e o prompt vêm juntos ou separados.
-- **O que muda:** o número de vezes que você precisa responder.
-- **Opções:** **E73·3·A** uma mensagem só: aviso, resultado da revisão e prompt pronto; você copia o prompt ou
-  responde "continuar aqui" → 1 parada · **E73·3·B** duas: primeiro o aviso; depois do seu "sim", a revisão e o
-  prompt → você decide antes de a revisão ser feita, mas espera duas vezes.
-- **Recomendo A:** `AGENTS.md` §7 (uma mensagem por parada) e Kanban (menos espera); a revisão gravada não faz mal
-  mesmo se você continuar aqui.
+## 4. Respostas do dono (28/11/2026, "E73·1·A, E73·2·A, E73·3·A", https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68)
+- **E73·1·A · Quando a conversa conta como "grande":** o sinal da ferramenta ou um PR juntado nesta conversa, o que
+  vier primeiro; sem o sinal da ferramenta visível à IA, vale só o PR juntado (RF-01).
+- **E73·2·A · Trabalho em curso:** termina só o passo atual, com commit, e avisa (RF-04).
+- **E73·3·A · Paradas:** uma mensagem só, com aviso, resultado da revisão e prompt pronto (RF-14); a linha do
+  `docs/guias/processo-sdd.md` §4, se o Arquiteto a puser, diz 1 parada (§8).
 
 ## 5. Assumptions (o papel decidiu; recuse pelo número)
 1. A revisão cobre as falas desde a última revisão gravada em `docs/auditorias/conversas/`, não a conversa inteira
@@ -212,11 +191,10 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   texto, letra por letra, para o git juntar sem conflito); na hora, quem resolve o conflito é o Documentador (RF-16).
 - **Paradas do dono (achado 7 da revisão do Gerente, 5b):** o Arquiteto decide no plano se
   `docs/guias/processo-sdd.md` §4 ("Paradas do dono por tarefa") ganha uma linha para a troca de conversa (1 ou 2
-  paradas, conforme a E73·3).
+  parada, E73·3·A).
 - **Sinal da ferramenta (E73·1·A e B):** se a IA consegue ver que a conversa foi resumida ou que a memória está perto
   do limite depende do Claude Code; o Arquiteto confere na documentação oficial antes do plano (`AGENTS.md` §6,
-  proibido adivinhar). Se não der para ver, com a E73·1·A vale só "um PR juntado nesta conversa", sem nova pergunta;
-  com a E73·1·B, a E73·1 volta ao dono.
+  proibido adivinhar). Se não der para ver, vale só "um PR juntado nesta conversa" (E73·1·A), sem nova pergunta.
 - **Mudança no `AGENTS.md`:** só com a aprovação do dono gravada em `docs/decisoes/` (topo do `AGENTS.md`).
 
 ## 9. Não verificado
@@ -229,3 +207,4 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 ## Mudanças
 | Data | Código | Fala literal | O que mudou | Commit |
 |---|---|---|---|---|
+| 28/11/2026 | E73·1·A, E73·2·A, E73·3·A | "E73·1·A, E73·2·A, E73·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Status: Approved" e linha "Aprovação do dono"; RF-01 com o sinal da ferramenta ou um PR juntado, o que vier primeiro; RF-04 termina só o passo atual, com commit; RF-14 uma parada só; CA-01 e CA-07; §4 com as respostas no lugar das dúvidas; §8 sem a saída da E73·1·B | (este commit) |
