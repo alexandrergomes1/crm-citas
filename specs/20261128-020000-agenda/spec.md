@@ -244,8 +244,9 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
   E70). A ficha não é fonte para construir (`docs/guias/processo-sdd.md`, etapa 6): o comportamento está nesta spec e
   a aparência no `DESIGN.md`.
 - **Resposta do dono à E72 (§12):** sem ela, nada marcado "(a aprovar, E72)" se constrói.
-- **Textos da E71 (Designer):** as palavras da pessoa sem nome de exibição (RF-21) entram no `DESIGN.md` §7b, com o
-  "sim" do dono, antes da construção das telas (CA-07).
+- **Textos da E71 (Designer):** as palavras da pessoa sem nome de exibição (RF-21) e o rótulo da hora repetida no
+  dia de 25 h (RN-01, RN-09; ADR 0006 · D15) entram no `DESIGN.md` §7b, com o "sim" do dono, antes da construção das
+  telas (CA-07).
 
 ## 11. Fora de escopo
 Os recursos "depois" da §2.1; marcar, remarcar, mudar status e cancelar agendamento (Agendamento); cadastro de
@@ -288,7 +289,11 @@ dono. Até a resposta, valem como proposta (marcados "(a aprovar, E72)") e não 
   não há tela para preenchê-lo); o e-mail nunca entra no lugar (revisão de segurança, D14). **A** um texto neutro,
   igual para todas as pessoas sem nome. **B** um texto neutro com um número pela ordem da coluna, para distinguir
   duas sem nome. As palavras são do Designer (E71). **Recomendo A:** o número muda quando a equipe muda e confunde
-  (Nielsen 4, consistência); durante o desenvolvimento só o dono usa (E42·A), com nomes fictícios.
+  (Nielsen 4, consistência); durante o desenvolvimento só o dono usa (E42·A), com nomes fictícios. **Junto, só
+  para saber:** no dia de 25 h (troca de horário de verão, RN-01), a mesma hora aparece duas vezes na lista de
+  Início e de Fim (RN-09); cada uma leva um rótulo que a distingue da outra, com as palavras também na E71
+  (ADR 0006 · D15; `plan.md` §3, "Depende da resposta do dono", item 2). Não há escolha aqui: o "sim" vem com o texto
+  da E71.
 
 **Pendência para a spec da Equipe (não é dúvida da Agenda):** quando uma pessoa deixar de ser coluna (perder o papel
 profissional ou ser desativada) e ainda tiver bloqueios ou agendamentos marcados, eles não podem sumir da Agenda sem
@@ -335,4 +340,5 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | — (revisão do Gerente de projeto, com ressalvas) | — | recomendação na pergunta do botão Equipe (§12); "Em dia com: E65·7"; linha "Aprovações seguintes" apontando para esta tabela; esta tabela em ordem de data e commit | `555af9d` |
 | 28/11/2026 | — (achado do Arquiteto) | — | §4 e esta tabela dizem que o botão do meio só com ícone (E60·2) vale para a barra de todo o app, com a E70·2 da ficha T7 em aberto; §12 cita a E70·4 | `982703b` |
 | 28/11/2026 | E70·1·A, E70·2·A, E70·3·A, E70·4·A (ficha T7) | "E70-1a, e70-2a, e70-3 a, e70-4a" (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK) | vazio da Agenda com "Novo agendamento", o nome do menu (§4); em todo o app, o botão do meio cria na agenda e o "+ Adicionar" do topo cria o item da tela (§4); ícone `users` no Equipe, E63 respondida (§4, RF-03, CA-05); a profissional não vê o botão Equipe (RF-03, CA-05, §12) | `c14fabe` |
-| 28/11/2026 | — (etapa 5, 1ª rodada, `revisao-5.md`; revisão de segurança D14, ressalva 1) · E72 proposta | — · **Aprovação do dono: pendente (E72)** | **Alinha a regra já aprovada, sem pergunta:** RF-03 e CA-05, o botão Equipe só para quem vê mais de uma coluna (`DESIGN.md` §6, aprovado na E70; I2); §4, a regra do botão do meio e do "+ Adicionar" do topo do celular pelo `DESIGN.md` §5 e §8b (E60·2, E70·2·A; S1), Opções com Exportar e Imprimir "em desenvolvimento" (`DESIGN.md` §7b; S8), uma menção só do ícone `users` e da regra do botão do meio (A1), o vazio da v1 com "Bloquear horário" citando a E70·1·A, a fala que o aprovou (I5), e a ficha fora das fontes (etapa 6, E65·5 e E66); RF-14 com `--id` (`DESIGN.md` §3 e §7b·12, E60·3·A; S2); §10, a ficha T7 já gravada no `DESIGN.md` (S3); Assumption 4 com os valores do `plan.md` §6 e §7 (S4). **Proposta de tela, a aprovar (E72):** RF-13 teclado no horário vazio, RF-15 lista do Fim depois do Início, RF-23 valores iniciais de "Bloquear horário" sem hora tocada, RF-24 controles esmaecidos sem profissional (E72·1; U1); RF-25 e §4, Agenda do celular sem "+ Adicionar" no topo, que estava como "decisão do Designer", sem fala do dono, e na linha `daf9bd2` (E72·2; I5); RF-21, texto neutro para quem não tem nome de exibição, nunca o e-mail, palavras do Designer na E71 (E72·3; U2); CA-17; §10 e §12 | (este commit) |
+| 28/11/2026 | — (etapa 5, 1ª rodada, `revisao-5.md`; revisão de segurança D14, ressalva 1) · E72 proposta | — · **Aprovação do dono: pendente (E72)** | **Alinha a regra já aprovada, sem pergunta:** RF-03 e CA-05, o botão Equipe só para quem vê mais de uma coluna (`DESIGN.md` §6, aprovado na E70; I2); §4, a regra do botão do meio e do "+ Adicionar" do topo do celular pelo `DESIGN.md` §5 e §8b (E60·2, E70·2·A; S1), Opções com Exportar e Imprimir "em desenvolvimento" (`DESIGN.md` §7b; S8), uma menção só do ícone `users` e da regra do botão do meio (A1), o vazio da v1 com "Bloquear horário" citando a E70·1·A, a fala que o aprovou (I5), e a ficha fora das fontes (etapa 6, E65·5 e E66); RF-14 com `--id` (`DESIGN.md` §3 e §7b·12, E60·3·A; S2); §10, a ficha T7 já gravada no `DESIGN.md` (S3); Assumption 4 com os valores do `plan.md` §6 e §7 (S4). **Proposta de tela, a aprovar (E72):** RF-13 teclado no horário vazio, RF-15 lista do Fim depois do Início, RF-23 valores iniciais de "Bloquear horário" sem hora tocada, RF-24 controles esmaecidos sem profissional (E72·1; U1); RF-25 e §4, Agenda do celular sem "+ Adicionar" no topo, que estava como "decisão do Designer", sem fala do dono, e na linha `daf9bd2` (E72·2; I5); RF-21, texto neutro para quem não tem nome de exibição, nunca o e-mail, palavras do Designer na E71 (E72·3; U2); CA-17; §10 e §12 | `9e5722a` |
+| 28/11/2026 | — (etapa 5, 2ª rodada, `revisao-5.md` L1 e L3) | — · **Aprovação do dono: pendente (E72)** | E72·3 (§12) e §10 citam o rótulo da hora repetida no dia de 25 h (ADR 0006 · D15), com as palavras na E71 do Designer; o commit da linha anterior gravado | commit seguinte ao `9e5722a` |
