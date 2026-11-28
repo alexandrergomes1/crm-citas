@@ -1,7 +1,8 @@
 # Política de segurança do crm-citas
 
 > Aprovado pelo dono em 27/11/2026 (E14; ajustes E14·1, E14·2 e E14·3) e em 28/11/2026 (E66, com a guarda E68·A;
-> `specs/20261128-180247-processo-revisao/spec.md`). Escrito por: Engenheiro de segurança · Revisado por: Auditor de risco ·
+> `specs/20261128-180247-processo-revisao/spec.md`). Escrito por: Engenheiro de segurança · Revisado por: Auditor de risco
+> (§7 de 28/11/2026: revisão do Auditor de risco pendente) ·
 > Norma: OWASP ASVS 4.0.3 (nível 2 no sistema todo; requisitos de nível 3 aplicados ao módulo da ficha de saúde),
 > RGPD e LGPD.
 > Fonte: `AGENTS.md`, `ARCHITECTURE.md`, `docs/decisoes/2026-11-27-fundacao.md` (até o E14) e a spec acima (E66 e E68·A).
@@ -88,9 +89,11 @@ Nada disto está construído; cada item entra por spec própria (`ARCHITECTURE.m
 - [ ] Guarda dos registros (E68·A, que substitui o "3 meses" da E66·1):
   - O que a lei exige: data, hora e endereço de internet (IP) de cada entrada no sistema, por **6 meses**, quando
     houver empresa no Brasil (Marco Civil da Internet, art. 15; o que é esse registro: art. 5, VIII). Guardado em
-    sigilo, com acesso restrito (só quem a função exige) e apagado ao fim do prazo (LGPD art. 16). O IP é dado
-    pessoal: nunca em registro de erro, endereço (URL) ou notificação. Entra por spec própria (mudança de banco), que
-    confere também o alcance diante da exceção E4·2b (§5), sem mudá-la.
+    sigilo, com acesso restrito (só quem a função exige) e apagado ao fim do prazo (LGPD art. 16). Ressalva: a
+    autoridade pode pedir que um registro seja guardado por mais tempo (Marco Civil art. 15 §2; a conferir na fonte).
+    O IP é dado pessoal: nunca em registro de erro, endereço (URL) ou notificação. Entra por spec própria (mudança de
+    banco), que confere também o alcance diante da exceção E4·2b (§5), sem mudá-la; se houver conflito, vira pergunta
+    ao dono.
   - O resto (o registro do que cada pessoa fez e os demais registros): **sem prazo definido** até o "Estudo de
     retenção de registros" da fila (padrão de mercado, espaço que cada registro ocupa, obrigatório e opcional, e
     proposta ao dono). Até lá, nenhum prazo é escolhido pela IA.
@@ -99,12 +102,13 @@ Nada disto está construído; cada item entra por spec própria (`ARCHITECTURE.m
   E14 não os levou a ele). Texto da conversa entre aspas:
   1. "Prazo para responder a quem avisar de uma falha e prazo para corrigir." **Pendente**; os prazos: **a decidir
      com o dono** (completa o §1).
-  2. "Quais versões têm suporte de segurança." **Pendente**.
+  2. "Quais versões têm suporte de segurança." **Pendente**; decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
   3. "Varredura de segredos com o gitleaks como trava na CI." **Coberto** (E14·3; lista acima).
   4. "Política de atualização do Dependabot." **Em parte**: o Dependabot está na lista acima (E14·3), sem a regra de
-     quando e como cada atualização entra.
+     quando e como cada atualização entra: decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
   5. "Prazos concretos de guarda dos registros e dos dados." **Em parte**: a guarda da lei está acima (E68·A); os
      demais prazos: **a decidir com o dono**, depois do "Estudo de retenção de registros".
-  6. "Troca de chave depois de um vazamento." **Pendente**; entra no roteiro de incidente (§6).
+  6. "Troca de chave depois de um vazamento." **Pendente**; entra no roteiro de incidente (§6);
+     decisão técnica do Engenheiro de segurança (ou do DevOps), com ADR e aviso ao dono em uma linha.
   7. "Contato do encarregado de dados (DPO)." **Pendente**; quem é e qual o contato: **a decidir com o dono**
      (RGPD art. 37 a 39, LGPD art. 41).
