@@ -141,10 +141,34 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 
 **Branch de início: `feat/agenda`**
 
-Regra (ordem do dono de 28/11): toda troca de conversa registra aqui o prompt e a branch de início.
+Regra (ordens do dono de 28/11): toda troca de conversa registra aqui o prompt e a branch de início; o prompt vai
+sempre num bloco de copiar, com a branch na primeira linha.
 
 **Prompt pronto para o dono colar**
 
-```
-Repositório alexandrergomes1/crm-citas, branch feat/agenda. Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md e docs/BACKLOG.md. Use os papéis de .claude/agents e as skills de .claude/skills em tudo, e cada entrega diz qual papel fala e qual norma seguiu. Valem as regras do item 4b (revisão do processo, já na previas): molde docs/moldes/pergunta.md com o bloco "▶ PRECISA DE VOCÊ", toda resposta minha e toda proposta futura gravadas no arquivo certo no mesmo turno, travas E65. Cada agente trabalha na sua própria pasta de trabalho (ADR 0023) e faz commit só dos seus arquivos. Próximo passo: os passos a–f do portão 7b da Agenda (item 5 da fila): (a) etapa 5 pelo Analista de requisitos; (b) etapa 5b pelo Gerente de projeto; (c) revisão dos ADRs 0006 e 0021; (d) revisão da ficha v4 inteira pelo Revisor de design, incluindo o canto 10 do horário vazio nas imagens; (e) meu "sim" à ficha v4; (f) novo portão. Depois, a construção da Agenda, com revisões e QA, até o pedido de merge. O que é meu vai numa mensagem só, no molde. Nada se copia do projeto antigo sem a minha autorização item por item. Nada se junta, nada se publica, banco só local.
+```text
+Branch de início: feat/agenda
+Repositório: alexandrergomes1/crm-citas
+
+Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md e docs/BACKLOG.md.
+Use os papéis de .claude/agents e as skills de .claude/skills em tudo; cada entrega diz qual papel fala e qual norma seguiu.
+
+Valem as regras do item 4b (revisão do processo, já na previas):
+- molde docs/moldes/pergunta.md, com o bloco "▶ PRECISA DE VOCÊ" logo depois do título;
+- toda resposta minha e toda proposta futura gravadas no arquivo certo, no mesmo turno;
+- travas E65;
+- cada agente na sua própria pasta de trabalho (ADR 0023), com commit só dos seus arquivos.
+
+Próximo passo: o portão 7b da Agenda (item 5 da fila):
+a) etapa 5 pelo Analista de requisitos;
+b) etapa 5b pelo Gerente de projeto;
+c) revisão dos ADRs 0006 e 0021;
+d) revisão da ficha v4 inteira pelo Revisor de design, incluindo o canto 10 do horário vazio nas imagens;
+e) meu "sim" à ficha v4;
+f) novo portão.
+Depois, a construção da Agenda, com revisões e QA, até o pedido de merge.
+
+O que é meu vai numa mensagem só, no molde.
+Nada se copia do projeto antigo sem a minha autorização item por item.
+Nada se junta, nada se publica, banco só local.
 ```
