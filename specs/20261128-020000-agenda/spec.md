@@ -22,7 +22,7 @@
   20261030240000. Os quadros de Agenda do canvas (`docs/design/canvas/H6`…`N8`) são histórico e não valem como regra.
   Nos ajustes de 28/11 (§14): `docs/adr/0020-permissao-por-chave-modulo-acao.md`,
   `docs/produto/avaliacao-crm-agenda/` (3 arquivos) e, pela E44, a parte da Agenda do `crm-agenda` (só leitura, nada
-  copiado; lista em `ideias-do-antigo.md`). Nos ajustes 2 (§16): `ficha-visual.md` (E55), `supabase/migrations/`
+  copiado; lista em `docs/produto/avaliacao-crm-agenda/agenda-ideias.md`). Nos ajustes 2 (§16): `ficha-visual.md` (E55), `supabase/migrations/`
   (todas, 28/11), `docs/produto/ajustes.md` e `equipe.md`, `DESIGN.md` §5 (busca), `src/app/ui/campos.tsx`
   (`BuscaGeral`) e `docs/adr/0020-permissao-por-chave-modulo-acao.md` (D2, D4, D10).
 
@@ -315,7 +315,7 @@ Agendamento, Formulários, Checkout, Caixa).
 sem motivo nas colunas das outras (§3) e trata as E26 como em aberto; precisa seguir a §3 acima, a RF-10 e a CA-13.
 
 ## 15. Ideias do projeto antigo (E44)
-Lista em [`ideias-do-antigo.md`](ideias-do-antigo.md): 8 ideias (E54·1 a E54·8; A = aprovar, B = não aprovar) e as descartadas, cada uma com o
+Lista em [`agenda-ideias.md`](../../docs/produto/avaliacao-crm-agenda/agenda-ideias.md): 8 ideias (E54·1 a E54·8; A = aprovar, B = não aprovar) e as descartadas, cada uma com o
 risco de vício. Só entram com a autorização do dono, item por item (`AGENTS.md` §3 regra 4). **Em 28/11 (§16):**
 E54·1, ·2 e ·4 aprovadas, com as travas fixadas na lista; E54·5 trocada (seletor, não digitação); E54·6, ·7 e ·8
 respondidas dentro da ampliação "formatos de visão", que foi para a spec seguinte (E57·B, §17); E54·3 aprovada em 28/11 (§17, RF-22). Cada aprovada é **reescrita** do nosso jeito,

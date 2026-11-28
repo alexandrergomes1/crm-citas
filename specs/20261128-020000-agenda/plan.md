@@ -441,7 +441,8 @@ novo; `--id` e `--d-agendar` já existem e não mudam) ·
 **Texto:** `DESIGN.md`, só as linhas que o dono aprovar na ficha (Designer de produto) · `docs/STATUS.md`,
 `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/decisoes/` (Documentador).
 
-**Processo:** `specs/20261128-020000-agenda/{spec.md,plan.md,tasks.md,ideias-do-antigo.md}` ·
+**Processo:** `specs/20261128-020000-agenda/{spec.md,plan.md,tasks.md}` ·
+`docs/produto/avaliacao-crm-agenda/agenda-ideias.md` ·
 `docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · `docs/adr/0021-agenda-profissional-so-a-propria-coluna.md`.
 
 **Saiu desta lista (28/11):** tudo de "Ocupado" (peça, ícone, leitura e função de "ocupados") e tudo de RF-16 a RF-20
