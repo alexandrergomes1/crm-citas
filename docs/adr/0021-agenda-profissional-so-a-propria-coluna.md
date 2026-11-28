@@ -1,7 +1,13 @@
 # ADR 0021 · Agenda: a profissional vê só a própria coluna (substitui uma linha do ADR 0020)
 
 - **Status:** Proposto, até a revisão de outro papel (E16·1) · decisão técnica que aplica respostas do dono
-  (`AGENTS.md` §5) · 28/11/2026, com a spec `specs/20261128-020000-agenda/spec.md` (§3, RF-10, CA-13; §16 e §17)
+  (`AGENTS.md` §5) · 28/11/2026, com a spec `specs/20261128-020000-agenda/spec.md` (§3, RF-10, CA-13; histórico na §14
+  "Mudanças", commits `217a715` e `a0159f6`)
+- **Correções da revisão do portão 7b (28/11/2026):** pelos relatórios `revisao-codigo.md`, `revisao-seguranca.md`,
+  `revisao-dados.md` e `revisao-risco.md` (R1, R2): cita a E64·A (a regra vale também no Agendamento, já respondida) no
+  lugar de "não foi perguntado"; cita a E70·4·A no lugar da "Assumption 6, a confirmar"; cita a §14 da spec no lugar
+  das antigas §16 e §17; escreve que a lista de colegas (`public.membros`) tem só a camada do servidor, com o gatilho de
+  revisão; pede o caso explícito no `matriz.test.ts`.
 - **Autor:** Arquiteto de software · **Norma:** modelo C4 e ADR; OWASP ASVS 4.0.3 V4.1.3 (menor privilégio), V4.1.5
   (falha fechada), V4.2.1 (dado de outra pessoa); RGPD art. 5(1)(c) (minimização)
 - **Revisão (E16·1):** pendente · Engenheiro de segurança e Auditor de risco (acesso) · Revisor de código (matriz)
@@ -12,12 +18,16 @@
 
 ## Contexto
 A linha do ADR 0020 vinha da E26·1·B: a profissional via a própria coluna e as das colegas só como "ocupado". Em
-28/11/2026 o dono deu duas respostas que a trocam (gravadas na spec, link
+28/11/2026 o dono deu duas respostas que a trocam (gravadas na spec §14, link
 https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK):
-- **Ordem de 28/11** (spec §16, literal): "E cada profissional só vê o dela e não dos demais. Salvo se tiver no perfil
-  liberar pra ver ou ver ocupação (exibe marcado mas info bloqueada/ocupado como o exemplo que deu)."
-- **E58·A** (spec §17): o padrão é só a própria coluna; "ver as outras" e "ver ocupação" entram com a tela de perfis
-  (item 6a da fila); **sem "Ocupado" nesta spec**.
+- **Ordem de 28/11** (literal): "E cada profissional só vê o dela e não dos demais. Salvo se tiver no perfil liberar
+  pra ver ou ver ocupação (exibe marcado mas info bloqueada/ocupado como o exemplo que deu)."
+- **E58·A:** o padrão é só a própria coluna; "ver as outras" e "ver ocupação" entram com a tela de perfis (item 6a da
+  fila); **sem "Ocupado" nesta spec**.
+
+Depois, o dono respondeu a **E64·A** ("E64a, isso entra ajustes de perfil qdo chegar a tela de perfis tbm.";
+`docs/decisoes/2026-11-27-fundacao.md`, linha E64·A): no Agendamento vale a mesma regra, e a E26·1·B deixa de valer lá
+também.
 
 ## Decisão
 
@@ -26,9 +36,15 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK):
 | `agenda.ver` | todos | **próprios: só a própria coluna; as outras não aparecem nem saem do servidor, nem como "ocupado"** | ordem do dono de 28/11 e E58·A (no lugar da E26·1·B) |
 
 - "Próprios" em `agenda.ver` quer dizer **a própria coluna e nada mais**. Não existe alcance nem chave de ocupação.
-- Valem nas duas camadas, como no ADR 0006 · D7: a política de leitura de `public.bloqueios` só entrega a linha a quem
-  tem `todos`, ou `proprios` e a linha é da própria pessoa; com `proprios`, o servidor só pede e só devolve a coluna da
-  pessoa (CA-13).
+- **Bloqueios das colegas, em duas camadas**, como no ADR 0006 · D7: a política de leitura de `public.bloqueios` só
+  entrega a linha a quem tem `todos`, ou `proprios` e a linha é da própria pessoa; com `proprios`, o servidor só pede e
+  só devolve a coluna da pessoa (CA-13). O CA-13 prova as duas camadas **separadas**: o pgTAP 140 mostra a política
+  recusando mesmo quando a consulta pede todas as colunas.
+- **Lista de colegas (nome de exibição em `public.membros`), uma camada só, a do servidor.** A política `membros_ler`
+  (`supabase/migrations/20261128002045_politicas_base.sql`) deixa todo membro ler todos os membros do estúdio, então o
+  banco não esconde os nomes das colegas; quem não os manda à tela é o servidor (ADR 0006 · D7 e D14; `plan.md` §12).
+  Risco aceito na v1: a API direta está fechada pela chave do servidor (ADR 0018 · D16). **Gatilho de revisão:** o
+  módulo Equipe, o item 6a ou qualquer acesso direto ao banco pelo navegador.
 - As outras linhas da Agenda no ADR 0020 (`agenda.criar`, `.editar`, `.remover`: recepção `todos`, profissional
   `proprios`, E26·2·A) não mudam.
 - "Ver as outras" e "ver ocupação" voltam só no item 6a, com ADR próprio (chave ou alcance novo, ADR 0020 · D2 e D10).
@@ -39,16 +55,19 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK):
   estão ocupadas para fazer o próprio trabalho na v1.
 - Tirar o "ocupado" tira uma leitura privilegiada (função `security definer` de "ocupados") e uma ida ao banco por tela
   (ADR 0006 · D3 e D7).
+- Escrever a exceção de `membros` evita dizer "duas camadas" onde há uma só (ASVS V4.2.1; revisões de segurança e de
+  dados).
 
 ## Consequências
 - `src/domain/acesso/matriz.ts` ganha a linha `agenda.ver` com `proprios` para a profissional, citando esta resposta
-  (`plan.md` §2.1); a cópia no banco (migration M2) e o teste de divergência (ADR 0020 · D8) ficam iguais a ela.
-- A tela da profissional tem uma coluna só e não mostra o botão "Equipe N de M" (spec Assumption 6, a confirmar no
-  pedido de merge). Isso é regra de tela, não de acesso.
-- As specs do Agendamento, que repetem "E26·1·B" para `agendamento.ver`, devem conferir com o dono se a mesma ordem
-  vale lá; este ADR **não** muda a linha `agendamento.*` do ADR 0020.
+  (`plan.md` §2.1); `matriz.test.ts` tem o caso explícito `profissional × agenda.ver → proprios`, citando a ordem de
+  28/11 e a E58·A. A cópia no banco (migration M2) e o teste de divergência (ADR 0020 · D8) ficam iguais a ela.
+- A tela da profissional tem uma coluna só e não mostra o botão "Equipe N de M" (E70·4·A, spec §12; `DESIGN.md` §6).
+  Isso é regra de tela, não de acesso.
+- **Agendamento:** a E64·A já respondeu que a mesma regra vale lá. Este ADR **não** muda a linha `agendamento.*` do ADR
+  0020; a linha `agendamento.ver` é substituída no ADR da spec do Agendamento, citando a E64·A.
 - Para desfazer: ADR novo que substitui este, com o motivo.
 
 ## Não verificado
 - Nenhum código, migration ou teste foi escrito ou rodado por este ADR.
-- Se a ordem de 28/11 vale também para `agendamento.ver` não foi perguntado ao dono (fica com a spec do Agendamento).
+- Que a chave do servidor feche mesmo a API direta (ADR 0018 · D16) foi lido nos documentos, não conferido no ambiente.
