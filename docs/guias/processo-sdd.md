@@ -19,12 +19,13 @@ a cada envio) · **prévia** (endereço onde o dono vê a mudança antes de ir p
 |---|---|---|---|---|
 | 1 | Pegar a tarefa | Gerente de projeto | o primeiro item livre de `docs/BACKLOG.md` ou o pedido literal do dono | não |
 | 2 | Abrir a branch | Engenheiro de DevOps | `tipo/area-assunto`, a partir da `previas` | não |
-| 3 | Escrever a spec | Analista de requisitos | `spec.md`: o que muda, critérios de aceite, até 3 dúvidas, "Assumptions" | — |
+| 3 | Escrever a spec | Analista de requisitos | `spec.md`: o que muda, critérios de aceite, até 3 dúvidas, "Assumptions". Spec de módulo: o Analista e o papel da área leem antes a parte do antigo daquele módulo (regras de negócio do código e testes de tela), só com a autorização do dono (`AGENTS.md` §3, regra 4), e cada ideia volta ao dono na aprovação, item por item (E44) | — |
 | 4 | Planejar | Arquiteto de software | `plan.md` (como e quais arquivos podem mudar) e `tasks.md` | — |
 | 5 | Conferir os três | Analista de requisitos | a análise do Spec Kit sem problema crítico | — |
 | 5b | Revisar spec e plano | Gerente de projeto | spec e plano conferidos antes da ficha visual e do dono, em todo tipo (ADR 0001; aprovado pelo dono, E17) | não |
-| 6 | Ficha visual (só tela) | Designer de produto + Revisor de design | imagens de antes e depois, nas larguras de teste do `DESIGN.md` | **sim** |
-| 7 | Aprovação | Dono; o Analista de requisitos grava | spec com "Status: Approved" e a linha "Aprovação do dono" (fala literal, data, link), gravada pelo Analista de requisitos (E16·3) | **sim** |
+| 6 | Ficha visual (só tela) | Designer de produto + Revisor de design | `ficha-visual.md`: só imagens de antes e depois e até 4 decisões. Peça ou nome novo vai como proposta na decisão; entra no `DESIGN.md` só depois do 'sim' do dono. Comportamento vai à spec. A ficha não é fonte para construir | **sim** |
+| 7 | Aprovação | Dono; o Analista de requisitos grava | spec com "Status: Approved" e a linha "Aprovação do dono" (fala literal, data, link), gravada pelo Analista de requisitos (E16·3). Tela: só depois da ficha (etapa 6) | **sim** |
+| 7b | Portão | Gerente de projeto | spec, plano, tarefas, ficha e `DESIGN.md` com o mesmo 'Em dia com'; revisões 5, 5b, de design e ADRs sem 'pendente'; ficha com 'Sim do dono'. Falhou: não constrói | não |
 | 8 | Construir | Engenheiro de software | só os arquivos do plano; testes junto | não |
 | 9 | Revisar | os revisores do tipo (§3) e o QA | relatórios e veredito; nada com "Bloqueia" | não |
 | 10 | Conferir o pedido | Analista de requisitos | o que o dono pediu foi cumprido, item por item | não |
@@ -65,6 +66,3 @@ O QA dá o veredito em todos os tipos.
   `/speckit-checklist` e `/speckit-tasks` (etapa 4) · `/speckit-analyze` (etapa 5) · `/speckit-implement` e
   `/speckit-converge` (etapa 8, repetidos até "Converged") · `/speckit-constitution` só aponta para o `AGENTS.md`.
 - A constituição do Spec Kit só aponta para o `AGENTS.md`.
-
-## 6. Lacuna
-As larguras de teste das telas foram definidas no `DESIGN.md` (E15·1): 390 px no celular e 1440 px no computador.
