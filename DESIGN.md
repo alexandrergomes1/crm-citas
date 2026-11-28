@@ -56,7 +56,7 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 
 - **Fonte:** Geist. **Escala:** 20 forte (título da tela) · 18 forte (título de folha e janela) · 16 forte (título de bloco) · 15 (texto no celular) · 14 (texto e botão no computador) · 13 (detalhe, subtítulo, tabela do computador) · 12 (cabeçalho de tabela, etiqueta, número de contador) · 11 (mínimo: só barra de baixo, menu recolhido, hora da grade).
 - **Espaços:** 4 · 8 · 12 · 16 · 20 · 24 · 32. Margem da tela 16 no celular e 24 no computador; entre blocos 12.
-- **Formas:** tudo em pílula (botão, campo de uma linha, busca, chip, seletor, item de menu aberto, aviso). Exceções: bloco e menu aberto canto 20; campo de várias linhas canto 16; item do menu recolhido 16; janelinha 24; folha 28 no topo; quadrado da inicial 10; cartão da Agenda (agendamento, bloqueio, horário vazio escolhido) 10 (E70·1·A); caixinha 7.
+- **Formas:** tudo em pílula (botão, campo de uma linha, busca, chip, seletor, item de menu aberto, aviso). Exceções: bloco e menu aberto canto 20; campo de várias linhas canto 16; item do menu recolhido 16; janelinha 24; folha 28 no topo; quadrado da inicial 10; cartão da Agenda (agendamento e bloqueio) 10 (E70·1·A); caixinha 7.
 - **Alturas:** celular 44 (botão, campo, botão de ícone), linha de lista 64, barra de baixo 72, cabeçalho 64. Computador 40 (botão, busca, botão de ícone, item de menu), linha de tabela 40 com texto 13, barra do topo 64, menu aberto 232 e recolhido 84, submenu 216.
 - **Toque:** 44 no celular e 40 no computador, mesmo quando o desenho é menor (área invisível).
 - **Sombra:** só no que flutua (menu aberto, folha, painel, aviso), no escolhido do seletor e na borda do cabeçalho.
