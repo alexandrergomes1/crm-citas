@@ -1,6 +1,6 @@
 # DESIGN.md · design system do crm-citas
 
-> **Em dia com:** E72 (28/11/2026)
+> **Em dia com:** E74 (28/11/2026)
 >
 > **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1; E70·1·A a E70·4·A, ficha T7 da Agenda: "E70-1a, e70-2a, e70-3 a, e70-4a"; E71·1·B, E71·2·A, E71·3·A, E71·4 com o ajuste do dono, "sim à ficha" v4 da Agenda, E72·2·A: "E71·1·B, E71·2·A, E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, [...] E71-4: deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão."). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra
@@ -167,7 +167,7 @@ Os outros módulos seguem o mesmo molde, um por spec. O lugar de cada módulo e 
 11. **Lista de espera** dentro do ☰ no celular, "em desenvolvimento" (E55·3·A).
 12. **Linha do agora:** 2 px `--id` na largura das colunas, atrás dos cartões, sem toque; na coluna das horas a hora em pílula `--id` com texto branco 11 forte; só no dia de hoje; anda a cada minuto, sem animação (E60·3·A).
 13. **Horário vazio escolhido:** o toque cai no quarto de hora tocado e marca 1 h em `--btn` com o anel do escolhido e canto 10, igual ao cartão (E71·1·B); abre menu (computador) ou folha (celular) com "hora · nome de exibição" no topo e Novo agendamento · Bloquear horário (E54·1, E60·1·A).
-14. **Lista de horários** (Início e Fim do bloqueio): de 15 em 15 min, sem digitar; itens 44; o atual com fundo `--btn`, forte e `check` (E54·5 trocada). No dia de 25 h (troca do horário de verão), cada hora aparece **uma vez só** e vale o horário de verão (E71·4, fala do dono: "deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão"). A hora que se repete é a da 1ª passagem do relógio e a 2ª não é oferecida; sem rótulo extra; o Fim e a grade nesse dia (leitura a confirmar com o dono, E74).
+14. **Lista de horários** (Início e Fim do bloqueio): de 15 em 15 min, sem digitar; itens 44; o atual com fundo `--btn`, forte e `check` (E54·5 trocada). Sempre **96 horários, de 00:00 a 24:00**, cada hora uma vez só, em todo dia; a hora é a de parede, fixa, e nada muda com o horário de verão (E71·4 "deve exibir uma única vez"; E74, 28/11/2026: "E74: cada tá errado sua análise. Se agendou as 01:00, vai continuar as 01:00. Nosso calendário não regride de horário de verão e é fixo. Se o usuário marcou antes do horário de verão pra uma data após começo do horário de verão vai continuar no mesmo tempo, não terá alteração. E75a").
 15. **Atalhos de motivo:** botões claros em pílula de 36 (toque 44), texto 13, acima do Motivo; tocar troca o texto do campo (E54·3).
 16. **Lupa esmaecida tocável** no cabeçalho do celular, com o aviso "em desenvolvimento" (E57·B).
 17. **Bloqueio:** painel 480 (computador) e folha (celular), título "Bloqueio de horário"; ao editar, ⋮ com Excluir (E55·3·A).
