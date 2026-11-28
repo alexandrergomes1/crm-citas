@@ -94,9 +94,17 @@ Nada disto está construído; cada item entra por spec própria (`ARCHITECTURE.m
   - O resto (o registro do que cada pessoa fez e os demais registros): **sem prazo definido** até o "Estudo de
     retenção de registros" da fila (padrão de mercado, espaço que cada registro ocupa, obrigatório e opcional, e
     proposta ao dono). Até lá, nenhum prazo é escolhido pela IA.
-- [ ] Itens de segurança sem documento, listados pelo Engenheiro de segurança em 27/11/2026 (7 no total; relidos na
-  revisão da conversa 7Rj, `docs/auditorias/conversas/2026-11-28-sessao-7Rj.md`):
-  - Prazo para responder a quem avisa uma falha (completa o §1).
-  - Contato do encarregado de dados (DPO; RGPD art. 37 a 39, LGPD art. 41).
-  - Os outros 5: **não verificado** (a revisão da conversa só cita estes dois exemplos). Entram aqui depois de
-    relidos na conversa original; não se completam por suposição.
+- [ ] Itens de segurança sem documento, listados pelo Engenheiro de segurança em 27/11/2026 (conversa 7Rj, por volta
+  das 21:06; revisão em `docs/auditorias/conversas/2026-11-28-sessao-7Rj.md`). O dono ainda não respondeu a nenhum (a
+  E14 não os levou a ele). Texto da conversa entre aspas:
+  1. "Prazo para responder a quem avisar de uma falha e prazo para corrigir." **Pendente**; os prazos: **a decidir
+     com o dono** (completa o §1).
+  2. "Quais versões têm suporte de segurança." **Pendente**.
+  3. "Varredura de segredos com o gitleaks como trava na CI." **Coberto** (E14·3; lista acima).
+  4. "Política de atualização do Dependabot." **Em parte**: o Dependabot está na lista acima (E14·3), sem a regra de
+     quando e como cada atualização entra.
+  5. "Prazos concretos de guarda dos registros e dos dados." **Em parte**: a guarda da lei está acima (E68·A); os
+     demais prazos: **a decidir com o dono**, depois do "Estudo de retenção de registros".
+  6. "Troca de chave depois de um vazamento." **Pendente**; entra no roteiro de incidente (§6).
+  7. "Contato do encarregado de dados (DPO)." **Pendente**; quem é e qual o contato: **a decidir com o dono**
+     (RGPD art. 37 a 39, LGPD art. 41).
