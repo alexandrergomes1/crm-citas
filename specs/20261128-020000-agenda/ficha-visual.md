@@ -1,6 +1,6 @@
 # Ficha visual · Agenda (versão 4: respostas E59 e E60)
 
-> **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+> **Em dia com:** E70 (28/11/2026)
 
 - **Spec:** `spec.md` (§3, §4, RF-01 a RF-15, RF-21, RF-22, RN-03 a RN-10, CA-05, CA-13, CA-15, CA-16; respostas na
   §12 e na §14) · **Tarefa:** P3
@@ -19,9 +19,17 @@
 
 ## Ficha T7 · contradições do `DESIGN.md` (E70, trava E65·7)
 
+- **Resposta do dono (28/11/2026), literal:** "E70-1a, e70-2a, e70-3 a, e70-4a" → **E70·1·A, E70·2·A, E70·3·A,
+  E70·4·A**, com os 4 acertos da E70·1. Link: https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK. **Gravado no
+  `DESIGN.md`** (Em dia com E70): §3 `--selRing`; §4 cartão da Agenda canto 10; §5 Ação principal, Modo de ver, Busca
+  da tela e ícones (`users` no Equipe como exceção do dono); §6 Adicionar, Adicionar <coisa>, Novo agendamento ·
+  Bloquear horário, Equipe; §7b item 7; §8 estados; §8b anel e textos de estado vazio. Cada linha cita o código.
+- **Imagens:** as principais da v4 já estão com `users` no Equipe e no "sem profissional", "Novo agendamento" no
+  vazio, Clientes com os dois "Adicionar" e a profissional sem o botão: nenhuma precisou ser refeita. As imagens B e C
+  da T7 ficam só como registro das opções não escolhidas.
+
 - **Escrito por:** Designer de produto · **Norma:** WCAG 2.2, Material Design, Apple HIG · 28/11/2026 · passo 3 do
-  item 5 da fila. **Fonte:** só o `DESIGN.md` de hoje (Em dia com E65·7 · E63 em aberto). **Nada foi gravado no
-  `DESIGN.md`** além da linha 114 e do "Em dia com" (pedido do Gerente): tudo abaixo espera o "sim" do dono.
+  item 5 da fila. **Fonte:** o `DESIGN.md` da época da pergunta (Em dia com E65·7); depois do "sim", em dia com E70.
 - **Antes** = o que a ficha v4 mostra hoje. **Imagem principal** = a opção que segue o `DESIGN.md`; a que muda regra
   aprovada vem ao lado, com o rótulo, a regra que quebra e o risco (`DESIGN.md` §10 item 9). Na E70·3 nenhuma opção
   segue o `DESIGN.md` inteiro: as três estão marcadas.
@@ -38,7 +46,7 @@
 | E70·3 ícone de Equipe | ![](ficha/alternativa-e63-a-users-390.png) ![](ficha/t7-e70-3-antes-1440.png) | nenhuma | **A** `users` = antes (§5 "um ícone por coisa") · **B** `user-group` no botão, maleta no menu (§5 "um ícone por coisa"; ícone não aprovado): ![](ficha/alternativa-e63-b-user-group-390.png) ![](ficha/t7-e70-3-b-user-group-1440.png) · **C** `user-group` no botão e no menu (§8b, ícone do menu de 27/11): ![](ficha/t7-e70-3-c-user-group-no-menu-1440.png) (390 igual a B: o módulo fica em "Mais") |
 | E70·4 profissional e o "Equipe" | ![](ficha/t7-e70-4-antes-390.png) ![](ficha/t7-e70-4-antes-1440.png) | **A** = igual ao antes (sem o botão; §6 e RF-11) | **B** "Equipe 1 de 1" esmaecido (RF-11): ![](ficha/t7-e70-4-b-equipe-desativado-390.png) ![](ficha/t7-e70-4-b-equipe-desativado-1440.png) |
 
-**O que entra no `DESIGN.md` depois do "sim"** (Designer, com outro papel conferindo):
+**O que entraria no `DESIGN.md` em cada opção** (gravado só o que o dono escolheu: as opções A e os 4 acertos):
 - E70·1: A, §6 e §8b, exceção "na Agenda, o vazio usa o nome do item do 'Adicionar ▾' (Novo agendamento; na v1,
   Bloquear horário)"; B, §6 tira "Adicionar agendamento" do "Nunca", e o vazio da v1 continua "Bloquear horário".
   Junto, em qualquer opção, quatro acertos que só escrevem o que as imagens aprovadas na E55·3·A já mostram: §5 "Modo
@@ -52,7 +60,7 @@
 - E70·3: §5, §7b item 7 e, em C, §8b (ícone do módulo Equipe); sai o "a confirmar (E63)".
 - E70·4: §6 sem "pergunta da ficha T7"; a Assumption 6 sai da spec (Analista de requisitos).
 
-### Mensagem ao dono (pronta; revisão de design: Libera na 2ª rodada)
+### Mensagem ao dono (enviada; respondida "E70-1a, e70-2a, e70-3 a, e70-4a")
 
 **E70 · Agenda: 4 acertos de regra de tela** (fala o Designer de produto · norma WCAG 2.2; já conferida pelo Revisor de design)
 
@@ -131,7 +139,7 @@ Designer refaz a imagem.
 - **E60·1·A:** bloqueio dentro do botão de criar e no toque do horário vazio; fora de Opções.
 - **E60·2:** botão do meio da barra do celular só com o ícone `calendar-plus`, sem nome escrito; nome no leitor "Adicionar"; abre as mesmas opções; vale para a barra de todo o app.
 - **E60·3·A:** linha do agora em azul ardósia (`--id`).
-- **E60·4:** botão Equipe com ícone de pessoas ("bonequinhos"; qual deles, E63); a profissional não vê o botão (Assumption abaixo).
+- **E60·4:** botão Equipe com ícone de pessoas ("bonequinhos"; `users`, E70·3·A); a profissional não vê o botão (E70·4·A).
 - **E60·5:** o nome é "Adicionar" (`DESIGN.md` §6 "Adicionar ▾"): "+ Adicionar ▾" abre Novo agendamento · Bloquear horário; "Novo" sozinho sai de tudo (botão, folha, barra).
 
 ## Decisões do Designer (v4)
@@ -140,7 +148,7 @@ Designer refaz a imagem.
 - **Botão do meio só ícone:** círculo 52 preto, alvo ≥ 44 (WCAG 2.5.8), `aria-label="Adicionar"`, `aria-haspopup="dialog"` e `aria-expanded` (WCAG 4.1.2); o círculo fica centrado na barra de 72.
 - **Botões claros nos estados (imagem 6 do dono):** "Limpar filtros", "Tentar de novo" e "Ver equipe" em botão claro `--btn` (camada Controle sobre superfície, §2; é o que a imagem 06 aprovada mostra); a v3 tinha "Limpar filtros" e "Ver equipe" só com contorno, sobre branco. "Bloquear horário" e "Novo agendamento" dos vazios seguem com contorno, como o §8 manda para "Adicionar <coisa>" no vazio; trocar esse contorno por cinza muda regra aprovada e não foi feito.
 - **Grade alargada até a hora atual:** se agora é 21:40, a grade vai até 22:00 e abre rolada com a hora atual à vista; sem rolar além do fim da grade.
-- **Ícone de pessoas no Equipe (E60·4), escolha do Designer, a confirmar pelo dono (E63):** o dono pediu "bonequinhos", mas não decidiu a exceção ao "um ícone por coisa" (§5): `users` já é Clientes. As imagens principais estão com `users` até a resposta; o estado "sem profissional" usa o mesmo ícone do botão.
+- **Ícone de pessoas no Equipe (E60·4, E70·3·A):** `users`, o mesmo de Clientes, por exceção ao "um ícone por coisa" decidida pelo dono; o estado "sem profissional" usa o mesmo ícone do botão; o módulo Equipe do menu segue com `briefcase`.
 
 ---
 
@@ -206,7 +214,7 @@ própria coluna, e a frase "Os filtros valem só para a sua coluna." deixou de t
    estou", e a linha diz onde se está no tempo; vermelho é erro, preto é ação (`DESIGN.md` §3). Contraste: branco sobre
    `--id` 7,0:1; linha sobre branco 7,0:1 (≥ 3:1, WCAG 1.4.11). Uso do `--id` gravado no §3 (E60·3·A).
 5. **Profissional (E58·A, E60·4): sem "Equipe".** Com uma coluna só, o botão não teria o que escolher; some, como manda a
-   RF-11 (esconder o que não se usa). Para dona e recepção, o botão "Equipe N de M" usa o ícone de pessoas (E60·4; qual deles, E63). A coluna ocupa a largura toda nas duas larguras. Filtros continuam.
+   RF-11 (esconder o que não se usa). Para dona e recepção, o botão "Equipe N de M" usa o ícone `users` (E60·4, E70·3·A). A coluna ocupa a largura toda nas duas larguras. Filtros continuam.
 6. **Toque no horário vazio (E54·1):** o toque cai no quarto de hora tocado (arredonda para baixo) e marca **1 h** a
    partir dali, no desenho do escolhido do seletor (`--btn` com o anel `--selRing`), porque o bloqueio nasce com 1 h
    (E54·4) e a pessoa vê antes o que vai criar. Abre um menu (computador) ou uma folha (celular) com a hora e a pessoa
@@ -296,7 +304,7 @@ própria coluna, e a frase "Os filtros valem só para a sua coluna." deixou de t
 17. **Atalhos de motivo:** botões claros em pílula de 36 (toque 44), texto 13 (decisão 9).
 18. **Lupa esmaecida tocável** com aviso "em desenvolvimento" no celular (decisão 11).
 19. **Grade de 08:00 a 20:00 que se alarga** com item fora e até a hora atual (E59·A).
-20. **Ícone de pessoas no botão Equipe** (E60·4), no lugar de `briefcase`; qual deles, E63.
+20. **Ícone `users` no botão Equipe** (E60·4, E70·3·A); o módulo Equipe do menu segue com `briefcase`.
 
 **Nomes novos:** Adicionar (botão ▾, título da folha e nome no leitor do botão do meio) · Novo agendamento (item do menu) · Bloquear horário (item do menu) ·
 "13:00 · Bruna Reis" (cabeçalho do menu do horário vazio; hora · nome de exibição) · Agora (leitor) · Almoço · Folga ·
@@ -310,19 +318,19 @@ no celular e "Novo" sozinho (E60·2, E60·5). Nenhum texto diz "estúdio" (E47).
 ## Gravado no `DESIGN.md` nesta versão (ordem do dono: "toda decisao vai pros arquivos correspondentes")
 §3 `--id` (linha do agora, E60·3·A) · §5 Ação principal ("+ Adicionar ▾" da Agenda, botão do meio só ícone, "+"
 redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adicionar no celular (a Agenda não tem) · §5
-ícone sozinho no botão do meio · §5 barra de baixo · §5 ícones (pessoas no Equipe, E60·4, a confirmar na E63; ícones da Agenda, E55·3·A) ·
+ícone sozinho no botão do meio · §5 barra de baixo · §5 ícones (`users` no Equipe, E60·4 e E70·3·A; ícones da Agenda, E55·3·A) ·
 §6 "Adicionar ▾", "Novo agendamento · Bloquear horário" e Equipe · §7 Agenda · **§7b novo: peças e nomes da Agenda**
 (E55·3·A, E58·A, E59·A, E60·1 a E60·5) · §8 botões claros `--btn` nos estados (decisão do Designer) · §8b botão do meio
 · §10 item 1.
 
 ## E63 · Ícone do botão Equipe (pergunta ao dono)
-> Substituída pela E70·3 (Ficha T7, acima).
+> Fechada pela E70·3·A: `users` (Ficha T7, acima).
 
 - **A** `users`, o mesmo de Clientes na barra: ![](ficha/alternativa-e63-a-users-390.png)
 - **B** `user-group` (três pessoas, uma à frente): continua "bonequinhos" e não se confunde com Clientes: ![](ficha/alternativa-e63-b-user-group-390.png)
 - **Recomendo B:** um ícone por coisa (`DESIGN.md` §5; Nielsen 4, consistência); com A, "Equipe 3 de 3" e "Clientes" ficam com o mesmo desenho na mesma tela. Descartados: `users-round` (quase igual a `users`), `contact-round` e `square-user-round` (parecem ficha de cliente). Desfaz-se trocando uma linha do `DESIGN.md` §5.
 
-## E70·4 · A profissional vê o botão Equipe? (pergunta da ficha T7; era a Assumption 6)
+## E70·4 · A profissional vê o botão Equipe? (respondida: E70·4·A, não vê; era a Assumption 6)
 - É tela, então é pergunta ao dono antes da construção (`AGENTS.md` §5), não Assumption. O que ela vê da agenda não
   muda: só a própria coluna (E58·A).
 - **A** (segue o `DESIGN.md` §6 e a RF-11): o botão não aparece. ![](ficha/t7-e70-4-antes-390.png) ![](ficha/t7-e70-4-antes-1440.png)
@@ -337,7 +345,7 @@ redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adic
 
 ## Não verificado
 - **Revisor de design:** a v4 e as mudanças no `DESIGN.md` não foram revistas; as 3 correções da 3ª rodada também não foram reconferidas por ele.
-- **Ícone do Equipe (E63):** nenhuma das duas opções foi testada com quem usa.
+- **Ícone do Equipe (E70·3·A):** `users` igual a Clientes não foi testado com quem usa (se confunde as duas coisas).
 - **Botão só ícone da barra:** não testado se quem usa entende que abre "Adicionar" sem o nome escrito.
 - **Acessibilidade:** o axe (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) deu 0 violações nas 57 capturas da v4 do
   protótipo; não vale para o app real. Não testei com leitor de tela, nem a ordem do Tab, nem o ponto "horário vazio"
