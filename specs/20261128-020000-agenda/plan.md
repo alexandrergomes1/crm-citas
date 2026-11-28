@@ -19,6 +19,9 @@
   pessoa pode ver" (R5); `escondidas` ignorada com M ≤ 1 (R6).
 - **Acerto de 28/11/2026 (spec `8bfac31`):** a coluna sem nome passou da E72·3 para a **E71·3**; limite técnico do
   Início padrão da RF-23 depois das 23:45 (§5.2; ADR 0006 · D20).
+- **Ressalvas R4 e R6 da etapa 5b (28/11/2026):** §3.1 sem o texto curto do bloqueio (decisão do Designer no
+  `DESIGN.md` §7b·4), itens 1 e 8 juntos, códigos E71·1, E71·2 e E71·3/E71·4 citados; §8 com o que falta à ficha (o
+  "sim" à E71); ADR 0006 até a D20.
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR (mais Clean Architecture, Twelve-Factor, WCAG 2.2,
   OWASP ASVS 4.0.3 V4 e boas práticas do Postgres e do Supabase) · **Revisão:** pendente (etapa 5 Analista de
   requisitos; 5b Gerente de projeto)
@@ -35,8 +38,8 @@
   topo cria o item da tela); E70·3·A (`ICONE_EQUIPE = 'users'`; E63 fechada); E70·4·A (`barra.tsx` esconde o "Equipe"
   para quem vê uma coluna só). **Pontos de tela ainda abertos:** os da §3.1 "Depende da resposta do dono"; cada
   um para a tarefa de tela que o usa até a resposta estar na spec ou no `DESIGN.md`.
-- **Decisões técnicas deste plano:** `docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` (D1 a D19; D17 em vigor com a
-  E59·A; D19 = regras de banco que o ADR 0007 aplica) e `docs/adr/0021-agenda-profissional-so-a-propria-coluna.md`
+- **Decisões técnicas deste plano:** `docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` (D1 a D20; D17 em vigor com a
+  E59·A; D19 = regras de banco que o ADR 0007 aplica; D20 = Início padrão da RF-23 depois das 23:45) e `docs/adr/0021-agenda-profissional-so-a-propria-coluna.md`
   (substitui a linha `agenda.ver` da matriz do ADR 0020). **ADR 0007** (`docs/adr/0007-agenda-tabelas-do-antigo.md`):
   do **Engenheiro de dados, na tarefa T3** (não neste plano); as ressalvas de banco de `revisao-dados.md` entram nele.
 - **Lido no código da `previas` em 28/11/2026 (nada editado):** `src/server/portas/{acao,tipos,catalogo,executar,erros}.ts`
@@ -179,19 +182,22 @@ resposta (acrescentar `orgId`). A página já sai com `no-store` (`semCache`, `s
   peça: §5.6 e ADR 0006 · D12. A lista de horários do §7b·14 (itens 44, atual com `--btn`, forte e `check`) é **peça
   nova** `src/app/ui/lista-horarios.tsx`: `CampoSelecao` é um `<select>` do navegador (`campos.tsx`) e não desenha isso.
 - **Depende da resposta do dono (Analista/Designer); não decido e a construção não inventa:**
-  1. texto que a coluna mostra quando a pessoa ainda não tem nome de exibição (RF-21, D14; nunca o e-mail);
+  1. texto e bolinha que a coluna mostra quando a pessoa ainda não tem nome de exibição (RF-21, D14; **E71·3**, ficha
+     do Designer, a aprovar pelo dono; nunca o e-mail);
   2. rótulo da hora repetida no dia de 25 h no seletor de horários (D15; **E71·4**);
-  3. canto do horário vazio escolhido (§7b·13; `revisao-design.md` Parte 1);
-  4. texto curto do bloqueio ("09:00 Bloqueio") e o bloqueio sem motivo (§7b·4; `revisao-design.md` Parte 1);
-  5. texto do corpo da janelinha "Excluir este bloqueio?" (`revisao-design.md` Parte 1);
+  3. canto do horário vazio escolhido (§7b·13; **E71·1**);
+  4. (saiu: o texto curto do bloqueio e o bloqueio sem motivo são decisão simples do Designer, que entra no
+     `DESIGN.md` §7b·4; a construção segue o §7b·4 quando estiver gravado);
+  5. texto do corpo da janelinha "Excluir este bloqueio?" (**E71·2**);
   6. comportamento que hoje só a ficha tem (U1 da etapa 5): ↑/↓ de 15 em 15 min e Esc no horário vazio; Início e
      Profissional quando "Bloquear horário" abre sem hora tocada; Fim só depois do Início; o que fica esmaecido no
      estado "sem profissional" (RF-13 teclado, RF-15 lista do Fim, **RF-23** e **RF-24**, a aprovar na **E72·1**);
   7. **a Agenda do celular sem "+ Adicionar" no topo (RF-25, a aprovar na E72·2)**: até a resposta, a T21 não
      constrói nem tira esse botão por esta regra, e a prova é do **CA-17**, não do CA-05;
-  8. texto pessoa sem nome de exibição (RF-21, palavras e bolinha na **E71·3**, ficha do Designer, a aprovar pelo dono) = item 1;
-  9. texto do aviso quando a empresa passa do teto de 200 colunas (ADR 0006 · D3; Designer).
-  O **CA-17** (spec) prova os itens 6 a 8 e só vale com a resposta da E72.
+  8. (junto com o item 1);
+  9. texto do aviso quando a empresa passa do teto de 200 colunas (ADR 0006 · D3; RN-08), que entra com o "sim" à
+     **E71**.
+  O **CA-17** (spec) prova os itens 1, 6 e 7 e só vale com as respostas da E72 e da E71·3.
   Até a resposta estar na spec ou no `DESIGN.md`, a parte da T19 a T22 que depende dela fica parada; o resto segue.
   O "Agendar" da barra de baixo está resolvido (E60·2, E70·2·A, §5.6).
 
@@ -475,7 +481,7 @@ fictício) no `e2e/preparo-global.ts`; os bloqueios são criados pelos testes, p
 | Etapa | Papel |
 |---|---|
 | Branch e PR de rascunho (T1) | Engenheiro de DevOps |
-| Ficha visual e peças novas do `DESIGN.md` (T2; v4 e ficha T7 feitas; T7 revisada e E70 respondida; v4 inteira com Bloqueia na `revisao-design.md` Parte 1) | Designer de produto; confere o Revisor de design; aprova o dono |
+| Ficha visual e peças novas do `DESIGN.md` (T2; v4 e ficha T7 feitas; T7 revisada e E70 respondida; v4 inteira revista; falta só o "sim" do dono à E71) | Designer de produto; confere o Revisor de design; aprova o dono |
 | Decisão por tabela, migrations, pgTAP (T3 a T5) | Engenheiro de dados |
 | Matriz, domínio, servidor, dados, telas, idiomas, e2e (T6 a T22) | Engenheiro de software |
 | Revisar código | Revisor de código |

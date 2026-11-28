@@ -21,6 +21,8 @@
   `beforeLoad` de `/agenda`; R5 e R6.
 - **Acerto de 28/11/2026 (spec `8bfac31`):** coluna sem nome na **E71·3** (não mais E72·3); T8 com o `inicioPadrao`
   da RF-23 limitado ao último passo do dia (ADR 0006 · D20).
+- **Ressalvas R4 e R6 da etapa 5b (28/11/2026):** T0b sem o texto curto do bloqueio (decisão do Designer, `DESIGN.md`
+  §7b·4) e com os códigos E71·1 a E71·4; T2 com o que falta (o "sim" à E71).
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -34,10 +36,11 @@
   (`plan.md` §5.6). Junto: E70·1·A, E70·2·A e E70·4·A.
 - [ ] **T0b** · **Depende da resposta do dono (Analista/Designer):** os pontos de tela do `plan.md` §3.1: **E72·1**
   (RF-13 teclado, RF-15 lista do Fim, **RF-23** "Bloquear horário" sem hora tocada, **RF-24** controles esmaecidos sem
-  profissional); **E72·2** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo); **E71·3** (RF-21, texto de quem
-  não tem nome de exibição, palavras do Designer na E71); rótulo da hora repetida no dia de 25 h (**E71·4**); canto do horário
-  vazio escolhido; texto curto do bloqueio e bloqueio sem motivo; corpo da janelinha de excluir; texto do aviso do teto
-  de 200 colunas. A prova da E72 é o **CA-17** (T22b), que só vale com a resposta. Cada um entra
+  profissional); **E72·2** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo); **E71·3** (RF-21, texto e bolinha de quem
+  não tem nome de exibição); rótulo da hora repetida no dia de 25 h (**E71·4**); canto do horário vazio escolhido
+  (**E71·1**); corpo da janelinha de excluir (**E71·2**); texto do aviso do teto de 200 colunas (entra com o "sim" à
+  **E71**). O texto curto do bloqueio e o bloqueio sem motivo não esperam o dono: são decisão do Designer no
+  `DESIGN.md` §7b·4. A prova da E72 é o **CA-17** (T22b), que só vale com a resposta. Cada um entra
   na spec ou no `DESIGN.md` antes da parte da T19 a T22 que o usa; até lá essa parte não se constrói.
 - [ ] **T1** · Engenheiro de DevOps: conferir que a `feat/agenda` está em dia com a `previas` e abrir o PR de rascunho
   com base na `previas`.
@@ -46,7 +49,7 @@
 - [ ] **T2** · Designer de produto: **ficha v4 feita** (390 e 1440) com "+ Adicionar ▾" (Novo agendamento · Bloquear
   horário), botão do meio só com ícone e a folha "Adicionar", menu do horário vazio, linha do agora em `--id`, grade
   08–20 alargada, profissional sem "Equipe", botões claros `--btn` nos estados, os seis estados; `DESIGN.md` §7b gravado.
-  **Falta:** os três Bloqueia da v4 inteira (`revisao-design.md` Parte 1) e o "sim" do dono à v4; os pontos da T0b.
+  **Falta:** só o "sim" do dono à E71 (E71·1 a E71·4 e o texto do teto de 200 colunas).
 
 ## Fase 2 · Banco (Engenheiro de dados)
 - [ ] **T3** · **Decide** tabela por tabela (`plan.md` §4.1) e a forma das migrations de `nome_exibicao` e de
