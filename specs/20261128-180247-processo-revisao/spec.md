@@ -10,8 +10,9 @@
 - **Fontes:** fila da `feat/agenda` (item 4b) · `docs/decisoes/2026-11-27-fundacao.md` da `feat/agenda` (linhas
   "E65 (sim)", "Ordem (...)", "Pergunta do dono (pasta specs)", "Crítica do dono (E64)", "Pedido (links
   clicáveis)", "Pedido (seguir o aprovado...)", "Pedido (ler o DESIGN.md...)") ·
-  `specs/20261128-020000-agenda/auditoria-processo.md` §4 e §5 da `feat/agenda` · as 4 revisões de conversas
-  (Documentador, 28/11, só leitura; sessões `7Rj`, `9ep`, `8F1`, `958`).
+  `docs/auditorias/2026-11-28-processo-agenda.md` §4 e §5 (cópia exata do `85501a0`) · as 4 revisões de conversas
+  (Documentador, 28/11, só leitura), em `docs/auditorias/conversas/2026-11-28-sessao-7Rj.md`, `-9ep.md`, `-8F1.md` e
+  `-958.md`.
 
 ## 1. Pedido literal do dono (28/11/2026, https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK)
 - **E65:** "E65 sim" (as 8 travas T1 a T8 do relatório de auditoria, §4).
@@ -122,7 +123,8 @@ Cada requisito diz de onde vem. O "como" e a lista final de arquivos são do Arq
   na fila ou no `docs/STATUS.md`, se ainda não tiver.
 
 ## 3. Tabela única · o que falta registrar ou está no lugar errado
-Legenda da origem: **A** = auditoria-processo.md · **7Rj, 9ep, 8F1, 958** = revisão da conversa (nº da linha ou
+Legenda da origem: **A** = `docs/auditorias/2026-11-28-processo-agenda.md` · **7Rj, 9ep, 8F1, 958** = revisão da conversa em
+`docs/auditorias/conversas/2026-11-28-sessao-<id>.md` (nº da linha ou
 hora). Situação: **feito** (já está no lugar certo) · **falta** (corrige-se neste item) · **fila** (entra na fila
 como item ou ideia, sem decidir) · **dúvida** (§5) · **fora** (outra branch, com motivo) · **nada** (não precisa).
 
@@ -307,7 +309,7 @@ ou C) · `CHANGELOG.md`.
   (art. 15 e 16), e viu que a Espanha não tem prazo mínimo para SaaS. A regra de Portugal e o texto do RGPD não
   foram conferidos na fonte nesta sessão.
 
-## Anexo A · Texto exato das travas (auditoria-processo.md §4, `feat/agenda` em `85501a0`)
+## Anexo A · Texto exato das travas (`docs/auditorias/2026-11-28-processo-agenda.md` §4, cópia exata do `85501a0`)
 
 **T1 · Checklist do Revisor de design**
 - `DESIGN.md` §10, acrescentar o item 9: "9. Toda peça, nome, ícone e token da ficha está neste arquivo, com o código da resposta do dono ou marcado 'decisão do Designer'? A imagem principal mostra só o que está aqui; opção que muda regra aprovada vai ao lado, com o rótulo 'muda regra aprovada'. Algum 'não': Bloqueia."
