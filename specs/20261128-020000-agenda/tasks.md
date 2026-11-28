@@ -1,10 +1,11 @@
 # Tarefas · Agenda (primeira versão)
 
-- **Spec:** `spec.md` (Approved; ajustes 2, 3 e 4, commits `217a715`, `a0159f6` e `de894bf`) · **Plano:** `plan.md` ·
+- **Em dia com:** E65·7 (28/11/2026) · E63 em aberto
+- **Spec:** `spec.md` (Approved; mudanças na tabela §14, até a reescrita limpa `27d81dd`) · **Plano:** `plan.md` ·
   **ADR:** 0006 e 0021 (Arquiteto), 0007 (Engenheiro de dados, na T3) · **Tela:** `DESIGN.md` (inteiro; §5, §6, §7b,
   §8, §8b) e a ficha v4 (`ficha-visual.md`), que é fonte: quem constrói lê os dois antes de cada tarefa de tela
 - **Escrito por:** Arquiteto de software · **Norma:** modelo C4 e ADR · **Revisão:** pendente (etapa 5 e 5b, refeitas
-  depois dos ajustes 2, 3 e 4 de 28/11/2026)
+  depois das mudanças da spec §14 de 28/11/2026)
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -12,7 +13,7 @@
 - **Fora desta spec (E57·B, E58·A):** "Ocupado", chave de ocupação e RF-16 a RF-20. Nenhuma tarefa os constrói.
 
 ## Antes de construir (portão)
-- [x] **T0** · E59 respondida (E59·A, spec §18): grade 08:00–20:00 que se alarga; a Assumption 1 e a RN-11 já estão
+- [x] **T0** · E59 respondida (E59·A, spec §14): grade 08:00–20:00 que se alarga; a Assumption 1 e a RN-11 já estão
   na spec. Pessoa que deixou de ser coluna: pendência da Equipe (spec §12).
 - [ ] **T0a** · Gerente de projeto: a **E63** (ícone do Equipe: A `users` · B `user-group`) segue com o dono. Não para
   a construção: o ícone é uma constante só (`plan.md` §5.6); sem resposta, fica `users`.
@@ -87,7 +88,8 @@
   Bloquear horário; RF-08, E60·1·A, E60·5) e as mesmas opções entregues à folha "Adicionar"; sem "+ Adicionar" no topo
   do celular; grade na faixa 08–20 que se alarga (RN-11); linha do agora em `--id` (RF-14); menu do horário vazio
   (RF-13); seletor de horários sem campo de digitar e 1 h (RF-15); atalhos (RF-22); nome de exibição (RF-21); "Equipe
-  N de M" com `ICONE_EQUIPE` (`users` até a E63) e **escondido para quem vê uma coluna só** (spec Assumption 6);
+  N de M" com `ICONE_EQUIPE` (`users` até a E63) e **para quem vê uma coluna só, como o dono responder à pergunta da ficha T7** (spec §12, E70·4; A = some, B =
+  "Equipe 1 de 1" esmaecido);
   "Ver equipe", "Limpar filtros" e "Tentar de novo" em botão claro `--btn`; "Dia ▾" e lupa "em desenvolvimento"
   (CA-16); ⋮ e entradas de bloqueio pelos `alcances` (RF-11). Nenhum botão "Novo" sozinho nem "Agendar".
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
@@ -108,5 +110,5 @@
 ## Fase 7 · Fechar
 - [ ] **T29** · Analista de requisitos: confere o pedido item por item (etapa 10).
 - [ ] **T30** · Documentador: `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/decisoes/` no mesmo PR.
-- [ ] **T31** · Gerente de projeto: pedido de merge no molde, com o commit, a CI verde e o link da prévia, e a
-  confirmação da spec Assumption 6 (profissional sem "Equipe"); aviso no celular.
+- [ ] **T31** · Gerente de projeto: pedido de merge no molde, com o commit, a CI verde e o link da prévia, citando
+  a resposta do dono à pergunta da ficha T7 (spec §12, E70·4: profissional e o "Equipe"); aviso no celular.
