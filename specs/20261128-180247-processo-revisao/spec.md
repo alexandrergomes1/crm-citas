@@ -313,6 +313,50 @@ ou C) · `CHANGELOG.md`.
   session_018cV8b7RjDnCe1vNegjYzNy (27/11, por volta das 21:05 às 21:07 UTC) e trouxe o texto literal, gravado no
   `SECURITY.md` §7.
 
+## Conferência do pedido (etapa 10)
+Analista de requisitos · norma IEEE 29148 e BABOK · 28/11/2026 · contra a branch em `a6fb4f3` (`git log
+origin/previas..HEAD`). Fica na spec porque `docs/guias/pastas.md` §2 não prevê arquivo de conferência na pasta da
+tarefa. Nos arquivos que o Analista escreveu (`AGENTS.md`, `processo-sdd.md`, molde, `docs/produto/`, esta spec), a
+prova é a revisão do Gerente, não esta conferência (quem constrói não revisa).
+
+| Item | Resultado | Onde · commit |
+|---|---|---|
+| RF-01 (T1) | em parte: `DESIGN.md` com o texto exato; no `revisor-design.md` o relatório é gravado pelo Documentador, não pelo revisor (plano §8, A6: muda quem grava, não o sentido) | `DESIGN.md` §10 · `e34f8ee`; `.claude/agents/revisor-design.md` · `bcdc65e`, `ff0738c` |
+| RF-02 (T2) | cumprido, texto exato | `processo-sdd.md` etapa 6 · `3954ca8`; `designer-produto.md` · `bcdc65e`, `ff0738c` |
+| RF-03 (T3) | cumprido; "Em dia com" no topo da spec, do plano e das tarefas (sem ficha nesta tarefa) | `falar-com-o-dono` · `bcdc65e`; spec `1fe481f`; plano e tarefas `f2b471f` |
+| RF-04 (T4) | em parte: a linha 7b tem o texto da T4 mais "sem 'Bloqueia'" e "relatório de design gravado antes de a ficha ir ao dono" (pedido do Revisor de design, etapa 9); o passo 0 de `construir-tarefa` com o texto exato. O portão 7b (T-02) não rodou nesta tarefa: nasce nela | `processo-sdd.md` · `3954ca8`, `7d4e279`; `construir-tarefa` · `bcdc65e`; `gerente-projeto.md` · `bcdc65e`, `7373c52` |
+| RF-05 (T5) | cumprido, texto exato | `AGENTS.md` §4 · `c492ce9`; `processo-sdd.md` etapa 7 · `3954ca8` |
+| RF-06 (T6) | cumprido: texto exato no `AGENTS.md` §6; `settings.json` fica no item 2 da fila; ADR 0023 do `git worktree` | `c492ce9`; fila · `c004589`; `docs/adr/0023-...` · `4ab8486`, `becd351` |
+| RF-07 (T7) | cumprido: a ficha T7 é o primeiro passo no item 5 da fila | `docs/BACKLOG.md` · `c004589` |
+| RF-08 (T8) | cumprido, texto exato | `analista-requisitos.md` · `bcdc65e`, `3039782` |
+| RF-09 | cumprido: larguras em `src/app/AGENTS.md` e `ARCHITECTURE.md` §11; sai o §6 do guia; cabeçalho e links do `CONTRIBUTING.md`; os ajustes da Agenda estão no item 5 da fila | `9c4d158`, `3954ca8`, `894682a`, `c004589` |
+| RF-10 | cumprido | molde · `e3fb86a`, `c18fecd`; `falar-com-o-dono` · `bcdc65e`, `7373c52`; `AGENTS.md` §7 · `ef4f605`, `c18fecd` |
+| RF-11 | cumprido | molde "Regras" e "Proibido" · `e3fb86a` |
+| RF-12 | cumprido | molde · `e3fb86a`; `falar-com-o-dono` · `bcdc65e`, `7373c52`; `AGENTS.md` §7 · `ef4f605` |
+| RF-13 | cumprido | `AGENTS.md` §5 · `ef4f605`; `documentador.md` · `bcdc65e`; fila "Propostas e itens a decidir (sem ordem)" · `c004589` |
+| RF-14 | cumprido: (1) fica como está; (2) divergência bloqueia nos dois revisores; (3) e (4) pela T3 e T4 | `revisor-design.md`, `revisor-codigo.md` · `bcdc65e`, `ff0738c` |
+| RF-15 | cumprido | `designer-produto.md` · `bcdc65e`, `ff0738c`; molde "Ficha visual" · `e3fb86a`, `7d4e279` |
+| RF-16 | cumprido | molde "Regras" · `e3fb86a`; `docs/decisoes/` · `1592914` |
+| RF-17 | cumprido, com a conferência por linha abaixo (CA-05) | tabela §3 |
+| RF-18 | cumprido | `docs/guias/pastas.md` · `3a48fdd`; ADR 0022 · `0227715`; `AGENTS.md` §10 · `ef4f605` |
+| RF-19 | cumprido: auditoria e 4 revisões em `docs/auditorias/`; links novos nas decisões, no estado e nesta spec | `e1c50b8`, `eca768b`, `1592914`, `e9e9688`, `ff611d5` |
+| RF-20 | cumprido: a linha foi na mensagem de aprovação (§11) e está nas decisões ("pasta specs respondida") | `1592914` |
+| RF-21 | cumprido nos destinos do plano §4 | `ARCHITECTURE.md` · `2c1cfea`, `39ee8d6`, `219a413`; `SECURITY.md` · `879f2ae`, `0cbb19c`, `4327c48`, `5f4d7e3`; ADRs 0023 a 0025 · `4ab8486`, `24d3a50`, `d012a6a`; `docs/produto/` · `28ab151`; fila, estado e decisões · `c004589`, `e9e9688`, `1592914` |
+| RF-22 | cumprido: nada decidido aqui; os itens de acesso, dado e dinheiro estão na fila como "a decidir com o dono", com o motivo | fila · `c004589` |
+| RF-23 | cumprido: o que mora na `feat/agenda` está no item 5 da fila e no estado | `c004589`, `e9e9688` |
+| CA-01 | em parte: T2, T3, T5, T6 e T8 com o texto exato; T1 e T4 com as diferenças de RF-01 e RF-04, ambas mostradas aqui ao Gerente; a E44 no guia não tem texto no Anexo A | ver RF-01 a RF-08 |
+| CA-02 | cumprido, (a) a (e) | molde e `falar-com-o-dono` (RF-10 a RF-12) |
+| CA-03 | cumprido | RF-13 |
+| CA-04 | cumprido: regra num arquivo só, apontada pelo `AGENTS.md` §10; exceção nomeada em `pastas.md` §3 | RF-18 |
+| CA-05 | cumprido: cada linha "falta" do §3 tem o destino mudado (RF-21 e os commits acima); cada "fila" e "fora" tem linha na fila ou no estado. Conferido por busca no destino, não por releitura de cada texto. Linha 56 segue "não verificado"; linha 55 "nada"; T-64 (linha 33) não se aplica, pela E66·3 confirmada | fila · `c004589`; estado · `e9e9688`; decisões · `1592914` |
+| CA-06 | cumprido: nenhuma resposta inventada; as faltantes estão no §5 (respondidas) ou na fila como "a decidir" | §5a; fila |
+| CA-07 | cumprido: os 44 arquivos mudados estão todos na lista do plano §4 e §5 | `git diff --name-only origin/previas..HEAD` |
+| CA-08 | em parte: Gerente, Revisor de design, Arquiteto, Engenheiro de segurança e Auditor de risco revisaram (`revisao-texto.md`). Falta (1) a 2ª rodada do Gerente gravada depois do "Bloqueia" de `falar-com-o-dono` (corrigido em `7373c52`; E16·2 pede que o mesmo revisor confira de novo) e das ressalvas aplicadas depois (`c18fecd`, `8b194ec`, `a6fb4f3`); (2) o relatório do Revisor de design está em `revisao-texto.md`, não em `revisao-design.md` como diz o plano §7; (3) o veredito do QA com a CI verde (T-91) | `revisao-texto.md` |
+
+**Não cumprido ou em parte:** RF-01 e RF-04 (redação diferente do Anexo A, ver acima), CA-01 (pelos mesmos dois) e
+CA-08 (2ª rodada do Gerente, lugar do relatório de design, QA). **Não verificado:** CI verde; trava
+`decisao-com-prova.mjs` nesta branch; o texto de cada linha "falta" do §3 relido um por um.
+
 ## Anexo A · Texto exato das travas (`docs/auditorias/2026-11-28-processo-agenda.md` §4, cópia exata do `85501a0`)
 
 **T1 · Checklist do Revisor de design**
