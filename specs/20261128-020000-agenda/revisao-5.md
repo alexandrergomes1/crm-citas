@@ -127,3 +127,84 @@ Não verificado:
   como o plano supõe. Do código, só li o `icone.tsx`.
 - As linhas E54 a E57 de `docs/decisoes/2026-11-27-fundacao.md`, que não têm linha própria com esses códigos. Para
   elas, valem as falas literais da §14 da spec, sem conferir na fonte.
+
+## 2ª rodada · 28/11/2026
+
+Papel: Analista de requisitos · Norma: IEEE 29148 e BABOK
+
+**O que foi conferido:** `spec.md` (commit `9e5722a`), `plan.md` e `tasks.md` (commit `484a2e2`), juntos no
+`02c9f05`, pela análise do Spec Kit (`.claude/skills/speckit-analyze/SKILL.md`, só leitura), mais as linhas citadas
+dos ADRs 0006 e 0021 e do `DESIGN.md`. **Fora desta rodada, por ordem do coordenador:** a ficha v4 (o Designer ainda
+a corrige). Critério desta rodada: ponto marcado "(a aprovar, E72)" ou "depende do dono (E71)" não é CRITICAL **se o
+que depende dele fica parado até a resposta**.
+
+**Veredito: Não passa** (1 CRITICAL, o C2).
+
+### Os 21 achados da 1ª rodada
+
+| ID | Situação | Onde se vê |
+|---|---|---|
+| C1 | **Resolvido** | plan.md:56-59, :360, :526; tasks.md:6-8, :94: a ficha não é fonte; fontes: spec e `DESIGN.md` |
+| U1 | **Aberto, depende do dono (E72·1), parado** | spec.md:157 (RF-13), :159 (RF-15), :163 (RF-23), :164 (RF-24), :274-281; plan.md:178-181, :421; tasks.md:28-31 (T0b) |
+| U2 | **Aberto, depende do dono (E72·3 e E71), parado** | spec.md:161 (RF-21), :247-248, :287-291; plan.md:173-174; tasks.md:28-31. O rótulo do dia de 25 h: L1, abaixo |
+| I1 | **Resolvido** | plan.md:406-407, :514-515; tasks.md:101 |
+| I2 | **Resolvido** | spec.md:147 (RF-03), :219 (CA-05), na regra do `DESIGN.md` §6. O e2e do caso novo: L2, abaixo |
+| I3 | **Resolvido** | plan.md:451-452; tasks.md:129-133 |
+| I4 | **Resolvido** | plan.md:532-533 |
+| I5 | **Na spec: virou a E72·2 (RF-25). No plano e nas tarefas: não está parado → C2** | spec.md:114-115, :165, :282-286 |
+| G1 | **Aberto (portão; esperado até a 5b)** | plan.md:15-16; tasks.md:9-10; ADR 0006:3, :21; ADR 0021:3, :13: "Revisão: pendente" e "Status: Proposto" |
+| G2 | **Não conferido nesta rodada** (ficha em correção) | tasks.md:39 diz o que falta: os três Bloqueia da v4 inteira e o "sim" do dono à v4 |
+| S1 | **Resolvido** | spec.md:108-113 |
+| S2 | **Resolvido** | spec.md:158 |
+| S3 | **Resolvido** | spec.md:243-245 |
+| S4 | **Resolvido** | spec.md:311-312 |
+| S5 | **Resolvido** | plan.md:4-5; tasks.md:4 |
+| S6 | **Resolvido** | plan.md §12 (:569-590) já não traz o risco da E70 |
+| S7 | **Resolvido** | ADR 0006:40 cita a E70·3·A, que fecha a E63 |
+| S8 | **Resolvido** | spec.md:100-101 |
+| S9 | **Aberto** (o `DESIGN.md` não mudou) | `DESIGN.md`:244 |
+| A1 | **Resolvido** | spec.md:104 cita a RF-03, e o ícone ficou só na RF-03 |
+| E1 | **Resolvido** | tasks.md:123-125 |
+
+### Achados novos
+
+| ID | Categoria | Gravidade | Local | Resumo | Recomendação | Volta a |
+|---|---|---|---|---|---|---|
+| C2 | Constituição | CRITICAL | plan.md:418 (`agenda.tsx`), :451 (`e2e/agenda.spec.ts`, posto no CA-05); tasks.md:120 (T21), :130 (T22) contra spec.md:7-8, :114-115, :165 (RF-25), :231 (CA-17) | A spec marca "Agenda do celular sem '+ Adicionar' no topo" como **(a aprovar, E72·2)**: proposta de tela, sem fala do dono, que "não se constrói antes da resposta". O plano e as tarefas mandam construir e provar isso já, como regra fechada. O plano ainda põe esse item no CA-05, e a spec o tirou de lá para o CA-17. Nem a T0b nem o plano §3.1 o listam entre o que espera o dono. Assim a construção não fica parada (`AGENTS.md` §3 regra 1 e §4). | Pôr a RF-25 (E72·2) na lista "Depende da resposta do dono" do plano §3.1 e na T0b. Tirar o item do CA-05 no plano §7 e na T22, e passar a prova para o CA-17, que só vale com a resposta. Na T21, essa parte fica parada. | Arquiteto |
+| M1 | Cobertura | MEDIUM | plan.md:467 (§8), :549-567 (§11); tasks.md:145 (T28); spec.md:163-165, :231 | O plano e as tarefas não citam a E72, a RF-23, a RF-24, a RF-25 nem o CA-17 pelo nome (busca sem resultado nos dois arquivos). O QA segue com "CA-01 a CA-16". A T0b cobre a U1 por descrição, e a construção fica parada, mas o CA-17 não tem tarefa nem prova no §11. | Citar a RF-23 a RF-25 e o CA-17 na T0b, no plano §3.1, no §11 (prova: e2e) e na T28 ("CA-01 a CA-17"), marcados "só com a resposta da E72". | Arquiteto |
+| L1 | Falta especificar | LOW | plan.md:174 (§3.1 item 2); spec.md:247-248 (§10), :271-291 (§12) | O rótulo da hora repetida no dia de 25 h (D15) depende do dono no plano, mas a spec não o cita na E72 nem no §10 (o §10 só cita a E71 para o texto de quem não tem nome). A construção fica parada pela T0b, então não é CRITICAL. | Citar na spec, §10 ou na RF-15, que o rótulo vem do `DESIGN.md` §7b (Designer, E71), junto com os itens 3 a 5 do plano §3.1. | Analista; Designer |
+| L2 | Cobertura | LOW | plan.md:451 contra spec.md:219 (CA-05) | O CA-05 pede o botão Equipe ausente também para a dona quando ela é a única coluna. O e2e do plano só cita a profissional. O `agenda.test.tsx` (plan.md:426, "Equipe ausente com uma coluna só") cobre só a unidade. | Pôr o caso "empresa só com a dona" no `e2e/agenda.spec.ts` (plano §7) e na T22. | Arquiteto |
+| L3 | Registro | LOW | spec.md:338 (§14, última linha) | Na coluna Commit está "(este commit)", e não o SHA. O `AGENTS.md` §4 pede o commit. | Trocar por `9e5722a`. | Analista |
+
+### Conferências desta rodada sem achado
+- **"Em dia com: E70"** continua igual em spec.md:3, plan.md:3, tasks.md:3 e `DESIGN.md`:3 (a ficha não foi
+  conferida). A E72 ainda não foi respondida, então ainda não muda o "Em dia com".
+- **Assumptions (spec.md:305-316):** nenhuma trata de acesso, saúde, dinheiro ou produção. As propostas de tela
+  estão na §12 como E72, e não em Assumptions.
+- **"Ocupado", RF-16 a RF-20, busca, ícone `users` e canto 10:** nada mudou em relação à 1ª rodada. Nada novo os
+  contradiz.
+- **Dúvidas ao dono:** a E72 tem 3 dúvidas, dentro do limite do `AGENTS.md` §4. Nenhuma é de acesso, dado, dinheiro
+  ou produção.
+
+**Números:** 52 requisitos que pedem construção (20 RF em vigor, contando RF-23 a RF-25; 11 RN; 5 RNF; 17 CA) ·
+34 tarefas mais a T0b (35) · cobertura: 48 de 52 com tarefa citada (92 %). RF-23, RF-24 e CA-17 só entram pela
+descrição da T0b. A RF-25 é construída sem estar liberada (C2). · CRITICAL: 1 · HIGH: 0 · MEDIUM: 1 novo, mais o G1
+aberto · LOW: 3 novos, mais o S9 aberto · da 1ª rodada: 15 resolvidos, 2 parados à espera do dono (U1, U2), 1 virou
+o C2 (I5), 2 abertos (G1, S9), 1 não conferido (G2).
+
+### Próximos passos
+1. Arquiteto: C2, M1 e L2 no plano e nas tarefas. Depois, 3ª rodada desta etapa.
+2. Analista de requisitos: L1 e L3 na spec.
+3. Designer: S9; e o G2 na ficha, que vai ser conferido na rodada seguinte.
+4. O dono responde a E72 e o Designer leva a E71 ao dono. Até lá, tudo o que depende delas fica parado.
+
+Não verificado:
+- A ficha v4 e o `ficha/*.png`, fora desta rodada por ordem do coordenador (G2).
+- As revisões novas da pasta (`revisao-codigo.md`, `revisao-dados.md`, `revisao-design.md` Partes 1 e 2,
+  `revisao-risco.md` e `revisao-seguranca.md`). Não li nenhuma, então não conferi se o plano as aplicou bem. Só
+  conferi o que toca os meus achados.
+- O ADR 0006 inteiro, inclusive a D19 nova, e o ADR 0021 inteiro. Li só o cabeçalho e as linhas citadas.
+- A E71: não achei linha com esse código em `docs/decisoes/2026-11-27-fundacao.md`. Vale como pergunta do Designer
+  ainda não feita ao dono, pela spec.md:247-248 e :290.
+- As versões de bibliotecas e a API citadas no plano (TanStack `ssr: false`, `useMatch`, `lucide-react`), que o
+  Arquiteto diz ter lido. Não abri a documentação delas.
