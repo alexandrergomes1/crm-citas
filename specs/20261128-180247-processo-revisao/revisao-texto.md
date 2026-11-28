@@ -36,3 +36,45 @@ que o veredito manda tirar; o resto é literal.
 | Espanha | sem prazo mínimo |
 | Portugal | não verificado na fonte |
 | RGPD | não verificado na fonte |
+
+## Etapa 9 · Revisor de design · 2ª rodada
+
+- **Norma:** WCAG 2.2, heurísticas de Nielsen · **Gravado por:** Documentador, 28/11/2026, texto literal passado pelo
+  Gerente de projeto · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+
+> Tudo foi corrigido, e não restou 'Bloqueia'. designer-produto.md: Libera; revisor-design.md: Libera; pergunta.md
+> (Ficha visual): Libera; DESIGN.md: Libera; gerente-projeto.md e guia 7b: Libera. Pergunta-chave: sim, desde que o
+> fluxo seja seguido; o erro de 28/11 para em três pontos (o Designer não cria a peça; o Revisor bloqueia pelo item
+> 9; a ficha não chega ao dono sem relatório). Riscos fora desta tarefa: sem trava automática (E38·A1); contradição
+> 'Novo agendamento' × 'Adicionar' no DESIGN.md (ficha T7 da Agenda).
+
+## Etapa 9 · Arquiteto de software · ADRs
+
+- **Norma:** C4, ADR · **Gravado por:** Documentador, 28/11/2026, texto literal passado pelo Gerente de projeto ·
+  https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+
+> ADR 0023: Aceito. ADR 0024: muda a norma (V14.3 → V2.10.4 e V6.4.1); corrigido em 24d3a50 e Aceito em d012a6a.
+> ADR 0025: Aceito.
+
+## Etapa 9 · Gerente de projeto
+
+- **Norma:** Scrum Guide, Kanban · **Gravado por:** Documentador, 28/11/2026, texto literal passado pelo Gerente de
+  projeto · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
+
+> 1 Bloqueia (falar-com-o-dono: 'Nada agora.' em vez de '▶ Nada para você'), 9 Libera com ressalvas, o resto
+> Libera; detalhe por arquivo no relatório da conversa
+
+Ressalvas por arquivo, uma linha cada (como o Gerente as passou ao Documentador):
+
+| Arquivo | Ressalva |
+|---|---|
+| `falar-com-o-dono` | Bloqueia: "Nada agora." em vez de "▶ Nada para você" |
+| `SECURITY.md` | itens 2, 4 e 6 técnicos; Marco Civil §2; E4·2b vira pergunta; Auditor de risco |
+| `docs/decisoes/2026-11-27-fundacao.md` | E26·1·B: acrescentar "até o perfil" (item 6a liberar) |
+| `processo-sdd`, `analista`, `planejar-tarefa` | E44 |
+| `AGENTS.md` §7 | "logo depois do título" |
+| `docs/moldes/pergunta.md` | "Só para informar" nos pedidos de merge e de publicação |
+| `gerente-projeto` | etapa 9 |
+| `designer-produto` | limite do RF-15 (já corrigido em `ff0738c`) |
+| `CHANGELOG.md` | T8 |
+| `trazer-do-antigo` | fonte |
