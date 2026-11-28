@@ -153,7 +153,7 @@ e de lugar novo; os outros são da própria tarefa ou já cobertos ("docs/design
 ## 5. Arquivos de `.claude/` (E38·A: permissão do dono na hora)
 | # | Arquivo | O que muda | Requisito | Revisa |
 |---|---|---|---|---|
-| 30 | `.claude/agents/revisor-design.md` | "Faz": texto T1; divergência entre o escrito e o construído bloqueia | RF-01, RF-14(2) | Revisor de design (o arquivo é dele, não o escreveu) e Gerente |
+| 30 | `.claude/agents/revisor-design.md` | "Faz": texto T1, com o relatório gravado pelo Documentador em `specs/<pasta>/revisao-design.md`, texto literal (o revisor só lê; spec A6, §8 Riscos); divergência entre o escrito e o construído bloqueia | RF-01, RF-14(2), CA-01 | Revisor de design (o arquivo é dele, não o escreveu) e Gerente |
 | 31 | `.claude/agents/designer-produto.md` | "Nunca": texto T2; "Faz": referências para agregar, nunca copiar; "decisão simples" = dentro do limite da T2 | RF-02, RF-15 | Revisor de design |
 | 32 | `.claude/agents/analista-requisitos.md` | "Faz": texto T8; ler a parte do antigo do módulo ao fazer a spec (E44) | RF-08; §3: 14 | Gerente |
 | 33 | `.claude/agents/documentador.md` | registrar toda proposta futura no mesmo turno; conferir, depois de cada resposta, que cada papel gravou (A3) | RF-13; §3: 9 | Gerente |
