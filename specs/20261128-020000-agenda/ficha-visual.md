@@ -9,11 +9,10 @@
 - **Inspiração:** referência do dono (capturas de outro sistema no celular, enviadas em 28/11; **nenhuma imagem dele
   entra no repositório** e nada foi copiado). Ideia aproveitada: o botão do meio da barra de baixo abre as opções de
   criar. Formatos de visão, escala de tempo e configuração dos cartões ficam para a spec seguinte (E57·B).
-- **Revisado por:** Revisor de design. Seção "Ficha T7": Libera (2ª rodada). **Ficha v4 inteira, 1ª rodada (3ª da
-  T7): Bloqueia** em 3 pontos (canto do horário vazio, "Equipe 0 de 0", texto da janelinha de excluir), com ressalvas
-  ([relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md),
-  Parte 1). Corrigido na seção "Ficha v4 · pedido do sim (E71)", abaixo; **2ª rodada: pendente**. Respostas do dono E59
-  e E60 aplicadas (fala literal na spec, gravada pelo Analista de requisitos).
+- **Revisado por:** Revisor de design. Seção "Ficha T7": Libera (2ª rodada). **Ficha v4 inteira: 1ª rodada Bloqueia**
+  (3 pontos); **2ª rodada: Libera com ressalvas, corrigidas** na seção "Ficha v4 · pedido do sim (E71)", abaixo
+  ([relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md)). Respostas do dono E59 e E60 aplicadas (fala literal na spec, gravada pelo Analista de
+  requisitos).
 - **Comportamento:** na spec (`spec.md`). Esta ficha só tem imagens e decisões (`docs/guias/processo-sdd.md`, etapa 6);
   não é fonte para construir.
 - **Protótipo:** HTML estático fora do repositório, com o CSS real de `src/app/ui/` e `src/app/estilos/`; fonte Geist;
@@ -44,24 +43,33 @@
 |---|---|---|---|
 | E71·1 canto do horário vazio escolhido | ![](ficha/e71-1-antes-390.png) ![](ficha/e71-1-antes-1440.png) | **A** pílula (§4 "tudo em pílula"; §7b·13 `--btn` com o anel do escolhido): ![](ficha/agenda-horario-vazio-390.png) ![](ficha/agenda-horario-vazio-1440.png) | **B** canto 10, igual ao cartão, *muda regra aprovada* (§4: nova exceção): ![](ficha/e71-1-b-canto-10-390.png) · 1440 igual ao antes |
 | E71·2 texto da janelinha de excluir | ![](ficha/e71-2-antes-390.png) ![](ficha/e71-2-antes-1440.png) | **A** só o título "Excluir este bloqueio?" (§7b nomes): ![](ficha/bloqueio-excluir-confirmar-390.png) ![](ficha/bloqueio-excluir-confirmar-1440.png) | **B** título + "Bruna Reis · sáb, 28 nov · 12:00–13:00. O horário fica livre na agenda.", *texto novo* (§7b) = igual ao antes |
-| E71·3 coluna de quem não tem nome de exibição | ![](ficha/agenda-dia-dona-390.png) ![](ficha/agenda-dia-dona-1440.png) | nenhuma | **A** "Sem nome", com `user` na bolinha (o desenho de "Sua conta" sem e-mail, E47·2·A), *texto novo*: ![](ficha/e71-3-a-sem-nome-390.png) ![](ficha/e71-3-a-sem-nome-1440.png) · **B** "Profissional", com `user` na bolinha, *texto novo nesse lugar*: ![](ficha/e71-3-b-profissional-390.png) ![](ficha/e71-3-b-profissional-1440.png) |
-| E71·4 hora repetida no dia de 25 h (lista de horários; 25 out 2026, `Europe/Lisbon`) | = A | **A** igual nas duas vezes ("01:00" e "01:00"): ![](ficha/e71-4-a-igual-390.png) ![](ficha/e71-4-a-igual-1440.png) | **B** a 2ª vez com "(2ª vez)": "01:00 (2ª vez)", *texto novo*; vale também na coluna das horas da grade, em duas linhas ("01:00" e "2ª vez"): ![](ficha/e71-4-b-2a-vez-390.png) ![](ficha/e71-4-b-2a-vez-1440.png) |
+| E71·3 pessoa sem nome de exibição (texto igual para todas, nos 5 lugares da RF-21: topo da coluna, topo do menu do horário vazio, campo Profissional, lista do Equipe e nome lido pelo leitor de tela) | ![](ficha/agenda-dia-dona-390.png) ![](ficha/agenda-dia-dona-1440.png) | nenhuma | **A** "Sem nome", com `user` na bolinha (o desenho de "Sua conta" sem e-mail, E47·2·A), *texto novo; ícone `user` num lugar novo (`DESIGN.md` §5)*: ![](ficha/e71-3-a-sem-nome-390.png) ![](ficha/e71-3-a-sem-nome-1440.png) · **B** "Profissional", com `user` na bolinha, *texto novo nesse lugar; ícone `user` num lugar novo (`DESIGN.md` §5)*: ![](ficha/e71-3-b-profissional-390.png) ![](ficha/e71-3-b-profissional-1440.png) |
+| E71·4 hora repetida no dia de 25 h (lista de horários; 25 out 2026, `Europe/Lisbon`) | = A | **A** igual nas duas vezes ("01:00" e "01:00"): ![](ficha/e71-4-a-igual-390.png) ![](ficha/e71-4-a-igual-1440.png) | **B** a 2ª vez com "(2ª vez)": "01:00 (2ª vez)", *texto novo*, só na lista de horários: ![](ficha/e71-4-b-2a-vez-390.png) ![](ficha/e71-4-b-2a-vez-1440.png) |
 
 **O que entraria no `DESIGN.md` em cada opção** (só depois do "sim"):
 - E71·1: A, §7b·13 "pílula (regra geral do §4)"; B, §4 "Formas" ganha a exceção "horário vazio escolhido 10" e o §7b·13
   diz "canto 10". Em B, as imagens voltam a ter canto 10 (as 1440 do antes já têm; refaço a `bloqueio-criar-1440`).
 - E71·2: A, nada (o §7b já tem "Excluir este bloqueio?"); B, §7b nomes ganha "<nome de exibição> · <data> ·
   <início>–<fim>. O horário fica livre na agenda." (texto da janelinha).
-- E71·3: §7b·3 "sem nome de exibição: bolinha com `user` e <texto>"; §7b nomes ganha o texto; §5 ícones: `user` também
-  na coluna sem nome. O e-mail nunca aparece (RF-21; D14, ressalva 1 do Engenheiro de segurança).
-- E71·4: A, nada; B, §7b·14 "no dia de 25 h, a hora que se repete leva '(2ª vez)' na lista e '2ª vez' embaixo da hora
-  na grade"; §7b nomes ganha "(2ª vez)" e, para o leitor, "segunda vez".
+- E71·3: §7b·3 "sem nome de exibição: bolinha com `user` e <texto>, igual para todas, nos 5 lugares da RF-21"; §7b
+  nomes ganha o texto; §5 ícones: `user` também na bolinha de quem não tem nome. O e-mail nunca aparece (RF-21; D14,
+  ressalva 1 do Engenheiro de segurança). A pergunta fica só aqui (a E72·3 sai da spec).
+- E71·4: A, nada; B, §7b·14 "no dia de 25 h, a hora que se repete leva '(2ª vez)' na lista de horários"; §7b nomes
+  ganha "(2ª vez)" e, para o leitor, "segunda vez". A grade não muda.
+
+### Texto que entra com o "sim" (proposto, sem escolha)
+
+- **Aviso de passar de 200 colunas** (teto das pessoas que alguém pode ver; plano §3.1 item 9, ADR 0006 · D3): na
+  peça que já existe, a linha de aviso do teto acima da grade, com `circle-alert` (`DESIGN.md` §7b·8; desenho em
+  `agenda-teto-390` e `-1440`): **"Há mais de 200 pessoas na agenda. Aparecem só as 200 primeiras, em ordem de nome."**
+  O leitor de tela lê o mesmo texto. Não manda escolher menos pessoas em Equipe, porque esconder pessoas não tira a
+  empresa do teto (`revisao-5.md`, ponto novo do item 9). Entra no §7b nomes junto com o "sim" à E71.
 
 ### Corrigido sem pergunta (decisão simples: não cria peça, nome, ícone nem token e não muda regra aprovada)
 
 | Achado (relatório) | Como resolvi |
 |---|---|
-| Bloqueia: "Equipe 0 de 0" no sem profissional (§6, E70·4·A) | O botão sai: o §6 manda "Equipe" só para quem vê mais de uma coluna. Refeitas `agenda-sem-profissional-390` e `-1440`. |
+| Bloqueia: "Equipe 0 de 0" no sem profissional (§6, E70·4·A) | O botão sai: o §6 manda "Equipe" só para quem vê mais de uma coluna. Hoje, Dia ▾, Filtros e o funil esmaecidos (RF-24, a aprovar na E72). Refeitas `agenda-sem-profissional-390` e `-1440`. |
 | Bloqueia: canto do horário vazio sem regra | Vira a E71·1. A imagem principal segue o §4 (pílula); a decisão 6 deixa de dizer "desenho do escolhido do seletor" e cita o §7b·13. Refeitas `agenda-horario-vazio-390`, `-1440` e `bloqueio-criar-1440`. |
 | Bloqueia: texto do corpo da janelinha fora do §7b | Vira a E71·2. A imagem principal fica só com o título, que já está no §7b. Refeitas `bloqueio-excluir-confirmar-390` e `-1440`. |
 | Ressalva: texto curto do bloqueio sem motivo ("09:00 Bloqueio") | Segue a spec ("a palavra 'Bloqueio', com o motivo se houver") e o §7b·4 ("hora + nome" no cartão curto): sem motivo, "Bloqueio"; curto, "hora + Bloqueio" ou "hora + Bloqueio · motivo". Só nomes aprovados; as imagens já mostram isso e não mudam. Para gravar no §7b·4 com a próxima mudança do `DESIGN.md`. |
@@ -83,9 +91,9 @@
 | Faixa de horas 08:00–20:00 que se alarga | E59·A |
 | "+ Adicionar ▾", botão do meio, linha do agora, ícone do Equipe, nome "Adicionar" | E60·1·A, E60·2, E60·3·A, E60·4, E60·5 |
 | Vazio da Agenda, botão do meio fora da Agenda, `users` no Equipe, profissional sem Equipe | E70·1·A, E70·2·A, E70·3·A, E70·4·A (seção "Ficha T7") |
-| Canto do horário vazio, janelinha de excluir, coluna sem nome, hora repetida; e o "sim" à v4 inteira | **E71, pendente** |
+| Canto do horário vazio, janelinha de excluir, pessoa sem nome, hora repetida, texto do teto de 200 colunas; e o "sim" à v4 inteira | **E71, pendente** |
 
-### Mensagem ao dono (pronta; sai só depois da 2ª rodada do Revisor de design e da conferência do Gerente de projeto)
+### Mensagem ao dono (pronta; sai depois da conferência do Gerente de projeto)
 
 **E71 · Agenda: 4 escolhas e o "sim" à tela** (fala o Designer de produto · norma WCAG 2.2; conferida pelo Revisor de design)
 
@@ -102,8 +110,9 @@ não diz o canto dessa marca. **O que muda:** só o desenho da marca.
 - **B** título + "Bruna Reis · sáb, 28 nov · 12:00–13:00. O horário fica livre na agenda.", *texto novo* → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-2-antes-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-2-antes-1440.png). Risco: repete o que está atrás; mais um texto em 3 idiomas.
 - **Recomendo A:** depois de excluir vem "Desfazer"; menos texto (Nielsen 8).
 
-**E71·3 · Coluna de quem ainda não tem nome.** O que é: o topo da coluna mostra o nome; nunca o e-mail. **O que muda:**
-o texto quando falta o nome. As duas são *texto novo*.
+**E71·3 · Pessoa sem nome na agenda.** O que é: a agenda mostra o nome da pessoa; nunca o e-mail. **O que muda:** o
+texto quando falta o nome, igual para todas, nos 5 lugares (coluna, menu do horário, campo Profissional, Equipe e leitor
+de tela). As duas são *texto novo* e põem o boneco num lugar novo.
 - **A** "Sem nome", com um boneco no lugar das iniciais → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-3-a-sem-nome-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-3-a-sem-nome-1440.png).
 - **B** "Profissional", com o boneco → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-3-b-profissional-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-3-b-profissional-1440.png). Risco: parece nome de verdade e esconde que falta cadastrar.
 - **Recomendo A:** mostra o que falta (Nielsen 1).
@@ -111,13 +120,15 @@ o texto quando falta o nome. As duas são *texto novo*.
 **E71·4 · Hora repetida na troca do horário de verão.** O que é: no dia de 25 h (ex.: 25 out em Portugal), 01:00 a 01:45
 aparecem duas vezes na lista de horários. **O que muda:** o texto da 2ª vez.
 - **A** igual nas duas ("01:00" e "01:00") → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-4-a-igual-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-4-a-igual-1440.png).
-- **B** "01:00 (2ª vez)", *texto novo* → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-4-b-2a-vez-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-4-b-2a-vez-1440.png).
+- **B** "01:00 (2ª vez)", *texto novo*, só na lista → [celular](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-4-b-2a-vez-390.png) · [computador](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/ficha/e71-4-b-2a-vez-1440.png).
 - **Recomendo B:** duas opções com o mesmo nome confundem, mais ainda no leitor de tela (WCAG 2.4.6).
 
-**Revisado por:** Revisor de design, [relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md) (veredito da 2ª rodada: a preencher antes de enviar).
+**Revisado por:** Revisor de design: Libera com ressalvas, corrigidas ([relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md)).
 **Como voltar atrás:** cada escolha é uma linha do livro de regras e uma imagem; uma nova resposta troca a linha, e o
 Designer refaz a imagem.
 **Responda:** os 4 códigos e o "sim", ex.: "E71·1·A, E71·2·A, E71·3·A, E71·4·B, sim à ficha".
+**Junto com o "sim":** o aviso de quando há mais de 200 pessoas: "Há mais de 200 pessoas na agenda. Aparecem só as
+200 primeiras, em ordem de nome."
 **Só para informar:** corrigi sem perguntar o que só seguia o livro (o botão Equipe some quando não há ninguém; a folha
 do horário livre sem a data repetida; o vazio sem cortar a grade; o ⋮ do bloqueio no celular abre a folha "Opções").
 O comportamento saiu da ficha e vai para a spec (Analista de requisitos, dúvidas E72).
@@ -281,7 +292,7 @@ Designer refaz a imagem.
 | Carregando | ![](ficha/agenda-carregando-390.png) | ![](ficha/agenda-carregando-1440.png) |
 | Erro | ![](ficha/agenda-erro-390.png) | ![](ficha/agenda-erro-1440.png) |
 | Sem resultado (filtro esconde tudo; "Limpar filtros" em botão claro; mesmo bloco) | ![](ficha/agenda-sem-resultado-390.png) | ![](ficha/agenda-sem-resultado-1440.png) |
-| Sem profissional (sem o botão Equipe: §6, E70·4·A) | ![](ficha/agenda-sem-profissional-390.png) | ![](ficha/agenda-sem-profissional-1440.png) |
+| Sem profissional (sem o botão Equipe: §6, E70·4·A; Hoje, Dia ▾, Filtros e funil esmaecidos: RF-24) | ![](ficha/agenda-sem-profissional-390.png) | ![](ficha/agenda-sem-profissional-1440.png) |
 | Passou do teto de itens (RN-08) | ![](ficha/agenda-teto-390.png) | ![](ficha/agenda-teto-1440.png) |
 | Opções aberto (Exportar e Imprimir em desenvolvimento; sem "Bloquear horário") | ![](ficha/agenda-opcoes-390.png) | ![](ficha/agenda-opcoes-1440.png) |
 | Lupa do celular em desenvolvimento (aviso ao tocar; E57·B) | ![](ficha/agenda-lupa-em-desenvolvimento-390.png) | — (no computador há a busca geral) |
@@ -408,20 +419,18 @@ redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adic
 ## Para outros papéis (não toco nos arquivos deles)
 - **Arquiteto de software:** a grade da E59·A precisa do primeiro e do último item do dia e da hora atual (D17); nada
   novo no banco.
-- **Revisor de design:** 2ª rodada da v4 inteira, só da seção E71 e das 23 imagens novas ou refeitas (lista na seção
-  E71). A 1ª rodada deu Bloqueia ([relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md), Parte 1).
+- **Revisor de design:** 2ª rodada da v4 feita (Libera com ressalvas, corrigidas). A 1ª rodada deu Bloqueia ([relatório](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-design.md), Parte 1).
 - **Analista de requisitos:** o comportamento que saiu desta ficha (seção "Comportamento" e decisões 6 a 8 da versão
   anterior, no histórico do git) vai à spec, com as dúvidas E72; inclui onde fica o bloco do vazio quando o "agora" cai
   na faixa de 09:00 a 13:00.
 - **Gerente de projeto:** confere a mensagem E71 antes de enviar.
 
 ## Não verificado
-- **Revisor de design:** a 1ª rodada da v4 deu Bloqueia; as correções desta seção E71 ainda não foram revistas (2ª
-  rodada pendente).
+- **Revisor de design:** 2ª rodada da v4: Libera com ressalvas; as correções dessas ressalvas (E71·3, E71·4·B, funil
+  esmaecido, texto do teto de 200 colunas) não foram reconferidas por ele.
 - **Imagens E71:** refeitas com um gerador novo (`gerar-e71.js`), não com o `gerar.js` da v4, que não existe mais.
   Comparei lado a lado com as imagens antigas: mesmas peças, cores e medidas, com diferenças de 1 a 3 px na posição de
   textos dentro dos cartões e das folhas. As imagens que não mudaram continuam do gerador antigo.
-- **E71·4·B na grade:** o "2ª vez" embaixo da hora, na coluna das horas, não foi desenhado (só a lista de horários).
 - **E71·3:** `user` na bolinha da coluna é um uso novo de um ícone que já existe; não testado com quem usa.
 - **Ícone do Equipe (E70·3·A):** `users` igual a Clientes não foi testado com quem usa (se confunde as duas coisas).
 - **Botão só ícone da barra:** não testado se quem usa entende que abre "Adicionar" sem o nome escrito.
