@@ -3,35 +3,48 @@
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
 ## Onde estamos (28/11, noite)
-- **Na `previas`:** PRs #1 a #4. A branch `chore/base-fundacao` está toda na `previas`; o dono autorizou apagar, mas
-  o acesso desta sessão recusou: **o dono apaga** em https://github.com/alexandrergomes1/crm-citas/branches (lixeira).
-- **Respostas do relatório gravadas** (`docs/decisoes/2026-11-27-fundacao.md`) e **as 10 specs aprovadas**. Só a spec
-  do Entrar já tem a linha "Aprovação do dono" (esta branch); as outras 9 recebem a linha quando a branch de cada uma
-  for trabalhada (esta sessão só envia à `feat/entrar-servico`). Respostas com ajuste ou pedido junto (E29·1, E31·1,
-  E31·2, E32·1, E39·2, E39·3) entram no texto de cada spec pelo Analista de requisitos nessa hora.
-- **PR #7 (`feat/entrar-servico`), item 4a: em pedido de merge (PR #7)** (tarefa F3, Gerente de projeto).
-  CI 5/5 verde no `13d6b9d`. Revisores (código, segurança, design, dados, auditor de risco): todos "Libera com
-  ressalvas". QA: "Libera com ressalvas". **CA-22 depende do dono:** conferir as telas na prévia (E23·2·A).
-  Depois do `13d6b9d` entraram `afc5198` (texto da spec) e `6b1f3a2` (teste de pedido forjado, RF-10) e este
-  registro; o pedido de merge cita o último commit do PR, com a CI verde nele.
-  [Spec](https://github.com/alexandrergomes1/crm-citas/tree/feat/entrar-servico/specs/20261128-030000-entrar-servico) ·
-  [como rodar](https://github.com/alexandrergomes1/crm-citas/blob/feat/entrar-servico/CONTRIBUTING.md#9-como-rodar).
-- **Avaliação do antigo** (só leitura, nada copiado; E43·A autorizou as ideias): `docs/produto/avaliacao-crm-agenda/`
-  `regras-do-banco.md` (74 regras, 2 leituras), `seguranca-do-banco.md` (25) e `permissoes-e-pin.md`. Banco do antigo
-  **esgotado** para o núcleo. As ideias entram em cada spec quando a branch dela for trabalhada.
-- **Matriz de permissões (ADR 0020, E42·A):** porta 3 por chave `modulo.acao`; S7 (`bfbb9b9`) e B7 (`8fd1a24`);
-  385 testes de unidade; `pnpm db:test` não rodou (sem Docker). Personalização: item 6a da fila.
-- **Specs revisadas, sem código** (aprovadas): agenda, agendamento, clientes, formulários, catálogo, checkout, caixa.
+- **Na `previas`:** PRs #1 a #4 e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
+  (E49·A, "E49a juntar"). Os PRs #5 (trava por estúdio no banco) e #6 (design system no código) entraram dentro
+  do #7 e **seguem abertos sem uso**; a "Aprovação do merge" dos itens 3 e 4 está gravada nas specs (`5cf0e08` na
+  `feat/agenda`, `f56c4dc` na `chore/processo-revisao`). A branch `chore/base-fundacao` **já foi apagada**: não
+  aparece no GitHub (conferido pelo Documentador com `git ls-remote`, 28/11).
+- **Revisão do processo (item 4b), em curso** na `chore/processo-revisao` (E67·A). Spec aprovada (E66 sim, com
+  E66·2, E66·3 confirmada e E68·A); textos gravados: travas E65·1 a E65·8 (menos a T7, parada própria na Agenda, e
+  a trava do `git stash` em `.claude/settings.json`, no PR do item 2), molde com o bloco "▶ PRECISA DE VOCÊ",
+  links clicáveis, registro de toda proposta futura (fila, seção sem ordem), regra das pastas
+  ([`docs/guias/pastas.md`](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/guias/pastas.md)) e os
+  registros das 4 revisões de conversa. **Faltam:** revisões de outro papel, QA, conferência do Analista e pedido
+  de merge.
+- **Revisão das conversas anteriores: feita**, com as 4 conversas do projeto, em
+  [`docs/auditorias/conversas/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/docs/auditorias/conversas).
+- **Crítica do dono à ficha da Agenda (28/11, 17:23)** respondida pela
+  [auditoria do processo](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/auditorias/2026-11-28-processo-agenda.md),
+  que deu as travas E65 (registro em `docs/decisoes/`).
+- **Agenda (item 5), parada até o merge do 4b** (ordem do dono), na `feat/agenda`.
+  [Spec](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/spec.md) com
+  "Status: Approved" e os ajustes E54 a E60. Ao voltar, o primeiro passo é trazer a `previas` e a ficha T7 (passos na
+  fila, item 5). Sem código ainda.
+- **Planos da Agenda e do Agendamento voltam à etapa 5b** (conferência do Gerente de projeto), porque a 5b deles foi
+  feita antes da aprovação da spec do Entrar (revisão 9ep, B11).
+- **Ordem da fila (E57·B):** a Agenda sai antes sem as visões, que aparecem "em desenvolvimento"; a spec
+  "Agenda · visões e horário de funcionamento" vem logo depois ([fila](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/BACKLOG.md), item 5).
+- **Propostas e itens a decidir:** na [fila](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/BACKLOG.md),
+  seção sem ordem; só entram na ordem quando o dono escolher.
+- **Avaliação do antigo** (só leitura, nada copiado; E43·A autorizou as ideias): `docs/produto/avaliacao-crm-agenda/`.
+  As ideias entram em cada spec quando a branch dela for trabalhada (E44).
+- **Matriz de permissões (ADR 0020, E42·A):** porta 3 por chave `modulo.acao`. Personalização: item 6a da fila.
+- **Specs revisadas, sem código** (aprovadas): agendamento, clientes, formulários, catálogo, checkout, caixa. Cada uma
+  recebe a linha "Aprovação do dono" e os ajustes (E29·1, E31·1, E31·2, E32·1, E39·2, E39·3) quando a branch dela
+  for trabalhada.
 
 ## Esperando o dono
-1. **E38·A1:** travas em `.claude/` depois do merge do Entrar (PR #7), numa conversa nova, num PR só para elas.
+1. **E38·A1:** travas em `.claude/` agora que o Entrar entrou, numa conversa nova, num PR só para elas.
    **D2:** PRs do Dependabot e a `main`.
-2. Apagar `chore/base-fundacao` (o dono, na página de branches).
-3. Item 4a em pedido de merge (PR #7): autorização do merge (F3, Gerente de projeto) e conferência das telas na
-   prévia (CA-22).
+2. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
+3. Pedido de merge do item 4b, quando as revisões terminarem.
 
 **Respondidas em 28/11 e ainda por aplicar nas specs (Analista, quando cada branch for trabalhada):** E29·1 (PIN),
-E29·3 (troca), E31·1 (caixa opcional), E32·1 (aviso de caixa aberto), E40·B, E45·A (Checkout e Caixa), E46·A
+E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec na branch `feat/agendamento`), E31·1 (caixa opcional), E32·1 (aviso de caixa aberto), E40·B, E45·A (Checkout e Caixa), E46·A
 (Catálogo), E44 (ler a parte do antigo de cada módulo ao fazer a spec), ideias E43·A de cada módulo.
 
 ## Já aprovado
@@ -73,12 +86,17 @@ E29·3 (troca), E31·1 (caixa opcional), E32·1 (aviso de caixa aberto), E40·B,
 | E38·A1 | travas do Claude depois do merge do Entrar, conversa nova, PR próprio (troca o "pendente" da E38·A) |
 | E47·1·A, E47·2·A, E47·3·A | ajustes das telas do Entrar; termo neutro no lugar de "estúdio": "empresa" (pt, es), "business" (en) |
 | E48·A | a IA pode enviar à `feat/entrar-servico` (PR #7) |
+| E49·A | merge do PR #7 (item 4a) na `previas`, commit `2dad348` |
+| E54–E58 | ajustes da spec da Agenda; E57·B: visões da Agenda em spec própria, logo depois |
+| E65 | as 8 travas T1 a T8 da auditoria do processo da Agenda, a aplicar pelo fluxo (item 4b) |
+| E66, E67·A, E68·A | spec do item 4b (revisão do processo), branch `chore/processo-revisao`, guarda do que a lei exige e estudo de retenção; E66·2 página de status no fim; E66·3 canvas fica, faxina no fim |
 | E24–E41 | respostas do relatório de 28/11 e aprovação das 10 specs (detalhe e falas em `docs/decisoes/`) |
 
 ## Pendências técnicas para a próxima conversa
-1. **Ressalvas do Entrar, em dívida** (aceitas para o merge; o dono decide se viram item da fila):
+1. **Pendências que ficaram do Entrar (dívidas a–f)**, aceitas no merge do PR #7; o dono decide se viram item da fila
+   (já estão na fila, seção sem ordem):
    (a) cópias de peças do design system em
-   [`src/app/paginas/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/entrar-servico/src/app/paginas),
+   [`src/app/paginas/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/src/app/paginas),
    porque `src/app/ui` estava fora dos arquivos permitidos (plano §10); (b) seta para cima do menu;
    (c) barra provisória N1/N2; (d) o endereço `/escolher-estudio` ainda mostra "estudio";
    (e) **R-A: `cf-connecting-ip` a corrigir antes de qualquer publicação**; (f) relatório público do Playwright
@@ -88,7 +106,8 @@ E29·3 (troca), E31·1 (caixa opcional), E32·1 (aviso de caixa aberto), E40·B,
 2. Sem Docker aqui: o banco pode ser testado num Postgres 16 local com papéis e auth simulados (`/var/tmp/pgscratch`,
    porta 54329: stub de `anon`, `authenticated`, `service_role`, `auth.uid()`, `auth.jwt()`, `auth.users`, pgcrypto,
    btree_gist e pgtap no esquema `extensions`). Não substitui o `pnpm db:test`.
-3. Achado do Engenheiro de dados: pessoa em dois estúdios pode ser marcada no mesmo horário nos dois (Analista).
+3. Achado do Engenheiro de dados: pessoa em dois estúdios pode ser marcada no mesmo horário nos dois (Analista;
+   na fila, seção sem ordem, a decidir com o dono).
 4. DevOps: nome da variável `SUPABASE_CHAVE_ADMIN_LOCAL` na CI; `prettier --check` acusa 17 arquivos.
 5. Avisos já dados: R-13, R-3, R-17. Chave de servidor e de assinatura no banco online só com autorização de publicação.
 
@@ -98,12 +117,13 @@ E29·3 (troca), E31·1 (caixa opcional), E32·1 (aviso de caixa aberto), E40·B,
 ## Como continuar numa conversa nova
 
 **Onde estão as coisas**
-- Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `feat/entrar-servico` (PR #7).
+- Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `chore/processo-revisao` (item 4b); depois
+  do merge dele, a `feat/agenda` (Agenda, item 5) traz a `previas` e segue.
 - Respostas do dono: `docs/decisoes/2026-11-27-fundacao.md`.
 - Projeto antigo (`crm-agenda`): **só se lê com autorização do dono, item por item** (`AGENTS.md` §3 regra 4).
 
 **Prompt pronto para o dono colar**
 
 ```
-Leia AGENTS.md do repositório alexandrergomes1/crm-citas (branch feat/entrar-servico). Estado: docs/STATUS.md. Decisões: docs/decisoes/2026-11-27-fundacao.md. Use os papéis de .claude/agents e as skills de .claude/skills em tudo, declarando papel e norma. Minhas respostas do relatório: <cole aqui a resposta copiada da página>. Grave as respostas e aprovações, depois siga as pendências do STATUS (revisões do Entrar, telas, módulos). Nada se copia do projeto antigo sem a minha autorização item por item.
+Leia AGENTS.md do repositório alexandrergomes1/crm-citas (branch previas, ou chore/processo-revisao se o item 4b ainda não foi juntado). Estado: docs/STATUS.md. Fila: docs/BACKLOG.md. Decisões: docs/decisoes/2026-11-27-fundacao.md. Use os papéis de .claude/agents e as skills de .claude/skills em tudo, declarando papel e norma. Grave as minhas respostas e aprovações nos arquivos no mesmo turno, depois siga a fila (item 4b até o merge, depois a Agenda pela feat/agenda, com os passos do item 5). Nada se copia do projeto antigo sem a minha autorização item por item.
 ```

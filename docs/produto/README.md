@@ -4,6 +4,8 @@ O crm-citas é um sistema de gestão por assinatura (SaaS) para estúdios de est
 
 Cada arquivo traz a lista candidata de recursos do módulo; o que entra em cada um se decide na spec daquele módulo. A ordem segue a E21·1.
 
+**Referência do produto:** o Fresha (aceita com o E3, 27/11/2026). Serve para avaliar e agregar, nunca para copiar fielmente (fala do dono, 28/11/2026: "as imagens que mando sao pra te ajudar e nao pra vc fazer fiel de forma tendenciosa").
+
 ## Módulos
 
 ### 1. Núcleo da primeira versão (E3·2)
