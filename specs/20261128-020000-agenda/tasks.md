@@ -25,6 +25,8 @@
   §7b·4) e com os códigos E71·1 a E71·4; T2 com o que falta (o "sim" à E71).
 - **Respostas do dono de 28/11/2026:** T0b fechada (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha",
   E72·1·A, E72·2·A); T8, T16 e T22b com a hora do dia de 25 h na 1ª passagem; T21 e T22b sem espera; T28 com o CA-17.
+- **Ressalvas do Revisor de código, 3ª rodada:** T8 com Santiago 04/04/2026 e o quarto de hora exato; T16 com a ordem
+  ao criar e ao alterar; dia de 25 h esperando a E74 (T0b).
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -40,9 +42,8 @@
   Fim depois do Início, **RF-23**, **RF-24**), **E72·2·A** (**RF-25**, Agenda do celular sem "+ Adicionar" no topo),
   **E71·3·A** ("Sem nome" com `user`), **E71·4·B com o ajuste** (uma entrada por hora local, 1ª passagem), **E71·1·B**
   (horário vazio com canto 10), **E71·2·A** (janelinha só com o título) e o texto do teto de 200 colunas ("sim à
-  ficha"). O texto curto do bloqueio é decisão do Designer (`DESIGN.md` §7b·4). **Ainda em espera:** a confirmação da
-  leitura da E71·4 e, junto, o rótulo da coluna das horas da grade na 2ª passagem do dia de 25 h (Designer; `plan.md`
-  §3.1). Cada resposta entra na spec (Analista) e no `DESIGN.md` (Designer) antes da tarefa de tela que a usa.
+  ficha"). O texto curto do bloqueio é decisão do Designer (`DESIGN.md` §7b·4). **Ainda em espera:** o que vale no dia de 25 h
+  **espera a resposta E74 do dono**: (1) confirmar a leitura da 1ª passagem; (2) o Fim de um bloqueio que começa entre 01:00 e 01:45 da 1ª passagem (hoje o `fimSugerido` dá 02:00, 1 h 45); (3) se a coluna das horas da grade também mostra a hora repetida uma vez só. **Só a lista de horários e a grade do dia de 25 h ficam paradas**; o resto da construção segue (`plan.md` §3.1). Cada resposta entra na spec (Analista) e no `DESIGN.md` (Designer) antes da tarefa de tela que a usa.
 - [ ] **T1** · Engenheiro de DevOps: conferir que a `feat/agenda` está em dia com a `previas` e abrir o PR de rascunho
   com base na `previas`.
 
@@ -78,7 +79,9 @@
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: opções em passos de 15 min nos dias de 23, 24 e 25 h,
   **uma entrada por hora local, no 25 h com o instante da 1ª passagem e sem a 2ª** (E71·4·B; casos do `plan.md` §5.2),
   `estaNoPasso`, `fimSugerido` (primeiro horário oferecido em ou depois de Início + 1 h, parar no fim do dia);
-  `inicioPadrao` da RF-23 (E72·1·A) limitado ao último passo do dia (D20); janela 2000-01-01 a 2099-12-31 e todo fuso
+  `inicioPadrao` da RF-23 (E72·1·A) limitado ao último passo do dia (D20; 10:00:00 e 10:00:30 → 10:15; Santiago às
+  23:50 da 2ª passagem → 23:45 da 1ª, Fim 24:00); `America/Santiago` 04/04/2026 (23:45 = `02:45Z`, nada entre `03:00Z` e
+  `03:45Z`, `fimSugerido(23:45)` = 24:00); a parte do dia de 25 h espera a E74 (T0b); janela 2000-01-01 a 2099-12-31 e todo fuso
   de `Intl.supportedValuesOf('timeZone')` com deslocamento múltiplo de 15 min na janela, ADR 0006 · D15).
 - [ ] **T9** · `bloqueio.ts` + teste (RN-03, RN-04, passo; encostar; Cancelado e Ausência; alterar ignora o próprio).
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
@@ -105,8 +108,9 @@
   `fetch` falso de `criarCliente`).
 - [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; só `ctx.alcance` autoriza, com caso de `alcances`
   divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora fora do passo ou da janela → `entrada_invalida`
-  sem ir ao banco, CA-15; instante fora de `horariosDoDia` (2ª passagem do 25 h) → `entrada_invalida`, salvo o valor já
-  gravado na mesma linha ao alterar sem mudá-lo (ADR 0006 · D15); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
+  sem ir ao banco, CA-15; ao criar, instante fora de `horariosDoDia` (2ª passagem do 25 h) → `entrada_invalida` antes do
+  banco; ao alterar, passo, janela e dia antes do banco e o instante fora da lista só aceito depois da leitura, se igual
+  ao gravado; a exceção nunca vale para passo nem dia (ADR 0006 · D15); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
 - [ ] **T17** · `tests/integracao/agenda.test.ts` (CA-03, CA-04, CA-13, CA-15; "é coluna" igual em `ehColuna` e no
   banco, ADR 0006 · D8) com o banco local.
 
