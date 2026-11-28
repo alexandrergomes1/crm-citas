@@ -91,8 +91,8 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - Português simples. Termo técnico com uma linha de explicação na primeira vez.
 - **Uma mensagem por parada**, curta e legível no celular, no molde `docs/moldes/pergunta.md`: o que é, como está,
   opções com código (ex.: E7·A), o que acontece em cada uma, como voltar atrás, recomendação.
-- **Logo depois do título, toda mensagem traz o bloco "▶ PRECISA DE VOCÊ"**, separado: só o que o dono precisa ler e decidir; sem
-  nada, "▶ Nada para você". Depois vem "Só para informar".
+- **Logo depois do título, toda mensagem traz o bloco "▶ PRECISA DE VOCÊ"**, separado: só o que o dono precisa ler
+  e decidir; sem nada, "▶ Nada para você". Depois vem "Só para informar".
 - **Link clicável** em todo arquivo citado para o dono ler: do Claude, quando houver, ou do GitHub
   (`https://github.com/alexandrergomes1/crm-citas/blob/<branch>/<caminho>`). Caminho solto, nunca.
 - **Nunca mandar lista ou documento longo para o dono ler.** O detalhe fica no arquivo; a mensagem resume.
