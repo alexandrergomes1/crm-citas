@@ -3,9 +3,9 @@
 - **Pasta:** `specs/20261128-180247-processo-revisao/` · **Branch:** `chore/processo-revisao` (a partir da `previas`)
 - **Tipo:** texto e regras (`docs/guias/processo-sdd.md` §3) · **Escrita por:** Analista de requisitos ·
   **Norma:** IEEE 29148 e BABOK
-- **Em dia com:** E67·A (28/11/2026)
-- **Status:** Draft
-- **Aprovação do dono:** (pendente)
+- **Em dia com:** E68·A (28/11/2026)
+- **Status:** Approved
+- **Aprovação do dono:** "E66: sim, e68a: Vamos guardar de acordo com o que a regra pede e, em paralelo, verificar qual que é o padrão de mercado adotado, para a gente também não entupir nosso banco, né, com informações que as empresas não costumam guardar por tanto tempo. Entendeu? Sei lá, 30 dias, um exemplo, alguns registros, mas o que for obrigatório, você vai me apresentar corretamente o que é o consumo disso para poder mensurarmos, entendeu? É uma decisão que não é tão simples como você está me apresentando. Em princípio, você vai gravar o que a lei pede, o restante disso você tem que fazer um estudo melhor. E66-2: ok, e66-3: me esclareça o que entendeu disso pra n haver entendimento errado nosso." · 28/11/2026 · https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK · gravado pelo Analista de requisitos (E16·3).
 - **Aprovação do merge:** (pendente)
 - **Fontes:** fila da `feat/agenda` (item 4b) · `docs/decisoes/2026-11-27-fundacao.md` da `feat/agenda` (linhas
   "E65 (sim)", "Ordem (...)", "Pergunta do dono (pasta specs)", "Crítica do dono (E64)", "Pedido (links
@@ -160,13 +160,13 @@ como item ou ideia, sem decidir) · **dúvida** (§5) · **fora** (outra branch,
 | 30 | 7 itens de segurança sem documento (ex.: encarregado de dados, prazo de resposta a quem avisa falha) | 7Rj 21:06 | `SECURITY.md` §7 | falta (o Engenheiro de segurança relê a conversa para listar os 7) |
 | 31 | Central de ajuda "como a da Cloudflare" | 7Rj 21:12 | `docs/produto/central-de-ajuda.md` | falta |
 | 32 | gitleaks também na sessão (proposta sem resposta) | 7Rj 21:12 | ADR do DevOps (decisão técnica) e `CONTRIBUTING.md` | falta |
-| 33 | Páginas antigas do canvas com nomes de teste | 7Rj 22:41; E66·3 | `docs/design/README.md` fica como está; fila: item no fim do projeto (avaliar a faxina) | respondida (E66·3, §5a) · fila |
+| 33 | Páginas antigas do canvas com nomes de teste | 7Rj 22:41; E66·3 | `docs/design/README.md` fica como está; fila: item no fim do projeto (avaliar a faxina), depois da confirmação | em confirmação com o dono (E66·3, §5a) |
 | 34 | Prévia online na Cloudflare (E23·2·A) | 9ep #18; 8F1 P2 | fila (item próprio; a ordem é do dono) | fila |
 | 35 | Só serviços gratuitos (E23·3·A), regra geral | 9ep #19 | `ARCHITECTURE.md` §12 | falta |
 | 36 | Opção de captcha no entrar (R-13) | 9ep B2 | fila "a decidir" (acesso) | fila |
 | 37 | Configurar o banco online (hash da chave do servidor, chaves assimétricas) | 9ep B4 | `SECURITY.md` §7 (antes da produção) | falta |
 | 38 | Skills do TanStack não aprovadas ("recomendo manter") | 9ep B5 | ADR (decisão técnica do DevOps) | falta |
-| 39 | Prazo de guarda do registro de auditoria e das sessões | 9ep B6; ADR 0018 e 0019 | `SECURITY.md` §7 (o prazo); o banco, por spec própria (linha 57) | em confirmação com o dono (E66·1, §5a); não se aplica |
+| 39 | Prazo de guarda do registro de auditoria e das sessões | 9ep B6; ADR 0018 e 0019 | `SECURITY.md` §7 (o prazo); o banco, por spec própria (linha 57) | respondida (E68·A, §5a): a lei (6 meses de data, hora e IP); o resto vai ao estudo (linha 58) |
 | 40 | Cadastro e convite de equipe (senha até 72 bytes, "Esqueci a senha" E39·1·B, trava antes de estúdios reais) | 9ep B10; 8F1 #26 | fila (item) e `docs/produto/equipe.md` | falta + fila |
 | 41 | Planos da Agenda e do Agendamento voltam à 5b | 9ep B11 | `docs/STATUS.md` | falta |
 | 42 | Cloudflare R2 também para arquivos (assinaturas, fotos) | 8F1 #4 | `ARCHITECTURE.md` | falta |
@@ -184,7 +184,8 @@ como item ou ideia, sem decidir) · **dúvida** (§5) · **fora** (outra branch,
 | 54 | Revisão das conversas: feita, com as 4 conversas | 958 #55; linha "Ordem (revisar as conversas)" | `docs/decisoes/` (marcar feito, citar as 4) | falta |
 | 55 | "Pode pedir as liberações que precisar" | 9ep #10 | só valeu naquela hora | nada |
 | 56 | As 4 lacunas do Arquiteto de 27/11 (21:34) e o trecho da conversa 7Rj antes de 27/11 18:13 | 7Rj | — | não verificado |
-| 57 | Guardar o endereço de internet (IP) de cada entrada, conforme a resposta final da E66·1 | Engenheiro de segurança (E66·1); Marco Civil art. 15 | fila: item com spec própria (mudança de banco) | fila (não é deste 4b; espera a E66·1) |
+| 57 | Guardar data, hora e IP de cada entrada por 6 meses (E68·A, Marco Civil art. 15) | Engenheiro de segurança (E66·1); Marco Civil art. 15 | fila: item com spec própria (mudança de banco) | fila (não é deste 4b) |
+| 58 | Estudo de retenção de registros: padrão de mercado, consumo de espaço estimado de cada registro obrigatório e opcional, proposta ao dono | E68·A | fila: item junto da spec da linha 57 | fila |
 
 ## 4. Critérios de aceite
 - **CA-01.** Os textos de T1, T2, T3, T4, T5, T6 (parte do `AGENTS.md`) e T8 estão nos arquivos indicados com a
@@ -243,13 +244,15 @@ Resposta de 28/11/2026 (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK)
 > "E66-1: 3 meses, e66-2: vamos ter, avaliar se desenvolvemos ou usar uptime. Mas isso é pro final. E66-3: guardar
 > durante o desenvolvimento e a lo final do projeto avaliamos uma faxina."
 
-A spec **ainda não foi aprovada**: o dono não disse "E66 sim". Status segue Draft.
+Segunda resposta, 28/11/2026 (https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK), fala literal: "E66: sim, e68a: Vamos guardar de acordo com o que a regra pede e, em paralelo, verificar qual que é o padrão de mercado adotado, para a gente também não entupir nosso banco, né, com informações que as empresas não costumam guardar por tanto tempo. Entendeu? Sei lá, 30 dias, um exemplo, alguns registros, mas o que for obrigatório, você vai me apresentar corretamente o que é o consumo disso para poder mensurarmos, entendeu? É uma decisão que não é tão simples como você está me apresentando. Em princípio, você vai gravar o que a lei pede, o restante disso você tem que fazer um estudo melhor. E66-2: ok, e66-3: me esclareça o que entendeu disso pra n haver entendimento errado nosso."
+
+A spec foi aprovada ("E66: sim"). A E68·A substitui o "3 meses" da E66·1.
 
 | Código | O que fica | Onde entra |
 |---|---|---|
 | E66·2 | O sistema **terá** página de status. Avaliar se é construída ou se usa um serviço de uptime (serviço que vigia se o site está no ar). Fica para o fim do projeto | fila: item no fim do projeto (§3, linha 25). Nada muda no `ARCHITECTURE.md` agora |
-| E66·3 | As páginas antigas do canvas **ficam** durante o desenvolvimento. No fim do projeto avalia-se uma faxina | fila: item no fim do projeto (§3, linha 33). `docs/design/` não muda |
-| E66·1 | "3 meses": **em confirmação com o dono, não se aplica.** Não está claro a que se refere (as entradas, o registro do que cada pessoa fez, ou os dois). Há também risco legal: no Brasil, o Marco Civil (art. 15) exige guardar 6 meses a data, a hora e o endereço de internet de cada uso, quando houver empresa no Brasil | nada muda até a confirmação: `SECURITY.md` §7 e a linha 57 esperam |
+| E66·3 | **Em confirmação com o dono** ("me esclareça o que entendeu disso"). A leitura do papel vai a ele: as páginas antigas do canvas ficam durante o desenvolvimento, e no fim do projeto avalia-se uma faxina. Até a confirmação, nada muda | `docs/design/` não muda; a linha da fila (§3, linha 33) só entra depois da confirmação |
+| E66·1 → E68·A | Guarda-se **o que a lei exige**: data, hora e endereço de internet (IP) de cada entrada por 6 meses, quando houver empresa no Brasil (Marco Civil, art. 15). O resto (o registro do que cada pessoa fez e os demais registros) **não tem prazo definido**: vira o "Estudo de retenção de registros", com o padrão de mercado, o consumo de espaço estimado de cada registro (obrigatório e opcional) e uma proposta ao dono. O "3 meses" da E66·1 não vale | `SECURITY.md` §7 (só a regra da lei e a pendência do estudo); fila: "Estudo de retenção de registros", junto da spec de guardar o IP (§3, linhas 39, 57 e 58) |
 
 ## 6. Assumptions (o papel decidiu; recuse pelo número)
 - **A1.** Rótulos do bloco: "▶ PRECISA DE VOCÊ" (ou "▶ Nada para você") e, depois, "Só para informar". Não são
