@@ -99,7 +99,7 @@ export const linhaDoTempo: readonly GrupoTempo[] = [
   },
 ]
 
-/** Folha "Adicionar" do botão do meio (DESIGN.md §6 e §7b; E60·5): os mesmos nomes do arquivo de idioma pt */
+/** Folha "Adicionar" do botão do meio (DESIGN.md §6 e §7b; E60·5): os mesmos nomes do arquivo de idioma pt (componentes.test.tsx confere) */
 export const textosAdicionar = {
   adicionar: 'Adicionar',
   novoAgendamento: 'Novo agendamento',

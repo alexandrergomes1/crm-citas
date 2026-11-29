@@ -15,7 +15,8 @@ import { AvisoTeto, GradeAgenda, tamanhoDoCartao, type CartaoAgenda } from './gr
 import { SeletorData } from './seletor-data'
 import { ListaHorarios } from './lista-horarios'
 import { BarraBaixo, BotaoAdicionar } from './estrutura'
-import { FolhaAdicionar, OPCOES_ADICIONAR, opcoesVisiveis } from '@/app/paginas/adicionar'
+import { FolhaAdicionar, OPCOES_ADICIONAR, opcoesVisiveis, textosAdicionarDe } from '@/app/paginas/adicionar'
+import { textosDe } from '@/app/i18n/textos'
 
 describe('Contador (RC-4)', () => {
   it('zero não desenha nada', () => {
@@ -200,6 +201,10 @@ describe('Folha "Adicionar" com opções fixas (E70·2·A; ADR 0006 · D18)', ()
     expect(html).toMatch(/aria-disabled="true"[^>]*><span class="ds-folha-opcoes__nome">Novo agendamento<\/span><span class="ds-folha-opcoes__nota">em desenvolvimento</)
     expect(html).not.toContain('Agendar')
     expect(html).not.toMatch(/>Novo</)
+  })
+
+  it('os textos vêm do arquivo de idioma (bloco navegacao, T18), iguais aos nomes do DESIGN.md §6', () => {
+    expect(textosAdicionarDe(textosDe('pt'))).toEqual(textos)
   })
 
   it('sem coluna com pode.criar, "Bloquear horário" não aparece (RF-11)', () => {

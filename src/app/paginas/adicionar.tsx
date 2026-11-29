@@ -2,6 +2,7 @@
 // ADR 0006 · D18). Opções FIXAS, as mesmas em toda tela: nenhuma tela entrega opções à folha. A mesma constante
 // alimenta o "+ Adicionar ▾" da Agenda no computador. O layout guarda se a folha está aberta e o que fazer com a
 // escolha; aqui só se desenha.
+import type { Textos } from '@/app/i18n/textos'
 import { Folha } from '@/app/ui/camadas'
 
 /**
@@ -23,6 +24,12 @@ export interface TextosAdicionar {
   bloquearHorario: string
   emDesenvolvimento: string
   fechar: string
+}
+
+/** Os textos da folha a partir do arquivo de idioma: bloco navegacao, mais "Fechar" e "em desenvolvimento" do comum. */
+export function textosAdicionarDe(textos: Textos): TextosAdicionar {
+  const { adicionar, novoAgendamento, bloquearHorario } = textos.navegacao
+  return { adicionar, novoAgendamento, bloquearHorario, emDesenvolvimento: textos.comum.emDesenvolvimento, fechar: textos.comum.fechar }
 }
 
 /**
