@@ -46,6 +46,11 @@ export type DiaDaAgenda = {
   readonly passouDoTeto: boolean
   /** Passou de 200 colunas (RN-08). */
   readonly passouDoTetoColunas: boolean
+  /**
+   * Fuso do estúdio (`ctx.fuso`, já lido pela porta no contexto da sessão; sem ida nova ao banco). A tela o usa só para
+   * "hoje" e "agora" (RF-14, RF-23, RN-11), nunca o fuso do navegador (ADR 0006 · D2; E74).
+   */
+  readonly fuso: string
 }
 
 /** Papéis que são coluna, tirados de `ehColuna` (a regra mora num lugar só; ADR 0006 · D8). */
@@ -117,6 +122,7 @@ export async function trabalhoDeLerDia(
     })),
     passouDoTeto: itens.passou,
     passouDoTetoColunas: teto.passou,
+    fuso: ctx.fuso,
   }
 }
 

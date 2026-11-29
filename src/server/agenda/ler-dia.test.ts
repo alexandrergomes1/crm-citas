@@ -193,7 +193,15 @@ describe('agenda.dia.ler · colunas e itens (RF-03, RF-04, RF-10, RN-08; ADR 000
     expect(lido.itens).toEqual([
       { tipo: 'bloqueio', id: uuidN(1), profissionalId: ANA, inicio: '2026-10-25T01:00', fim: '2026-10-25T02:00', motivo: 'Almoço' },
     ])
-    expect(Object.keys(lido).sort()).toEqual(['colunas', 'dia', 'escondidas', 'itens', 'passouDoTeto', 'passouDoTetoColunas'])
+    expect(Object.keys(lido).sort()).toEqual([
+      'colunas',
+      'dia',
+      'escondidas',
+      'fuso',
+      'itens',
+      'passouDoTeto',
+      'passouDoTetoColunas',
+    ])
     const texto = JSON.stringify(lido)
     expect(texto).not.toMatch(/criado_por|criadoPor|papel|"dona"|"profissional"|ativo/)
   })
@@ -330,6 +338,18 @@ describe('agenda.dia.ler · colunas e itens (RF-03, RF-04, RF-10, RN-08; ADR 000
     expect(doTipo(pedidos, 'bloqueios')[0]!.busca.getAll('inicio')).toEqual(['gte.2026-11-28T00:00:00', 'lt.2026-11-29T00:00:00'])
     const lisboa = await trabalhoDeLerDia(ctx(bancoFalso(responderCom(EQUIPE)).cliente.banco), { escondidas: [] }, agora)
     expect(lisboa.dia).toBe('2026-11-28')
+  })
+
+  it('a resposta traz o fuso do contexto da sessão, sem ida nova ao banco (ADR 0006 · D2)', async () => {
+    for (const fuso of ['Europe/Lisbon', 'America/Sao_Paulo']) {
+      const { cliente, pedidos } = bancoFalso(
+        responderCom(EQUIPE, [bloqueio(uuidN(1), ANA, '2026-10-25T10:00:00', '2026-10-25T11:00:00')]),
+      )
+      const lido = await trabalhoDeLerDia(ctx(cliente.banco, { fuso }), DIA)
+      expect(lido.fuso).toBe(fuso)
+      expect(pedidos.length).toBeLessThanOrEqual(2)
+      expect(pedidos.map((p) => p.tabela)).toEqual(['membros', 'bloqueios'])
+    }
   })
 
   it('sem dia e fuso inválido → erro_interno, sem ir ao banco', async () => {
