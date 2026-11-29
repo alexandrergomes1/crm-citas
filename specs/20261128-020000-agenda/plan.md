@@ -800,3 +800,44 @@ fica como está; vale o ADR 0021).
   no teste; quem revisa a tela confere.
 - Numeração: ADR 0007 e os pgTAP `120_` a `160_` podem colidir com specs do núcleo em branches paralelas; o
   Documentador confere no PR.
+
+## 13. Item 5·0 · vazio sem "Bloquear horário" (fatia pequena; `docs/BACKLOG.md` item 5·0)
+Escrito por: Arquiteto de software · Norma: modelo C4 e ADR · 29/11/2026. Fonte: observação da E81 (o dia vazio não
+sugere "Bloquear horário"; o foco é o novo agendamento), E81·2·A, E81·3·A e a pergunta E83 (spec §4, Estados). **A
+construção só começa com a E83 respondida e gravada na spec** (T32). O plano serve às três opções:
+**A** ícone `calendar` + "Ainda não há agendamentos neste dia" + frase curta, sem botão (recomendada) · **B** o mesmo
+mais "Novo agendamento" com contorno, esmaecido, com a nota "em desenvolvimento" · **C** só a grade, sem estado.
+
+**Decisão técnica:** nenhuma nova, sem ADR. Reusa a peça `ds-estado` dentro da grade (`estado` da `GradeAgenda`), o
+`Botao` com `aria-disabled` e `nota` (o mesmo de "Ver equipe") e a chave `navegacao.novoAgendamento`. As chaves de
+texto que deixam de ser usadas saem dos 3 idiomas (código morto sai; o `i18n.test.ts` exige as mesmas chaves em pt, es
+e en, ADR 0006 · D1).
+
+**Arquivos permitidos (lista FECHADA):**
+| Arquivo | Quem | O que muda |
+|---|---|---|
+| `src/app/paginas/agenda/agenda.tsx` | Engenheiro de software | ramo `todos.length === 0` (linhas 353–368) e o comentário do topo (linha 5). **A:** ícone, `vazioAgendamentosTitulo` e `vazioAgendamentosFrase`, sem botão. **B:** o mesmo e `<Botao variante="contorno" aria-disabled nota={textos.comum.emDesenvolvimento}>` com `textos.navegacao.novoAgendamento`, sem `onClick`. **C:** o ramo sai; `estadoNaGrade` fica `null` no dia vazio, e o "sem resultado" continua só quando há itens escondidos pelo filtro. Em todas: sai o botão "Bloquear horário" do vazio |
+| `src/app/i18n/pt.ts`, `es.ts`, `en.ts` | Engenheiro de software | saem `vazioBloqueiosTitulo` e `vazioBloqueiosFrase` (A, B, C). **A e B:** ficam `vazioAgendamentosTitulo` e `vazioAgendamentosFrase`; a frase passa ao texto aprovado na E83 (o de hoje, "Marque um agendamento para este dia.", sugere uma ação que a v1 não tem); es e en traduzidos com o mesmo sentido. **C:** saem também as duas `vazioAgendamentos*` (a spec do Agendamento as cria de novo quando precisar) |
+| `src/app/paginas/agenda/agenda.test.tsx` | Engenheiro de software | o caso do celular (linhas 97–103): no vazio, nenhum "Bloquear horário" dentro de `ds-grade__estado`; **A e C:** nenhum `ds-botao--contorno` fora das camadas; **B:** um só contorno, "Novo agendamento", com `aria-disabled="true"` e a nota. Caso novo do vazio: o título (A, B) ou nenhum `ds-estado` na grade (C). O caso do computador (linhas 86–95) **não muda**: "Bloquear horário" segue no menu |
+| `e2e/agenda-estados.spec.ts` | Engenheiro de software | o caso do vazio (linhas 80–97) reescrito para a opção escolhida, com a captura `agenda-vazio` em 390 e 1440 e a prova de que não há botão "Bloquear horário" no vazio; o "sem resultado" (linha 103) cria o bloqueio pelo "+ Adicionar ▾" (1440) ou pelo botão do meio e a folha "Adicionar" (390), como `bloquearSemHora` do `e2e/agenda.spec.ts`; comentário do topo (linhas 1–2) |
+| `e2e/agenda-acessibilidade.spec.ts` | Engenheiro de software | linha 31: abrir o bloqueio pelo mesmo caminho (+ Adicionar ▾ ou botão do meio), não pelo vazio; as asserções de violação não mudam |
+| `DESIGN.md` §6 (linhas 104–105) e §8 (estados, textos de estado vazio e "Botões especiais") | Designer de produto | o vazio da Agenda na v1 como a E83 decidir, sem "Bloquear horário"; nas duas regras do §8 marcadas "decisão do Designer" (nota embaixo do nome no menu; botão de estado que não cria em `--btn`), o código E81·3·A no lugar |
+| `specs/20261128-020000-agenda/spec.md` | Analista de requisitos | a resposta da E83 e a exceção E81·2·A (só texto, sem código), com a linha na tabela "Mudanças" |
+| `specs/20261128-020000-agenda/{plan.md,tasks.md}` | Arquiteto de software | esta seção e as tarefas T32 a T41 |
+| `specs/20261128-020000-agenda/revisao-*.md`, `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/decisoes/` | Documentador | relatórios e controle, no mesmo PR |
+
+**Não muda:** RF-08 ("+ Adicionar ▾" e a folha "Adicionar" com Novo agendamento · Bloquear horário; `adicionar.tsx`,
+`src/app/paginas/adicionar.tsx`), RF-13 (menu do horário vazio, `grade.tsx`), RF-23 (Profissional do bloqueio), todo o
+bloqueio (criar, alterar, excluir, "Desfazer", painel e folha), `podeBloquear` e `abrirNovo` (seguem usados pelo menu),
+o domínio, o servidor, o banco, as peças de `src/app/ui/`, a vitrine, `e2e/agenda.spec.ts` e `e2e/agenda-e72.spec.ts`
+(não usam o botão do vazio; o toque às 15:00 continua fora das 09:00–13:00 nas três opções).
+
+**Testes:** `pnpm typecheck`, `pnpm lint`, `pnpm test` (`agenda.test.tsx`; `i18n.test.ts` com as chaves iguais nos 3
+idiomas; o teste de idioma da linha 200 segue sem "Bloquear horário" e "Ainda não há" em es e en) e `pnpm test:e2e`
+nos projetos `celular` (390) e `computador` (1440): `agenda-estados.spec.ts` (vazio com a captura `agenda-vazio`, sem
+resultado), `agenda-acessibilidade.spec.ts`, `agenda.spec.ts` e `agenda-e72.spec.ts` verdes sem mudança. Sem
+`pnpm db:test` (nada em `supabase/`).
+
+**Não verificado:** a frase final do vazio em es e en (sai com a E83); que nenhum outro teste fora dos listados use o
+botão do vazio (busca por `.ds-estado` com "Bloquear horário" em `e2e/` achou só as linhas 84 e 103 de
+`agenda-estados.spec.ts` e 31 de `agenda-acessibilidade.spec.ts`; o e2e prova).

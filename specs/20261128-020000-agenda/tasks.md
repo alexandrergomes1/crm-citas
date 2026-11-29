@@ -280,3 +280,25 @@
 - [ ] **T30** · Documentador: `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/decisoes/` no mesmo PR.
 - [ ] **T31** · Gerente de projeto: pedido de merge no molde, com o commit, a CI verde e o link da prévia, citando
   a E70 (ficha T7); aviso no celular.
+
+## Fase 8 · Item 5·0 · vazio sem "Bloquear horário" (`plan.md` §13; E80·2·A, até 10 tarefas)
+- [ ] **T32** · Portão (Analista de requisitos): a E83 respondida pelo dono e gravada na spec §4 (Estados), com a
+  exceção E81·2·A em texto e a linha na tabela "Mudanças"; sem isso, nada da T34 em diante começa.
+- [ ] **T33** · Designer de produto: `DESIGN.md` §6 (linhas 104–105) e §8 (estados e textos de estado vazio) com o vazio
+  da Agenda da E83, sem "Bloquear horário"; nas duas regras do §8 marcadas "decisão do Designer", E81·3·A no lugar.
+- [ ] **T34** · Revisor de design: confere o texto da T33 contra a E83 e a E81·3·A (`DESIGN.md` §10, item 9).
+- [ ] **T35** · Engenheiro de software, teste antes do código: `agenda.test.tsx` para a opção da E83 (celular sem
+  "Bloquear horário" no vazio; A e C sem contorno fora das camadas; B um contorno "Novo agendamento" esmaecido com a
+  nota; o caso do computador não muda).
+- [ ] **T36** · Engenheiro de software: `agenda.tsx` (ramo do vazio e comentário do topo) e `pt.ts`, `es.ts`, `en.ts`
+  (saem `vazioBloqueios*`; A e B: `vazioAgendamentosFrase` com o texto aprovado; C: saem também `vazioAgendamentos*`);
+  `pnpm typecheck`, `pnpm lint` e `pnpm test` verdes.
+- [ ] **T37** · Engenheiro de software: `e2e/agenda-estados.spec.ts` (vazio da opção escolhida, sem botão "Bloquear
+  horário", captura `agenda-vazio`; "sem resultado" cria pelo "+ Adicionar ▾" ou pelo botão do meio) e
+  `e2e/agenda-acessibilidade.spec.ts` (linha 31, o mesmo caminho); `pnpm test:e2e` verde em 390 e 1440.
+- [ ] **T38** · Revisor de código: escopo (`git diff --name-only origin/previas...HEAD` contra o `plan.md` §13), RF-08,
+  RF-13, RF-23 e bloqueio intactos, nenhuma chave morta nos 3 idiomas.
+- [ ] **T39** · Revisor de design: capturas `agenda-vazio` em 390 e 1440 contra o `DESIGN.md` §8 e §10.
+- [ ] **T40** · QA: veredito do CA-05 e do CA-06 (vazio sem "Bloquear horário"), com os links da CI.
+- [ ] **T41** · Analista de requisitos confere o pedido (etapa 10); Documentador grava controle e relatórios; Gerente de
+  projeto pede o merge no molde, com o commit e a CI verde.
