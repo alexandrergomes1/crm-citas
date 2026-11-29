@@ -110,9 +110,11 @@ sozinha (**compactação**) e detalhes podem se perder.
     rever o fechamento antes do prompt (RF-06a).
   - `.claude/agents/documentador.md`: em "Faz", a revisão (RF-05 a RF-07) e o registro do prompt e da branch (RF-10).
   - `docs/moldes/pergunta.md`: o molde "Troca de conversa" (RF-14).
-- **RF-16 (registro na `previas`).** As 4 linhas "Ordem" de 28/11 (l. 174, 176, 177 e 178 da `feat/agenda`) e a
-  linha da fila "Regra de conversa grande" existem hoje só na `feat/agenda`.
-  - O Documentador grava neste PR, na `previas`, as 4 linhas em `docs/decisoes/` e a resposta do dono a esta spec.
+- **RF-16 (registro na `previas`).** As linhas de decisão desta regra e a linha da fila "Regra de conversa grande"
+  existem hoje só na `feat/agenda`.
+  - O Documentador grava neste PR, na `previas`, **8 linhas** em `docs/decisoes/`, achadas pelo código (`plan.md`
+    §3.8): as 4 "Ordem" de 28/11, as 3 da resposta do dono a esta spec (E73·1·A, E73·2·A, E73·3·A) e, como 8ª, a
+    E75·A (a ordem dos merges).
   - A linha da fila "Regra de conversa grande" depende da ordem dos merges, que é do dono (`plan.md` §4.3). **O dono
     escolheu a E75·A: este PR entra primeiro na `previas` (caso A).** O caso B fica só como saída se a ordem mudar
     por nova decisão do dono.
@@ -149,8 +151,8 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   aviso (RF-03); que o trabalho em curso termina só o passo atual, com commit (E73·2·A); que a troca é uma parada só
   (E73·3·A); e que só o dono abre a conversa nova.
 - **CA-08 (RF-12).** O molde diz que o prompt não leva segredo nem dado pessoal ou de saúde.
-- **CA-09 (RF-16).** Na `previas`, depois do merge: as 4 linhas "Ordem" (l. 174, 176, 177, 178 da `feat/agenda`) e
-  a resposta a esta spec estão em `docs/decisoes/`, com os links das l. 174 e 178 como estão. Caso A: este PR não
+- **CA-09 (RF-16).** Na `previas`, depois do merge: as 8 linhas estão em `docs/decisoes/` (as 4 "Ordem", E73·1·A,
+  E73·2·A, E73·3·A e, como 8ª, E75·A), iguais às da `feat/agenda`, com os links das l. 174 e 178 como estão. Caso A: este PR não
   muda `docs/BACKLOG.md`, e depois a `feat/agenda` fica sem a linha "Regra de conversa grande" na fila. Caso B: este
   PR tira essa linha, e na `previas` `grep -c "Regra de conversa grande" docs/BACKLOG.md` dá 0. Vale o caso A
   (E75·A); o caso B só se a ordem mudar por nova decisão do dono.
@@ -202,10 +204,10 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   molde novo só as usa.
 
 ## 8. Dependências e riscos (para o Arquiteto)
-- **Conflito de git com a `feat/agenda` (achado 4 da revisão do Gerente, 5b):** as 4 linhas "Ordem", a linha da
-  fila e o §Como continuar do `docs/STATUS.md` estão lá e não na `previas`. Este PR grava na `previas`; trazer a
-  `previas` para a `feat/agenda` depois pode conflitar nessas linhas. O Arquiteto decide a forma no plano (ex.: mesmo
-  texto, letra por letra, para o git juntar sem conflito); na hora, quem resolve o conflito é o Documentador (RF-16).
+- **Conflito de git com a `feat/agenda` (achado 4 da revisão do Gerente, 5b):** as 8 linhas de decisão, a linha
+  da fila e o §Como continuar do `docs/STATUS.md` estão lá e não na `previas`. Este PR grava na `previas`; trazer a
+  `previas` para a `feat/agenda` depois conflita nessas linhas. O conflito é esperado; a forma está no `plan.md` §4.
+  Na hora, quem resolve o conflito é o Documentador (RF-16).
 - **Paradas do dono (achado 7 da revisão do Gerente, 5b):** o Arquiteto decide no plano se
   `docs/guias/processo-sdd.md` §4 ("Paradas do dono por tarefa") ganha uma linha para a troca de conversa (1 ou 2
   parada, E73·3·A).
@@ -217,9 +219,10 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 ## 9. Não verificado
 - Se o Claude Code mostra à IA, de forma confiável, que a conversa foi resumida ou está perto do limite (§8).
 - CA-11: só se verifica na primeira troca de conversa depois do merge.
-- Que a `feat/agenda` (`23d4e6a`) não mudou as 4 linhas "Ordem" depois desta leitura.
-- A etapa 5 passou na 1ª rodada (`revisao-5.md`, "Passa") e a 5b do Gerente liberou com ressalvas na 2ª rodada
-  (`revisao-5b.md`); esta versão, com a T-02a, ainda não foi conferida de novo por eles.
+- Que a `feat/agenda` não mudou as 8 linhas de decisão depois da cópia (T-10, `40c87a7`).
+- Estado das etapas: a 5 passou na 1ª rodada (`revisao-5.md`, "Passa"); a 5b do Gerente liberou na 3ª rodada
+  (`revisao-5b.md`); o portão 7b passou na 2ª rodada (`revisao-7b.md`). A revisão do texto (T-90) e o veredito do QA
+  (T-91) ainda não terminaram.
 
 ## Mudanças
 | Data | Código | Fala literal | O que mudou | Commit |
@@ -228,4 +231,5 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 | 28/11/2026 | revisão 5 (I1, I2) | — (acerto da análise do Spec Kit, `revisao-5.md`, `d8bc827`; sem fala nova do dono) | "Em dia com" igual ao do plano e das tarefas (E73·3·A); RF-16 e CA-09 com os casos A e B do `plan.md` §4.3 para a linha da fila, a escolha fica com o dono na E75 | `ebba2c4` |
 | 28/11/2026 | E75·A; T-02a (revisão 5: C2, I2, L5; ressalva 3 da 5b) | "E75a" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | RF-16 e CA-09: vale o caso A (este PR entra primeiro na `previas`; o Documentador junta as linhas na `feat/agenda` e o Gerente confere); o caso B fica só se a ordem mudar por nova decisão do dono; RF-03 entra no CA-07; §9 com o estado das etapas 5 e 5b; SHAs das duas linhas acima | `e5b972e` |
 | 28/11/2026 | E75·A (portão 7b) | "E75a" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Em dia com" passa de E73·3·A a E75·A, igual ao plano e às tarefas | `7f55ee5` |
-| 29/11/2026 | T-41 (e trava de aprovações) | — (tarefa do `tasks.md`; sem fala nova do dono) | "Aprovação do merge" como "(pendente; …)" (`cec5122`); §6 igual à lista fechada do `plan.md` §2 | (este commit) |
+| 29/11/2026 | T-41 (e trava de aprovações) | — (tarefa do `tasks.md`; sem fala nova do dono) | "Aprovação do merge" como "(pendente; …)" (`cec5122`); §6 igual à lista fechada do `plan.md` §2 | `b2838b2` |
+| 29/11/2026 | T-90 (ressalvas do Gerente) | — (revisão do texto; sem fala nova do dono) | RF-16 e CA-09 com as 8 linhas (E75·A como 8ª); §8 diz que o conflito é esperado e aponta para o `plan.md` §4; §9 em dia (5b na 3ª rodada, 7b na 2ª, 8 linhas); SHA da linha acima | (este commit) |
