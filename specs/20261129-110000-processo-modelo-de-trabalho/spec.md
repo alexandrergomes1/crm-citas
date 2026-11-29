@@ -8,7 +8,13 @@
 - **Status:** Approved
 - **Aprovação do dono:** "E77a: o que quero é que façamos como uma empresa física…" · "E79·1·A, E79·2·A, E79·3·A" · "E80·1·A, E80·2·A, E80·3·A" · 29/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · gravado pelo Analista de requisitos (E16·3)
 - **Escopo da aprovação:** o conteúdo desta spec é o das opções que o dono escolheu; nada além delas vira requisito
-  sem nova fala do dono.
+  sem nova fala do dono. O que o papel decidiu pela norma está nas Assumptions (§5), numeradas, que o dono recusa
+  pelo número.
+- **Ordem do dono para fazer este PR agora, em paralelo ao item 5·0:** "Então arrume isso de uma vê kct. … organize
+  já vc aqui sem interferir na outra conversa e de modo que ela consiga entender no seguimento dela depois. … define
+  tudo, configura tudo, tapa todo erro, avalia tudo se já tá organizado e pronto, revisa, estrutura, e depois começa
+  pela ordem adequada" · 29/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68. Este PR é a parte (4)
+  do item 5a, "as regras novas (E77, E79, E80)" (E80·3·A; RF-25). A ordem dos merges continua do dono.
 - **Aprovação do merge:** (pendente — com o dono)
 - **Fontes (só leitura):** `docs/decisoes/2026-11-27-fundacao.md` (as l. 193 a 201 já na `previas` `a2c723a`; as
   l. 202 a 207 nesta branch por cherry-pick, com o texto da `origin/fix/agenda-vazio-sem-bloquear`, §8), linhas
@@ -38,7 +44,9 @@
 - **Pedido que a E80 respondeu (29/11, junto da E79):** "Observação: Tem que ver proposta sobre qtde de tarefas por pr
   […] sobre os bloqueios achados tarde e que revisores achariam antes. Sobre o trabalho do documentador que está
   pesado. […] E temos de ver sobre a questão da criação das telas antes de construir. […]"
-- **E80:** "E80·1·A, E80·2·A, E80·3·A".
+- **E80:** "E80·1·A, E80·2·A, E80·3·A". No mesmo pedido, sobre a página "modelo de trabalho completo" do Painel, mostrada
+  antes da E80: "E gostei desse formato." (`docs/auditorias/conversas/2026-11-29-sessao-7dZ.md`, fala 19).
+- **Ordem para fazer este PR (29/11):** a fala citada no topo, "Ordem do dono para fazer este PR agora".
 
 Link de todas as falas: https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68. As opções foram mostradas no Painel
 do dono (https://claude.ai/artifact/M5qKdSNN2hFhP1CYQmgqu9); o texto que vale aqui é o gravado nas linhas de
@@ -66,8 +74,8 @@ uma página do Claude (artefato) que o dono abre pelo link.
 ### 2.2 Painel do dono
 - **RF-05 (E77·A; E79·1·A).** Cada sprint tem **um** Painel do dono, uma página (artefato do Claude), que mostra:
   (a) o que precisa do dono agora; (b) as etapas do sprint com o estado de cada uma; (c) o que o dono já aprovou, com
-  as palavras dele; (d) as telas em imagem; (e) as decisões em aberto, cada uma com opções com código, recomendação e
-  um botão que copia a resposta para colar no chat.
+  as palavras dele; (d) as telas em imagem; (e) as decisões em aberto, cada uma com opções com código e recomendação
+  (o botão que copia a resposta: Assumption 9).
 - **RF-06 (E77·A, "ver o q me cabe"; pedido "pra eu saber qual é necessário […] eu ler").** O Painel é a única coisa
   que o dono precisa ler; os arquivos do repositório são da equipe. Nenhuma parada pede ao dono que leia um arquivo do
   repositório para decidir.
@@ -110,9 +118,9 @@ uma página do Claude (artefato) que o dono abre pelo link.
 - **RF-17 (E80·1·A).** Na fase de desenho, o Designer de produto e o Arquiteto de software listam cada peça de tela do
   sprint: nome no `DESIGN.md`, se **existe** (com o arquivo em `src/`) ou é **nova**. Peça nova vai como proposta ao
   dono no M2 e entra no `DESIGN.md` só depois do "sim" (`processo-sdd.md` etapa 6).
-- **RF-18 (E80·1·A).** Antes do código, todos os revisores que valem para o tipo de trabalho (`processo-sdd.md` §3:
-  design, código, banco, segurança e risco) leem juntos a spec, o plano e a lista de peças, cada um com o próprio
-  relatório (RF-16). Pode usar a skill `speckit-analyze`. Só se constrói sem nenhum "Bloqueia" nessa revisão.
+- **RF-18 (E80·1·A; E79·3·A corte 2).** Antes do código, os revisores (design, código, banco, segurança e risco)
+  leem juntos a spec, o plano e a lista de peças, cada um com o próprio relatório (RF-16); quais entram em cada
+  sprint é a Assumption 13. Pode usar a skill `speckit-analyze`. Só se constrói sem nenhum "Bloqueia" nessa revisão.
 
 ### 2.6 Fatias
 - **RF-19 (E80·2·A).** Uma fatia tem **até 10 tarefas** do `tasks.md`. Cada fatia funciona e se testa sozinha, é
@@ -121,26 +129,23 @@ uma página do Claude (artefato) que o dono abre pelo link.
 ### 2.7 Ordem das fases de um sprint
 - **RF-20 (E79·1·A; E80·1·A; E80·2·A).** As fases são, nesta ordem: (1) **planejar** (M1; spec e plano); (2)
   **desenhar** (lista de peças, telas em imagem); (3) **revisar o plano** (RF-18; depois o M2); (4) **construir por
-  fatias**, dentro da fatia nesta ordem: peças, depois servidor e banco, depois tela; (5) **entregar** (revisão da
-  fatia, M3, M4); (6) **fechar** (RF-13), com uma **retrospectiva de 3 linhas** gravada (o que funcionou, o que
-  atrapalhou, o que muda no próximo sprint).
+  fatias** (ordem dentro da fatia: Assumption 10); (5) **entregar** (revisão da fatia, M3, M4); (6) **fechar**
+  (RF-13), com a retrospectiva da Assumption 11.
 - **RF-21.** O guia `docs/guias/processo-sdd.md` diz em que fase cai cada etapa da tabela §2. Etapa que deixa de
   existir ou se junta a outra (por exemplo a 5b ou a 7b na revisão do plano) fica escrita no plano, com o motivo e a
   norma; nenhuma conferência some sem estar escrita.
 
-### 2.8 Documentador em lote
-- **RF-22 (pedido da E80, "trabalho do documentador que está pesado"; `AGENTS.md` §5).** A resposta do dono é gravada
-  na hora em `docs/decisoes/` (e na spec, pelo Analista).
+### 2.8 Registros (pedido da E80, "trabalho do documentador que está pesado")
+- **RF-22 (`AGENTS.md` §5; E65·3).** A resposta do dono é gravada na hora em `docs/decisoes/` (e na spec, pelo
+  Analista).
 - **RF-23 (`AGENTS.md` §5, "Proposta para o futuro").** A proposta de um papel vai no mesmo turno para o arquivo da
-  área daquele papel (por exemplo o §12 do plano); a proposta do dono é fala dele e vai na hora para `docs/decisoes/`
-  (RF-22). Nunca fica só na conversa; as duas chegam à fila na passada do RF-24.
-- **RF-24 (pedido da E80).** O Documentador leva tudo à fila, ao `docs/STATUS.md` e ao `CHANGELOG.md` numa passada só,
-  no fim de cada fatia, no PR da fatia (`AGENTS.md` §9). Se a conversa fecha antes do fim da fatia, a passada é feita
-  no fechamento, antes do prompt (RF-13).
+  área daquele papel (por exemplo o §12 do plano). Nunca fica só na conversa.
+- **RF-24.** O Documentador em lote: Assumption 12.
 
 ### 2.9 Sprint 0
-- **RF-25 (E80·3·A).** O Sprint 0 de base é o item 5a da fila e vem depois do item 5·0. **Não é escopo desta spec**;
-  ela só o cita. Ele será o primeiro sprint feito com estas regras, se este PR for juntado antes.
+- **RF-25 (E80·3·A).** O Sprint 0 de base é o item 5a da fila e vem depois do item 5·0. **Este PR é a parte (4) do
+  item 5a** ("as regras novas (E77, E79, E80)"), feita agora por ordem do dono (topo desta spec). As partes (1) a (3)
+  **não são escopo desta spec**; ela só as cita.
 
 ## 3. Critérios de aceite
 Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de outro papel, `AGENTS.md` §9).
@@ -161,21 +166,22 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
   gravam o próprio relatório em `specs/<pasta>/revisao-<área>.md` com papel, rodada, data e commit;
   `documentador.md` não diz mais que grava o relatório literal de quem só lê, e ainda diz que é o único que mexe em
   fila, `docs/STATUS.md` e `docs/decisoes/`.
-- **CA-05 (RF-15, RF-17, RF-18).** `docs/guias/processo-sdd.md` tem a lista de peças na fase de desenho (Designer e
-  Arquiteto; existe ou nova, com o arquivo) e a revisão conjunta do plano antes do código, com os revisores do tipo
-  (§3), a skill `speckit-analyze` como opção e a regra "só se constrói sem Bloqueia".
+- **CA-05 (RF-15, RF-17, RF-18; Assumption 13).** `docs/guias/processo-sdd.md` tem a lista de peças na fase de
+  desenho (Designer e Arquiteto; existe ou nova, com o arquivo) e a revisão conjunta do plano antes do código, com os
+  revisores da Assumption 13 (com lista de peças, o Revisor de código sempre entra), a skill `speckit-analyze` como opção e a regra "só se constrói sem Bloqueia".
 - **CA-06 (RF-19).** `AGENTS.md` §9 e `docs/guias/processo-sdd.md` dizem: fatia de até 10 tarefas, funciona e se testa
   sozinha, uma rodada de revisão, PR e pedido de merge próprios.
-- **CA-07 (RF-20, RF-21).** `docs/guias/processo-sdd.md` traz as 6 fases na ordem do RF-20, a ordem dentro da fatia
-  (peças, servidor e banco, tela), a retrospectiva de 3 linhas e a fase de cada etapa da tabela §2; o §4 (paradas do
+- **CA-07 (RF-20, RF-21; Assumptions 10 e 11).** `docs/guias/processo-sdd.md` traz as 6 fases na ordem do RF-20, a
+  ordem dentro da fatia (Assumption 10), a retrospectiva (Assumption 11) e a fase de cada etapa da tabela §2; o §4 (paradas do
   dono) fala em M1 a M4. Etapa retirada ou juntada está no `plan.md` com motivo e norma.
-- **CA-08 (RF-22 a RF-24).** `AGENTS.md` §5 e `documentador.md` dizem: resposta do dono gravada na hora; proposta de
+- **CA-08 (RF-22, RF-23; Assumption 12).** `AGENTS.md` §5 e `documentador.md` dizem: resposta do dono gravada na hora; proposta de
   papel no arquivo da área no mesmo turno; fila, `docs/STATUS.md` e `CHANGELOG.md` numa passada só no fim de cada
   fatia, ou no fechamento se a conversa fecha antes.
-- **CA-09 (RF-05, RF-12, RF-24).** `gerente-projeto.md` diz que o Gerente monta e mantém o Painel do sprint, corta o
+- **CA-09 (RF-05, RF-12; Assumption 11).** `gerente-projeto.md` diz que o Gerente monta e mantém o Painel do sprint, corta o
   sprint para caber no M1 e escreve a retrospectiva; `.claude/skills/falar-com-o-dono/SKILL.md` aponta para a seção
   "Painel do dono" do molde; `planejar-tarefa` e `construir-tarefa`, se citam as etapas, citam as fases novas.
-- **CA-10 (RF-25).** O PR não muda o item 5a nem o 5·0 da fila além do estado; nenhum arquivo do Sprint 0 é criado.
+- **CA-10 (RF-25).** O PR não muda o item 5a nem o 5·0 da fila além do estado (o 5a pode marcar a parte (4) como
+  feita); nenhum arquivo do Sprint 0 é criado.
 - **CA-11 (escopo).** O PR só muda os arquivos que o `plan.md` permitir (§6); nenhum arquivo de `src/`, `supabase/`,
   `e2e/` ou `.github/`.
 - **CA-12 (primeiro uso).** No primeiro sprint depois do merge, o Painel tem os campos (a) a (e), e cada resposta do
@@ -191,11 +197,12 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 - **E79·3·A:** quatro cortes (RF-14 a RF-16a).
 - **E80·1·A:** lista de peças na fase de desenho e revisão conjunta do plano (RF-17, RF-18).
 - **E80·2·A:** fatias de até 10 tarefas, com PR e merge próprios (RF-19).
-- **E80·3·A:** Sprint 0 de base, item 5a (RF-25, fora do escopo).
+- **E80·3·A:** Sprint 0 de base, item 5a; este PR é a parte (4) dele (RF-25).
 - **E81:** só contexto (merge da Agenda e o item 5·0, que vem antes do 5a).
 
 Sem dúvidas novas ao dono: o conteúdo é o das opções escolhidas; o que faltava de detalhe é processo, decidido pela
-norma em §5.
+norma em §5. As Assumptions 9 a 13 vão à vista do dono na próxima mensagem do Gerente de projeto (revisão 5b, B3),
+porque entraram depois da aprovação.
 
 ## 5. Assumptions (o papel decidiu; recuse pelo número)
 1. "O sprint entregou" (RF-11 a) = o PR da **última** fatia do sprint foi juntado; o merge de uma fatia do meio não
@@ -214,6 +221,25 @@ norma em §5.
    (RF-24) e ficaria atrasado no M1 e no M2.
 8. Revisão do texto (etapa 9): o Gerente de projeto revê o que o Documentador escrever, e outro papel revê o que o
    Gerente escrever (quem escreve não revisa, `AGENTS.md` §3 item 2).
+
+9. **Botão de copiar no Painel:** cada decisão em aberto no Painel tem um botão que copia a resposta para colar no
+   chat (RF-05 e). Vem da página "modelo de trabalho completo" do Painel, mostrada ao dono antes da E80; nenhuma
+   linha de decisão o descreve. O dono respondeu a E80 e disse "gostei desse formato" (§1). Norma: Nielsen
+   (prevenção de erro: o código colado não se digita errado).
+10. **Ordem dentro da fatia:** peças, depois servidor e banco, depois tela (RF-20, fase 4). Mesma fonte da 9. Norma:
+   Clean Architecture (de dentro para fora: o que a tela usa já existe quando ela é feita).
+11. **Retrospectiva de 3 linhas** em cada fechamento (RF-20, fase 6): o que funcionou, o que atrapalhou, o que muda no
+   próximo sprint; quem escreve e onde, Assumption 4. Mesma fonte da 9. Norma: Scrum Guide (Sprint Retrospective).
+12. **Documentador em lote** (RF-24): o Documentador leva tudo à fila, ao `docs/STATUS.md` e ao `CHANGELOG.md` numa
+   passada só, no fim de cada fatia, no PR da fatia (`AGENTS.md` §9); se a conversa fecha antes do fim da fatia, a
+   passada é feita no fechamento, antes do prompt (RF-13). A resposta do dono continua gravada na hora (RF-22). Mesma
+   fonte da 9, e o pedido da E80 ("trabalho do documentador que está pesado"). Norma: Kanban (menos passadas, mesmo
+   controle).
+13. **Quais revisores entram na revisão conjunta do plano (RF-18):** a E80·1·A diz "todos os revisores (design,
+   código, banco, segurança e risco)"; esta spec lê como os revisores do tipo de trabalho (`processo-sdd.md` §3),
+   para um sprint de texto não chamar o revisor de banco. Quando há lista de peças, o **Revisor de código sempre
+   entra** na 5b, mesmo em sprint só de tela (E79·3·A, corte 2: "o Revisor de código confere no plano quais peças").
+   Norma: guia de revisão de código do Google (revisa quem conhece a área).
 
 Nada de acesso, dado de cliente ou de saúde, dinheiro ou produção está nestas Assumptions; a publicação continua só
 com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
@@ -235,8 +261,13 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
    corte do sprint, uma conferência do fechamento, retrospectiva, relatório próprio).
 8. `docs/STATUS.md` (estado e §Como continuar com o gatilho novo) e `CHANGELOG.md` (uma entrada em "Ainda não
    lançado"), pelo Documentador.
-9. `docs/decisoes/2026-11-27-fundacao.md`: só se as linhas da E77 à E81 ainda não estiverem na `previas` (§8).
-10. Esta pasta: `spec.md`, `plan.md`, `tasks.md` e os relatórios de revisão.
+9. `docs/decisoes/2026-11-27-fundacao.md` e `docs/auditorias/conversas/2026-11-29-sessao-7dZ.md`: só o cherry-pick
+   das linhas que não estão na `previas` (§8) e resposta nova do dono, em linha nova.
+10. **Faxina da auditoria do Gerente de projeto** (`docs/auditorias/2026-11-29-pendencias.md`, 29/11; `AGENTS.md` §9,
+   documentos de controle em dia no mesmo PR): `SECURITY.md` (§7 com a prova do gitleaks e do Dependabot), os ADRs
+   0002, 0003, 0004, 0005, 0006, 0018 e 0019 (status com a prova), `docs/auditorias/2026-11-29-pendencias.md` e
+   `docs/auditorias/2026-11-29-seguranca-p7.md`. Não é requisito desta spec; entra por ser controle.
+11. Esta pasta: `spec.md`, `plan.md`, `tasks.md` e os relatórios de revisão.
 
 ## 7. O que não muda
 - Nenhuma tela, nenhum dado, acesso, dinheiro ou produção; `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`.
@@ -251,7 +282,7 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
   201, iguais às desta branch). As da E81·1·A à E81·3·A, a observação da E81, o "Entendimento (Sprint 0…)", a
   "Pergunta do dono (linha de corte…)", a fila com os itens 5·0 e 5a e a revisão da conversa 7dZ vieram por
   cherry-pick, com o texto da `fix/agenda-vazio-sem-bloquear` (`decisoes/` igual ao da `c9522f6`). Este PR não
-  espera o do item 5·0; o conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md` resolve-se na `fix/`, depois
+  espera o do item 5·0, pela ordem do dono citada no topo; o conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md` resolve-se na `fix/`, depois
   deste merge. A ordem dos merges continua do dono.
 - **Sinal do resumo automático (E79·2·A):** a documentação oficial do Claude Code fala da compactação automática e
   dos ganchos `PreCompact`, `PostCompact` e `SessionStart`, mas não diz que a IA recebe um aviso sem gancho (ADR 0027,
@@ -263,14 +294,17 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
   linhas citadas no topo (E77·A, E79, E80) estão na `previas`.
 - **Divergência de texto a conferir:** a linha E79·1·A diz "(1) aprovar a meta e as entregas"; esta spec diz "meta,
   entregas e fatias", porque a E80·2·A criou as fatias. A linha E79·3·A diz "o Revisor de código confere no plano
-  quais peças"; esta spec segue a E80·1·A, que amplia para todos os revisores do tipo. O Gerente confere na 5b.
+  quais peças"; esta spec segue a E80·1·A, lida como na Assumption 13, com o Revisor de código sempre na 5b quando
+  há lista de peças.
 
 ## 9. Não verificado
 - O texto das opções no Painel do dono (https://claude.ai/artifact/M5qKdSNN2hFhP1CYQmgqu9): não foi lido; valeu o
   texto das linhas de `docs/decisoes/` na `origin/fix/agenda-vazio-sem-bloquear`.
-- A ordem das fases do RF-20 (peças, servidor e banco, tela), a retrospectiva de 3 linhas e o "Documentador em lote"
-  (RF-22 a RF-24) vêm do pedido passado ao Analista e do pedido do dono da E80; as linhas de `docs/decisoes/` não os
-  descrevem letra por letra. Se o Painel disse outra coisa, vale o Painel, e o Analista corrige.
+- A página "modelo de trabalho completo" do Painel, fonte das Assumptions 9 a 12: não a li; a fonte gravada é a fala
+  19 da revisão da conversa 7dZ ("gostei desse formato"). Se a página disse outra coisa, vale a página, e o Analista
+  corrige.
+- A fala da ordem do dono no topo ("Então arrume isso…"): veio da conversa principal; não a conferi no chat e ela
+  ainda não está em `docs/decisoes/` (o Documentador grava).
 - Se o Claude Code mostra à IA o primeiro resumo automático, sem gancho (§8).
 - Se um subagente pode criar ou atualizar o Painel do dono (§8; ADR 0027, Decisão 5).
 - CA-12: só se verifica no primeiro sprint depois do merge.
@@ -281,4 +315,5 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 | Data | Código | Fala literal | O que mudou | Commit |
 |---|---|---|---|---|
 | 29/11/2026 | E77·A, E79·1·A a E79·3·A, E80·1·A a E80·3·A | "E77a: o que quero é que façamos como uma empresa física…" · "E79·1·A, E79·2·A, E79·3·A" · "E80·1·A, E80·2·A, E80·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | spec criada com "Status: Approved" | `dfa887d` |
-| 29/11/2026 | — (etapa 5, `revisao-5.md`) | — (sem fala nova; texto e regra, sem tela, acesso, dado, dinheiro ou produção, `AGENTS.md` §4) | Fontes e §8 com o fato do ADR 0027 (Contexto 5 e 6, Decisões 5 a 7); RF-23 diz onde vai a proposta do dono (RF-22); Assumption 7: o estado no Painel segue o `tasks.md` e os relatórios, não o `docs/STATUS.md`; §9 em dia | (este commit) |
+| 29/11/2026 | — (etapa 5, `revisao-5.md`) | — (sem fala nova; texto e regra, sem tela, acesso, dado, dinheiro ou produção, `AGENTS.md` §4) | Fontes e §8 com o fato do ADR 0027 (Contexto 5 e 6, Decisões 5 a 7); RF-23 diz onde vai a proposta do dono (RF-22); Assumption 7: o estado no Painel segue o `tasks.md` e os relatórios, não o `docs/STATUS.md`; §9 em dia | `2c83326` |
+| 29/11/2026 | — (revisão 5b e 7b do Gerente, B1, B2, B3, R4, R5) | "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa e de modo que ela consiga entender no seguimento dela depois. … define tudo, configura tudo, tapa todo erro, avalia tudo se já tá organizado e pronto, revisa, estrutura, e depois começa pela ordem adequada" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | topo com a ordem do dono para este PR (B1); botão de copiar, ordem dentro da fatia, retrospectiva e Documentador em lote passam a Assumptions 9 a 12 (B3); leitura dos revisores da 5b e o Revisor de código com lista de peças na Assumption 13 (R4); este PR é a parte (4) do 5a (R5); §6 com a faxina (B2); RF-23 volta a falar só da proposta de papel; §9 em dia | (este commit) |
