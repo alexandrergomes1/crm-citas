@@ -140,3 +140,43 @@ Arquivos principais:
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/adr/0027-modelo-de-trabalho-fases-relatorios-e-registros.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/moldes/pergunta.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/decisoes/2026-11-27-fundacao.md
+
+---
+
+## Analista de requisitos · skills · rodada 1
+
+Papel: Analista de requisitos · Norma: IEEE 29148 e BABOK · rodada 1 · 29/11/2026 · commit revisado `f41f712`.
+Gravado pelo próprio revisor (RF-16; plano §2, linha 4, coluna "Revisa"). Não escrevi as skills nem a spec.
+Lidos: `.claude/skills/falar-com-o-dono/SKILL.md`, `planejar-tarefa/SKILL.md`, `construir-tarefa/SKILL.md`, contra
+`AGENTS.md`, `docs/guias/processo-sdd.md`, `docs/moldes/pergunta.md`, a spec (RF, CA, Assumptions) e o plano §3.4.
+
+**Veredito: Libera com ressalvas.** As 3 skills são curtas, só apontam e citam as fases novas (CA-09). Não achei
+regra fora da spec: cada passo novo tem fonte (RF-02, RF-05, RF-11 a RF-13, RF-16 a RF-20; Assumptions 10, 11, 12,
+16, 18; ADR 0027, Decisão 5). Não achei contradição que mude o resultado; achei 4 pontos que confundem quem segue a
+receita ao pé da letra (K1 a K4) e 4 leves (K5 a K8).
+
+| # | Achado | Onde | Quem corrige |
+|---|---|---|---|
+| K1 | **Branch da 1ª fatia aberta duas vezes.** O `planejar-tarefa` passo 2 abre a branch; o `construir-tarefa` passo 7c abre "a branch da fatia" de novo, já na 1ª fatia. O guia (etapa 2) diz que a branch da fatia **seguinte** sai da `previas` depois do merge da anterior. Escrever no 7c: "da 2ª fatia em diante; a 1ª usa a branch do passo 2 do `planejar-tarefa`". O nome "7c" também não existe no guia; melhor "2 (cada fatia)", como no guia ("a etapa 2 e as etapas 8 a 13 se repetem"). | `construir-tarefa` l. 13 e 24; `planejar-tarefa` l. 11 | Arquiteto |
+| K2 | **5b sem a regra do Revisor de código e com a lista toda.** O passo 5b lista os 5 revisores; quem lê pode chamar todos sempre. A spec (Assumption 13) e o guia (etapa 5b) dizem: só os do tipo, e com lista de peças o `revisor-codigo` entra sempre. Acrescentar essas duas frases (só apontar o guia). | `planejar-tarefa` l. 20 | Arquiteto |
+| K3 | **Qual molde no M1.** O passo 3 diz "nos momentos do sprint, a parada é a do molde daquele momento", mas o molde não tem parada com o nome M1: tem o Painel, "No M1", e as paradas "Pergunta", "Aprovação da spec" (M2) e "Pedido de merge" (M3 e M4). Dizer qual: M1 = "Pergunta ou aprovação de arquivo" com o Painel ("No M1"); M2 = "Aprovação da spec"; M3 e M4 = "Pedido de merge". Se o Gerente (revisor do molde) achar que falta a parada M1 no molde, o achado é dele. | `falar-com-o-dono` l. 11 | Arquiteto |
+| K4 | **Fechamento no meio do sprint.** A Fase 6 do `construir-tarefa` não diz o que o `AGENTS.md` §5 e §7 dizem: se a conversa fecha antes do fim da fatia, o lote do Documentador é feito no fechamento, antes do prompt; e o sprint segue na conversa nova, com o mesmo Painel (Assumptions 12 e 15). Do jeito que está, a Fase 6 parece só vir depois do passo 13. Apontar as duas regras. | `construir-tarefa` l. 26-27 | Arquiteto |
+| K5 | O passo 9 diz "Fila, `STATUS` e `CHANGELOG`: numa passada só no fim da fatia". O `AGENTS.md` §5 diz "o **resto** da fila": a proposta pode ir à fila no mesmo turno (a l. 23 da mesma skill diz isso). Trocar por "o resto da fila" e acrescentar "ou no fechamento, se a conversa fecha antes". | `falar-com-o-dono` l. 18 | Arquiteto |
+| K6 | A ordem 6 → 5 → 5b → 7 → 7b está certa (guia §2: "a ordem que vale é a das fases"), mas a skill não diz isso; quem lê pensa que é erro de número. Uma frase no topo: "o número é o da etapa no guia; a ordem é a das fases". | `planejar-tarefa` l. 7-19 | Arquiteto |
+| K7 | A linha "A regra vale onde está escrita" lista `AGENTS.md` §3, §6, §8 e §9, mas a skill usa também §4, §5 e §7 (pergunta ao dono, lote, conversa grande). | `construir-tarefa` l. 8 | Arquiteto |
+| K8 | Os cabeçalhos dizem "revisão pendente, T-90". Depois desta rodada, apontar para esta seção de `revisao-texto.md` com o veredito. | `falar-com-o-dono` l. 5; `planejar-tarefa` l. 5; `construir-tarefa` l. 6 | Arquiteto |
+
+Fora do escopo deste PR (já estavam na `previas`, não bloqueiam; ficam para a proposta de faxina, se o Arquiteto
+quiser): o passo 1 do `falar-com-o-dono` não cita "o que a spec não cobre" (`AGENTS.md` §4; o `construir-tarefa`
+l. 30 cita); o "(dedução)" no passo 0 do `construir-tarefa`; o passo 3 do `planejar-tarefa` não diz que o papel da
+área também lê o antigo (guia, etapa 3).
+
+**Sem contradição com:** `AGENTS.md` §3 a §9 (inclusive a linha do §8 "Uma tarefa (ou fatia)"), o guia §2 a §4 e o
+molde ("Painel do dono", "Aprovação da spec", "Pedido de merge", "Troca de conversa", "Proibido").
+Depois da correção, eu confiro de novo só K1 a K8 (E16·2).
+
+### Não verificado
+- Se a skill `construir-tarefa`, com `disable-model-invocation: true`, é carregada na pasta de trabalho com o texto
+  desta branch ou da pasta principal (plano §10).
+- O texto do Painel do dono (artefato): não abri.
+- O molde e os papéis como texto: a revisão é do Gerente (e do Documentador, no `gerente-projeto.md`).
