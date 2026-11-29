@@ -45,7 +45,7 @@
   `lista-horarios`, `acoes` em `Painel`/`Folha`, `Erro` sem frase, `dataLonga`/`dataPorExtenso` com `semAno` e
   maiúscula, nota embaixo do nome e pílula do agora; T21 com a tela que só compõe essas peças.
 - **R8, R9 e ressalva do design (29/11/2026):** T20 sem `pendingComponent` (`e90804f`); T21 com `useLeituraDoDia`,
-  `key` = dia pedido, `situacaoDaLeitura` com teste e a medida do branco da primeira pintura.
+  `key` = dia pedido, `situacaoDaLeitura` com teste; o branco da primeira pintura medido fora do e2e (`plan.md` §12).
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -211,8 +211,13 @@
   dia pedido; Sua conta aberta não se perde quando a leitura chega. **R9:** a decisão de `useLeituraDoDia` sai para a
   função pura **`situacaoDaLeitura`** (em `agenda.tsx`), com teste de unidade em `agenda.test.tsx` (sem leitura →
   carregando; mesma fonte → pronta ou erro; mesmo dia com dados anteriores → pronta com eles; outro dia → carregando).
-  **Ressalva do design:** `e2e/agenda-estados.spec.ts` mede o branco da primeira pintura da área da Agenda com rede e CPU
-  lentas; se passar de 1 s, a área mostra o carregando já na primeira pintura.
+  **Ressalva do design, branco da primeira pintura:** medido fora do e2e, num build de produção (`pnpm build`, servido com `srvx serve --prod`), com
+  Playwright num teste à parte, rede "Slow 4G" do DevTools (150 ms de latência, 1,6 Mbit/s para baixo, 750 kbit/s para
+  cima) e CPU 4 vezes mais lenta, em 7 rodadas: **branco de 0,32 a 0,54 s**, abaixo do limite de 1 s, então a área
+  **não** mostra o carregando já na primeira pintura. O e2e não mede: roda em modo de desenvolvimento, onde o número
+  passa de 5 s e não diz nada sobre produção. O número fica gravado em `specs/20261128-020000-agenda/revisao-design.md`,
+  que o Documentador grava na T30 (`plan.md` §12, com as ressalvas 1 e 2 do design e a
+  proposta da medida automática).
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
   `plan.md` §7, **inclusive o botão Equipe ausente para a profissional e para a dona que é a única coluna** (L2), M =
   colunas que a pessoa pode ver (R5), a profissional que escondeu a própria coluna continua vendo-a (R6), a escolha do

@@ -51,8 +51,8 @@
   0006 · D12).
 - **R8 e R9 da revisão de código e ressalva do design (29/11/2026; texto ao código `e90804f`):** a rota da Agenda sem
   `pendingComponent`: o `loader` devolve `{ dia, dados: Promise }`, `useLeituraDoDia` dá carregando, pronta ou erro na
-  mesma árvore e a tela tem `key` = dia pedido (§5.6; ADR 0006 · D5); `situacaoDaLeitura` pura com teste (R9) e a
-  medida do branco da primeira pintura no e2e (T21).
+  mesma árvore e a tela tem `key` = dia pedido (§5.6; ADR 0006 · D5); `situacaoDaLeitura` pura com teste (R9); o branco da
+  primeira pintura foi medido fora do e2e, num build de produção (0,32 a 0,54 s; §12).
 - **R8 da revisão de código (29/11/2026; decisão técnica de escopo):** `e2e/entrar.spec.ts` entra no §10 só na
   `abrirSuaConta` (esperar o fim do carregando da Agenda, que passou a ser o destino de `/` pela RF-12);
   `e2e/preparo-global.ts` não abre para isso (§10, §12).
@@ -739,8 +739,19 @@ fica como está; vale o ADR 0021).
   (`_app.tsx` ainda não desenha a barra), só a vitrine e o `e2e/vitrine.spec.ts`. Não verificado: se quem usa entende o
   botão sem nome escrito.
 - **Rota `/agenda` sem SSR (D5):** a grade só aparece depois do `loader` no navegador. Não verificado: o que o servidor
-  desenha para a rota antes disso (nada da área da Agenda até o `loader` rodar no navegador); o e2e mede o branco da
-  primeira pintura (T21). O caminho de `useMatch` com
+  desenha para a rota antes disso (nada da área da Agenda até o `loader` rodar no navegador). **Branco da primeira
+  pintura:** medido fora do e2e, num build de produção (`pnpm build`, servido com `srvx serve --prod`), com
+  Playwright num teste à parte, rede "Slow 4G" do DevTools (150 ms de latência, 1,6 Mbit/s para baixo, 750 kbit/s para
+  cima) e CPU 4 vezes mais lenta, em 7 rodadas: **branco de 0,32 a 0,54 s**, abaixo do limite de 1 s, então a área
+  **não** mostra o carregando já na primeira pintura. O e2e não mede: roda em modo de desenvolvimento, onde o número
+  passa de 5 s e não diz nada sobre produção. O número fica gravado em `specs/20261128-020000-agenda/revisao-design.md`,
+  que o Documentador grava na T30.
+  **Ressalva 1 do design:** nesse vão aparece o fundo `--page` vazio; faltam a superfície da grade, a barra do topo do
+  1440 (título, busca e "+ Adicionar ▾") e o cabeçalho do 390 (☰, título e data); ficam à vista só o menu lateral
+  (1440) e a barra de baixo (390). **Ressalva 2 do design:** se o tempo subir, a saída é o servidor desenhar a moldura
+  com as linhas cinza, sem voltar a ter duas árvores (R8). **Proposta para o futuro** (Arquiteto): uma medida automática
+  que falhe acima de 1 s, que exige um e2e de produção, que não existe; o Documentador a leva à seção sem ordem de
+  `docs/BACKLOG.md`. O caminho de `useMatch` com
   a árvore gerada (D18) não foi rodado.
 - O §2.6 e o §2.7 tocam arquivos do Entrar já juntados: se os revisores de D10/D11 recusarem, RF-11 e o envelope ficam
   sem caminho e o plano volta à 5b.

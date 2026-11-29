@@ -183,9 +183,15 @@ pura `faixaVisivel` em `grade.ts` com teste (CA-01); seletor de horários, banco
   PostgREST devolve `timestamp` sem fuso ao `supabase-js` (formato do texto) não foi lido.
 - D3: o plano de consulta do Postgres com o piso `inicioDoDia` não foi visto (`explain`); a forma do filtro no PostgREST é do
   Engenheiro de dados na T14.
-- D5: com `ssr: false` e sem `pendingComponent`, a área da Agenda fica em branco até o `loader` rodar no navegador; o
-  tempo desse branco com rede e CPU lentas não foi medido (o e2e da T21 mede; passou de 1 s, a área mostra o carregando
-  já na primeira pintura).
+- D5: com `ssr: false` e sem `pendingComponent`, a área da Agenda fica em branco (fundo `--page`; só o menu lateral no
+  1440 e a barra de baixo no 390) até o `loader` rodar no navegador. Medido fora do e2e, num build de produção (`pnpm build`, servido com `srvx serve --prod`), com
+  Playwright num teste à parte, rede "Slow 4G" do DevTools (150 ms de latência, 1,6 Mbit/s para baixo, 750 kbit/s para
+  cima) e CPU 4 vezes mais lenta, em 7 rodadas: **branco de 0,32 a 0,54 s**, abaixo do limite de 1 s, então a área
+  **não** mostra o carregando já na primeira pintura. O e2e não mede: roda em modo de desenvolvimento, onde o número
+  passa de 5 s e não diz nada sobre produção. O número fica gravado em `specs/20261128-020000-agenda/revisao-design.md`,
+  que o Documentador grava na T30.
+  Nenhuma medida automática trava esse número (exige e2e de produção, que não existe; proposta no `plan.md` §12). Se o
+  tempo subir, a saída é o servidor desenhar a moldura com as linhas cinza, sem voltar a ter duas árvores.
 - D14 e D19: a forma final das migrations e o efeito no `010_base_estrutura_test.sql` são do Engenheiro de dados (ADR
   0007, ainda não escrito); `btree_gist` no banco local não conferido.
 - D17: o "sem salto" da rolagem ao alargar a faixa só é provado pelo e2e, ainda não escrito.
