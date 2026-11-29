@@ -30,6 +30,9 @@
 - **Regra de tempo do dono, E74 (28/11/2026):** hora de parede fixa, todo dia com 24 h e 96 horários, `timestamp
   without time zone`, `tsrange`, fuso só para "hoje" e "agora" (`plan.md` §3.1, §4.3, §5; ADR 0006). T0c fechada; T3,
   T5, T7, T8, T10, T14, T16, T21 e T22b reescritas; saem os dias de 23 e 25 h, a 2ª passagem e Santiago.
+- **T24, 2ª parte (29/11/2026):** T10 com `quartoLivre`/`proximoLivre`/`primeiroLivre` e `ocupaOHorario`; T15 com
+  `criarSoNaPropria`; T19 com o `MenuAcoes` aberto de fora; T21 sem as cópias e com o Profissional por
+  `criarSoNaPropria`; T22b com o caso da RF-23.
 - **Lacunas da construção das telas (29/11/2026):** T15 com o `fuso` na resposta; T19 com o `MenuAcoes` estendido; T20
   e T21 com o `e2e/escolher-estudio.spec.ts` e a tela sem `MenuComNota`.
 - **B1 do Revisor de código na T24 (29/11/2026):** T7 com os nomes construídos (`agoraNoFuso`, `hojeNoFuso`,
@@ -106,7 +109,8 @@
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
   `faixaVisivel` 08:00–20:00 que se alarga por item e, só no dia de hoje, até a hora atual, ADR 0006 · D17;
   `rolagemInicial`; casos do `plan.md` §5.2; faixa nunca passa de 00:00–24:00, também nos dias de troca de horário,
-  E74).
+  E74; **`quartoLivre`, `proximoLivre` e `primeiroLivre`** trazidos de `paginas/agenda/grade.tsx`, contando só o que
+  `ocupaOHorario` conta, com teste de Cancelado e Ausência que não ocupam).
 - [ ] **T11** · `acesso.ts` + teste: `ehColuna`, `colunasVisiveis`, `podeGravarNa` (linha antiga e nova); só alcance e
   `usuarioId`, nunca papel.
 - [ ] **T12** · Apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
@@ -126,7 +130,8 @@
   (`"2026-10-25T01:00:00"`) e corta para `AAAA-MM-DDTHH:MM`, sem `Date`; criar sem `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
 - [ ] **T15** · `src/server/agenda/esquemas.ts` e `ler-dia.ts` + teste (`agenda.ver`, `grava: false`; `{ dia?,
   escondidas }` com no máximo 200 `uuid`, ignorada com M ≤ 1 (R6); teto de 200 colunas; janela de `dia`; CA-04; CA-13: só a própria coluna com `proprios`; colunas
-  escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; **`fuso` na resposta**, tirado de
+  escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; **`criarSoNaPropria`** (`ctx.alcances['agenda.criar'] === 'proprios'`;
+  `proprios` → verdadeiro, `todos` e ausente → falso); **`fuso` na resposta**, tirado de
   `ctx.fuso` sem ida nova ao banco, com o teste comparando ao contexto falso; ≤ 2 leituras contadas pelo `fetch` falso de
   `criarCliente`).
 - [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (antes, em `src/server/portas/acao.ts`, só a linha 7 do comentário
@@ -147,8 +152,8 @@
 - [ ] **T19** · Peças do `DESIGN.md` §7b em `src/app/ui/` (`plan.md` §5.6; ADR 0006 · D12): `grade-agenda` (faixa,
   cabeçalho de coluna, cartões, "+N", aviso do teto, linha do agora em `--id`, horário vazio escolhido), `seletor-data`,
   **`lista-horarios`** (peça nova, §7b·14), ajustes em `campos` (campo só leitura) e `botao` (atalho de 36, lupa
-  esmaecida), **`MenuAcoes` estendido em `camadas.tsx`/`.css`** (gatilho preto para "+ Adicionar ▾" e item com a nota
-  "em desenvolvimento"; ADR 0006 · D12) e **`icone.tsx` com `menu`, `list-ordered`, `calendar-range` e `check`**
+  esmaecida), **`MenuAcoes` estendido em `camadas.tsx`/`.css`** (gatilho preto para "+ Adicionar ▾", item com a nota
+  "em desenvolvimento" e abertura por um gatilho de fora, com `aberto`, `onFechar` e a âncora; ADR 0006 · D12) e **`icone.tsx` com `menu`, `list-ordered`, `calendar-range` e `check`**
   (`DESIGN.md` §5); com `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`.
 - [ ] **T19a** · **Botão do meio em todo o app (E60·2; `plan.md` §5.6; ADR 0006 · D18):** em `src/app/ui/estrutura.tsx`
   e `estrutura.css`, trocar o `Agendar` pelo `BotaoAdicionar`: círculo 52 `--ink`, só o ícone `calendar-plus`, sem nome
@@ -168,7 +173,9 @@
   `inicio.test.tsx`; `e2e/inicio.spec.ts` prova o redirecionamento; em `e2e/escolher-estudio.spec.ts`, só o endereço
   esperado depois de escolher a empresa passa de `/` a `/agenda` (RF-12; `plan.md` §10).
 - [ ] **T21** · `src/app/paginas/agenda/*` + `agenda.test.tsx`: "+ Adicionar ▾" em `adicionar.tsx` pelo `MenuAcoes`
-  estendido da T19 (gatilho preto, "Novo agendamento" com "em desenvolvimento"; a cópia `MenuComNota` sai; D12) (Novo
+  estendido da T19 (gatilho preto, "Novo agendamento" com "em desenvolvimento"; a cópia `MenuComNota` sai; o menu do horário vazio no computador também pelo `MenuAcoes`, aberto de fora, sem a cópia
+  em `grade.tsx`; `quartoLivre`/`proximoLivre`/`primeiroLivre` importados do domínio (T10); o Profissional do
+  bloqueio por `criarSoNaPropria`, nunca pela quantidade de colunas (RF-23); D12) (Novo
   agendamento · Bloquear horário; RF-08, E60·1·A, E60·5); linha do agora, faixa até a hora atual e Início padrão de
   hoje pelo `fuso` da resposta de `agenda.dia.ler` (T15; nunca o fuso do navegador, E74); com a mesma constante de opções da folha "Adicionar"; a Agenda lê e limpa o
   pedido "abrir bloqueio" do layout; **sem "+ Adicionar" no topo do celular** (RF-25, E72·2·A); grade na faixa 08–20 que se alarga (RN-11);
@@ -191,8 +198,8 @@
   do item do menu**, E70·1·A), `e2e/agenda-acessibilidade.spec.ts` (CA-08); verdes em 390 e 1440.
 - [ ] **T22b** · `e2e/agenda-e72.spec.ts` (CA-17; E72·1·A, E72·2·A, E71·3·A, E71·4·B, E74: RF-13 teclado, RF-15, RF-21
   "Sem nome", RF-23, RF-24, RF-25; no dia de troca de horário, 96 horários, cada hora uma vez, grade de 24 h e o
-  bloqueio das 01:00 continua às 01:00 depois de recarregar); verdes em
-  390 e 1440.
+  bloqueio das 01:00 continua às 01:00 depois de recarregar; RF-23 com a dona numa empresa só com ela: Profissional vazio
+  e obrigatório, e a profissional com o campo preso a ela); verdes em 390 e 1440.
 - [ ] **T23** · Conferir o escopo: `git diff --name-only origin/previas...HEAD` contra o `plan.md` §10; todos os
   comandos verdes; CI verde no PR de rascunho.
 
