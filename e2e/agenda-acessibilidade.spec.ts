@@ -28,7 +28,14 @@ test('tela fechada e cada camada aberta, sem violação (CA-08)', async ({ page 
   expect(await violacoes(page)).toEqual([])
 
   // Painel (computador) ou folha (celular) do bloqueio, e a janelinha de excluir
-  await page.locator('.ds-estado').getByRole('button', { name: 'Bloquear horário' }).click()
+  // pelo "+ Adicionar ▾" (computador) ou pelo botão do meio e a folha "Adicionar" (celular), RF-08; o dia vazio não tem botão
+  if (ehCelular(info)) {
+    await page.getByRole('navigation').getByRole('button', { name: 'Adicionar' }).click()
+    await page.getByRole('dialog', { name: 'Adicionar' }).getByRole('button', { name: 'Bloquear horário' }).click()
+  } else {
+    await page.getByRole('button', { name: 'Adicionar', exact: true }).click()
+    await page.getByRole('menu', { name: 'Adicionar' }).getByRole('menuitem', { name: 'Bloquear horário' }).click()
+  }
   await painel(page).getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
   expect(await violacoes(page)).toEqual([])
   await painel(page).getByRole('button', { name: 'Salvar' }).click()
