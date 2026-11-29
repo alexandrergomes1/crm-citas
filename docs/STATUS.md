@@ -3,6 +3,10 @@
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
 ## Onde estamos (29/11, conversa `session_018cV8b7dZ8LuQJTZX4sMo68`; PR #10 juntado: troca de conversa pela regra de conversa grande, E73)
+- **Item 5·0 (dia vazio sem "Bloquear horário"): em andamento** (conversa de 29/11, item 5·0), branch
+  `fix/agenda-vazio-sem-bloquear`: spec (`305f539`, `268a766`), plano (`0d359fd`, `14a7322`), `DESIGN.md`
+  (`4b3795e`); etapa 5b **Libera na 2ª rodada** (`revisao-5b.md`); revisão de design **Libera com ressalvas**
+  (`revisao-design.md`). **Parado esperando a E83 do dono** (vazio da v1: A recomendada, B, C) no Painel do dono.
 - **Onde o dono lê:** o [Painel do dono](https://claude.ai/artifact/M5qKdSNN2hFhP1CYQmgqu9), com o que lhe cabe e as
   opções de cada pergunta (E79·1·A, E79·3·A).
 - **Agenda, primeira versão (item 5): juntada** à `previas` (PR #10, commit pedido `d6f60cb`, squash `a2c723a`,
@@ -110,7 +114,7 @@
 ## Esperando o dono
 Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
 
-Desta conversa: **nada.** Respondidas nesta conversa: **E77·A** (plano da conversa), **E78** ("continuar aqui"),
+Desta conversa: **E83** (dia vazio da Agenda, item 5·0). Respondidas nesta conversa: **E77·A** (plano da conversa), **E78** ("continuar aqui"),
 **E79·1·A a E79·3·A** (formato de trabalho), **E80·1·A a E80·3·A** (modelo de trabalho; Sprint 0, item 5a) e
 **E81·1·A a E81·3·A** (merge da Agenda, vão de 0,54 s aceito, regras do `DESIGN.md` §8 para o app todo), mais a
 observação da E81 (item 5·0). E77·A, E79 e E80 viram regra só pelo PR de processo, ainda por fazer.

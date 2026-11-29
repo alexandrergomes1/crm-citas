@@ -705,3 +705,16 @@ O arquivo é `src/app/estilos/tokens.css`, não `src/app/ui/tokens.css`.
 - Se o commit 915c3bd é o que está na pasta: li o arquivo atual, sem `git`.
 
 Arquivos: `/home/user/crm-citas/src/app/estilos/tokens.css` · `/home/user/crm-citas/DESIGN.md` (§4 e §7b) · `/home/user/crm-citas/specs/20261128-020000-agenda/plan.md` (linhas 671–672) · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Item 5·0 (29/11/2026)
+
+Revisor de design · WCAG 2.2 e heurísticas de Nielsen · item 5·0 (observação da E81, E83) · 29/11/2026 · Libera com ressalvas
+1. DESIGN.md: o vazio da v1 fica sem botão, com "(a aprovar, E83)" em DESIGN.md:104, 183-184, 199 e 249; "Bloquear horário" nunca no vazio (observação da E81) em 105 e 249; continua no "+ Adicionar ▾" (68, 146), na folha do botão do meio (68, 105) e no menu do horário vazio (169). E81·3·A no lugar de "decisão do Designer" em 196 e 197, conforme docs/decisoes/2026-11-27-fundacao.md:204-205. Sim.
+2. Antes (agenda-vazio-390/1440): "Ainda não há bloqueios neste dia", a frase e "Bloquear horário" com contorno. Mostra o problema que o dono apontou. Sim.
+3. A (e83-a-390/1440): ícone calendar, "Ainda não há agendamentos neste dia" e "Os agendamentos do dia aparecem aqui.", sem botão; igual a DESIGN.md:183-184 e spec §4 (spec.md:134-136). Sim.
+4. B (e83-b-390/1440): "Novo agendamento" com contorno, esmaecido, e "em desenvolvimento" ao lado (DESIGN.md:197). Botão desativado fica fora da regra de contraste (WCAG 1.4.3). Imagem montada com disabled; o código ainda não existe. Sim.
+5. B em 390: a nota termina a cerca de 20 px da borda direita, acima da margem de 16 (DESIGN.md:58), mas apertada. Só nota; se a B for escolhida, o Designer confere a quebra do botão e da nota em 390 (volta ao Designer de produto).
+6. C (e83-c-390/1440): só a grade, como a opção diz. Muda a regra aprovada "estados de toda tela: vazio" (DESIGN.md:199; Nielsen 1, visibilidade do estado do sistema). Pelo §10 item 9, a C vai ao lado com o rótulo "muda regra aprovada". Sem esse rótulo na ficha, Bloqueia (volta ao Designer de produto).
+7. DESIGN.md:3 ainda diz "Em dia com: E74". Atualizar para E81 (volta ao Designer de produto). Ressalva.
+§10: 1 sim · 2 sim · 3 sim · 4 sim · 5 sim · 6 sim · 7 sim (contraste e toque não medidos) · 8 sim, nada fora · 9 sim, com a condição do achado 6.
+Não verificado: o diff do commit 4b3795e (conferi o DESIGN.md como está na branch); o texto da ficha da E83 e o rótulo da C; o leitor de tela e o foco nas opções (imagens feitas com page.evaluate, sem código construído).
