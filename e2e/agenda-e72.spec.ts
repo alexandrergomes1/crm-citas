@@ -73,7 +73,7 @@ test('RF-13 · horário vazio por teclado: ↑ e ↓ de 15 em 15 min pelos livre
 test('RF-23 · "Bloquear horário" sem hora tocada em outro dia: Data à vista, 08:00–09:00, Profissional vazio e obrigatório', async ({ page }, info) => {
   await abrir(page, info, 'agRecepcao', '2031-02-04')
   const p = await bloquearSemHora(page, info)
-  await expect(p.getByLabel('Data')).toHaveValue('ter, 4 fev 2031')
+  await expect(p.getByLabel('Data')).toHaveValue('Ter, 4 fev 2031')
   await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 08:00')
   await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 09:00')
   const profissional = p.getByLabel('Profissional')
@@ -110,7 +110,7 @@ test('RF-23 · no dia de hoje, o Início é o próximo quarto de hora depois de 
   p = await bloquearSemHora(page, info)
   await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 23:45')
   await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 24:00')
-  await expect(p.getByLabel('Data')).toHaveValue('ter, 11 fev 2031')
+  await expect(p.getByLabel('Data')).toHaveValue('Ter, 11 fev 2031')
 })
 
 test('RF-15 · a lista do Fim só tem horários depois do Início, e o Fim acompanha o Início', async ({ page }, info) => {

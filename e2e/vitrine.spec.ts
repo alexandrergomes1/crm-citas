@@ -30,6 +30,7 @@ const quadros = [
   'Agenda · Grade do dia',
   'Agenda · Data',
   'Agenda · Lista de horários',
+  'Agenda · Campo de horário',
   'Agenda · Bloqueio',
 ] as const
 
@@ -75,7 +76,7 @@ test('CA-3 · os 22 componentes e os tokens aparecem, cada um no seu quadro', as
   await expect(campos.getByText('Informe o telefone para enviar lembretes.')).toBeVisible()
   await expect(campos.getByRole('combobox', { name: 'Categoria' })).toBeVisible()
   await expect(campos.getByRole('textbox', { name: 'Código' })).toBeDisabled()
-  await expect(campos.getByRole('textbox', { name: 'Data' })).toHaveValue('sex, 4 dez 2026')
+  await expect(campos.getByRole('textbox', { name: 'Data' })).toHaveValue('Sex, 4 dez 2026')
 
   await expect(quadro(page, 'RC-8 · Busca').getByRole('searchbox', { name: 'Buscar serviço' })).toBeVisible()
   await expect(quadro(page, 'RC-9 · Caixinha e interruptor').getByRole('checkbox', { name: 'Marcado', exact: true })).toBeChecked()
@@ -282,6 +283,28 @@ test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ pa
   }, id)
   expect(corAgora).toBe(corId)
   await expect(regiao.getByText('Agora, 10:42')).toBeAttached()
+  // a pílula do agora nunca cobre o rótulo de uma hora cheia, em qualquer minuto da hora (ADR 0006 · D12; ficha
+  // agenda-dia-dona): o rótulo da hora fica na linha dele e a pílula embaixo, sem tocar no rótulo seguinte
+  const pilula = regiao.locator('.ds-grade__agora-hora')
+  await expect(pilula).toHaveText('10:42')
+  for (const minuto of [0, 1, 7, 20, 30, 42, 50, 59, 60]) {
+    const medida = await pilula.evaluate((el, m) => {
+      el.style.setProperty('--min-na-hora', String(m))
+      const hora = Number(el.style.getPropertyValue('--hora-cheia'))
+      const rotulos = [...el.parentElement!.querySelectorAll('.ds-grade__hora')].map((r) => {
+        const faixa = document.createRange()
+        faixa.selectNodeContents(r)
+        const c = faixa.getBoundingClientRect()
+        return { topo: c.top, base: c.bottom }
+      })
+      const p = el.getBoundingClientRect()
+      return { pilula: { topo: p.top, base: p.bottom }, desta: rotulos[hora], seguinte: rotulos[hora + 1] }
+    }, minuto)
+    expect(medida.desta, `minuto ${minuto}`).toBeTruthy()
+    expect(medida.pilula.topo, `minuto ${minuto}: abaixo do rótulo da hora`).toBeGreaterThan(medida.desta!.base)
+    if (medida.seguinte) expect(medida.pilula.base, `minuto ${minuto}: acima do rótulo seguinte`).toBeLessThan(medida.seguinte.topo)
+  }
+  await pilula.evaluate((el) => el.style.setProperty('--min-na-hora', '42'))
   const vazio = regiao.getByRole('button', { name: '11:00 · Sem nome' })
   expect(await vazio.evaluate((b) => getComputedStyle(b).borderRadius)).toBe('10px')
   await expect(regiao.locator('.ds-grade__cabecalho').filter({ hasText: 'Sem nome' }).locator('svg')).toHaveCount(1)
@@ -313,11 +336,43 @@ test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ pa
   await lupa.click({ force: true })
   await expect(bloqueio.getByRole('status').filter({ hasText: 'A busca na Agenda está em desenvolvimento.' })).toBeVisible()
 
-  const datas = quadro(page, 'Agenda · Data').getByRole('button', { name: 'sex, 4 dez 2026, escolher data' })
+  const datas = quadro(page, 'Agenda · Data').getByRole('button', { name: 'Sex, 4 dez 2026, escolher data' })
   await expect(datas).toHaveCount(4)
   // os dois últimos são os da Agenda: texto à vista sem o ano, nome no leitor completo
-  await expect(datas.nth(2)).toHaveText('sex, 4 dez')
-  await expect(datas.nth(3)).toHaveText('sex, 4 dez')
+  await expect(datas.nth(2)).toHaveText('Sex, 4 dez')
+  await expect(datas.nth(3)).toHaveText('Sex, 4 dez')
+})
+
+test('Agenda · Campo de horário: abre a lista, Esc fecha com o foco de volta, tocar fora fecha, escolher fecha (ADR 0006 · D12)', async ({ page }) => {
+  const campo = quadro(page, 'Agenda · Campo de horário')
+  const botao = campo.getByRole('button', { name: 'Início 10:00' })
+  await expect(botao).toHaveAttribute('aria-haspopup', 'listbox')
+  await expect(botao).toHaveAttribute('aria-expanded', 'false')
+  const lista = campo.getByRole('listbox', { name: 'Início' })
+
+  // abre com o foco no horário atual
+  await botao.click()
+  await expect(botao).toHaveAttribute('aria-expanded', 'true')
+  await expect(lista).toBeVisible()
+  await expect(lista.getByRole('option', { name: '10:00' })).toBeFocused()
+
+  // Esc fecha e devolve o foco ao botão
+  await page.keyboard.press('Escape')
+  await expect(lista).toHaveCount(0)
+  await expect(botao).toBeFocused()
+
+  // tocar fora fecha
+  await botao.click()
+  await expect(lista).toBeVisible()
+  await campo.getByRole('heading').click()
+  await expect(lista).toHaveCount(0)
+
+  // escolher fecha, mostra o horário escolhido e devolve o foco
+  await botao.click()
+  await lista.getByRole('option', { name: '10:15' }).click()
+  await expect(lista).toHaveCount(0)
+  const escolhido = campo.getByRole('button', { name: 'Início 10:15' })
+  await expect(escolhido).toBeFocused()
 })
 
 test('RA-2 · todo botão visível tem área de toque de 44 (celular) ou 40 (computador)', async ({ page }) => {
