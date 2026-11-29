@@ -32,3 +32,24 @@ Papel: Gerente de projeto · Norma: Scrum Guide e Kanban · rodada 1 · 29/11/20
 
 ---
 
+
+---
+
+## 2ª rodada · 29/11/2026
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban · rodada 2 · 29/11/2026 · commit `358282b`. Gravado palavra por palavra pelo Documentador (o Gerente só lê; plano §5). O relatório é um só, dividido em três arquivos como na 1ª rodada: esta é a parte (b); a abertura e a parte (a) estão em `revisao-5b.md`; a parte (c), a faxina e o fim estão em `revisao-texto.md`.
+
+## (b) Etapa 7b · Bloqueia (só G1)
+- **B3 · fechado.**
+  - Os itens 1 a 4 viraram as Assumptions 9 a 12 (spec l. 225-237), com a fonte e a norma.
+  - O item 5 saiu do `AGENTS.md`: l. 79-81 voltaram à regra de antes.
+  - O RF-23 fala só da proposta de papel.
+  - **Condição:** as Assumptions 9 a 13 vão ao dono antes do merge, para ele recusar pelo número. A spec l. 204-205 diz "na próxima mensagem do Gerente"; a coordenação diz "no pedido de merge". Vale o que vier primeiro, mas tem de ser antes do "juntar".
+- **R4 · fechado.** A Assumption 13 (l. 238-242) e o guia l. 41 dizem que, com lista de peças, o Revisor de código entra sempre na 5b.
+- **R5 · fechado.** O RF-25 (l. 146-148), o CA-10 (l. 183-184) e o §4 (l. 200) dizem que este PR é a parte (4) do 5a.
+  - Resta um detalhe: `spec.md` §7 l. 277 diz que o item 5a "não muda", mas o CA-10 deixa marcar a parte (4) como feita. Corrige: o Analista ("muda só o estado da parte (4)").
+- **G1 · segue. Por isso o veredito é Bloqueia.**
+  - O `revisao-5.md` só tem a 1ª rodada, com o veredito "Não passa" (l. 61), por causa do C1 (o mesmo ponto do B2). Falta a 2ª rodada do Analista.
+  - O ADR 0027 l. 3-7 ainda está "Proposto · Revisão: pendente". Com esta 5b sem "Bloqueia", o Arquiteto já pode passar o ADR para "Aceito" (T-03).
+  - Depois disso, eu confiro de novo a 7b (T-04).
+

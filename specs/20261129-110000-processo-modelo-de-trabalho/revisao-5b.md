@@ -58,3 +58,34 @@ Li a pasta de trabalho `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b1
 
 ---
 
+
+---
+
+## 2ª rodada · 29/11/2026
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban · rodada 2 · 29/11/2026 · commit `358282b`. Gravado palavra por palavra pelo Documentador (o Gerente só lê; plano §5). O relatório é um só, dividido em três arquivos como na 1ª rodada: esta é a abertura, com os vereditos, e a parte (a); a parte (b) está em `revisao-7b.md`; a parte (c), a faxina e o fim estão em `revisao-texto.md`.
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban
+
+# 2ª rodada · PR #11, commit `358282b`
+
+Os pontos do Bloqueia da 1ª rodada estão resolvidos, mas o portão 7b ainda não passa por dois motivos que só se resolvem com a ordem de trabalho: a etapa 5 ainda não tem 2ª rodada e o ADR 0027 ainda está "Proposto". Os caminhos abaixo partem de `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo`.
+
+| Parte | 1ª rodada | 2ª rodada |
+|---|---|---|
+| (a) Etapa 5b: fluxo e escopo | Bloqueia | **Libera com ressalvas** |
+| (b) Etapa 7b: portão e cobertura | Bloqueia | **Bloqueia** (só G1) |
+| (c) Revisão de texto | Libera com ressalvas | **Libera com ressalvas** (uma nova, X1) |
+| Faxina | Libera com ressalvas | **Passa** |
+
+## (a) Etapa 5b · Libera com ressalvas
+- **B1 · fechado.**
+  - A fala do dono está gravada em `docs/decisoes/2026-11-27-fundacao.md` l. 208, com o texto inteiro: "…organize já vc aqui sem interferir na outra conversa…". É pedido literal do dono (`AGENTS.md` §5).
+  - A spec l. 13-17, o plano §1.4 (l. 17-20) e o ADR 0027 l. 68-73 citam essa fala. O ADR diz que "não decide a ordem".
+- **B2 · fechado.** O plano §2 tem as linhas 17 a 20 (l. 45-51), e a spec §6 tem o item 10 (l. 266-269).
+- **R1 · segue.** O texto foi escrito antes do portão (ADR 0027 l. 81-84). O dono precisa saber disso em uma linha no pedido de merge. Quem faz: o Gerente, na etapa 12.
+- **Ressalva nova:** três trechos ainda dizem que a fala do dono "ainda não está em `docs/decisoes/`", mas ela já foi gravada no `a919485`:
+  - `plan.md` l. 20: corrige o Arquiteto;
+  - ADR 0027 l. 72: corrige o Arquiteto;
+  - `spec.md` l. 306-307 (§9): corrige o Analista.
+

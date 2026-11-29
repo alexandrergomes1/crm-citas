@@ -81,3 +81,62 @@ Arquivos principais (caminho absoluto):
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/STATUS.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/BACKLOG.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/auditorias/2026-11-29-pendencias.md
+
+---
+
+## 2ª rodada · 29/11/2026
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban · rodada 2 · 29/11/2026 · commit `358282b`. Gravado palavra por palavra pelo Documentador (o Gerente só lê; plano §5). O relatório é um só, dividido em três arquivos como na 1ª rodada: esta é a parte (c), a faxina e o fim do relatório; a abertura e a parte (a) estão em `revisao-5b.md`; a parte (b) está em `revisao-7b.md`.
+
+## (c) Revisão de texto · Libera com ressalvas
+**Os 11 achados de texto da 1ª rodada estão corrigidos:**
+- T1: molde l. 26-27 e `falar-com-o-dono` l. 12 (o Gerente monta, a conversa principal publica).
+- T2: `AGENTS.md` l. 140-142, guia l. 36 e 51-53 (uma branch por fatia).
+- T3: `AGENTS.md` l. 125-126 e 142-143, guia l. 54-59, molde l. 29-30 (conversa que fecha no meio do sprint).
+- T4: guia l. 41.
+- T5: molde l. 61-62 e 78, `planejar-tarefa` l. 21 (a ficha vai dentro da mensagem da spec).
+- T6: molde l. 49-50.
+- T7: cabeçalhos das 3 skills.
+- T8: `engenheiro-dados.md` l. 14.
+- T9: `planejar-tarefa` l. 22.
+- T10: `AGENTS.md` l. 117-126.
+- T11: `designer-produto.md` l. 12.
+
+As ressalvas do Auditor de risco também entraram: R3 em `AGENTS.md` l. 58-59, R1 no guia l. 85-86.
+
+**X1 · ressalva nova, a corrigir antes do pedido de merge.** O molde l. 33-34 criou o campo **(f)** do Painel (riscos altos e ressalvas de risco e segurança), e l. 36 criou o item **"No M2: os pontos de acesso, dado, dinheiro e produção"**. Os dois vêm do R2 do Auditor de risco, mas a spec não os tem: o RF-05 (l. 75) e o CA-02 (l. 155) só falam de (a) a (e). É regra que a spec não tem. Não bloqueia, porque só dá mais informação ao dono e não tira controle.
+- **Quem corrige:** o Analista põe (f) e o item do M2 no RF-05 e no CA-02, com a fonte "Auditor de risco, R2". O Gerente leva os dois ao dono junto das Assumptions 9 a 13.
+
+Uma conversa nova, lendo o `AGENTS.md` e o guia, agora segue também as duas lacunas da 1ª rodada: a branch de cada fatia e a conversa que fecha no meio do sprint.
+
+## Faxina · Passa
+- **F1 · feito.** `docs/STATUS.md` l. 54 diz que o ADR 0006 já está em dia.
+- **F2 · feito.** `5cf0e08` não aparece mais no STATUS, na fila nem no CHANGELOG.
+- **F4 · feito.** A fila não tem mais links para a branch deste PR.
+  - Ainda há esse link em `docs/STATUS.md` l. 22 e `CHANGELOG.md` l. 7, nos trechos "em revisão". Pode ficar até o merge; na passada do merge, o Documentador troca pela `previas`.
+- **F3 · fica para o fechamento.** É o "Pendente: nada" do prompt (`docs/STATUS.md` l. 252). Confiro na conferência do fechamento.
+
+## O que destrava o merge, nesta ordem
+1. O Analista faz a 2ª rodada da etapa 5 e corrige o X1, a spec l. 277 e a spec l. 306-307.
+2. O Arquiteto corrige o plano l. 20 e o ADR l. 72, e passa o ADR 0027 para "Aceito".
+3. Eu confiro de novo a 7b.
+4. A mensagem ao dono, na etapa 12, leva junto: as Assumptions 9 a 13 e o X1 para ele recusar pelo número, o R1 em uma linha e o S2, o R1 e o R2 do `revisao-risco.md`.
+
+O Documentador grava esta 2ª rodada em `revisao-5b.md`, `revisao-7b.md` e `revisao-texto.md` (esta sessão não tem Write, plano §5).
+
+**Conversa grande:** o sinal continua ligado. Recomendo a troca de conversa logo depois do merge deste PR.
+
+## Não verificado
+- Que a pasta está no `358282b` e quais commits mudaram cada arquivo: não tenho git, só li os arquivos.
+- O `gerente-projeto.md` (T1, T3, I1, L1): a revisão é do Documentador.
+- O resto do `revisao-texto.md`, que não li nesta rodada (por exemplo, a parte do Analista sobre as skills).
+- A CI do `358282b` e a trava `decisao-com-prova.mjs`.
+- O Painel do dono, que é a fonte das Assumptions 9 a 12.
+
+Arquivos principais:
+- /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/specs/20261129-110000-processo-modelo-de-trabalho/spec.md
+- /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/specs/20261129-110000-processo-modelo-de-trabalho/plan.md
+- /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/specs/20261129-110000-processo-modelo-de-trabalho/revisao-5.md
+- /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/adr/0027-modelo-de-trabalho-fases-relatorios-e-registros.md
+- /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/moldes/pergunta.md
+- /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/decisoes/2026-11-27-fundacao.md

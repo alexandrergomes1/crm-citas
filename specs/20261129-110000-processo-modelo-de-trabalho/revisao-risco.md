@@ -59,3 +59,39 @@ Arquivos citados:
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/moldes/pergunta.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/BACKLOG.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/.claude/agents/
+
+---
+
+## 2ª rodada · 29/11/2026
+
+Papel: Auditor de risco · Norma: OWASP ASVS e ISO 31000 · rodada 2 · 29/11/2026 · commit `358282b`. Gravado palavra por palavra pelo Documentador (o Auditor só leu nesta chamada; plano §5).
+
+Papel: Auditor de risco · Norma: OWASP ASVS e ISO 31000
+
+## Veredito da 2ª rodada (commit 358282b): Libera com ressalvas
+
+Todas as correções pedidas estão no lugar. Nada bloqueia. Duas ressalvas ficam abertas porque são riscos que continuam existindo, não falhas de texto: S2 depende de o dono ligar os alertas, e R1 só fica de fato travado com o PR da E38·A.
+
+## Conferência das correções
+- **R1. Corrigido, com risco que continua.**
+  - A conferência do QA com `git diff --stat` está na linha "Ferramentas" de cada papel: analista-qa, auditor-risco, engenheiro-seguranca, revisor-codigo e gerente-projeto na linha 14, revisor-design na linha 13 e engenheiro-dados na linha 14. Está também em `processo-sdd.md:86` e no ADR 0027, linha 55.
+  - A fila, item 2 (`docs/BACKLOG.md:15`), diz "revisor só escreve `specs/<pasta>/revisao-<área>.md`", com a trava a cargo do Engenheiro de segurança e do DevOps no PR da E38·A.
+  - Os relatórios do Gerente (`revisao-5b.md`, `revisao-7b.md`, `revisao-fechamento.md`) seguem o padrão `revisao-*.md`, então a conferência do QA também os pega.
+  - O que continua: até a E38·A, o limite depende de o agente obedecer e de o QA conferir.
+- **R2. Corrigido.** O item (f) está em `docs/moldes/pergunta.md:33-34`: riscos altos e ressalvas do Auditor e do Engenheiro de segurança, nas palavras deles. A linha 36 põe no M2 os pontos de acesso, dado de cliente ou de saúde, dinheiro e produção, um por um.
+- **R3. Corrigido.** `AGENTS.md:58-59` diz "acesso, dado de cliente ou de saúde, dinheiro e produção vão sempre ao dono".
+- **R4. Corrigido.** A branch da fatia sai da `previas` e o PR vai à `previas` com os 5 checks: `AGENTS.md:141-142`, `processo-sdd.md:36` e `processo-sdd.md:52-53`.
+- **R5. Corrigido.** "mais as conferências depois de Bloqueia" está em `AGENTS.md:140-141`, `processo-sdd.md:45` e `processo-sdd.md:52`.
+- **S1. Corrigido.** `SECURITY.md:116` diz "no npm, versão maior em PR separado".
+- **S2. Encaminhado, risco aberto.** Vai ao dono no pedido de merge, com link e cliques, e está na fila (`BACKLOG.md:71`). Enquanto os alertas estiverem desligados, uma dependência com falha conhecida só aparece no PR semanal (ASVS V14.2.1). Recomendo ao dono ligar antes do 1º estúdio real, de preferência já.
+- **S3. Adiado, sem efeito na segurança.** Fica com o Arquiteto, na próxima mudança do plano da fundação.
+
+## Observação nova (baixa, não bloqueia)
+- `AGENTS.md:127` (§8) ainda diz "Uma tarefa, uma branch". O §9 (`AGENTS.md:141`) já diz uma branch por fatia, e não há risco porque as duas saem da `previas` e passam pela CI. Para não haver leitura em conflito, sugiro "uma tarefa (ou fatia), uma branch". **Corrige:** o Arquiteto, quando convier.
+
+## Não verificado
+- A CI verde do commit 358282b.
+- Os arquivos fora dos citados acima, entre eles a spec (142 linhas mudadas), `plan.md`, `tasks.md` e o ADR 0027 além da linha 55.
+- O estado dos alertas de vulnerabilidade: a API negou acesso ao meu token.
+- Se o link do Painel é privado.
+- Não acrescentei esta 2ª rodada em `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/specs/20261129-110000-processo-modelo-de-trabalho/revisao-risco.md`. As regras desta chamada não me deixam editar arquivo nem fazer commit. O texto acima é o relatório, para quem me chamou gravar ou para me chamar de novo com a permissão da regra nova.
