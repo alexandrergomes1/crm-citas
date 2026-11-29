@@ -25,7 +25,7 @@
 - **Revisão desta conversa:** [`docs/auditorias/conversas/2026-11-29-sessao-7dZ.md`](https://github.com/alexandrergomes1/crm-citas/blob/fix/agenda-vazio-sem-bloquear/docs/auditorias/conversas/2026-11-29-sessao-7dZ.md).
   1º fechamento (PR #9): 8 falas, 2 gravadas; conferido pelo Gerente de projeto (Bloqueia, depois Aprovado duas
   vezes). **2º fechamento (PR #10): 15 falas conferidas, 5 faltavam e foram gravadas, 0 pendências do dono.**
-  Revisão do 2º fechamento pelo Gerente de projeto: **pendente**.
+  Revisão do 2º fechamento pelo Gerente de projeto: **Aprovado** (29/11; relatório literal no arquivo da revisão).
 - **E74 e E75·A respondidas** (28/11): E74 substitui a leitura da 1ª passagem registrada na E71·4·B (hora de parede
   fixa, todo dia com 24 h; ponto da Agenda abaixo); E75·A: o PR da regra de conversa grande entra antes da Agenda
   (ponto dessa regra abaixo). Falas em
