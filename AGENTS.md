@@ -127,7 +127,7 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - Pedido para o dono fazer algo: link, cliques e nomes exatos.
 
 ## 8. Branches e merge
-- Uma tarefa, uma branch `tipo/area-assunto`, criada a partir da `previas`.
+- Uma tarefa (ou fatia), uma branch `tipo/area-assunto`, criada a partir da `previas`.
 - Nunca enviar direto à `previas` ou à `main`: só por PR, com CI verde e revisão sem bloqueio.
 - Merge: o papel pede no molde, com o commit citado; o dono autoriza no chat; a autorização é gravada na spec
   ("Aprovação do merge": fala literal, data, link, commit). Envio novo depois do pedido pede revisão e pedido novos.

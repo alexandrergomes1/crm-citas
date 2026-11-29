@@ -17,7 +17,7 @@
 4. **A ordem é do dono.** Este PR é a parte (4) do item 5a (Sprint 0 de base, E80·3·A: "as regras novas (E77, E79,
    E80)"), feito agora, em paralelo ao item 5·0, por ordem do dono de 29/11/2026: "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa … e depois começa pela ordem adequada". Por isso não espera o PR
    do 5·0. Os registros que estavam só na `fix/agenda-vazio-sem-bloquear` já estão nesta branch (cherry-pick
-   `3edb058` a `4818e6e`; ADR 0027, Decisão 7). A fala ainda não tem linha em `docs/decisoes/`: o Documentador grava.
+   `3edb058` a `4818e6e`; ADR 0027, Decisão 7). A fala está gravada em `docs/decisoes/2026-11-27-fundacao.md`, linha "Ordem do dono (organizar o processo agora)" (`a919485`).
 5. O texto foi escrito direto nos arquivos (commits `436aa9f` a `cc494fe`); é o texto que a etapa 5 e a 5b revisam
    (ADR 0027, Decisão 8). `docs/STATUS.md`, `CHANGELOG.md` e a fila: o Documentador grava o texto do §3.6 a §3.8.
 
@@ -262,5 +262,6 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 | Data | O que mudou | Motivo |
 |---|---|---|
 | 29/11/2026 | plano criado | spec `dfa887d` |
+| 29/11/2026 | §1.4 com a linha da fala do dono em `docs/decisoes/` (`a919485`) | a fala foi gravada pelo Documentador |
 | 29/11/2026 | §1.4 com a ordem do dono (B1); §2 com as linhas 17 a 20 (C1, B2) e a linha 13 ampliada (L6); §3.1 com a proposta de volta à fila (B3·5) | revisão 5b do Gerente e etapa 5 (`revisao-5.md`) no `bf8228e` |
 | 29/11/2026 | §3.8 diz o que o Documentador fez na fila (8 linhas tiradas); §3.6, §8 e §10 com o conflito esperado no merge com a `fix/` | fila em `919b070` e `f63a0e9`; `git merge-tree` no `4b5a7d3` |
