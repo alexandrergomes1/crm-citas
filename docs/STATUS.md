@@ -2,7 +2,7 @@
 
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
-## Onde estamos (29/11, conversa `session_018cV8b7dZ8LuQJTZX4sMo68`; PR #10 juntado: troca de conversa pela regra de conversa grande, E73)
+## Onde estamos (29/11, conversa `session_018cV8b6MGJqnFC7sdYkFYAX`; o PR #10 foi juntado na conversa anterior, `session_018cV8b7dZ8LuQJTZX4sMo68`, e trocou-se de conversa pela regra de conversa grande, E73)
 - **Item 5·0 (dia vazio sem "Bloquear horário"): em andamento** (conversa de 29/11, item 5·0), branch
   `fix/agenda-vazio-sem-bloquear`: spec (`305f539`, `268a766`), plano (`0d359fd`, `14a7322`), `DESIGN.md`
   (`4b3795e`); etapa 5b **Libera na 2ª rodada** (`revisao-5b.md`); revisão de design **Libera com ressalvas**
@@ -212,6 +212,9 @@ E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70�
    na fila, seção sem ordem, a decidir com o dono).
 4. DevOps: nome da variável `SUPABASE_CHAVE_ADMIN_LOCAL` na CI; `prettier --check` acusa 17 arquivos.
 5. Avisos já dados: R-13, R-3, R-17. Chave de servidor e de assinatura no banco online só com autorização de publicação.
+6. Os commits `305f539` a `38bce33` da `fix/agenda-vazio-sem-bloquear` levam por engano o trailer da conversa
+   anterior (`Claude-Session` …7dZ…). O histórico não é reescrito; o link certo é
+   https://claude.ai/code/session_018cV8b6MGJqnFC7sdYkFYAX.
 
 ## Falta na base
 - E-mail de segurança quando houver domínio (E14·1); travas do Claude Code em `.claude/` (E38·A1, depois do merge do Entrar).
