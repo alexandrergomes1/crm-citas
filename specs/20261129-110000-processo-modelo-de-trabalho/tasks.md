@@ -29,7 +29,7 @@
   confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
 - [x] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano
   (plano §3.9: `414c187`, `da5d492`, `17b3c9a`, `7432328`, `5451d5d`, `8be9963`); com a 5b sem "Bloqueia" na 2ª
-  rodada (`revisao-5b.md`, Libera com ressalvas, `358282b`), ADR 0027 em "Aceito" · prova: o commit deste passo.
+  rodada (`revisao-5b.md`, Libera com ressalvas, `358282b`), ADR 0027 em "Aceito" · prova: `fcfde6e`. A parte da spec (B3, itens 1 a 4, e R4 do Gerente) foi feita pelo Analista de requisitos em `9336dca`; a etapa 5 passou na 2ª rodada (`1ab3d7e`).
 - [ ] **T-04 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
   sem "Bloqueia", em `revisao-7b.md`. Falhou: nada mais entra.
 

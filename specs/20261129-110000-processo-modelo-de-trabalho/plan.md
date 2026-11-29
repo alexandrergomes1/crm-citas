@@ -26,19 +26,19 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 
 | # | Arquivo | O que muda | Requisito | Escreve | Revisa |
 |---|---|---|---|---|---|
-| 1 | `AGENTS.md` | topo, §4, §5, §7, §9 (`436aa9f`) | RF-01 a RF-04, RF-06, RF-08, RF-09, RF-11, RF-13, RF-19, RF-22 a RF-24; CA-01 a CA-03, CA-06, CA-08 | Arquiteto | Gerente |
+| 1 | `AGENTS.md` | topo, §4, §5, §7, §9 (`436aa9f`) | RF-01 a RF-04, RF-06, RF-08, RF-09, RF-11, RF-13, RF-19, RF-22, RF-23; Assumptions 11, 12, 15 a 17; CA-01 a CA-03, CA-06, CA-08 | Arquiteto | Gerente |
 | 2 | `docs/guias/processo-sdd.md` | topo, §1 palavras, §2 fases e etapas, §3 relatórios, §4 M1 a M4, §5 comando (`16e5148`) | RF-12, RF-14, RF-15, RF-17 a RF-21, RF-24; CA-05 a CA-07 | Arquiteto | Gerente |
 | 3 | `docs/moldes/pergunta.md` | topo, seção "Painel do dono", "Ficha visual", "Aprovação da spec", "Pedido de merge", "Troca de conversa", "Proibido" (`8920822`) | RF-05 a RF-12; CA-02, CA-03 | Arquiteto | Gerente |
 | 4 | `.claude/skills/falar-com-o-dono/SKILL.md`, `planejar-tarefa/SKILL.md`, `construir-tarefa/SKILL.md` | passos com as fases, o Painel e o gatilho novo (`d243986`) | RF-05, RF-11, RF-20; CA-09 | Arquiteto | Analista de requisitos |
 | 5 | `.claude/agents/revisor-codigo.md`, `revisor-design.md`, `engenheiro-dados.md`, `engenheiro-seguranca.md`, `auditor-risco.md`, `analista-qa.md` | relatório próprio, 5b, ferramentas (`cc494fe`) | RF-16, RF-18; CA-04 | Arquiteto | Gerente |
-| 6 | `.claude/agents/documentador.md` | na hora, em lote, sem copiar relatório (`cc494fe`) | RF-16, RF-22 a RF-24; CA-04, CA-08 | Arquiteto | Gerente |
+| 6 | `.claude/agents/documentador.md` | na hora, em lote, sem copiar relatório (`cc494fe`) | RF-16, RF-22, RF-23; Assumption 12; CA-04, CA-08 | Arquiteto | Gerente |
 | 7 | `.claude/agents/gerente-projeto.md` | Painel, M1 a M4, uma conferência, retrospectiva, relatório próprio, ferramentas (`cc494fe`) | RF-05, RF-12, RF-13, RF-16, RF-16a, RF-20; CA-04, CA-09 | Arquiteto | Documentador (o Gerente não revê o próprio papel) |
 | 8 | `.claude/agents/designer-produto.md`, `arquiteto-software.md` | lista de peças; fatias (`cc494fe`) | RF-17, RF-19 | Arquiteto | Gerente |
 | 9 | `docs/STATUS.md` | uma linha (§3.6). Já mudou pelo cherry-pick `017b829` e `4818e6e` (registro, ADR 0027) | spec §6 item 8 | Documentador | Gerente |
 | 10 | `CHANGELOG.md` | entrada "Em revisão" (§3.7) | spec §6 item 8; `AGENTS.md` §9 | Documentador | Gerente |
 | 11 | `docs/BACKLOG.md` | seção sem ordem: 8 linhas tiradas (§3.8), as outras com gatilho, papel e destino, mais os itens 1 e 7 do `SECURITY.md` §7, pela auditoria de 29/11 (`919b070`, `f63a0e9`); nada nos itens 5·0 e 5a (CA-10). Já mudou pelo cherry-pick `5d6832a` e `2a90a02` | `AGENTS.md` §9 (controle no mesmo PR) | Documentador | Gerente |
 | 12 | `docs/decisoes/2026-11-27-fundacao.md`, `docs/auditorias/conversas/2026-11-29-sessao-7dZ.md` | nada além do cherry-pick (`3edb058`, `2a90a02`, `7bfc0f6`, `4818e6e`); resposta nova do dono neste PR, em linha nova | spec §6 item 9 | Documentador | Gerente |
-| 13 | `specs/20261129-110000-processo-modelo-de-trabalho/spec.md` | linha "Aprovação do dono" numa linha só (`5d6aafa`); fontes, RF-23, Assumption 7, §8 e §9 com o fato do ADR 0027 (`2c83326`); "Aprovação do merge" na etapa 13 | spec §8 | Analista (merge: Engenheiro de DevOps) | Gerente |
+| 13 | `specs/20261129-110000-processo-modelo-de-trabalho/spec.md` | linha "Aprovação do dono" numa linha só (`5d6aafa`); fontes, RF-23, Assumption 7, §8 e §9 com o fato do ADR 0027 (`2c83326`); ordem do dono, Assumptions 9 a 13, parte (4) do 5a e a faxina no §6 (`9336dca`); topo, RF-05 (f), CA-02, Assumptions 14 a 18, RF-24, RF-25, §6, §7 e §9 (`1ab3d7e`); "Aprovação do merge" na etapa 13 | spec §8 | Analista (merge: Engenheiro de DevOps) | Gerente |
 | 14 | `specs/20261129-110000-processo-modelo-de-trabalho/plan.md`, `tasks.md` | estes arquivos | — | Arquiteto | Gerente (5b) |
 | 15 | `docs/adr/0027-modelo-de-trabalho-fases-relatorios-e-registros.md` (novo) | "Aceito" depois da 5b sem "Bloqueia" | spec §8 | Arquiteto | Gerente (5b) |
 | 16 | `specs/20261129-110000-processo-modelo-de-trabalho/revisao-*.md` (novos: `revisao-5.md`, `revisao-5b.md`, `revisao-7b.md`, `revisao-texto.md`, `revisao-risco.md`, `revisao-qa.md`, `revisao-10.md`) | relatório de quem revisa, uma seção por rodada | RF-16 | o próprio revisor (§5) | — |
@@ -262,6 +262,7 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 | Data | O que mudou | Motivo |
 |---|---|---|
 | 29/11/2026 | plano criado | spec `dfa887d` |
+| 29/11/2026 | §2: linha 13 com os commits `9336dca` e `1ab3d7e` da spec; linhas 1 e 6 com as Assumptions no lugar do RF-24 | etapa 5, 2ª rodada (`revisao-5.md`, L8) |
 | 29/11/2026 | §1.4 com a linha da fala do dono em `docs/decisoes/` (`a919485`) | a fala foi gravada pelo Documentador |
 | 29/11/2026 | §1.4 com a ordem do dono (B1); §2 com as linhas 17 a 20 (C1, B2) e a linha 13 ampliada (L6); §3.1 com a proposta de volta à fila (B3·5) | revisão 5b do Gerente e etapa 5 (`revisao-5.md`) no `bf8228e` |
 | 29/11/2026 | §3.8 diz o que o Documentador fez na fila (8 linhas tiradas); §3.6, §8 e §10 com o conflito esperado no merge com a `fix/` | fila em `919b070` e `f63a0e9`; `git merge-tree` no `4b5a7d3` |
