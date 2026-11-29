@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const NOMES = 'FullYear|Month|Date|Day|Hours|Minutes'
+const NOMES = 'FullYear|Month|Date|Day|Hours|Minutes|Seconds|Milliseconds|TimezoneOffset|Year'
 
 /** Padrões proibidos, com o motivo. As expressões não casam com o próprio texto delas. */
 const PROIBIDOS: readonly (readonly [RegExp, string])[] = [
@@ -49,6 +49,13 @@ describe('sem data no fuso da máquina (E74; ADR 0006 · D2)', () => {
     'd.setMonth(1)',
     'd.setFullYear(1)',
     'd.setMinutes(1)',
+    'd.getSeconds()',
+    'd.getMilliseconds()',
+    'd.getTimezoneOffset()',
+    'd.getYear()',
+    'd.setSeconds(1)',
+    'd.setMilliseconds(1)',
+    'd.setYear(1)',
     'd.toLocaleString()',
     'd.toLocaleDateString()',
     'd.toLocaleTimeString()',
@@ -61,7 +68,7 @@ describe('sem data no fuso da máquina (E74; ADR 0006 · D2)', () => {
     expect(achar(linha)).not.toEqual([])
   })
 
-  it.each(['new Date(momento)', 'new Date(Date.UTC(2026, 9, 25))', 'd.getUTCHours()', 'd.getUTCDate()', 'Date.UTC(2026, 0, 1)'])(
+  it.each(['new Date(momento)', 'new Date(Date.UTC(2026, 9, 25))', 'd.getUTCHours()', 'd.getUTCDate()', 'd.getUTCSeconds()', 'd.getUTCMilliseconds()', 'd.getUTCFullYear()', 'Date.UTC(2026, 0, 1)'])(
     'deixa %s',
     (linha) => {
       expect(achar(linha)).toEqual([])
