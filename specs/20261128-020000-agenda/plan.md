@@ -1,6 +1,6 @@
 # Plano · Agenda (primeira versão, item 5 da fila)
 
-- **Em dia com:** E72 (28/11/2026)
+- **Em dia com:** E81 (29/11/2026)
 - **Spec:** `specs/20261128-020000-agenda/spec.md` (Approved; mudanças na tabela §14, commits `217a715`, `a0159f6`,
   `de894bf`, a reescrita limpa `27d81dd` e a E70 `c14fabe`)
 - **Correções da revisão do portão 7b (28/11/2026):** pelos relatórios `revisao-5.md` (C1, I1, I3, I4, E1, S5, S6, U2
@@ -804,7 +804,7 @@ fica como está; vale o ADR 0021).
 ## 13. Item 5·0 · vazio sem "Bloquear horário" (fatia pequena; `docs/BACKLOG.md` item 5·0)
 Escrito por: Arquiteto de software · Norma: modelo C4 e ADR · 29/11/2026. Fonte: observação da E81 (o dia vazio não
 sugere "Bloquear horário"; o foco é o novo agendamento), E81·2·A, E81·3·A e a pergunta E83 (spec §4, Estados). **A
-construção só começa com a E83 respondida e gravada na spec** (T32). O plano serve às três opções:
+construção só começa com a E83 respondida e gravada na spec** (T34) **e o portão 7b do Gerente de projeto** (T35). O plano serve às três opções:
 **A** ícone `calendar` + "Ainda não há agendamentos neste dia" + frase curta, sem botão (recomendada) · **B** o mesmo
 mais "Novo agendamento" com contorno, esmaecido, com a nota "em desenvolvimento" · **C** só a grade, sem estado.
 
@@ -821,7 +821,8 @@ e en, ADR 0006 · D1).
 | `src/app/paginas/agenda/agenda.test.tsx` | Engenheiro de software | o caso do celular (linhas 97–103): no vazio, nenhum "Bloquear horário" dentro de `ds-grade__estado`; **A e C:** nenhum `ds-botao--contorno` fora das camadas; **B:** um só contorno, "Novo agendamento", com `aria-disabled="true"` e a nota. Caso novo do vazio: o título (A, B) ou nenhum `ds-estado` na grade (C). O caso do computador (linhas 86–95) **não muda**: "Bloquear horário" segue no menu |
 | `e2e/agenda-estados.spec.ts` | Engenheiro de software | o caso do vazio (linhas 80–97) reescrito para a opção escolhida, com a captura `agenda-vazio` em 390 e 1440 e a prova de que não há botão "Bloquear horário" no vazio; o "sem resultado" (linha 103) cria o bloqueio pelo "+ Adicionar ▾" (1440) ou pelo botão do meio e a folha "Adicionar" (390), como `bloquearSemHora` do `e2e/agenda.spec.ts`; comentário do topo (linhas 1–2) |
 | `e2e/agenda-acessibilidade.spec.ts` | Engenheiro de software | linha 31: abrir o bloqueio pelo mesmo caminho (+ Adicionar ▾ ou botão do meio), não pelo vazio; as asserções de violação não mudam |
-| `DESIGN.md` §6 (linhas 104–105) e §8 (estados, textos de estado vazio e "Botões especiais") | Designer de produto | o vazio da Agenda na v1 como a E83 decidir, sem "Bloquear horário"; nas duas regras do §8 marcadas "decisão do Designer" (nota embaixo do nome no menu; botão de estado que não cria em `--btn`), o código E81·3·A no lugar |
+| `DESIGN.md` §6 (linhas 104–105) e §8 (estados, textos de estado vazio, data nos controles e "Botões especiais") | Designer de produto | o vazio da Agenda na v1 sem "Bloquear horário", marcado "(a aprovar, E83)" até a resposta; nas duas regras do §8 aprovadas na E81·3·A, o código E81·3·A no lugar de "decisão do Designer": (1) a data escrita num controle ou no subtítulo começa com maiúscula; (2) num item de menu, a nota "em desenvolvimento" fica embaixo do nome |
+| `specs/20261128-020000-agenda/ficha-visual.md` e `ficha/*.png` | Designer de produto | as imagens das opções A, B e C da E83, em 390 e 1440, para o dono escolher; "Sim do dono" depois da resposta |
 | `specs/20261128-020000-agenda/spec.md` | Analista de requisitos | a resposta da E83 e a exceção E81·2·A (só texto, sem código), com a linha na tabela "Mudanças" |
 | `specs/20261128-020000-agenda/{plan.md,tasks.md}` | Arquiteto de software | esta seção e as tarefas T32 a T41 |
 | `specs/20261128-020000-agenda/revisao-*.md`, `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/decisoes/` | Documentador | relatórios e controle, no mesmo PR |
