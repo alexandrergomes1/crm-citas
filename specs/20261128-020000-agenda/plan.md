@@ -36,6 +36,9 @@
   e bloqueio 23:45–24:00 fora do dia seguinte (§5.4, §5.5; D3); janela para `dia` e Início, Fim até 2100-01-01T00:00
   (§5.3; D15); banco alinhado ao ADR 0007: teto de 24 h e `bloqueios_mesmo_dia`, leitura `inicio >= dia and inicio <
   dia + 1`, RN-02 fora do bloqueio (§4.3; D3, D19).
+- **Lacunas achadas na construção das telas (29/11/2026; decisões técnicas):** `agenda.dia.ler` devolve o `fuso` da
+  empresa, lido do `ctx.fuso` (§5.3; ADR 0006 · D2); `e2e/escolher-estudio.spec.ts` no §10 só para o endereço `/agenda`;
+  `MenuAcoes` estendido com gatilho preto e item "em desenvolvimento", e a cópia `MenuComNota` sai (§5.6, §10; D12).
 - **Respostas do dono de 28/11/2026 (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha", E72·1·A,
   E72·2·A):** §3.1 solto; lista de horários com uma entrada por hora local também no dia de 25 h, valendo a 1ª
   passagem (§5.2, §5.3; ADR 0006 · D15); CA-17 em vigor; ADRs 0006 e 0021 "Aceito".
@@ -231,7 +234,7 @@ Sai a grade de 24 h. Vale a faixa de **08:00 a 20:00 que se alarga**:
   rolada com a hora atual a um terço do alto, sem passar do fim da grade. Cálculo puro em `grade.ts`
   (`rolagemInicial(faixa, agora, alturaVisivel)`), a tela só aplica.
 - **Tela:** o "agora" da faixa e da linha vem do relógio do navegador, levado à hora de parede do fuso do estúdio
-  por `agoraNoFuso` (nunca o fuso do navegador; E74), relido a cada minuto (a faixa do
+  por `agoraNoFuso` com o `fuso` que vem na resposta de `agenda.dia.ler` (§5.3; nunca o fuso do navegador; E74), relido a cada minuto (a faixa do
   servidor sai sem o "agora" e a tela a alarga depois de montar, mantendo a mesma hora no alto, sem salto; prova no
   e2e, §7); `grade.tsx` desenha só a faixa; o menu do horário vazio (RF-13) só existe dentro dela; a linha do "agora" em
   `--id` aparece sempre que o dia é hoje (D17).
@@ -389,9 +392,9 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 | Arquivo | O que tem |
 |---|---|
 | `esquemas.ts` | `z.strictObject` de cada ação: dia `{ dia? (AAAA-MM-DD, de 2000-01-01 a 2099-12-31; sem ele, hoje no fuso), escondidas (lista de uuid, no máximo 200, sem repetir) }` (ADR 0006 · D3, D15); bloqueio `{ profissionalId (uuid), inicio, fim (hora de parede `AAAA-MM-DDTHH:MM`, **sem deslocamento nem `Z`**: com fuso → `entrada_invalida`; 24:00 vai como o dia seguinte às 00:00; `dia` e Início de 2000-01-01 a 2099-12-31, Fim até 2100-01-01T00:00), motivo? (≤ 200) }`; alterar = o mesmo + `id`; excluir `{ id }`. Sem campo de estúdio: campo a mais → `entrada_invalida` |
-| `ler-dia.ts` | `agenda.dia.ler`: limites do dia (`dia.ts`, em hora de parede; `ctx.fuso` só para "hoje" quando falta `dia`) → colunas que a pessoa pode ver, as M (1 ida; com `proprios`, só a própria; teto de **200**, lidas com `limit 201`, `order by` nome e `id`; passou, `passouDoTetoColunas`) → o servidor monta a **lista permitida** = M menos `escondidas` (`uuid` que não é coluna visível é ignorado; **com M ≤ 1, `escondidas` é ignorada inteira**, R6) → bloqueios **só dessa lista**, com `in.(...)` (`.in('profissional_id', permitidas)` do postgrest-js 2.119.2), **nunca `not.in` com a lista que veio do navegador**, por sobreposição com piso, `order by inicio, id`, `limit 501` (1 ida; §4.3) → `{ dia, colunas: [{ id, nome, pode: { criar, editar, remover } }], escondidas (as que valeram), itens, passouDoTeto, passouDoTetoColunas }`. `pode` por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`; nada de outra coluna com `proprios`; papel das colegas e `criado_por` nunca na resposta |
+| `ler-dia.ts` | `agenda.dia.ler`: limites do dia (`dia.ts`, em hora de parede; `ctx.fuso` só para "hoje" quando falta `dia`) → colunas que a pessoa pode ver, as M (1 ida; com `proprios`, só a própria; teto de **200**, lidas com `limit 201`, `order by` nome e `id`; passou, `passouDoTetoColunas`) → o servidor monta a **lista permitida** = M menos `escondidas` (`uuid` que não é coluna visível é ignorado; **com M ≤ 1, `escondidas` é ignorada inteira**, R6) → bloqueios **só dessa lista**, com `in.(...)` (`.in('profissional_id', permitidas)` do postgrest-js 2.119.2), **nunca `not.in` com a lista que veio do navegador**, por sobreposição com piso, `order by inicio, id`, `limit 501` (1 ida; §4.3) → `{ dia, colunas: [{ id, nome, pode: { criar, editar, remover } }], escondidas (as que valeram), itens, passouDoTeto, passouDoTetoColunas, fuso }`; **`fuso` = `ctx.fuso`**, o `estudios.fuso_horario` que a porta já leu no contexto da sessão (`src/data/sessao.ts`), **sem ida nova ao banco** e sem mudar `src/data`; a tela o usa em `agoraNoFuso` e `hojeNoFuso` para a linha do agora (RF-14), a faixa até a hora atual (RN-11, D17) e o Início padrão de hoje (RF-23). `pode` por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`; nada de outra coluna com `proprios`; papel das colegas e `criado_por` nunca na resposta |
 | `bloqueios.ts` | três ações que gravam: `podeGravarNa` **só pelo `ctx.alcance`** (nunca `ctx.alcances`; falhou: `sem_permissao`, sem ir ao banco, nunca troca a pessoa) → **antes do banco**, ao criar e ao alterar: hora de parede sem fuso, `estaNoPasso`, janela e mesmo dia (falhou: `entrada_invalida`; CA-15; ADR 0006 · D15) → 1 leitura (linha antiga, ao alterar e excluir, e os itens da coluna no dia, num pedido só) → `bloqueio.ts` (falhou: `entrada_invalida` ou `conflito`) → 1 gravação |
-| `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; com M ≤ 1, `escondidas` com a própria coluna não a esconde (R6); o pedido de bloqueios usa `in` com a lista permitida e nunca `not.in`; 201 colunas → 200 e `passouDoTetoColunas`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); hora com deslocamento ou `Z` (`2026-10-25T01:00+01:00`) → `entrada_invalida` sem ir ao banco; `2026-10-25T01:00` (dia de troca em `Europe/Lisbon`) aceito e gravado como `2026-10-25 01:00:00`, e lido de volta igual (E74); motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
+| `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; com M ≤ 1, `escondidas` com a própria coluna não a esconde (R6); o pedido de bloqueios usa `in` com a lista permitida e nunca `not.in`; 201 colunas → 200 e `passouDoTetoColunas`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); a resposta traz `fuso` igual ao `ctx.fuso` do contexto falso (dois fusos diferentes no teste), e a contagem de idas não muda (≤ 2); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); hora com deslocamento ou `Z` (`2026-10-25T01:00+01:00`) → `entrada_invalida` sem ir ao banco; `2026-10-25T01:00` (dia de troca em `Europe/Lisbon`) aceito e gravado como `2026-10-25 01:00:00`, e lido de volta igual (E74); motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
 
 O `molde.test.ts` já percorre todo arquivo com `acao({`: as ações da Agenda entram nele sem mudar o teste. **Uma
 linha muda:** o caso "chave fora do catálogo" usa `agenda.remover`, que a T6 torna chave de verdade; passa a usar
@@ -470,8 +473,10 @@ recusado com `entrada_invalida`.
   contorno, com a frase de motivo, §7b·9); `botao.tsx`/`.css` (atalho de motivo em pílula de 36, toque 44, texto 13,
   §7b·15; botão de ícone esmaecido e tocável para a lupa "em desenvolvimento", §7b·16); `estrutura.tsx`/`.css`
   (`BotaoAdicionar`); `icone.tsx` (**`menu`, `list-ordered`, `calendar-range` e `check`** no mapa `nomeados`, os
-  ícones da Agenda do `DESIGN.md` §5, mais o comentário do botão do meio). **Reuso sem mudança:** `MenuAcoes`
-  ("+ Adicionar ▾", Opções, menu do horário vazio no computador), `Folha` (folha "Adicionar", Filtros, menu do horário
+  ícones da Agenda do `DESIGN.md` §5, mais o comentário do botão do meio). **`MenuAcoes` estendido** em `camadas.tsx`/`.css`
+  com duas variantes: gatilho **preto** (a ação principal "+ Adicionar ▾", `DESIGN.md` §5 nível 1) e item com a nota
+  **"em desenvolvimento"** ("Novo agendamento", RF-08; `DESIGN.md` §8); serve a "+ Adicionar ▾", Opções e ao menu do
+  horário vazio no computador; a cópia `MenuComNota` de `paginas/agenda/adicionar.tsx` sai. **Reuso sem mudança:** `Folha` (folha "Adicionar", Filtros, menu do horário
   vazio no celular, ☰ com Modo de ver e Lista de espera, §7b·11), `Painel`/`Folha` (bloqueio, §7b·17), `LinhaQueAbre`
   com `valor` ("6 de 7", §7b·10), `Janelinha`, `Aviso`, `Caixinha` (Equipe, §7b·7), `Carregando`, `EstadoVazio`,
   `SemResultado`, `Erro`.
@@ -483,7 +488,7 @@ recusado com `entrada_invalida`.
 |---|---|
 | `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; **sem "+ Adicionar" no topo do celular na Agenda**, RF-25, E72·2·A), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
 | `barra.tsx` | Hoje, setas, data, Dia ▾ (só Dia; os outros "em desenvolvimento", CA-16), **Equipe N de M com `ICONE_EQUIPE` e o nome, só quando a pessoa vê mais de uma coluna** (E70·4·A, pergunta da ficha T7, spec §12; `DESIGN.md` §6), Filtros ▾ com contador, Lista de espera e Opções (Exportar e Imprimir "em desenvolvimento"); no celular, a lupa esmaecida tocável "em desenvolvimento" |
-| `adicionar.tsx` | **+ Adicionar ▾** do computador pelo `MenuAcoes` (`aria-haspopup="menu"`), com a mesma constante de opções da folha "Adicionar" (`src/app/paginas/adicionar.tsx`): "Novo agendamento" ("em desenvolvimento" até o Agendamento) e "Bloquear horário" (escondido sem coluna com `pode.criar`). Nenhum botão com o nome "Novo" (E60·5) |
+| `adicionar.tsx` | **+ Adicionar ▾** do computador pelo `MenuAcoes` com gatilho preto e o item "em desenvolvimento" (`aria-haspopup="menu"`; sem cópia local da peça), com a mesma constante de opções da folha "Adicionar" (`src/app/paginas/adicionar.tsx`): "Novo agendamento" ("em desenvolvimento" até o Agendamento) e "Bloquear horário" (escondido sem coluna com `pode.criar`). Nenhum botão com o nome "Novo" (E60·5) |
 | `grade.tsx` | grade pela peça `grade-agenda` na **faixa 08:00–20:00 que se alarga** (`faixaVisivel`) e com a `rolagemInicial` (§3.2); linha do "agora" em `--id` na coluna de hoje (RF-14, D17); horário vazio com menu por toque, Enter e Espaço (RF-13), "HH:MM · nome" no topo, escondido onde a coluna não tem `pode.criar`; ⋮ escondido pelo `pode.editar`/`pode.remover` da coluna; teclas a mais (↑/↓, Esc) só quando estiverem na spec (§3.1) |
 | `bloqueio-painel.tsx` | criar e alterar: `Painel` (1440) ou `Folha` (390); início e fim pela peça `lista-horarios` com as opções de `horariosDoDia`, sem campo de digitar; nasce com 1 h e o fim acompanha (`fimSugerido`); atalhos Almoço · Folga · Reunião · Curso · Pessoal preenchem o motivo; com `proprios`, profissional só a própria pessoa (campo só leitura); Excluir no ⋮ com `Janelinha` e `Aviso` com "Desfazer" |
 | `filtros.tsx` | `Painel`/`Folha`: status e bloqueio, contador de filtros ligados, "Limpar filtros" (RF-06) |
@@ -584,13 +589,15 @@ E70·2·A, D18):** `src/app/ui/estrutura.tsx` e `estrutura.css` (`Agendar` sai, 
 `calendar-range` e `check`**, e o comentário do botão do meio) · `src/app/paginas/vitrine.tsx` (quadro RC-5, barra de
 exemplo e as peças novas) · `vitrine-dados.ts` · `vitrine.css` (se a vitrine pedir) · `e2e/vitrine.spec.ts` (linhas do
 RC-5 e das peças novas) · `src/app/ui/campos.tsx` e `campos.css` (só o campo só leitura, §7b·9) · `src/app/ui/botao.tsx`
-e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esmaecido da lupa, §7b·16) · (se o §7b pedir)
-`src/app/ui/{camadas,estados}.tsx` com os `.css` de cada uma · `src/app/estilos/tokens.css` e
+e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esmaecido da lupa, §7b·16) · `src/app/ui/camadas.tsx` e `camadas.css` (só as duas
+variantes do `MenuAcoes`: gatilho preto e item "em desenvolvimento"; D12) · (se o §7b pedir) `src/app/ui/estados.tsx` e
+`estados.css` · `src/app/estilos/tokens.css` e
 `src/app/ui/tokens.test.ts` (só se o `DESIGN.md` ganhar token novo; `--id` e `--d-agendar` já existem e não mudam) ·
 `src/app/paginas/sua-conta.tsx` e `sua-conta.css` (se o `DESIGN.md` mudar o lugar de Sua conta).
 
 **Testes de tela:** `e2e/preparo-global.ts` (só as contas da Agenda e o nome de exibição) · `e2e/agenda.spec.ts` ·
-`e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (CA-17).
+`e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (CA-17) ·
+`e2e/escolher-estudio.spec.ts` (só o endereço esperado depois de escolher a empresa: `/` passa a `/agenda`, RF-12).
 
 **Ficha visual (Designer de produto; não é fonte para construir):** `specs/20261128-020000-agenda/ficha-visual.md` e
 `ficha/*.png`.

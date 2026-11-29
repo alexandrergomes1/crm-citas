@@ -30,6 +30,8 @@
 - **Regra de tempo do dono, E74 (28/11/2026):** hora de parede fixa, todo dia com 24 h e 96 horários, `timestamp
   without time zone`, `tsrange`, fuso só para "hoje" e "agora" (`plan.md` §3.1, §4.3, §5; ADR 0006). T0c fechada; T3,
   T5, T7, T8, T10, T14, T16, T21 e T22b reescritas; saem os dias de 23 e 25 h, a 2ª passagem e Santiago.
+- **Lacunas da construção das telas (29/11/2026):** T15 com o `fuso` na resposta; T19 com o `MenuAcoes` estendido; T20
+  e T21 com o `e2e/escolher-estudio.spec.ts` e a tela sem `MenuComNota`.
 - **B1 do Revisor de código na T24 (29/11/2026):** T7 com os nomes construídos (`agoraNoFuso`, `hojeNoFuso`,
   `MomentoLocal`; `HoraLocal` só na T14).
 - **Ressalvas da 4ª rodada do Revisor de código e ADR 0007 (29/11/2026):** T7 com `hourCycle: 'h23'` e a regra
@@ -124,8 +126,9 @@
   (`"2026-10-25T01:00:00"`) e corta para `AAAA-MM-DDTHH:MM`, sem `Date`; criar sem `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
 - [ ] **T15** · `src/server/agenda/esquemas.ts` e `ler-dia.ts` + teste (`agenda.ver`, `grava: false`; `{ dia?,
   escondidas }` com no máximo 200 `uuid`, ignorada com M ≤ 1 (R6); teto de 200 colunas; janela de `dia`; CA-04; CA-13: só a própria coluna com `proprios`; colunas
-  escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; ≤ 2 leituras contadas pelo
-  `fetch` falso de `criarCliente`).
+  escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; **`fuso` na resposta**, tirado de
+  `ctx.fuso` sem ida nova ao banco, com o teste comparando ao contexto falso; ≤ 2 leituras contadas pelo `fetch` falso de
+  `criarCliente`).
 - [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (antes, em `src/server/portas/acao.ts`, só a linha 7 do comentário
   de exemplo troca `agenda.bloqueio.criar`/`agenda.criar` por `modulo.recurso.criar`/`modulo.criar`, para o caso "nome de
   ação não se repete entre arquivos" do `molde.test.ts` não confundir o exemplo com a ação real; `plan.md` §5.3, §10; três ações; só `ctx.alcance` autoriza, com caso de `alcances`
@@ -144,8 +147,9 @@
 - [ ] **T19** · Peças do `DESIGN.md` §7b em `src/app/ui/` (`plan.md` §5.6; ADR 0006 · D12): `grade-agenda` (faixa,
   cabeçalho de coluna, cartões, "+N", aviso do teto, linha do agora em `--id`, horário vazio escolhido), `seletor-data`,
   **`lista-horarios`** (peça nova, §7b·14), ajustes em `campos` (campo só leitura) e `botao` (atalho de 36, lupa
-  esmaecida), e **`icone.tsx` com `menu`, `list-ordered`, `calendar-range` e `check`** (`DESIGN.md` §5); com
-  `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`.
+  esmaecida), **`MenuAcoes` estendido em `camadas.tsx`/`.css`** (gatilho preto para "+ Adicionar ▾" e item com a nota
+  "em desenvolvimento"; ADR 0006 · D12) e **`icone.tsx` com `menu`, `list-ordered`, `calendar-range` e `check`**
+  (`DESIGN.md` §5); com `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`.
 - [ ] **T19a** · **Botão do meio em todo o app (E60·2; `plan.md` §5.6; ADR 0006 · D18):** em `src/app/ui/estrutura.tsx`
   e `estrutura.css`, trocar o `Agendar` pelo `BotaoAdicionar`: círculo 52 `--ink`, só o ícone `calendar-plus`, sem nome
   escrito, `aria-label="Adicionar"` (texto do bloco `navegacao`), `aria-haspopup="dialog"`, `aria-expanded`; `BarraBaixo`
@@ -161,9 +165,12 @@
   escondidas }`; `pendingComponent` = `Carregando` com `pendingMs: 0`; a trava de sessão fica no `beforeLoad` do `_app.tsx`, nunca no
   de `/agenda`; ADR 0006 · D5) e `src/app/routes/_app/index.tsx`
   com `throw redirect({ to: '/agenda' })` no `beforeLoad` (RF-12; D16); apagar `src/app/paginas/inicio.tsx` e
-  `inicio.test.tsx`; `e2e/inicio.spec.ts` prova o redirecionamento.
-- [ ] **T21** · `src/app/paginas/agenda/*` + `agenda.test.tsx`: "+ Adicionar ▾" em `adicionar.tsx` (Novo agendamento ·
-  Bloquear horário; RF-08, E60·1·A, E60·5), com a mesma constante de opções da folha "Adicionar"; a Agenda lê e limpa o
+  `inicio.test.tsx`; `e2e/inicio.spec.ts` prova o redirecionamento; em `e2e/escolher-estudio.spec.ts`, só o endereço
+  esperado depois de escolher a empresa passa de `/` a `/agenda` (RF-12; `plan.md` §10).
+- [ ] **T21** · `src/app/paginas/agenda/*` + `agenda.test.tsx`: "+ Adicionar ▾" em `adicionar.tsx` pelo `MenuAcoes`
+  estendido da T19 (gatilho preto, "Novo agendamento" com "em desenvolvimento"; a cópia `MenuComNota` sai; D12) (Novo
+  agendamento · Bloquear horário; RF-08, E60·1·A, E60·5); linha do agora, faixa até a hora atual e Início padrão de
+  hoje pelo `fuso` da resposta de `agenda.dia.ler` (T15; nunca o fuso do navegador, E74); com a mesma constante de opções da folha "Adicionar"; a Agenda lê e limpa o
   pedido "abrir bloqueio" do layout; **sem "+ Adicionar" no topo do celular** (RF-25, E72·2·A); grade na faixa 08–20 que se alarga (RN-11);
   linha do agora em `--id` (RF-14); menu do horário vazio (RF-13); seletor de horários pela `lista-horarios`, sem campo
   de digitar e 1 h (RF-15; 96 horários em todo dia, E74; grade sempre de 24 h); atalhos (RF-22); nome de exibição (RF-21); "Equipe N de M" (**M = colunas que a pessoa pode
