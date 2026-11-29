@@ -1,6 +1,6 @@
 # Spec · Agenda (primeira versão)
 
-- **Em dia com:** E74 (28/11/2026)
+- **Em dia com:** E81 (29/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "Aprovo as specs: Entrar e camada de serviço, Trava por estúdio no banco, Design system no código, Agenda, Agendamento, Clientes, Formulários, Catálogo, Checkout, Caixa." com as respostas "E26·1·B", "E26·2·A" e "E26·3·A" · 28/11/2026 · https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN (`docs/decisoes/2026-11-27-fundacao.md`, linha "Aprovação das specs") · gravado pelo Analista de requisitos (E16·3)
 - **Aprovações seguintes:** ver §14 "Mudanças"; cada mudança de tela, acesso, dado, dinheiro ou produção tem ali a sua linha com fala literal, data, link e commit (`AGENTS.md` §4). A linha "Aprovação do dono" acima é única e fica como a primeira aprovação, porque a trava `decisao-com-prova` lê só a primeira linha do campo.
@@ -126,9 +126,14 @@ nunca "estúdio" nem "clínica" (E47·1·A, `DESIGN.md` §6). Nesta spec, "estú
   "próprios", o campo profissional fica só com a própria pessoa. Valores iniciais sem hora tocada e lista do Fim:
   RF-23 e RF-15 (E72·1·A).
 
-**Estados (`DESIGN.md` §8):** carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela) · vazio na v1
-(sem o Agendamento construído; dia sem bloqueio: grade à vista, "Ainda não há bloqueios neste dia", "Bloqueie um
-horário quando alguém não puder atender." e "Bloquear horário" com contorno; E70·1·A, `DESIGN.md` §7b e §8b) · vazio
+**Estados (`DESIGN.md` §8):** carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela; **exceção
+desta versão, E81·2·A:** na primeira pintura é aceito um vão de até 0,54 s com o fundo vazio antes da tela, sem o
+carregando entre 0,3 e 0,54 s, medido com rede "Slow 4G" e CPU 4 vezes mais lenta, `plan.md` §12; a correção, o
+servidor desenhar a moldura com as linhas cinza, está na seção sem ordem de `docs/BACKLOG.md`) · vazio na v1 (sem o
+Agendamento construído; dia sem agendamento nem bloqueio): **(a aprovar, E83)** grade à vista, ícone, "Ainda não há
+agendamentos neste dia" e "Os agendamentos do dia aparecem aqui.", **sem botão**; o bloqueio continua no "+ Adicionar
+▾", no botão do meio e no toque no horário vazio (RF-08, RF-13); sem "Bloquear horário" no vazio (observação da E81) ·
+vazio
 com o Agendamento (dia sem agendamento nem bloqueio: grade à vista, "Ainda não há agendamentos neste dia" e "Novo
 agendamento" com contorno, o mesmo nome do menu, E70·1·A) · sem resultado (filtro esconde tudo: o que foi filtrado e
 "Limpar filtros") · sem profissional (estúdio sem ninguém que seja coluna pela E26·3·A, o que só acontece sem dona
@@ -213,8 +218,8 @@ vão para a spec seguinte (E57·B). Cada aprovada é **reescrita** do nosso jeit
 | CA-02 | O estúdio A não lê, cria, altera nem apaga bloqueio do estúdio B; bloqueio com profissional de outro estúdio é recusado. | isolamento, CI verde |
 | CA-03 | Sem login e sem papel no estúdio: nada é lido nem gravado; cada papel lê e grava só o que a §3 permite (ordem de 28/11 e E58·A no lugar da E26·1·B, E26·2·A, E26·3·A), pela chave e pelo alcance, iguais no servidor e no banco (ADR 0020 · D7 e D8). | teste de banco e do servidor, CI verde |
 | CA-04 | Pedido que traz estúdio é recusado (`estudio_trocado`, contrato da camada de serviço, spec Entrar RF-15/CA-05), sem ler nem gravar nada. | teste do servidor |
-| CA-05 | Em 390 e 1440: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone `users`, só para quem vê mais de uma coluna (a profissional e a dona como única coluna sem esse botão; `DESIGN.md` §6, E70·4·A); vazio com o nome do menu (E70·1·A); filtros e "Limpar filtros"; "+ Adicionar ▾" com as duas opções e nenhum botão com o nome "Novo"; botão do meio da barra do celular só com ícone e nome acessível; grade de 08:00 a 20:00 e alargada (RN-11); linha da hora atual em `--id`; menu do horário vazio por toque e por Enter; criar (só por seletor, nascendo com 1 h, atalho de motivo), alterar, conflito recusado e excluir bloqueio com "Desfazer"; nome de exibição no topo das colunas. | e2e, CI verde |
-| CA-06 | Em 390 e 1440: estados carregando, vazio, sem resultado, sem profissional e erro aparecem como na §4. | e2e |
+| CA-05 | Em 390 e 1440: `/` abre a Agenda em hoje; troca de dia e Hoje; Equipe N de M com o ícone `users`, só para quem vê mais de uma coluna (a profissional e a dona como única coluna sem esse botão; `DESIGN.md` §6, E70·4·A); vazio da v1 sem "Bloquear horário" (observação da E81; o resto do vazio, a aprovar, E83, §4); filtros e "Limpar filtros"; "+ Adicionar ▾" com as duas opções e nenhum botão com o nome "Novo"; botão do meio da barra do celular só com ícone e nome acessível; grade de 08:00 a 20:00 e alargada (RN-11); linha da hora atual em `--id`; menu do horário vazio por toque e por Enter; criar (só por seletor, nascendo com 1 h, atalho de motivo), alterar, conflito recusado e excluir bloqueio com "Desfazer"; nome de exibição no topo das colunas. | e2e, CI verde |
+| CA-06 | Em 390 e 1440: estados carregando, vazio, sem resultado, sem profissional e erro aparecem como na §4 (o vazio da v1 sem botão "Bloquear horário"). O vão da primeira pintura aceito na E81·2·A não é medido no e2e (`plan.md` §12). | e2e |
 | CA-07 | Uma só peça preta de ação por tela; nenhuma peça, cor ou nome fora do `DESIGN.md`. | checklist §10 do `DESIGN.md`, Revisor de design |
 | CA-08 | Checagem automática de acessibilidade sem falha nas duas larguras e status com nome acessível. | e2e |
 | CA-09 | Nenhuma URL, registro ou erro contém nome de cliente ou motivo de bloqueio. | teste e revisão do Engenheiro de segurança |
@@ -278,6 +283,21 @@ valem também para o Agendamento:
 - **E74 · Troca de horário de verão:** hora de parede fixa; todo dia com 24 h; nada já marcado muda (RN-01, RN-09,
   RN-10; fala literal na §14).
 
+**Aberta (observação da E81, 29/11/2026; item 5·0 da fila):**
+- **E83 · O que o dia vazio mostra na v1, sem o "Bloquear horário"?** O dono pediu que o vazio não induza a bloquear,
+  porque o foco da Agenda é o novo agendamento. O bloqueio continua no "+ Adicionar ▾", no botão do meio e no toque no
+  horário vazio (RF-08, RF-13). Vale só até o Agendamento existir; depois, o vazio com "Novo agendamento" já aprovado
+  (E70·1·A).
+  - **E83·A (recomendada):** ícone, "Ainda não há agendamentos neste dia" e "Os agendamentos do dia aparecem aqui.",
+    sem botão; o botão "Novo agendamento" com contorno aparece quando o Agendamento existir (E70·1·A). Motivo: o foco é
+    o novo agendamento (fala do dono) e não se põe na tela um botão que ainda não funciona; a frase diz o que vai
+    aparecer, porque na v1 não há o que fazer no vazio (`DESIGN.md` §6, no estilo de "Cada pessoa da equipe que atende
+    aparece aqui como uma coluna."). Voltar atrás: trocar a frase ou pôr o botão depois, sem mexer no banco.
+  - **E83·B:** o mesmo, com o botão "Novo agendamento" com contorno, esmaecido e a nota "em desenvolvimento"
+    (`DESIGN.md` §8, botões especiais). Mostra o caminho, mas é um botão que não faz nada.
+  - **E83·C:** sem mensagem: só a grade vazia. Mais limpo, mas quem abre não sabe se a tela carregou ou se o dia está
+    vazio (`DESIGN.md` §8 pede estado vazio em toda tela).
+
 **Pendência para a spec da Equipe (não é dúvida da Agenda):** quando uma pessoa deixar de ser coluna (perder o papel
 profissional ou ser desativada) e ainda tiver bloqueios ou agendamentos marcados, eles não podem sumir da Agenda sem
 aviso. Na v1 isso não acontece pelo produto: não há tela nem ação do servidor que mude papel ou `ativo` (só o módulo
@@ -304,7 +324,7 @@ E54·3 (RF-22) e não volta.
    (E60·2).
 
 ## 14. Mudanças
-Histórico da spec depois da aprovação (`AGENTS.md` §4, E65·5), em ordem de data e de commit. O corpo acima diz só o que vale hoje. Todas as falas
+Histórico da spec depois da aprovação (`AGENTS.md` §4, E65·5), em ordem de data e de commit. O corpo acima diz só o que vale hoje. Até a E74, as falas
 são de 28/11/2026; links: aprovação e E26 em https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN, as demais em
 https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-27-fundacao.md`).
 
@@ -330,3 +350,4 @@ https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK (`docs/decisoes/2026-11-
 | 28/11/2026 | E71·3·A, E71·4·B (com ajuste), "sim à ficha", E72·1·A, E72·2·A | **Aprovação do dono:** "E71·1·B, E71·2·A, E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, E73·1·A, E73·2·A, E73·3·A. E71-4: deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão." · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 | saem as marcas "(a aprovar, E72)": RF-13, RF-15, RF-23, RF-24 e RF-25 valem (E72·1·A, E72·2·A); RF-21 com "Sem nome" e o ícone `user` (E71·3·A); RN-09 e §10, cada hora uma vez só na lista no dia de 25 h, valendo o horário de verão (E71·4·B com o ajuste; leitura da primeira passagem a confirmar com o dono); RN-08 com a frase do teto de 200 colunas aprovada no "sim à ficha"; CA-17 vale; §12 com as respostas; "Em dia com: E72". E71·1·B e E71·2·A são só de aparência (`DESIGN.md`, Designer) | `bd3cc22` |
 | 28/11/2026 | — (portão 7b do Gerente de projeto, ressalvas 4 e 5) | — | RN-09 e RN-10 marcam que o dia de 25 h espera a E74 (leitura da 1ª passagem, Fim de bloqueio entre 01:00 e 01:45, grade); SHA `bd3cc22` gravado na linha das respostas E71 e E72 | `61d76ca` |
 | 28/11/2026 | E74 | **Aprovação do dono:** "E74: cada tá errado sua análise. Se agendou as 01:00, vai continuar as 01:00. Nosso calendário não regride de horário de verão e é fixo. Se o usuário marcou antes do horário de verão pra uma data após começo do horário de verão vai continuar no mesmo tempo, não terá alteração. E75a" · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 | mudança de tela e de dado: RN-01 com a hora de parede fixa e todo dia com 24 h (sem dia de 23 h nem de 25 h; nada marcado muda com o horário de verão; o fuso só para hoje e agora); RN-09 com 96 horários, cada hora uma vez na lista e na grade; RN-10 com o "+ 1 h" em hora de parede, sem exceção; saem a "leitura da 1ª passagem" e as esperas da E74; CA-01, §10 e §12; "Em dia com: E74". O "E75a" da mesma fala é da spec da regra de conversa grande | `98de424` |
+| 29/11/2026 | E81·2·A; observação da E81; E83 proposta | Exceção: "E81·1·A, E81·2·A, E81·3·A" · vazio: "Observação: Na tela da agenda notei que no corpo qdo nada agendado fica induzindo a bloquear horário mas a agenda o foco é novo agendamento que vais desenvolver então não vejo motivos pra esse insentivo de bloqueio. Não precisa disso. Só um ajuste. E continue." · 29/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · **Aprovação do dono: pendente (E83)** para a parte do vazio | item 5·0 da fila: §4 "Estados", carregando com a exceção da E81·2·A (vão de até 0,54 s na primeira pintura, sem o carregando entre 0,3 e 0,54 s; correção na seção sem ordem de `docs/BACKLOG.md`); vazio da v1 sem "Bloquear horário" nem "Bloqueie um horário quando alguém não puder atender.", com a E83·A escrita e marcada "(a aprovar, E83)"; CA-05 e CA-06; §12 com a pergunta E83; "Em dia com: E81". RF-08, RF-13, RF-23 e as regras do bloqueio não mudam | este commit |
