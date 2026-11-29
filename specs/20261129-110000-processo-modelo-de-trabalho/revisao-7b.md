@@ -53,3 +53,98 @@ Papel: Gerente de projeto · Norma: Scrum Guide e Kanban · rodada 2 · 29/11/20
   - O ADR 0027 l. 3-7 ainda está "Proposto · Revisão: pendente". Com esta 5b sem "Bloqueia", o Arquiteto já pode passar o ADR para "Aceito" (T-03).
   - Depois disso, eu confiro de novo a 7b (T-04).
 
+
+---
+
+## 3ª rodada · 29/11/2026
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban · rodada 3 · 29/11/2026 · commit `f41f712`. Gravado palavra por palavra pelo Documentador (o Gerente só lê; plano §5). Portão 7b (T-04).
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban
+
+# Portão 7b (T-04), 3ª rodada · PR #11, commit `f41f712`
+
+**Veredito da 7b: Passa.** Pode construir. Neste PR o texto já está escrito; a 7b libera o que vem depois, a revisão de texto, o QA e a etapa 10.
+
+O PR ainda **não está pronto para o pedido de merge**: faltam as tarefas T-90, T-91 e T-92.
+
+## Conferência do portão
+| Item | Resultado | Onde está |
+|---|---|---|
+| Mesmo "Em dia com" | sim: E81·3·A na spec, no plano e nas tarefas. `DESIGN.md` e ficha não se aplicam | `spec.md` l. 7 · `plan.md` l. 3 · `tasks.md` l. 3 |
+| Etapa 5 | **Passa** na 2ª rodada, sem nenhum problema crítico. O H1 e o I3 foram corrigidos; o L7 também. O L8 e o L9 são baixos e não verifiquei se já mudaram | `revisao-5.md` l. 73-133 |
+| Etapa 5b | **Libera com ressalvas** na 2ª rodada, sem "Bloqueia" | `revisao-5b.md` l. 64 em diante |
+| Auditor de risco | **Libera com ressalvas** na 2ª rodada. S2 e R1 ficam abertos e precisam ser ditos ao dono | `revisao-risco.md` l. 71-87 |
+| ADRs | ADR 0027 "Aceito", com a revisão citada | ADR 0027 l. 3-10 |
+| X1 | fechado: RF-05 (f), CA-02 e Assumption 14 | `spec.md` l. 246-252 |
+| Ressalvas da 2ª rodada | fechadas: spec l. 277 e l. 327 (era l. 306-307), plano l. 20, ADR l. 76 (era l. 72) | — |
+| Novas desde a 2ª rodada | Assumptions 15 a 18 (l. 253-262). São regras que eu mesmo pedi (T2, T3, R1, R5), sem tema do dono decidido nelas | — |
+
+**Ressalva baixa, sem bloqueio.** O Auditor sugere mudar o `AGENTS.md` §8 (l. 127) para "uma tarefa (ou fatia), uma branch". A spec §7 diz que o §8 não muda, e a Assumption 16 já aplica a regra à fatia. **Recomendo não mexer no §8 neste PR**, e o Arquiteto anota a sugestão como proposta no plano §11.
+
+**Estado das tarefas:** a T-02 (5b) está feita, mas a caixa segue aberta em `tasks.md` l. 28. Quem marca: o Arquiteto, na próxima passada das tarefas.
+
+## O que falta antes do pedido de merge
+1. **T-90 · revisão de texto** em `revisao-texto.md`:
+   - o Analista de requisitos revisa as 3 skills;
+   - o Documentador revisa o `gerente-projeto.md`.
+   
+   Hoje o arquivo só tem as minhas seções.
+2. **T-91 · QA:** CI verde no commit final, `pnpm typecheck`, `pnpm lint`, `pnpm test` e a trava `decisao-com-prova.mjs` com saída 0, em `revisao-qa.md`. O QA também confere, com `git diff --stat`, que os commits de revisão só mexem em `revisao-*.md` (Assumption 18).
+3. **T-92 · etapa 10:** o Analista confere item por item em `revisao-10.md`, numa instância que não fez a etapa 5.
+4. Com as três sem "Bloqueia", o Gerente faz a **T-93 · pedido de merge**, citando o commit final.
+
+## O que a mensagem ao dono leva (uma parada só, no molde "Pedido de merge")
+Tudo vai numa mensagem só, com o detalhe no Painel. A mensagem tem só o resumo e os códigos.
+
+**▶ PRECISA DE VOCÊ**
+- **E83·1 · As 10 escolhas de processo que a equipe fez sem você** (Assumptions 9 a 18). Cada uma tem uma linha no Painel:
+  - 9: botão de copiar a resposta;
+  - 10: ordem de construção dentro da fatia;
+  - 11: retrospectiva de 3 linhas;
+  - 12: Documentador em lote;
+  - 13: quais revisores entram na revisão conjunta;
+  - 14: riscos e temas seus no Painel;
+  - 15: sprint que segue na conversa nova;
+  - 16: branch por fatia;
+  - 17: o que conta como "uma rodada";
+  - 18: QA confere os commits dos revisores.
+  
+  Recomendo aceitar todas. Dizer em uma linha o risco de recusar a 14: você pode aprovar sem ver um risco alto.
+  - **Responda:** "E83·1 nenhuma" ou os números que recusa.
+  - **Se recusar alguma:** o texto muda, e a revisão e o pedido de merge são refeitos (`AGENTS.md` §8).
+- **E83·2 · Juntar o PR #11**, com o link do PR e o commit curto.
+  - **Responda:** "E83·2 juntar". Só vale junto com "E83·1 nenhuma".
+- **E83·3 · Ligar os alertas do Dependabot** (S2, risco médio).
+  - O link vai direto a `https://github.com/alexandrergomes1/crm-citas/settings/security_analysis`.
+  - Os nomes exatos dos botões, o Engenheiro de DevOps confere na documentação do GitHub antes de a mensagem sair (`AGENTS.md` §6, proibido adivinhar).
+  - Recomendo ligar já.
+- **E83·4 · Ordem do que vem depois** (pergunta 1 da minha auditoria, ainda aberta):
+  - quando entra o PR das travas do Claude (E38·A1), em que você precisa estar presente para dar a permissão;
+  - a ordem das partes 1 a 3 do Sprint 0, com a moldura da Agenda na parte 3;
+  - se a regra "custo medido antes das opções" entra num PR de processo próximo. Ela não entrou neste.
+  
+  Recomendo a opção A da auditoria, já sem o item "PR de processo", que é este.
+- **E83·5 · Limpeza no GitHub** (pergunta 2 da auditoria): fechar os PRs #5 e #6 sem juntar, apagar as branches já juntadas e deixar a `main` parada até a primeira publicação. Recomendo a A.
+
+**Só para informar** (uma linha cada):
+- **R1 do processo:** o texto deste PR foi escrito antes do portão. Nada foi juntado antes das revisões.
+- **ADR 0027** (`AGENTS.md` §3 item 3): as fases ficam por cima das etapas de hoje, cada revisor grava o próprio relatório e os registros da outra branch vieram por cópia de commit.
+- **R1 do risco:** revisores agora podem gravar arquivo. Até o PR das travas, quem garante o limite é a conferência do QA.
+- O conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md` é resolvido na `fix/`, depois deste merge.
+- O que ficou "não verificado".
+
+**Não vai nesta mensagem:**
+- A pergunta 3 da auditoria (o toque no bloco do dia vazio da Agenda) é do item 5·0 e fica com a outra conversa. Assim se cumpre a sua ordem de "não interferir na outra conversa".
+
+Depois do "juntar" vem a troca de conversa: o sinal está ligado e o F3 (o "Pendente: nada" do prompt) se corrige nesse fechamento.
+
+## Não verificado
+- Que a pasta está no `f41f712`, e os commits `1ab3d7e`, `fcfde6e` e `dac7561`: não tenho git, só li os arquivos.
+- A CI do `f41f712`.
+- Se o L8 e o L9 da etapa 5 já foram corrigidos.
+- Os nomes exatos dos botões do GitHub para os alertas do Dependabot.
+- O Painel do dono, que é a fonte das Assumptions 9 a 12.
+- O `gerente-projeto.md`, cuja revisão é do Documentador.
+
+O Documentador grava esta rodada em `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/specs/20261129-110000-processo-modelo-de-trabalho/revisao-7b.md` e marca a T-04 em `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/specs/20261129-110000-processo-modelo-de-trabalho/tasks.md`.
