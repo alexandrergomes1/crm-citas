@@ -7,7 +7,7 @@ import { renderToString } from 'react-dom/server'
 import { textosDe } from '@/app/i18n/textos'
 import { itensDaBarra, itensDoMenu } from '@/app/navegacao'
 import type { ColunaDoDia, DiaDaAgenda } from '@/server/agenda/ler-dia'
-import { Agenda, podeBloquearEmAlguma, type AgendaProps, type DadosDaAgenda, type Desenho } from './agenda'
+import { Agenda, podeBloquearEmAlguma, situacaoDaLeitura, type AgendaProps, type DadosDaAgenda, type Desenho } from './agenda'
 import { BloqueioPainel, dadosDaAbertura } from './bloqueio-painel'
 import { guardarEscondidas, lerEscondidas } from './equipe-guardada'
 import { iniciaisDe } from './grade'
@@ -323,5 +323,36 @@ describe('Desfazer do excluir (ADR 0006 · D4; revisão de código B2)', () => {
       dadosDaAbertura({ tipo: 'alterar', id: ANA, data: '2030-01-07', inicio: h('10:00'), fim: h('11:30'), profissionalId: BIA, motivo: 'Almoço' }),
     ).toEqual({ profissionalId: BIA, inicio: '2030-01-07T10:00', fim: '2030-01-07T11:30', motivo: 'Almoço' })
     expect(dadosDaAbertura({ tipo: 'criar', data: '2030-01-07', inicio: h('10:00'), fim: h('11:00'), profissionalId: null })).toBeNull()
+  })
+})
+
+describe('situacaoDaLeitura: a tela fica montada e decide pela leitura que chegou (R8, R9)', () => {
+  const d1 = dados([coluna(ANA, 'Ana Prado')])
+  const d2 = dados([coluna(BIA, 'Bia Costa')])
+  const p1 = Promise.resolve(d1)
+  const p2 = Promise.resolve(d2)
+
+  it('nada chegou ainda, ou sem leitura: carregando', () => {
+    expect(situacaoDaLeitura(null, p1, '2031-03-03')).toEqual({ situacao: 'carregando', dados: null })
+    expect(situacaoDaLeitura({ fonte: p1, dia: null, dados: d1 }, undefined, null)).toEqual({ situacao: 'carregando', dados: null })
+  })
+
+  it('a leitura pedida chegou: pronta com os dados dela', () => {
+    expect(situacaoDaLeitura({ fonte: p1, dia: '2031-03-03', dados: d1 }, p1, '2031-03-03')).toEqual({ situacao: 'pronta', dados: d1 })
+  })
+
+  it('promessa nova no mesmo dia, com dado anterior: fica o anterior até a nova chegar', () => {
+    expect(situacaoDaLeitura({ fonte: p1, dia: '2031-03-03', dados: d1 }, p2, '2031-03-03')).toEqual({ situacao: 'pronta', dados: d1 })
+    expect(situacaoDaLeitura({ fonte: p1, dia: null, dados: d1 }, p2, null)).toEqual({ situacao: 'pronta', dados: d1 })
+  })
+
+  it('promessa nova de outro dia: carregando, nunca os dados do dia anterior', () => {
+    expect(situacaoDaLeitura({ fonte: p1, dia: '2031-03-03', dados: d1 }, p2, '2031-03-04')).toEqual({ situacao: 'carregando', dados: null })
+    expect(situacaoDaLeitura({ fonte: p1, dia: null, dados: d1 }, p2, '2031-03-04')).toEqual({ situacao: 'carregando', dados: null })
+  })
+
+  it('erro: a pedida falhou → erro; relida depois do erro ("Tentar de novo") → carregando', () => {
+    expect(situacaoDaLeitura({ fonte: p1, dia: '2031-03-03', dados: null }, p1, '2031-03-03')).toEqual({ situacao: 'erro', dados: null })
+    expect(situacaoDaLeitura({ fonte: p1, dia: '2031-03-03', dados: null }, p2, '2031-03-03')).toEqual({ situacao: 'carregando', dados: null })
   })
 })
