@@ -1,7 +1,7 @@
 import { createFileRoute, getRouteApi, useLocation, useNavigate, useRouter } from '@tanstack/react-router'
 import { textosDe } from '@/app/i18n/textos'
 import { useAreaDoApp } from '@/app/paginas/adicionar'
-import { Agenda, type DadosDaAgenda } from '@/app/paginas/agenda/agenda'
+import { Agenda, useLeituraDoDia, type DadosDaAgenda, type LeituraDaAgenda } from '@/app/paginas/agenda/agenda'
 import { guardarEscondidas, lerEscondidas } from '@/app/paginas/agenda/equipe-guardada'
 import { ehDataLocal } from '@/domain/agenda/dia'
 import {
@@ -86,33 +86,48 @@ export const Route = createFileRoute('/_app/agenda')({
   ssr: false,
   validateSearch: (busca: Record<string, unknown>): { dia?: string } => (ehDataLocal(busca.dia) ? { dia: busca.dia } : {}),
   loaderDeps: ({ search }) => ({ dia: search.dia }),
-  loader: ({ context, deps }) => carregarDia(context.sessao.orgId, deps.dia),
-  pendingComponent: PaginaCarregando,
-  pendingMs: 0,
+  // O loader não espera a leitura (R8 da revisão de código): a tela é uma árvore só, que mostra o carregando e o erro
+  // dentro dela (DESIGN.md §8). Sem pendingComponent: uma árvore de "carregando" à parte sairia quando a leitura
+  // chegasse e montaria de novo a moldura, com Sua conta (a folha ou o menu aberto se perdia).
+  loader: ({ context, deps }): LeituraDaAgenda => {
+    const dados = carregarDia(context.sessao.orgId, deps.dia)
+    // a tela trata a falha (useLeituraDoDia); aqui só para o navegador não a contar como não tratada
+    dados.catch(() => undefined)
+    return { dia: deps.dia ?? null, dados }
+  },
   errorComponent: PaginaErro,
   component: PaginaAgenda,
 })
 
 const agenda = getRouteApi('/_app/agenda')
 
-/** Carregando (pendingComponent): a tela com a moldura e as linhas cinza no lugar da grade (DESIGN.md §8). */
-function PaginaCarregando() {
-  return <PaginaDaAgenda dados={null} situacao="carregando" />
-}
-
-/** Erro (errorComponent): a moldura, o título e "Tentar de novo" (ficha v4); o código não aparece. */
+/** Erro fora da leitura (errorComponent): a moldura, o título e "Tentar de novo" (ficha v4); o código não aparece. */
 function PaginaErro() {
   return <PaginaDaAgenda dados={null} situacao="erro" />
 }
 
 function PaginaAgenda() {
-  return <PaginaDaAgenda dados={Route.useLoaderData()} />
+  const leitura = Route.useLoaderData()
+  const { dados, situacao } = useLeituraDoDia(leitura)
+  // O endereço já é o do dia novo antes de a rota terminar de carregar (state.location): enquanto o loader ainda é o do
+  // dia anterior, a tela é a do dia pedido, carregando, e as setas andam a partir dele
+  const diaDoEndereco = useLocation({ select: (l) => (l.search as { dia?: unknown }).dia })
+  const pedido = ehDataLocal(diaDoEndereco) ? diaDoEndereco : null
+  const doDiaPedido = leitura.dia === pedido
+  // Um dia, uma tela: trocar de dia monta a tela de novo (filtros e painel começam do zero), na hora do toque; a
+  // chegada da leitura não monta nada de novo
+  return (
+    <PaginaDaAgenda
+      key={pedido ?? ''}
+      dados={doDiaPedido ? dados : null}
+      situacao={!doDiaPedido ? 'carregando' : situacao === 'pronta' ? undefined : situacao}
+    />
+  )
 }
 
 function PaginaDaAgenda({ dados, situacao }: Readonly<{ dados: DadosDaAgenda | null; situacao?: 'carregando' | 'erro' }>) {
   const { sessao } = agenda.useRouteContext()
-  // O dia do endereço que está carregando (state.location já é o novo; o useSearch do match ainda pode ser o antigo
-  // enquanto a moldura de "carregando" aparece): as setas andam a partir dele
+  // O dia do endereço que está carregando: as setas andam a partir dele
   const diaPedido = useLocation({ select: (l) => (l.search as { dia?: unknown }).dia })
   const navegar = useNavigate({ from: '/agenda' })
   const router = useRouter()

@@ -3,7 +3,7 @@ import { Outlet, createFileRoute, redirect, useMatch, useNavigate } from '@tanst
 import { textosDe } from '@/app/i18n/textos'
 import { itensDaBarra, itensDoMenu } from '@/app/navegacao'
 import { ContextoDaArea, FolhaAdicionar, textosAdicionarDe, type AreaDoApp, type OpcaoAdicionar } from '@/app/paginas/adicionar'
-import { podeBloquearEmAlguma } from '@/app/paginas/agenda/agenda'
+import { podeBloquearEmAlguma, useLeituraDoDia } from '@/app/paginas/agenda/agenda'
 import { MenuSuaConta } from '@/app/paginas/sua-conta'
 import { BarraBaixo, MenuPrincipal } from '@/app/ui/estrutura'
 import { listarEstudios, sair } from '@/server/sessao/acoes'
@@ -57,7 +57,8 @@ function AreaComSessao() {
   const [pedidoBloqueio, setPedidoBloqueio] = useState(false)
   // "Bloquear horário" só para quem pode criar bloqueio em alguma coluna da última leitura do dia (RF-11; D11, D18)
   const agenda = useMatch({ from: '/_app/agenda', shouldThrow: false })
-  const podeBloquear = podeBloquearEmAlguma(agenda?.loaderData)
+  const leitura = useLeituraDoDia(agenda?.loaderData)
+  const podeBloquear = podeBloquearEmAlguma(leitura.dados ?? undefined)
 
   const suaConta = (
     <MenuSuaConta
