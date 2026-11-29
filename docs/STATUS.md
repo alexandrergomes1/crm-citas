@@ -118,9 +118,10 @@ Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
 
 Desta conversa:
 - **Pedido de merge da Agenda (PR #10):** a fazer (T31), com as notas do ponto da Agenda acima.
-- **E80 · avaliação do modelo de trabalho inteiro** (pedido do dono, junto da resposta à E79): pendente.
 - Respondidas nesta conversa: **E77·A** (plano da conversa), **E78** ("continuar aqui"), **E79·1·A, E79·2·A e
-  E79·3·A** (formato de trabalho); viram regra só por PR de processo, ainda por fazer.
+  E79·3·A** (formato de trabalho) e **E80·1·A, E80·2·A e E80·3·A** (modelo de trabalho: peças de tela no desenho e
+  revisão conjunta do plano; PRs em fatias de até 10 tarefas; Sprint 0 de base logo depois da Agenda, item 5a da
+  fila); viram regra só por PR de processo, ainda por fazer.
 
 Seguem abertos, de antes:
 1. **Ordem da fila:** quando entram as 2 propostas novas de 28/11 que seguem sem ordem (custo medido antes das
@@ -192,6 +193,7 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 | E77·A | plano da conversa: o dono vê o que lhe cabe, as etapas, onde precisa dele e os entregáveis (regra por PR de processo, a fazer) |
 | E78 | troca de conversa: "continuar aqui" |
 | E79·1·A a E79·3·A | sprint por entrega com 4 momentos do dono; um sprint por conversa; quatro cortes no processo (regra por PR de processo, a fazer) |
+| E80·1·A a E80·3·A | peças de tela na fase de desenho e revisão conjunta do plano antes do código; PRs em fatias de até 10 tarefas; Sprint 0 de base logo depois da Agenda, antes do item 6 (item 5a da fila) (regra por PR de processo, a fazer) |
 
 E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70·3·A).
 
