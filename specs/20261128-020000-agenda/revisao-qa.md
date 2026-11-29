@@ -188,3 +188,24 @@ Arquivos citados:
 - /home/user/crm-citas/DESIGN.md (§8, linhas 195-200; §11, linha 247)
 - /home/user/crm-citas/specs/20261128-020000-agenda/ficha/agenda-adicionar-aberto-1440.png
 - /home/user/crm-citas/specs/20261128-030000-entrar-servico/ficha-visual.md
+
+# Item 5·0 (29/11/2026)
+
+Papel: Analista de qualidade (QA) · Norma: pirâmide de testes e ISTQB · T40, item 5·0, branch fix/agenda-vazio-sem-bloquear, HEAD 18ca5c1 (código 7ff9de8, 18ca5c1) · 29/11/2026
+Veredito: Aprovado com ressalvas (as ressalvas são a R1/R2 do Revisor de código, duplicação no e2e: a função bloquearSemHora está repetida em agenda-estados, agenda.spec e agenda-acessibilidade; não bloqueiam e vão para a fila). Revisor de design: Libera (T39). Revisor de código: Libera com ressalvas (T38).
+pnpm typecheck: sem erro · pnpm lint: 0 erros, 0 avisos (--max-warnings 0) · pnpm test: 26 arquivos, 931/931 passaram.
+pnpm test:e2e (completo, todas as suítes, --trace off): 116/116 passaram em 3,3 min (58 em 390 px "celular" e 58 em 1440 px "computador"); 0 pulados, 0 instáveis, sem queda pelo limite de 15 min. O ECONNRESET do servidor no registro é um pedido abortado ao trocar de página, sem teste falho.
+pnpm db:test: não rodado, porque não houve mudança em supabase/ (diff 70e684d..18ca5c1: só e2e/, src/app/i18n e src/app/paginas/agenda).
+CA-05: coberto nas duas larguras por agenda.spec.ts (abre em hoje, dia e Hoje, Equipe N de M, filtros, "+ Adicionar ▾" sem "Novo", botão do meio, 08:00–20:00, linha do agora, criar/alterar/conflito/excluir com Desfazer, nomes nas colunas) e pelo Enter no horário (agenda-acessibilidade, agenda-e72). O dia vazio é provado por agenda-estados.spec.ts:92: zero .ds-grade__estado e .ds-estado, nenhum texto de estado, nenhum botão com texto na grade, e o toque às 10:00 abre o menu do horário com "Novo agendamento" e "Bloquear horário".
+CA-06: carregando, vazio, sem resultado, sem profissional e erro passam em 390 e 1440 (agenda-estados.spec.ts). O teste de unidade agenda.test.tsx confirma que não sobra ds-estado nem contorno na grade. O vão da primeira pintura (E81·2·A) não é medido, como a spec manda.
+Não verificado: a CI do PR (ainda não existe); a conferência do dono na prévia (ainda não existe; é a prova obrigatória de tela, AGENTS.md §9); a leitura de que o vazio da E70·1·A sai também depois do Agendamento (a confirmar com o dono no pedido de merge, pela tabela Mudanças da spec).
+
+## T41 · Etapa 10 · Item 5·0 (observação da E81, E81·2·A, E81·3·A, E83·C) · Analista de requisitos · IEEE 29148, BABOK · 29/11/2026
+Veredito: **Cumprido com ressalvas.**
+1. Observação da E81 (dia vazio sem incentivo a "Bloquear horário"; criar fica no menu): cumprido. Saem o bloco, a frase e o botão (git diff 70e684d..18ca5c1: agenda.tsx:353, 4 chaves vazio* fora de pt/es/en.ts); "Novo agendamento" segue no "+ Adicionar ▾" e no menu do horário (spec.md:154, :159). A E83·C (decisoes:208) troca o foco por "só a grade".
+2. E81·2·A: cumprido. Exceção do vão de até 0,54 s em spec.md:130-133 e CA-06 (:222); correção na seção sem ordem em docs/BACKLOG.md:73.
+3. E81·3·A: cumprido. As duas regras citam a E81·3·A em DESIGN.md:195 e :196, sem "decisão do Designer".
+4. E83·C: cumprido. spec.md:133-137, CA-05 (:221), CA-06 (:222), §12 (:287-290), §14 (:344) com a fala e a "Aprovação do dono"; DESIGN.md:104, :105, :183, :198, :248, :264; teste de unidade agenda.test.tsx:101-104; e2e agenda-estados.spec.ts:92-118 (toque às 10:00 abre o menu, RF-13).
+5. Revisões: código T38 Libera com ressalvas (R1 e R2 não bloqueiam); design T39 Libera; QA T40 Aprovado com ressalvas, e2e 116/116, unidade 931/931.
+6. Ressalvas: (a) a leitura "vale também depois do Agendamento; sai o 'Novo agendamento' do vazio da E70·1·A" (spec.md:135-137, DESIGN.md:105/:198/:248) vai ao dono no pedido de merge, para confirmar ou corrigir; (b) docs/BACKLOG.md:21 ainda diz "livre" no item 5·0 e vai ao Documentador; (c) a conferência do dono na prévia ainda falta (AGENTS.md §9, Tela).
+Não verificado: CI do PR; prévia; o que o leitor de tela anuncia no dia vazio; e2e e unidade não repetidos por mim (números da T40).

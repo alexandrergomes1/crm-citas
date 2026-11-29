@@ -86,3 +86,25 @@ Nota do Documentador (não é texto do Gerente): o que corrigiu cada ressalva.
 | R5 · "1 h" fora das opções da E72·1 | `920cff6` (Analista de requisitos) |
 | R6 · textos velhos do plano e das tarefas | `c05580e` (Arquiteto de software) |
 | R7 · commits na §14 da spec | `920cff6` (Analista de requisitos) |
+
+## Item 5·0 (29/11/2026)
+
+# Revisão 5b · item 5·0 (vazio sem "Bloquear horário") · Gerente de projeto · Scrum Guide e Kanban · 29/11/2026
+Veredito: Bloqueia (só P1; com P1 corrigido, Libera com ressalvas P2 a P5). Conferido no estado da branch fix/agenda-vazio-sem-bloquear.
+Cobertura: a observação da E81 está em spec.md:133-135, CA-05 (:221) e CA-06 (:222); a E81·2·A em spec.md:129-132, com a correção já na fila (BACKLOG.md:73); a E81·3·A na T33. Nada além do pedido, fora P1. A E83 é a única dúvida aberta (spec.md:286-299): 3 opções, cada uma diz o que acontece, e há recomendação. Tem "(a aprovar, E83)" (:133) e "Aprovação do dono: pendente (E83)" (§14, :353). Assumptions sem mudança e sem acesso, dado, dinheiro ou produção. §14 sem "Ajustes N". Lista de arquivos fechada (plan.md:816-827). Fase 8 com 10 tarefas, T32 a T41 (E80·2·A).
+P1 (Bloqueia) · plan.md:824 → Arquiteto: as "duas regras" a receber a E81·3·A estão erradas. O plano põe a nota embaixo do nome no menu e o botão de estado em --btn. A E81·3·A aprova a data com maiúscula nos controles e a nota embaixo do nome. Como está, o plano põe código do dono numa regra que ele não aprovou (DESIGN.md:199). Corrigir e citar a data com maiúscula.
+P2 · tasks.md:285-288 → Arquiteto: a T32 põe o portão com o Analista e libera a T33 antes da E83. Falta o portão 7b do Gerente (processo-sdd.md:28), que vem antes da T35. A parte da E83 na T33 sai só com a marca "(a aprovar, E83)". Juntar nas tarefas que já existem, sem passar de 10.
+P3 · spec.md:291-299 → Analista: a E83 é pergunta de tela. A mensagem ao dono leva imagem de antes e depois das opções (moldes/pergunta.md:112). Uma tarefa diz quem faz a imagem (Designer) e quem confere.
+P4 · plan.md:3 (E72) e tasks.md:3 (E74) → Arquiteto: o "Em dia com" difere da spec.md:3 (E81). Igualar antes da 7b.
+P5 · spec.md:8 e :11 → Analista: falta a branch fix/agenda-vazio-sem-bloquear e o item 5·0. spec.md:135-136: a palavra "vazio" ficou sozinha numa linha. Só forma.
+Não verificado: o diff 4b2132c..HEAD commit a commit (305f539, 5355e74, 0d359fd). Li só o estado final dos arquivos, sem git. O commit do Designer no DESIGN.md não entrou nesta conferência.
+
+## 2ª rodada · 29/11/2026 · Gerente de projeto · Scrum Guide e Kanban (E16·2, mesmo revisor)
+Veredito: Libera. Conferido no estado atual de spec.md, plan.md e tasks.md (correções 14a7322 do Arquiteto e 268a766 do Analista).
+P1 resolvido · plan.md:824 e tasks.md:287-288: as duas regras da E81·3·A são agora a data com maiúscula e a nota embaixo do nome no menu; a regra do --btn saiu.
+P2 resolvido · tasks.md:291-295 e plan.md:807: o portão 7b do Gerente é a T35, depois da E83 gravada (T34) e antes de construir (T36). A T32 deixa o vazio "(a aprovar, E83)". Continuam 10 tarefas (T32 a T41).
+P3 resolvido · spec.md:300-302, tasks.md:285 e plan.md:825: a E83 vai com imagens de antes e das três opções em 390 e 1440. O Designer faz e o Revisor de design confere (T33), e a ficha está na lista de arquivos permitidos.
+P4 resolvido · plan.md:3 e tasks.md:3 dizem "Em dia com: E81", igual à spec.md:3.
+P5 resolvido · spec.md:10-12 citam a branch fix/agenda-vazio-sem-bloquear e o item 5·0; spec.md:136-137 sem a palavra solta.
+Não verificado: os commits 14a7322 e 268a766 em si (li só os arquivos, sem git); DESIGN.md (4b3795e) fora do escopo; o "Em dia com" da ficha e do DESIGN.md fica para a T35.
+Nota para quem chamou (fora do relatório, gravada por ser do Gerente): a T34 põe numa só tarefa o trabalho de dois papéis (Analista grava a E83 na spec; Designer tira a marca do DESIGN.md). Não bloqueia.

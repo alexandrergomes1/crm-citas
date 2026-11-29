@@ -1,6 +1,6 @@
 # Ficha visual · Agenda (versão 4: respostas E59 e E60)
 
-> **Em dia com:** E74 (28/11/2026)
+> **Em dia com:** E83 (29/11/2026)
 
 - **Spec:** `spec.md` (§3, §4, RF-01 a RF-15, RF-21, RF-22, RN-03 a RN-10, CA-05, CA-13, CA-15, CA-16; respostas na
   §12 e na §14) · **Tarefa:** P3
@@ -127,6 +127,7 @@ As perguntas e as recomendações estão na spec (§12, Analista de requisitos);
 | Vazio da Agenda, botão do meio fora da Agenda, `users` no Equipe, profissional sem Equipe | E70·1·A, E70·2·A, E70·3·A, E70·4·A (seção "Ficha T7") |
 | Canto do horário vazio, janelinha de excluir, pessoa sem nome, hora repetida, texto do teto de 200 colunas; e o "sim" à v4 inteira | **E71·1·B, E71·2·A, E71·3·A, E71·4 (B com o ajuste do dono), "sim à ficha"**, 28/11/2026, fala literal na seção "Resposta E71", [conversa](https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) |
 | Agenda do celular sem "+ Adicionar" no topo; comportamentos da E72·1 (na spec) | **E72·1·A, E72·2·A**, mesma fala |
+| Dia vazio da Agenda: só a grade com as linhas, sem texto e sem botão (também depois do Agendamento: leitura da fala, a confirmar no pedido de merge) | **E83·C**, 29/11/2026: "E83·C, pq racionalmente, é uma agenda, vazio quer dizer que ta "livre" e a pessoa utiliza por clique ou botao de adicionar para fazer algum agendamento ou bloqueio, etc.. qdo tem agendamento ja exibe ai.. é simples." [conversa](https://claude.ai/code/session_018cV8b6MGJqnFC7sdYkFYAX) |
 
 ### Mensagem ao dono (respondida em 28/11 (E71))
 
@@ -451,6 +452,31 @@ redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adic
 - **A** (segue o `DESIGN.md` §6 e a RF-11): o botão não aparece. ![](ficha/t7-e70-4-antes-390.png) ![](ficha/t7-e70-4-antes-1440.png)
 - **B:** aparece "Equipe 1 de 1" esmaecido. ![](ficha/t7-e70-4-b-equipe-desativado-390.png) ![](ficha/t7-e70-4-b-equipe-desativado-1440.png)
 - **Recomendo A:** um botão sem escolha só ocupa lugar (Nielsen 8). Mensagem: seção "Ficha T7", acima.
+
+## E83 · dia vazio sem Bloquear horário (item 5·0)
+> Pergunta aberta (spec §4 "Estados" e §12). Fonte: observação da E81, 29/11/2026: o vazio não deve induzir a bloquear;
+> o foco é o novo agendamento. O "Bloquear horário" segue no "+ Adicionar ▾", na folha do botão do meio e no menu do
+> horário vazio. Imagens tiradas da tela real (Playwright, banco local), com o bloco do vazio trocado na página para
+> cada opção; não é o código final.
+
+- **Antes** (v1 de hoje: "Ainda não há bloqueios neste dia" e "Bloquear horário" com contorno): ![](ficha/e83-antes-390.png) ![](ficha/e83-antes-1440.png)
+- **A (recomendada):** ícone `calendar`, "Ainda não há agendamentos neste dia" e "Os agendamentos do dia aparecem
+  aqui.", sem botão; "Novo agendamento" com contorno entra quando o Agendamento existir (E70·1·A). Segue o `DESIGN.md`
+  §8 (estado vazio com ícone e frase). ![](ficha/e83-a-390.png) ![](ficha/e83-a-1440.png)
+- **B:** o mesmo, com "Novo agendamento" com contorno, esmaecido (60 %), e a nota "em desenvolvimento" ao lado
+  (`DESIGN.md` §8, botões especiais). Na imagem o esmaecido veio do atributo `disabled`; o código vai usar
+  `aria-disabled` (como "Ver equipe"), e o Designer confere na tela construída se fica esmaecido e onde a linha quebra
+  em 390 (na imagem, a nota chega quase à borda direita). ![](ficha/e83-b-390.png) ![](ficha/e83-b-1440.png)
+- **C, *muda regra aprovada*** (`DESIGN.md` §8 pede estado vazio em toda tela): sem mensagem, só a grade; quem abre não
+  sabe se carregou ou se o dia está vazio. ![](ficha/e83-c-390.png) ![](ficha/e83-c-1440.png)
+- **Recomendo A:** o foco é o novo agendamento (fala do dono) e não se põe na tela um botão que ainda não funciona
+  (Nielsen 8, design minimalista); a frase diz o que vai aparecer. Volta atrás trocando a frase ou pondo o botão depois.
+- **Resposta do dono: E83·C** (29/11/2026, https://claude.ai/code/session_018cV8b6MGJqnFC7sdYkFYAX): "E83·C, pq
+  racionalmente, é uma agenda, vazio quer dizer que ta "livre" e a pessoa utiliza por clique ou botao de adicionar para
+  fazer algum agendamento ou bloqueio, etc.. qdo tem agendamento ja exibe ai.. é simples." Gravada no `DESIGN.md` §8
+  como exceção decidida pelo dono ao estado vazio: o dia vazio é só a grade, sem texto e sem botão. Pelo motivo da fala,
+  vale também depois do Agendamento, sem o "Novo agendamento" do vazio (E70·1·A): leitura da fala, a confirmar com o
+  dono no pedido de merge.
 
 ## Para outros papéis (não toco nos arquivos deles)
 - **Arquiteto de software:** a grade da E59·A precisa do primeiro e do último item do dia e da hora atual (D17); nada

@@ -3,10 +3,20 @@
 
 ## Ainda não lançado
 
-### Em revisão (PR #10, branch `feat/agenda`) · item 5 da fila, Agenda (primeira versão)
-Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/agenda/specs/20261128-020000-agenda)
+### Em construção (branch `fix/agenda-vazio-sem-bloquear`) · item 5·0 da fila, ajuste da Agenda
+Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/fix/agenda-vazio-sem-bloquear/specs/20261128-020000-agenda)
+mudada com a observação do dono na E81 e a E83·C; revisões sem bloqueio, QA Aprovado com ressalvas; o merge ainda
+espera o pedido e a autorização do dono. Nada de banco.
+- Agenda: o dia vazio mostra só a grade, sem texto e sem botão (E83·C); "Novo agendamento" e "Bloquear horário"
+  seguem no "+ Adicionar ▾", no botão do meio e no menu do horário vazio.
+- Exceção E81·2·A gravada na spec: o vão de até 0,54 s na primeira pintura fica aceito nesta versão.
+- E81·3·A no `DESIGN.md` §8: as duas regras valem para o app todo.
+
+### Juntado (PR #10, E81·1·A, squash `a2c723a`) · item 5 da fila, Agenda (primeira versão)
+Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/specs/20261128-020000-agenda)
 aprovada pelo dono (E54 a E60, E70 a E72, E74, "sim à ficha"); revisões sem bloqueio, QA Aprovado com ressalvas,
-CI verde em `296f8e5`; o merge ainda espera o pedido e a autorização do dono. Banco só local.
+CI verde em `296f8e5`; merge autorizado pela E81·1·A (commit pedido `d6f60cb`) e juntado na `previas` por squash no
+commit `a2c723a`. Banco só local.
 - A Agenda do dia abre no lugar da tela inicial: uma coluna por pessoa da equipe, a linha do agora e a grade das
   08:00 às 20:00, que se alarga quando há item fora dela.
 - Bloquear horário: criar, alterar e excluir um bloqueio no mesmo dia, de 15 em 15 minutos, com atalhos de motivo
