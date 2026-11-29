@@ -7,7 +7,7 @@
 - **Em dia com:** E75·A (28/11/2026)
 - **Status:** Approved
 - **Aprovação do dono:** "E73·1·A, E73·2·A, E73·3·A" (parte E73 da resposta do dono, que trouxe junto E71 e E72 da Agenda) · 28/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · gravado pelo Analista de requisitos (E16·3)
-- **Aprovação do merge:** (vazio; gravada pelo Engenheiro de DevOps na etapa 13)
+- **Aprovação do merge:** (pendente; gravada pelo Engenheiro de DevOps na etapa 13)
 - **Fontes (só leitura):** na `feat/agenda` (`23d4e6a`): `docs/decisoes/2026-11-27-fundacao.md` (linhas "Ordem
   (parar o pacote e trocar de conversa)" l. 174, "Ordem (prompt e branch de início registrados)" l. 176, "Ordem
   (prompt num bloco de copiar)" l. 177, "Ordem (revisão do fechamento e PR da conversa grande)" l. 178 e,
