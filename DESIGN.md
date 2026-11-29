@@ -1,6 +1,6 @@
 # DESIGN.md · design system do crm-citas
 
-> **Em dia com:** E81 (29/11/2026)
+> **Em dia com:** E83 (29/11/2026)
 >
 > **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1; E70·1·A a E70·4·A, ficha T7 da Agenda: "E70-1a, e70-2a, e70-3 a, e70-4a"; E71·1·B, E71·2·A, E71·3·A, E71·4 com o ajuste do dono, "sim à ficha" v4 da Agenda, E72·2·A: "E71·1·B, E71·2·A, E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, [...] E71-4: deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão."). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra
@@ -101,8 +101,8 @@ Contraste conferido: todo texto ≥ 4,5:1 sobre fundo, superfície e trilho; con
 |---|---|---|
 | Adicionar | criar o item da lista que está na tela; o botão do meio da barra, também "Adicionar" (nome no leitor), cria na agenda em qualquer tela (E70·2·A) | Novo, Nova cliente, Criar, Cadastrar, Enviar formulário |
 | Adicionar ▾ | o mesmo botão cria mais de um tipo (serviço ou produto no agendamento; receita ou despesa no Financeiro; agendamento ou bloqueio na Agenda, E60·5); no celular, a folha do botão do meio se chama "Adicionar" | + Serviço, + Produto, Novo, Novo ▾ |
-| Adicionar <coisa> | dentro de um estado vazio ou de uma aba: Adicionar nota; exceção: o vazio da Agenda usa o nome do item do "Adicionar ▾", "Novo agendamento", quando o Agendamento existir (E70·1·A); na v1, o vazio da Agenda fica sem botão (a aprovar, E83) | Nova nota, Criar |
-| Novo agendamento · Bloquear horário | itens do "Adicionar ▾" da Agenda e da folha "Adicionar" do botão do meio (E60·1·A, E60·5); "Novo agendamento" também no vazio da Agenda, com contorno, quando o Agendamento existir (E70·1·A); "Bloquear horário" nunca no vazio da Agenda (observação da E81) | Adicionar agendamento, Agendar, Novo bloqueio |
+| Adicionar <coisa> | dentro de um estado vazio ou de uma aba: Adicionar nota; exceção: o dia vazio da Agenda não tem botão, é só a grade com as linhas (exceção decidida pelo dono, E83·C, §8) | Nova nota, Criar |
+| Novo agendamento · Bloquear horário | itens do "Adicionar ▾" da Agenda e da folha "Adicionar" do botão do meio (E60·1·A, E60·5); nenhum dos dois no dia vazio da Agenda, que é só a grade (E83·C; o "Novo agendamento" do vazio da E70·1·A sai também depois do Agendamento: leitura da fala, a confirmar com o dono no pedido de merge) | Adicionar agendamento, Agendar, Novo bloqueio |
 | Opções | menu de ações secundárias (importar, exportar, imprimir, ajustar ordem); no celular é o ⋮ | Ações, Menu |
 | Ordenar: <ordem> | mudar a ordem | Classificar, Ajustar ordem |
 | Filtros · Limpar filtros · Mostrar N <itens> | abrir, desligar e aplicar filtros | Filtrar, Aplicar, OK, Limpar |
@@ -180,8 +180,7 @@ Almoço · Folga · Reunião · Curso · Pessoal · "Preencher o motivo" (leitor
 ocupado." · Exportar · Imprimir · Modo de ver · Dia · 3 dias · Semana · Mês · Equipe · Status · Bloqueios · "Mostrar
 bloqueios" (leitor) · Mostrar N itens · "HH:MM · <nome>" (topo do menu do horário vazio) · Agora, HH:MM (leitor) · Dia
 anterior · Dia seguinte · "escolher data" (leitor) · "Buscar na agenda, em desenvolvimento" (leitor) · "A busca na
-Agenda está em desenvolvimento." · Carregando a agenda · "Ainda não há agendamentos neste dia" · "Os agendamentos do dia aparecem aqui." (vazio
-da v1, sem botão; a aprovar, E83) · "Marque um agendamento para este dia." (só com o Agendamento, E70·1·A) ·
+Agenda está em desenvolvimento." · Carregando a agenda (o dia vazio não tem texto: só a grade, E83·C) ·
 "Nenhum item com os filtros ligados" · "Os filtros escondem todos os itens deste dia." · "Ainda não há ninguém na
 agenda" · "Cada pessoa da equipe que atende aparece aqui como uma coluna." · Ver equipe · "Não foi possível carregar a
 agenda" · "Este dia tem mais de 500 itens e nem todos aparecem. Escolha menos pessoas em Equipe." · "Há mais de 200 pessoas na agenda. Aparecem só as 200 primeiras, em ordem de nome." (linha de aviso do teto de colunas, item 8; com o "sim" à ficha v4, E71) · "Sem nome" (pessoa sem nome de exibição, E71·3·A)
@@ -196,7 +195,7 @@ agenda" · "Este dia tem mais de 500 itens e nem todos aparecem. Escolha menos p
   ("Sáb, 28 nov", "Sábado, 28 de novembro"); no meio de uma frase, segue o idioma (E81·3·A: vale para o app todo).
 - **Botões especiais:** Excluir com texto vermelho; desativado esmaecido (opacidade 60 %); quando a função ainda não existe, o texto ao lado diz "em desenvolvimento"; num item de menu, a nota fica embaixo do nome, alinhada a ele (E81·3·A: vale para o app todo).
 - **Por cima:** menu aberto (Opções e ⋮) branco com sombra; janelinha de confirmação para o que não se desfaz; aviso embaixo depois de uma ação, com "Desfazer" quando der; folha de baixo no celular (filtros, menus) com linhas que abrem com ▾/▴; painel à direita no computador (filtros; agendamento com 480 px).
-- **Estados de toda tela:** vazio (ícone, frase, "Adicionar <coisa>" com contorno; na Agenda, o nome do item do "Adicionar ▾", "Novo agendamento", quando o Agendamento existir, E70·1·A; na v1 da Agenda, ícone, "Ainda não há agendamentos neste dia" e "Os agendamentos do dia aparecem aqui.", sem botão e nunca "Bloquear horário", a aprovar, E83), sem resultado (o que foi buscado e "Limpar filtros" em botão claro `--btn`), carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela), erro (o que houve e "Tentar de novo" em botão claro `--btn`), sucesso (aviso). Outro botão de estado que não cria (ex.: "Ver equipe") também é claro `--btn`, nunca só contorno sobre branco (decisão do Designer, Agenda v4; é o que a imagem 06 mostra).
+- **Estados de toda tela:** vazio (ícone, frase, "Adicionar <coisa>" com contorno; **exceção decidida pelo dono (E83·C, 29/11/2026: "é uma agenda, vazio quer dizer que ta 'livre'"):** o dia vazio da Agenda é só a grade com as linhas, sem bloco de estado, sem texto e sem botão; vale também depois do Agendamento, sem o "Novo agendamento" da E70·1·A (leitura da fala, a confirmar com o dono no pedido de merge); criar fica no "+ Adicionar ▾", na folha do botão do meio e no menu do horário vazio), sem resultado (o que foi buscado e "Limpar filtros" em botão claro `--btn`), carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela), erro (o que houve e "Tentar de novo" em botão claro `--btn`), sucesso (aviso). Outro botão de estado que não cria (ex.: "Ver equipe") também é claro `--btn`, nunca só contorno sobre branco (decisão do Designer, Agenda v4; é o que a imagem 06 mostra).
 
 ## 8b. Medidas exatas (para quem constrói)
 
@@ -246,7 +245,7 @@ do sistema, sem logotipo; a ação é a peça preta (Entrar) ou a lista (Escolhe
 **Tela inicial:** entrar no sistema (endereço `/`) abre a Agenda (E55·2·A, RF-12 da spec da Agenda); não há tela
 inicial própria.
 
-**Textos de estado vazio:** "Ainda não há <itens>" + uma frase do que fazer + "Adicionar <item>" (ex.: "Ainda não há notas" · "Adicionar nota"); na Agenda, "Novo agendamento" com contorno quando o Agendamento existir (E70·1·A); na v1, "Ainda não há agendamentos neste dia" · "Os agendamentos do dia aparecem aqui.", sem botão (a aprovar, E83); "Bloquear horário" nunca no vazio (observação da E81).
+**Textos de estado vazio:** "Ainda não há <itens>" + uma frase do que fazer + "Adicionar <item>" (ex.: "Ainda não há notas" · "Adicionar nota"); exceção: o dia vazio da Agenda não tem texto nem botão, é só a grade (E83·C, §8; também depois do Agendamento, leitura da fala, a confirmar com o dono no pedido de merge).
 
 ## 9. Acessibilidade (sempre)
 
@@ -262,6 +261,6 @@ Contraste AA; toque 44/40; foco visível (anel de 2 px); nada só por cor (estad
 4. Azul aparece só em "onde estou"? Âmbar só em pendência/estado? Todo contador está na pílula do §5 (cinza = total; âmbar = há pendência), nenhum número solto ou flutuando sobre ícone?
 5. Busca em campo, filtros no botão, ordenar como "Ordenar: …", categoria como botão (computador) ou seletor (celular)?
 6. Título da tela segue a regra do §6?
-7. Toque, contraste e nomes acessíveis conferidos? Estados vazio, sem resultado, carregando e erro existem?
+7. Toque, contraste e nomes acessíveis conferidos? Estados vazio (exceção: dia vazio da Agenda, só a grade, E83·C), sem resultado, carregando e erro existem?
 8. Alguma peça, cor ou nome **fora** deste arquivo? Se sim, a tela para e a peça entra aqui primeiro.
 9. Toda peça, nome, ícone e token da ficha está neste arquivo, com o código da resposta do dono ou marcado 'decisão do Designer'? A imagem principal mostra só o que está aqui; opção que muda regra aprovada vai ao lado, com o rótulo 'muda regra aprovada'. Algum 'não': Bloqueia.

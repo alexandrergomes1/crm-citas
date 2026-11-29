@@ -470,6 +470,12 @@ redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adic
   sabe se carregou ou se o dia está vazio. ![](ficha/e83-c-390.png) ![](ficha/e83-c-1440.png)
 - **Recomendo A:** o foco é o novo agendamento (fala do dono) e não se põe na tela um botão que ainda não funciona
   (Nielsen 8, design minimalista); a frase diz o que vai aparecer. Volta atrás trocando a frase ou pondo o botão depois.
+- **Resposta do dono: E83·C** (29/11/2026, https://claude.ai/code/session_018cV8b6MGJqnFC7sdYkFYAX): "E83·C, pq
+  racionalmente, é uma agenda, vazio quer dizer que ta "livre" e a pessoa utiliza por clique ou botao de adicionar para
+  fazer algum agendamento ou bloqueio, etc.. qdo tem agendamento ja exibe ai.. é simples." Gravada no `DESIGN.md` §8
+  como exceção decidida pelo dono ao estado vazio: o dia vazio é só a grade, sem texto e sem botão. Pelo motivo da fala,
+  vale também depois do Agendamento, sem o "Novo agendamento" do vazio (E70·1·A): leitura da fala, a confirmar com o
+  dono no pedido de merge.
 
 ## Para outros papéis (não toco nos arquivos deles)
 - **Arquiteto de software:** a grade da E59·A precisa do primeiro e do último item do dia e da hora atual (D17); nada
