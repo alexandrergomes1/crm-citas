@@ -53,6 +53,24 @@ export const pt = {
     clientes: 'Clientes',
     catalogo: 'Catálogo',
     mais: 'Mais',
+    // Menu principal do computador (DESIGN.md §6 e §8b): nomes e ordem do mapa em src/app/navegacao.ts
+    menuPrincipal: 'Menu principal',
+    abrirMenu: 'Abrir o menu',
+    recolherMenu: 'Recolher menu',
+    estoque: 'Estoque',
+    caixa: 'Caixa',
+    financeiro: 'Financeiro',
+    formularios: 'Formulários',
+    mensagens: 'Mensagens',
+    marketing: 'Marketing',
+    fidelidade: 'Fidelidade',
+    equipe: 'Equipe',
+    ajustes: 'Ajustes',
+    // Topo (DESIGN.md §5 e §6): busca geral, ajuda e notificações
+    buscarNoSistema: 'Buscar no sistema',
+    atalhoBusca: '⌘K',
+    ajuda: 'Ajuda',
+    notificacoes: 'Notificações',
   },
   // Agenda (DESIGN.md §6 e §7b, nomes; spec RF-22 nos atalhos). Hora sempre "HH:MM" já formatada, em {hora}.
   agenda: {
@@ -119,6 +137,16 @@ export const pt = {
     erroTitulo: 'Não foi possível carregar a agenda',
     tetoItens: 'Este dia tem mais de 500 itens e nem todos aparecem. Escolha menos pessoas em Equipe.',
     tetoColunas: 'Há mais de 200 pessoas na agenda. Aparecem só as 200 primeiras, em ordem de nome.',
+    // Nomes dos status (DESIGN.md §5), para o filtro de status (RF-06)
+    nomesStatus: {
+      reservado: 'Reservado',
+      confirmado: 'Confirmado',
+      chegou: 'Chegou',
+      iniciado: 'Iniciado',
+      concluido: 'Concluído',
+      ausencia: 'Ausência',
+      cancelado: 'Cancelado',
+    },
   },
 }
 

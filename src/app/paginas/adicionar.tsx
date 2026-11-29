@@ -2,8 +2,29 @@
 // ADR 0006 · D18). Opções FIXAS, as mesmas em toda tela: nenhuma tela entrega opções à folha. A mesma constante
 // alimenta o "+ Adicionar ▾" da Agenda no computador. O layout guarda se a folha está aberta e o que fazer com a
 // escolha; aqui só se desenha.
+import { createContext, useContext, type ReactNode } from 'react'
 import type { Textos } from '@/app/i18n/textos'
 import { Folha } from '@/app/ui/camadas'
+
+/**
+ * O que o layout da área com sessão (src/app/routes/_app.tsx) entrega às telas (ADR 0006 · D18): a bolinha Sua conta
+ * já montada (cada tela a põe no próprio topo, DESIGN.md §8b) e o pedido "abrir bloqueio" da folha "Adicionar",
+ * guardado só na memória, nunca na URL (RNF-04). Não leva opções: a folha tem opções fixas.
+ */
+export interface AreaDoApp {
+  suaConta: ReactNode
+  /** a folha pediu "Bloquear horário"; a Agenda abre o painel e limpa */
+  pedidoBloqueio: boolean
+  limparPedidoBloqueio: () => void
+}
+
+export const ContextoDaArea = createContext<AreaDoApp>({
+  suaConta: null,
+  pedidoBloqueio: false,
+  limparPedidoBloqueio: () => undefined,
+})
+
+export const useAreaDoApp = (): AreaDoApp => useContext(ContextoDaArea)
 
 /**
  * Opções do botão do meio e do "+ Adicionar ▾" da Agenda, nesta ordem (DESIGN.md §6; E60·1·A, E60·5). "Novo

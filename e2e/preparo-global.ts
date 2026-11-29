@@ -9,20 +9,41 @@
 // Também exporta as ajudas comuns dos testes (entrar, acessibilidade, capturas), porque o plano não abre outro arquivo.
 import { spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Page, TestInfo } from '@playwright/test'
 
 type Idioma = 'pt' | 'es' | 'en'
 type Papel = 'dona' | 'recepcao' | 'profissional'
-type EstudioDaConta = { readonly nome: string; readonly idioma: Idioma; readonly papel: Papel }
+// Agenda (specs/20261128-020000-agenda, plan.md §7; ADR 0006 · D13): `chave` junta várias contas no mesmo estúdio;
+// `nomeExibicao` é o nome fictício da coluna (RF-21; sem ele, "Sem nome"); `fuso` padrão Europe/Madrid.
+type EstudioDaConta = {
+  readonly nome: string
+  readonly idioma: Idioma
+  readonly papel: Papel
+  readonly chave?: string
+  readonly nomeExibicao?: string
+  readonly fuso?: string
+}
 export type Conta = { readonly email: string; readonly senha: string; readonly estudios: readonly EstudioDaConta[] }
 
 /** Projetos do playwright.config.ts: cada um tem as próprias contas (o limite de 10 tentativas é por conta). */
 export const PROJETOS = ['celular', 'computador'] as const
 type Projeto = (typeof PROJETOS)[number]
-type TipoDeConta = 'um' | 'dois'
+type TipoDeConta =
+  | 'um'
+  | 'dois'
+  // Agenda: Alfa (dona, recepção e três profissionais, uma sem nome), Gama (só recepção: sem profissional) e Troca
+  // (duas empresas, para o estudio_trocado)
+  | 'agDona'
+  | 'agRecepcao'
+  | 'agBia'
+  | 'agCaio'
+  | 'agSemNome'
+  | 'agSemProfissional'
+  | 'agTroca'
 type Preparo = { readonly supabaseUrl: string; readonly contas: Record<Projeto, Record<TipoDeConta, Conta>> }
 
 const VARIAVEL = 'E2E_PREPARO'
@@ -43,19 +64,29 @@ async function criarContas(): Promise<void> {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { headers: { 'x-chave-servidor': chaveServidor, 'x-pedido': crypto.randomUUID() } },
   })
+  const porChave = new Map<string, string>()
   for (const conta of contas) {
     const { data, error } = await admin.auth.admin.createUser({ email: conta.email, password: conta.senha, email_confirm: true })
     if (error || !data.user) throw new Error('não criou a pessoa fictícia')
     for (const estudio of conta.estudios) {
-      const criado = await admin
-        .from('estudios')
-        .insert({ nome: estudio.nome, moeda: 'EUR', idioma: estudio.idioma, fuso_horario: 'Europe/Madrid' })
-        .select('org_id')
-        .single()
-      if (criado.error || !criado.data) throw new Error('não criou o estúdio fictício')
-      const vinculo = await admin
-        .from('membros')
-        .insert({ org_id: criado.data.org_id as string, user_id: data.user.id, papel: estudio.papel, ativo: true })
+      let orgId = estudio.chave ? porChave.get(estudio.chave) : undefined
+      if (!orgId) {
+        const criado = await admin
+          .from('estudios')
+          .insert({ nome: estudio.nome, moeda: 'EUR', idioma: estudio.idioma, fuso_horario: estudio.fuso ?? 'Europe/Madrid' })
+          .select('org_id')
+          .single()
+        if (criado.error || !criado.data) throw new Error('não criou o estúdio fictício')
+        orgId = criado.data.org_id as string
+        if (estudio.chave) porChave.set(estudio.chave, orgId)
+      }
+      const vinculo = await admin.from('membros').insert({
+        org_id: orgId,
+        user_id: data.user.id,
+        papel: estudio.papel,
+        ativo: true,
+        ...(estudio.nomeExibicao ? { nome_exibicao: estudio.nomeExibicao } : {}),
+      })
       if (vinculo.error) throw new Error('não vinculou a pessoa fictícia')
     }
   }
@@ -80,6 +111,18 @@ export default function preparoGlobal(): void {
   // Senha de 70 caracteres ASCII (CA-18a: 64 ou mais; o Auth aceita até 72 bytes) para quem tem um estúdio.
   const senhaLonga = () => `${randomBytes(48).toString('base64url')}-ficticia`.padEnd(70, 'x').slice(0, 70)
   const senha = () => `${randomBytes(12).toString('base64url')}-ficticia`
+  const deAgenda = (tipo: string, projeto: Projeto, estudios: readonly EstudioDaConta[]): Conta => ({
+    email: `${tipo}.${projeto}.${rodada}@exemplo.test`,
+    senha: senha(),
+    estudios,
+  })
+  const alfa = (projeto: Projeto, papel: Papel, nomeExibicao?: string): EstudioDaConta => ({
+    nome: `Estúdio Alfa ${rodada}`,
+    idioma: 'pt',
+    papel,
+    chave: `alfa-${projeto}`,
+    ...(nomeExibicao ? { nomeExibicao } : {}),
+  })
   const contasDe = (projeto: Projeto): Record<TipoDeConta, Conta> => ({
     // A inicial da bolinha Sua conta é a primeira letra do e-mail: "U" e "D" (DESIGN.md §8b). Os nomes das empresas
     // mostram letras diferentes no quadrado (palavra genérica pulada; E47·1·A): Aurora → A, Lírio → L, Nube → N.
@@ -96,6 +139,17 @@ export default function preparoGlobal(): void {
         { nome: `Estudio Nube ${rodada}`, idioma: 'es', papel: 'recepcao' },
       ],
     },
+    // Nomes de exibição fictícios (RF-21); a profissional "agSemNome" fica sem nome (E71·3·A)
+    agDona: deAgenda('agenda-dona', projeto, [alfa(projeto, 'dona', 'Ana Prado')]),
+    agRecepcao: deAgenda('agenda-recepcao', projeto, [alfa(projeto, 'recepcao')]),
+    agBia: deAgenda('agenda-bia', projeto, [alfa(projeto, 'profissional', 'Bia Costa')]),
+    agCaio: deAgenda('agenda-caio', projeto, [alfa(projeto, 'profissional', 'Caio Dias')]),
+    agSemNome: deAgenda('agenda-sem-nome', projeto, [alfa(projeto, 'profissional')]),
+    agSemProfissional: deAgenda('agenda-gama', projeto, [{ nome: `Estúdio Gama ${rodada}`, idioma: 'pt', papel: 'recepcao' }]),
+    agTroca: deAgenda('agenda-troca', projeto, [
+      { nome: `Estúdio Troca Um ${rodada}`, idioma: 'pt', papel: 'dona', nomeExibicao: 'Teo Lima' },
+      { nome: `Estúdio Troca Dois ${rodada}`, idioma: 'pt', papel: 'dona', nomeExibicao: 'Teo Lima' },
+    ]),
   })
   const contas: Preparo['contas'] = { celular: contasDe('celular'), computador: contasDe('computador') }
 
@@ -105,7 +159,7 @@ export default function preparoGlobal(): void {
     {
       cwd: RAIZ,
       encoding: 'utf8',
-      input: JSON.stringify(PROJETOS.flatMap((p) => [contas[p].um, contas[p].dois])),
+      input: JSON.stringify(PROJETOS.flatMap((p) => Object.values(contas[p]))),
       env: { ...process.env, E2E_CRIAR_CONTAS: 'sim' },
       stdio: ['pipe', 'pipe', 'inherit'],
       timeout: 120_000,
@@ -165,12 +219,62 @@ export async function preencherEntrar(page: Page, { email, senha }: Pick<Conta, 
   await page.getByRole('button', { name: 'Entrar' }).click()
 }
 
-/** Abre o app, entra e espera a página de destino. */
+/**
+ * Abre o app, entra e espera a página de destino. "/" abre a Agenda (spec da Agenda RF-12): o destino "/" espera
+ * "/agenda".
+ */
 export async function entrar(page: Page, c: Conta, destino: '/' | '/escolher-estudio' = '/'): Promise<void> {
   await page.goto('/')
   await page.waitForURL('**/entrar')
   await preencherEntrar(page, c)
-  await page.waitForURL((url) => url.pathname === destino)
+  await page.waitForURL((url) => url.pathname === (destino === '/' ? '/agenda' : destino))
+}
+
+/**
+ * Entra com uma conta da Agenda reaproveitando a sessão já aberta nesta rodada (cookies guardados em test-results/, que
+ * o Playwright limpa a cada rodada; só contas fictícias do banco local). Motivo: o limite de entrar é de 30 tentativas
+ * por IP em 15 min (ADR 0019 · D11; supabase/migrations/20261128013151_tentativas_entrada.sql) e todo teste roda do
+ * mesmo IP. Uma entrada por conta e projeto, com trava entre os trabalhadores. Termina na Agenda.
+ */
+export async function entrarNaAgenda(page: Page, info: TestInfo, tipo: TipoDeConta): Promise<Conta> {
+  const c = conta(info, tipo)
+  // Sem a sessão de outra conta: entrar por cima dela a encerraria (RF-05 do Entrar) e estragaria a guardada
+  await page.context().clearCookies()
+  const pasta = path.join(RAIZ, 'test-results', '.sessoes-agenda')
+  mkdirSync(pasta, { recursive: true })
+  const arquivo = path.join(pasta, `${createHash('sha256').update(c.email).digest('hex').slice(0, 16)}.json`)
+  const trava = `${arquivo}.trava`
+  for (let tentativa = 0; tentativa < 300; tentativa += 1) {
+    if (existsSync(arquivo)) {
+      await page.context().addCookies(JSON.parse(readFileSync(arquivo, 'utf8')))
+      await page.goto('/agenda')
+      await page.waitForURL((url) => url.pathname !== '/')
+      if (new URL(page.url()).pathname === '/agenda') return c
+      unlinkSync(arquivo)
+    }
+    let minha = false
+    try {
+      closeSync(openSync(trava, 'wx'))
+      minha = true
+    } catch {
+      // outro trabalhador está entrando com esta conta
+    }
+    if (minha) {
+      if (existsSync(arquivo)) {
+        unlinkSync(trava)
+        continue
+      }
+      try {
+        await entrar(page, c)
+        writeFileSync(arquivo, JSON.stringify(await page.context().cookies()), { mode: 0o600 })
+      } finally {
+        unlinkSync(trava)
+      }
+      return c
+    }
+    await page.waitForTimeout(200)
+  }
+  throw new Error('preparo do e2e: a sessão da conta da Agenda não ficou pronta')
 }
 
 /** Etiquetas da checagem automática (plan.md §9, CA-19). */
