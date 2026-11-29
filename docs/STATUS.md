@@ -3,10 +3,11 @@
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
 ## Onde estamos (29/11, conversa `session_018cV8b6MGJqnFC7sdYkFYAX`; o PR #10 foi juntado na conversa anterior, `session_018cV8b7dZ8LuQJTZX4sMo68`, e trocou-se de conversa pela regra de conversa grande, E73)
-- **Item 5·0 (dia vazio sem "Bloquear horário"): em andamento** (conversa de 29/11, item 5·0), branch
-  `fix/agenda-vazio-sem-bloquear`: spec (`305f539`, `268a766`), plano (`0d359fd`, `14a7322`), `DESIGN.md`
-  (`4b3795e`); etapa 5b **Libera na 2ª rodada** (`revisao-5b.md`); revisão de design **Libera com ressalvas**
-  (`revisao-design.md`). **E83·C respondida** (dia vazio só com a grade); segue para a conferência 7b e a construção.
+- **Item 5·0 (dia vazio sem "Bloquear horário"): construído e revisado** (design Libera; código Libera com
+  ressalvas; QA Aprovado com ressalvas, 116/116 e2e, 931/931); falta a conferência do Analista, o PR e o pedido de
+  merge pelo Painel. Branch `fix/agenda-vazio-sem-bloquear`: spec (`305f539`, `268a766`), plano (`0d359fd`,
+  `14a7322`), `DESIGN.md` (`4b3795e`, `0a5822b`), código (`7ff9de8`, `18ca5c1`); **E83·C respondida** (dia vazio só
+  com a grade); revisões T38, T39 e T40 em `specs/20261128-020000-agenda/revisao-*.md`.
 - **Onde o dono lê:** o [Painel do dono](https://claude.ai/artifact/M5qKdSNN2hFhP1CYQmgqu9), com o que lhe cabe e as
   opções de cada pergunta (E79·1·A, E79·3·A).
 - **Agenda, primeira versão (item 5): juntada** à `previas` (PR #10, commit pedido `d6f60cb`, squash `a2c723a`,

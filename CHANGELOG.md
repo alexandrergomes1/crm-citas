@@ -3,6 +3,15 @@
 
 ## Ainda não lançado
 
+### Em construção (branch `fix/agenda-vazio-sem-bloquear`) · item 5·0 da fila, ajuste da Agenda
+Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/fix/agenda-vazio-sem-bloquear/specs/20261128-020000-agenda)
+mudada com a observação do dono na E81 e a E83·C; revisões sem bloqueio, QA Aprovado com ressalvas; o merge ainda
+espera o pedido e a autorização do dono. Nada de banco.
+- Agenda: o dia vazio mostra só a grade, sem texto e sem botão (E83·C); "Novo agendamento" e "Bloquear horário"
+  seguem no "+ Adicionar ▾", no botão do meio e no menu do horário vazio.
+- Exceção E81·2·A gravada na spec: o vão de até 0,54 s na primeira pintura fica aceito nesta versão.
+- E81·3·A no `DESIGN.md` §8: as duas regras valem para o app todo.
+
 ### Em revisão (PR #10, branch `feat/agenda`) · item 5 da fila, Agenda (primeira versão)
 Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/agenda/specs/20261128-020000-agenda)
 aprovada pelo dono (E54 a E60, E70 a E72, E74, "sim à ficha"); revisões sem bloqueio, QA Aprovado com ressalvas,

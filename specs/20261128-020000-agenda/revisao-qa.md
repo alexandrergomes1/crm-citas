@@ -188,3 +188,14 @@ Arquivos citados:
 - /home/user/crm-citas/DESIGN.md (§8, linhas 195-200; §11, linha 247)
 - /home/user/crm-citas/specs/20261128-020000-agenda/ficha/agenda-adicionar-aberto-1440.png
 - /home/user/crm-citas/specs/20261128-030000-entrar-servico/ficha-visual.md
+
+# Item 5·0 (29/11/2026)
+
+Papel: Analista de qualidade (QA) · Norma: pirâmide de testes e ISTQB · T40, item 5·0, branch fix/agenda-vazio-sem-bloquear, HEAD 18ca5c1 (código 7ff9de8, 18ca5c1) · 29/11/2026
+Veredito: Aprovado com ressalvas (as ressalvas são a R1/R2 do Revisor de código, duplicação no e2e: a função bloquearSemHora está repetida em agenda-estados, agenda.spec e agenda-acessibilidade; não bloqueiam e vão para a fila). Revisor de design: Libera (T39). Revisor de código: Libera com ressalvas (T38).
+pnpm typecheck: sem erro · pnpm lint: 0 erros, 0 avisos (--max-warnings 0) · pnpm test: 26 arquivos, 931/931 passaram.
+pnpm test:e2e (completo, todas as suítes, --trace off): 116/116 passaram em 3,3 min (58 em 390 px "celular" e 58 em 1440 px "computador"); 0 pulados, 0 instáveis, sem queda pelo limite de 15 min. O ECONNRESET do servidor no registro é um pedido abortado ao trocar de página, sem teste falho.
+pnpm db:test: não rodado, porque não houve mudança em supabase/ (diff 70e684d..18ca5c1: só e2e/, src/app/i18n e src/app/paginas/agenda).
+CA-05: coberto nas duas larguras por agenda.spec.ts (abre em hoje, dia e Hoje, Equipe N de M, filtros, "+ Adicionar ▾" sem "Novo", botão do meio, 08:00–20:00, linha do agora, criar/alterar/conflito/excluir com Desfazer, nomes nas colunas) e pelo Enter no horário (agenda-acessibilidade, agenda-e72). O dia vazio é provado por agenda-estados.spec.ts:92: zero .ds-grade__estado e .ds-estado, nenhum texto de estado, nenhum botão com texto na grade, e o toque às 10:00 abre o menu do horário com "Novo agendamento" e "Bloquear horário".
+CA-06: carregando, vazio, sem resultado, sem profissional e erro passam em 390 e 1440 (agenda-estados.spec.ts). O teste de unidade agenda.test.tsx confirma que não sobra ds-estado nem contorno na grade. O vão da primeira pintura (E81·2·A) não é medido, como a spec manda.
+Não verificado: a CI do PR (ainda não existe); a conferência do dono na prévia (ainda não existe; é a prova obrigatória de tela, AGENTS.md §9); a leitura de que o vazio da E70·1·A sai também depois do Agendamento (a confirmar com o dono no pedido de merge, pela tabela Mudanças da spec).
