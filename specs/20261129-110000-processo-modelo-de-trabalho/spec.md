@@ -266,8 +266,9 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 
 ## 6. Arquivos que mudam (a lista fechada é a do `plan.md` §2)
 1. `AGENTS.md`: topo (cita esta aprovação), §4 (sprint, 4 momentos, fatias), §5 (Documentador em lote, resposta na
-   hora, proposta no arquivo da área), §7 (Painel do dono; conversa grande vira uma conversa por sprint) e §9 (fatia,
-   PR e merge por fatia, retrospectiva).
+   hora, proposta no arquivo da área), §7 (Painel do dono; conversa grande vira uma conversa por sprint), §8 (só a
+   linha da branch: "Uma tarefa (ou fatia), uma branch", Assumption 16) e §9 (fatia, PR e merge por fatia,
+   retrospectiva).
 2. `docs/guias/processo-sdd.md`: as fases e a fase de cada etapa, a lista de peças, a revisão conjunta do plano, as
    fatias, o §4 com M1 a M4.
 3. `docs/moldes/pergunta.md`: seção nova "Painel do dono"; "Troca de conversa" com o gatilho novo.
@@ -291,7 +292,10 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 
 ## 7. O que não muda
 - Nenhuma tela, nenhum dado, acesso, dinheiro ou produção; `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`.
-- `AGENTS.md` §3 (regras fixas), §6 (travas) e §8 (branches, merge e publicação).
+- `AGENTS.md` §3 (regras fixas) e §6 (travas). No §8 (branches, merge e publicação), só a linha da branch muda, para
+  "Uma tarefa (ou fatia), uma branch `tipo/area-assunto`, criada a partir da `previas`" (Assumption 16; `fcfde6e`);
+  o resto do §8 (PR com CI verde, pedido e autorização do merge, publicação só com autorização do dono, commits)
+  não muda.
 - As regras do §7 já aprovadas (bloco "▶ PRECISA DE VOCÊ", link clicável, aviso no celular, prompt em bloco de
   copiar).
 - O item 5·0 da fila; o item 5a muda só o estado da parte (4) (RF-25).
@@ -328,8 +332,9 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 - Se o Claude Code mostra à IA o primeiro resumo automático, sem gancho (§8).
 - Se um subagente pode criar ou atualizar o Painel do dono (§8; ADR 0027, Decisão 5).
 - CA-12: só se verifica no primeiro sprint depois do merge.
-- A análise do Spec Kit (etapa 5, 2 rodadas) está em `revisao-5.md`; a 2ª rodada da 5b, o portão 7b e as revisões
-  das etapas 9 e 10 ainda não foram feitas.
+- A análise do Spec Kit (etapa 5, 2 rodadas) está em `revisao-5.md`; a 5b (2 rodadas) em `revisao-5b.md`; a revisão
+  das 3 skills (T-90, parte do Analista) em `revisao-texto.md` e a etapa 10 em `revisao-10.md`. A 3ª rodada do
+  portão 7b, as outras partes da T-90 e o veredito do QA ainda não foram feitos.
 
 ## Mudanças
 | Data | Código | Fala literal | O que mudou | Commit |
@@ -337,4 +342,5 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 | 29/11/2026 | E77·A, E79·1·A a E79·3·A, E80·1·A a E80·3·A | "E77a: o que quero é que façamos como uma empresa física…" · "E79·1·A, E79·2·A, E79·3·A" · "E80·1·A, E80·2·A, E80·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | spec criada com "Status: Approved" | `dfa887d` |
 | 29/11/2026 | — (etapa 5, `revisao-5.md`) | — (sem fala nova; texto e regra, sem tela, acesso, dado, dinheiro ou produção, `AGENTS.md` §4) | Fontes e §8 com o fato do ADR 0027 (Contexto 5 e 6, Decisões 5 a 7); RF-23 diz onde vai a proposta do dono (RF-22); Assumption 7: o estado no Painel segue o `tasks.md` e os relatórios, não o `docs/STATUS.md`; §9 em dia | `2c83326` |
 | 29/11/2026 | — (revisão 5b e 7b do Gerente, B1, B2, B3, R4, R5) | "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa e de modo que ela consiga entender no seguimento dela depois. … define tudo, configura tudo, tapa todo erro, avalia tudo se já tá organizado e pronto, revisa, estrutura, e depois começa pela ordem adequada" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | topo com a ordem do dono para este PR (B1); botão de copiar, ordem dentro da fatia, retrospectiva e Documentador em lote passam a Assumptions 9 a 12 (B3); leitura dos revisores da 5b e o Revisor de código com lista de peças na Assumption 13 (R4); este PR é a parte (4) do 5a (R5); §6 com a faxina (B2); RF-23 volta a falar só da proposta de papel; §9 em dia | `9336dca` |
-| 29/11/2026 | — (etapa 5, 2ª rodada, `revisao-5.md`) | — (sem fala nova; as Assumptions novas não decidem acesso, dado, dinheiro nem produção: a 14 só leva esses pontos ao dono, `AGENTS.md` §4) | Assumptions 15 a 18 com o texto que a 1ª rodada de revisão acrescentou (conversa que fecha antes do fim do sprint, branch e PR por fatia, rodada de revisão, conferência dos commits dos revisores); RF-05 e CA-02 com o campo (f) do Painel e o item do M2 (Auditor de risco, R2), na Assumption 14; as de processo viram 15 a 18; §7: o item 5a muda só o estado da parte (4); §9 com a fala da ordem gravada (`a919485`) | (este commit) |
+| 29/11/2026 | — (etapa 5, 2ª rodada, `revisao-5.md`) | — (sem fala nova; as Assumptions novas não decidem acesso, dado, dinheiro nem produção: a 14 só leva esses pontos ao dono, `AGENTS.md` §4) | Assumptions 15 a 18 com o texto que a 1ª rodada de revisão acrescentou (conversa que fecha antes do fim do sprint, branch e PR por fatia, rodada de revisão, conferência dos commits dos revisores); RF-05 e CA-02 com o campo (f) do Painel e o item do M2 (Auditor de risco, R2), na Assumption 14; as de processo viram 15 a 18; §7: o item 5a muda só o estado da parte (4); §9 com a fala da ordem gravada (`a919485`) | `1ab3d7e` |
+| 29/11/2026 | — (etapa 10, `revisao-10.md`; Assumption 16) | — (sem fala nova; branch e PR por fatia é processo, sem tela, acesso, dado, dinheiro ou produção, `AGENTS.md` §4) | §7 e §6 item 1: o `AGENTS.md` §8 muda só na linha da branch, "Uma tarefa (ou fatia), uma branch" (`fcfde6e`, Assumption 16); o resto do §8 não muda. §9 em dia com as revisões feitas | (este commit) |
