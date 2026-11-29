@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { Contador } from './contador'
 import { Botao, BotaoIcone } from './botao'
-import { MenuAcoes, MenuAcoesLinha } from './camadas'
+import { MenuAcoes, MenuAcoesLinha, fecharAbertoDeFora, teclaDoMenu } from './camadas'
 import { StatusIcone, Status, status } from './etiqueta-status'
 import { Seletor } from './seletor'
 import { EstadoVazio } from './estados'
@@ -382,5 +382,54 @@ describe('MenuAcoes estendido (plan.md §5.6, D12): gatilho preto e item "em des
     )
     expect(claro).toContain('ds-botao ds-botao--claro')
     expect(claro).toMatch(/ds-menu__rotulo">Dia<\/span><svg[^>]*lucide-check/)
+  })
+})
+
+describe('MenuAcoes aberto de fora (ADR 0006 · D12): menu do horário vazio no computador', () => {
+  const itens = [
+    { id: 'novoAgendamento', rotulo: 'Novo agendamento', emDesenvolvimento: true },
+    { id: 'bloquearHorario', rotulo: 'Bloquear horário' },
+  ]
+  const desenhar = (aberto: boolean) =>
+    renderToString(
+      <MenuAcoes nome="Adicionar" aberto={aberto} onFechar={() => {}} ancora={null} titulo="10:00 · Lia Moura" itens={itens} notaEmDesenvolvimento="em desenvolvimento" />,
+    )
+
+  it('sem gatilho próprio: o topo "HH:MM · nome" e o menu com esse nome', () => {
+    const html = desenhar(true)
+    expect(html).not.toContain('aria-haspopup')
+    expect(html).toContain('ds-menu__lista ds-menu__lista--ancorado')
+    expect(html).toContain('class="ds-menu__topo" aria-hidden="true">10:00 · Lia Moura<')
+    expect(html).toMatch(/role="menu" aria-label="10:00 · Lia Moura"/)
+    expect(html.match(/role="menuitem"/g)).toHaveLength(2)
+  })
+
+  it('fechado, fica escondido', () => {
+    expect(desenhar(false)).toMatch(/ds-menu__lista--ancorado" hidden=""/)
+  })
+
+  it.each([
+    ['ArrowDown', 0, { foco: 1 }],
+    ['ArrowDown', 1, { foco: 0 }],
+    ['ArrowUp', 0, { foco: 1 }],
+    ['Home', 1, { foco: 0 }],
+    ['End', 0, { foco: 1 }],
+    ['Escape', 0, { fechar: 'devolvendo' }],
+    ['Tab', 1, { fechar: 'sem-foco' }],
+    ['a', 0, null],
+  ] as const)('teclado: %s no item %d → %o', (tecla, atual, esperado) => {
+    expect(teclaDoMenu(tecla, atual, 1)).toEqual(esperado)
+  })
+
+  it('Esc devolve o foco à âncora; Tab fecha sem mexer no foco', () => {
+    const chamadas: string[] = []
+    const ancora = { focus: () => chamadas.push('foco na âncora') }
+    const onFechar = () => chamadas.push('fechou')
+    const esc = teclaDoMenu('Escape', 0, 1)
+    fecharAbertoDeFora({ onFechar, ancora }, esc !== null && 'fechar' in esc && esc.fechar === 'devolvendo')
+    expect(chamadas).toEqual(['fechou', 'foco na âncora'])
+    chamadas.length = 0
+    fecharAbertoDeFora({ onFechar, ancora }, false)
+    expect(chamadas).toEqual(['fechou'])
   })
 })

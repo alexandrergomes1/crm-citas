@@ -147,6 +147,8 @@ export function Vitrine() {
   const [motivo, setMotivo] = useState('')
   const [avisoLupa, setAvisoLupa] = useState('')
   const [vazioAberto, setVazioAberto] = useState(false)
+  const [menuDeFora, setMenuDeFora] = useState(false)
+  const [ancoraMenu, setAncoraMenu] = useState<HTMLButtonElement | null>(null)
 
   const conteudoFiltros = (
     <>
@@ -497,6 +499,27 @@ export function Vitrine() {
             />
           </Fila>
           <Legenda>Gatilho preto (a ação principal da tela) · item que ainda não existe, esmaecido e com a nota</Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Menu aberto de fora">
+          <Fila>
+            <Botao ref={setAncoraMenu} variante="claro" aria-haspopup="menu" aria-expanded={menuDeFora} onClick={() => setMenuDeFora((a) => !a)}>
+              Horário 10:00
+            </Botao>
+          </Fila>
+          <MenuAcoes
+            nome={textosAdicionar.adicionar}
+            aberto={menuDeFora}
+            onFechar={() => setMenuDeFora(false)}
+            ancora={ancoraMenu}
+            titulo="10:00 · Lia Moura"
+            itens={[
+              { id: 'novoAgendamento', rotulo: textosAdicionar.novoAgendamento, emDesenvolvimento: true },
+              { id: 'bloquearHorario', rotulo: textosAdicionar.bloquearHorario },
+            ]}
+            notaEmDesenvolvimento={textosAdicionar.emDesenvolvimento}
+          />
+          <Legenda>Aberto por um gatilho de fora (o horário vazio da grade): preso a ele, e o foco volta a ele</Legenda>
         </Quadro>
 
         <Quadro titulo="RC-14 · Janelinha de confirmação">
