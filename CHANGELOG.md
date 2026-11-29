@@ -3,6 +3,18 @@
 
 ## Ainda não lançado
 
+### Em revisão (branch `chore/processo-modelo-de-trabalho`) · modelo de trabalho
+Spec [`specs/20261129-110000-processo-modelo-de-trabalho/`](https://github.com/alexandrergomes1/crm-citas/tree/chore/processo-modelo-de-trabalho/specs/20261129-110000-processo-modelo-de-trabalho)
+aprovada pelo dono (E77·A, E79, E80); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela,
+código ou banco.
+- O trabalho anda por sprint, com 4 momentos do dono: aprovar meta, entregas e fatias; aprovar a spec e as telas em
+  imagem; ver as telas prontas; autorizar o merge de cada fatia.
+- Um Painel do dono por sprint é a única coisa que o dono precisa ler; opções e respostas continuam gravadas no
+  repositório.
+- Uma conversa por sprint: fecha quando o PR da última fatia é juntado ou no primeiro resumo automático.
+- Antes do código, os revisores leem juntos o plano e a lista de peças; os PRs vão em fatias de até 10 tarefas; cada
+  revisor grava o próprio relatório, e o Documentador atualiza fila e estado numa passada só por fatia.
+
 ### Em revisão (PR #10, branch `feat/agenda`) · item 5 da fila, Agenda (primeira versão)
 Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/agenda/specs/20261128-020000-agenda)
 aprovada pelo dono (E54 a E60, E70 a E72, E74, "sim à ficha"); revisões sem bloqueio, QA Aprovado com ressalvas,

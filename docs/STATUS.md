@@ -16,8 +16,11 @@
   exceção E81·2 na spec e a E81·3·A no `DESIGN.md` são o **item 5·0** da
   [fila](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/BACKLOG.md), branch
   `fix/agenda-vazio-sem-bloquear`.
-- **E77·A, E79 e E80: decididas** (29/11), ainda não escritas no `AGENTS.md`: viram regra só pelo PR de processo,
-  ainda por fazer (Analista de requisitos escreve a spec). O **Sprint 0 de base** (item 5a, E80·3·A) vem logo depois
+- **E77·A, E79 e E80: decididas** (29/11). **O modelo novo de trabalho entra por este PR de processo** (sprint com
+  M1 a M4, Painel do dono, uma conversa por sprint, revisão do plano antes do código, fatias de até 10 tarefas),
+  branch `chore/processo-modelo-de-trabalho`
+  ([spec](https://github.com/alexandrergomes1/crm-citas/blob/chore/processo-modelo-de-trabalho/specs/20261129-110000-processo-modelo-de-trabalho/spec.md)),
+  em revisão; vale depois do merge. O **Sprint 0 de base** (item 5a, E80·3·A) vem logo depois
   do item 5·0, antes de "Agenda · visões" e do Agendamento (entendimento apresentado no Painel, sem objeção).
 - **Regra de conversa grande: juntada** à `previas` (PR #9, squash `c8fe9e3`, 29/11; E76, "E76 juntar", commit
   aprovado `c854855`). A `feat/agenda` trouxe a `previas` pelo caso A do ADR 0026 (`3f73bf1`): decisões do lado da
