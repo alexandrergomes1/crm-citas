@@ -74,6 +74,17 @@
   pointer-events: none;
 }
 
+/* Campo só leitura: fundo --page, sem contorno, frase do motivo embaixo (DESIGN.md §7b·9) */
+.ds-campo__controle--so-leitura {
+  border-color: transparent;
+  background: var(--page);
+}
+
+.ds-campo__motivo {
+  font-size: var(--fs-13);
+  color: var(--ink2);
+}
+
 /* Senha: espaço à direita para o olho (botão de ícone sem fundo, dentro do campo; DESIGN.md §5) */
 .ds-campo__controle--senha {
   padding-right: calc(var(--sp-4) + var(--toque));

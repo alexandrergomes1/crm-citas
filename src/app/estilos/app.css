@@ -12,4 +12,7 @@
 @import '../ui/estados.css';
 @import '../ui/estrutura.css';
 @import '../ui/conteudo.css';
+@import '../ui/grade-agenda.css';
+@import '../ui/seletor-data.css';
+@import '../ui/lista-horarios.css';
 @import '../paginas/vitrine.css';

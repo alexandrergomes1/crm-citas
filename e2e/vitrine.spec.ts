@@ -25,6 +25,10 @@ const quadros = [
   'RC-20 · Bolinha e Sua conta',
   'RC-21 · Linha do tempo',
   'RC-22 · Resumo de valores',
+  'Agenda · Grade do dia',
+  'Agenda · Data',
+  'Agenda · Lista de horários',
+  'Agenda · Bloqueio',
 ] as const
 
 const quadro = (page: Page, nome: (typeof quadros)[number]) => page.getByRole('region', { name: nome, exact: true })
@@ -185,6 +189,69 @@ test('RC-5 · botão do meio: só o ícone, nome "Adicionar" no leitor, abre a f
     expect((await daBarra.innerText()).trim()).toBe('')
     await expect(barra.getByText('Agendar')).toHaveCount(0)
   }
+})
+
+test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ page }) => {
+  const grade = quadro(page, 'Agenda · Grade do dia')
+  await expect(grade.getByRole('status').filter({ hasText: 'Há mais de 200 pessoas na agenda.' })).toBeVisible()
+  const regiao = grade.getByRole('region', { name: 'Agenda de sex, 4 dez 2026' })
+  await expect(regiao).toBeVisible()
+  // cabeçalho 44 com bolinha 24; 64 por hora; coluna das horas 44/56
+  expect((await caixa(regiao.locator('.ds-grade__cabecalho').first())).height).toBe(44)
+  expect((await caixa(regiao.locator('.ds-grade__bolinha').first())).width).toBe(24)
+  expect((await caixa(regiao.locator('.ds-grade__hora').first())).height).toBe(64)
+  expect((await caixa(regiao.locator('.ds-grade__horas'))).width).toBe(ehCelular() ? 44 : 56)
+  // cartão de 1 h = 64 de altura (menos a linha), canto 10; curto com a altura mínima 44/40
+  const grande = regiao.getByRole('button', { name: /^Nina Seixas, 09:00–10:00/ })
+  expect(Math.round((await caixa(grande)).height)).toBe(63)
+  expect(await grande.evaluate((b) => getComputedStyle(b).borderRadius)).toBe('10px')
+  const curto = regiao.getByRole('button', { name: 'Bloqueio, 14:00–14:30' })
+  expect((await caixa(curto)).height).toBeGreaterThanOrEqual(ehCelular() ? 44 : 40)
+  await expect(regiao.getByRole('button', { name: 'Mais 2 itens às 10:00' })).toContainText('+2')
+  // linha do agora com a cor de --id; horário vazio escolhido com canto 10 (E71·1·B)
+  const id = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--id').trim())
+  const corAgora = await regiao.locator('.ds-grade__agora').evaluate((el) => getComputedStyle(el).backgroundColor)
+  const corId = await page.evaluate((c) => {
+    const el = document.createElement('span')
+    el.style.color = c
+    document.body.append(el)
+    const cor = getComputedStyle(el).color
+    el.remove()
+    return cor
+  }, id)
+  expect(corAgora).toBe(corId)
+  await expect(regiao.getByText('Agora, 10:42')).toBeAttached()
+  const vazio = regiao.getByRole('button', { name: '11:00 · Sem nome' })
+  expect(await vazio.evaluate((b) => getComputedStyle(b).borderRadius)).toBe('10px')
+  await expect(regiao.locator('.ds-grade__cabecalho').filter({ hasText: 'Sem nome' }).locator('svg')).toHaveCount(1)
+
+  const lista = quadro(page, 'Agenda · Lista de horários').getByRole('listbox', { name: 'Início' })
+  await expect(lista.getByRole('option')).toHaveCount(96)
+  const atual = lista.getByRole('option', { name: '10:00' })
+  await expect(atual).toHaveAttribute('aria-selected', 'true')
+  expect((await caixa(atual)).height).toBe(44)
+  await atual.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(lista.getByRole('option', { name: '10:15' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(lista.getByRole('option', { name: '10:15' })).toHaveAttribute('aria-selected', 'true')
+  await expect(lista.locator('[aria-selected="true"]')).toHaveCount(1)
+
+  const bloqueio = quadro(page, 'Agenda · Bloqueio')
+  const profissional = bloqueio.getByRole('textbox', { name: 'Profissional' })
+  await expect(profissional).toHaveAttribute('readonly', '')
+  await expect(profissional).toHaveAccessibleDescription('Você bloqueia só a sua agenda.')
+  const almoco = bloqueio.getByRole('button', { name: 'Almoço' })
+  expect((await caixa(almoco)).height).toBe(44)
+  expect((await caixa(almoco.locator('.ds-atalho__desenho'))).height).toBe(36)
+  await almoco.click()
+  await expect(bloqueio.getByRole('textbox', { name: 'Motivo' })).toHaveValue('Almoço')
+  const lupa = bloqueio.getByRole('button', { name: 'Buscar na agenda, em desenvolvimento' })
+  await expect(lupa).toHaveAttribute('aria-disabled', 'true')
+  await lupa.click()
+  await expect(bloqueio.getByRole('status').filter({ hasText: 'A busca na Agenda está em desenvolvimento.' })).toBeVisible()
+
+  await expect(quadro(page, 'Agenda · Data').getByRole('button', { name: 'sex, 4 dez 2026, escolher data' })).toHaveCount(2)
 })
 
 test('RA-2 · todo botão visível tem área de toque de 44 (celular) ou 40 (computador)', async ({ page }) => {

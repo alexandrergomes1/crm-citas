@@ -165,6 +165,40 @@ export function CampoMultilinha({ rotulo, obrigatorio, erro, rows = 3, ...resto 
   )
 }
 
+export interface CampoSoLeituraProps {
+  rotulo: string
+  obrigatorio?: boolean
+  /** o valor já pronto: "Lia Moura", "Sem nome" */
+  valor: string
+  /** por que não se muda: "Você bloqueia só a sua agenda." */
+  motivo: string
+}
+
+/**
+ * Campo só leitura: fundo --page, sem contorno, com a frase do motivo embaixo, ligada ao campo (DESIGN.md §7b·9;
+ * E55·3·A). Continua no foco e no leitor, com o valor e o motivo.
+ */
+export function CampoSoLeitura({ rotulo, obrigatorio, valor, motivo }: Readonly<CampoSoLeituraProps>) {
+  const id = useId()
+  const idMotivo = `${id}-motivo`
+  return (
+    <div className="ds-campo">
+      <label htmlFor={id} className="ds-campo__rotulo">
+        {rotulo}
+        {obrigatorio ? (
+          <span className="ds-campo__obrigatorio" aria-hidden="true">
+            {' *'}
+          </span>
+        ) : null}
+      </label>
+      <input id={id} type="text" readOnly value={valor} aria-describedby={idMotivo} className="ds-campo__controle ds-campo__controle--so-leitura" />
+      <p id={idMotivo} className="ds-campo__motivo">
+        {motivo}
+      </p>
+    </div>
+  )
+}
+
 export interface OpcaoSelecao {
   valor: string
   rotulo: string

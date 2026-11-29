@@ -2,6 +2,7 @@
 // Os textos dos botões seguem o DESIGN.md §6. Os valores dos tokens NÃO ficam aqui: a vitrine lê do tokens.css.
 import type { ItemNavegacao } from '@/app/ui/estrutura'
 import type { GrupoTempo } from '@/app/ui/conteudo'
+import type { CartaoAgenda } from '@/app/ui/grade-agenda'
 
 /** RT-1 e RT-2: nomes dos tokens de cor (o valor é lido do tokens.css na tela) */
 export const tokensCor = [
@@ -108,3 +109,79 @@ export const textosAdicionar = {
 } as const
 
 export const acoesLinha = { editar: 'Editar', duplicar: 'Duplicar', arquivar: 'Arquivar', excluir: 'Excluir' } as const
+
+/** Agenda (DESIGN.md §7b): faixa 08:00–20:00, uma linha por hora cheia */
+export const horasAgenda = Array.from({ length: 12 }, (_, i) => {
+  const rotulo = `${String(8 + i).padStart(2, '0')}:00`
+  return { id: rotulo, rotulo }
+})
+
+/** Lista de horários: todo dia tem 24 h na hora de parede (E74), de 15 em 15 min, de 00:00 a 23:45 */
+export const horariosAgenda = Array.from({ length: 96 }, (_, i) => {
+  const rotulo = `${String(Math.floor(i / 4)).padStart(2, '0')}:${String((i % 4) * 15).padStart(2, '0')}`
+  return { valor: rotulo, rotulo }
+})
+
+/** Atalhos de motivo do bloqueio (spec RF-22; DESIGN.md §7b, nomes) */
+export const atalhosMotivo = ['Almoço', 'Folga', 'Reunião', 'Curso', 'Pessoal'] as const
+
+/** Colunas inventadas; minutos contados desde as 08:00 */
+export const colunasAgenda = [
+  {
+    id: 'p1',
+    nome: 'Lia Moura',
+    iniciais: 'LM',
+    cartoes: [
+      {
+        id: 'a1', tipo: 'agendamento', inicioMin: 60, duracaoMin: 60, titulo: 'Nina Seixas', hora: '09:00',
+        intervalo: '09:00–10:00', servico: 'Design de sobrancelha', status: { tipo: 'confirmado', rotulo: 'Confirmado' },
+        nome: 'Nina Seixas, 09:00–10:00, Design de sobrancelha, Confirmado',
+      },
+      {
+        id: 'a2', tipo: 'agendamento', inicioMin: 150, duracaoMin: 45, titulo: 'Tomás Faria', hora: '10:30',
+        intervalo: '10:30–11:15', servico: 'Hidratação labial', status: { tipo: 'reservado', rotulo: 'Reservado' },
+        nome: 'Tomás Faria, 10:30–11:15, Hidratação labial, Reservado',
+      },
+      {
+        id: 'b1', tipo: 'bloqueio', inicioMin: 240, duracaoMin: 60, titulo: 'Bloqueio · Almoço', hora: '12:00',
+        intervalo: '12:00–13:00', nome: 'Bloqueio · Almoço, 12:00–13:00',
+      },
+      {
+        id: 'b2', tipo: 'bloqueio', inicioMin: 360, duracaoMin: 30, titulo: 'Bloqueio', hora: '14:00',
+        intervalo: '14:00–14:30', nome: 'Bloqueio, 14:00–14:30',
+      },
+    ],
+  },
+  {
+    id: 'p2',
+    nome: 'Rita Lopes',
+    iniciais: 'RL',
+    cartoes: [
+      {
+        id: 'a3', tipo: 'agendamento', inicioMin: 120, duracaoMin: 60, lado: 0, lados: 3, titulo: 'Lia Moura', hora: '10:00',
+        intervalo: '10:00–11:00', servico: 'Extensão de cílios', status: { tipo: 'chegou', rotulo: 'Chegou' },
+        nome: 'Lia Moura, 10:00–11:00, Extensão de cílios, Chegou',
+      },
+      {
+        id: 'a4', tipo: 'agendamento', inicioMin: 120, duracaoMin: 30, lado: 1, lados: 3, titulo: 'Tomás Faria', hora: '10:00',
+        intervalo: '10:00–10:30', servico: 'Limpeza simples', status: { tipo: 'iniciado', rotulo: 'Iniciado' },
+        nome: 'Tomás Faria, 10:00–10:30, Limpeza simples, Iniciado',
+      },
+      {
+        id: 'm1', tipo: 'mais', inicioMin: 120, duracaoMin: 60, lado: 2, lados: 3, titulo: '+2', hora: '10:00',
+        intervalo: '10:00–11:00', nome: 'Mais 2 itens às 10:00',
+      },
+    ],
+  },
+  {
+    id: 'p3',
+    nome: 'Sem nome',
+    iniciais: '',
+    cartoes: [],
+  },
+] as const satisfies readonly {
+  id: string
+  nome: string
+  iniciais: string
+  cartoes: readonly CartaoAgenda[]
+}[]
