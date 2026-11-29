@@ -3,6 +3,14 @@
 
 ## Ainda não lançado
 
+### Em revisão (branch `chore/processo-conversa-grande`) · regra de conversa grande
+Spec [`specs/20261128-213456-processo-conversa-grande/`](https://github.com/alexandrergomes1/crm-citas/tree/chore/processo-conversa-grande/specs/20261128-213456-processo-conversa-grande)
+aprovada pelo dono (E73); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela, código ou banco.
+- Quando a conversa fica grande, o Gerente de projeto avisa e propõe conversa nova; antes, a conversa é revista e o
+  fechamento é conferido por outro papel.
+- O prompt da conversa nova vai num bloco de copiar, com a branch de início na primeira linha, e fica gravado em
+  `docs/STATUS.md`.
+
 ### Em revisão (branch `chore/processo-revisao`) · item 4b da fila, revisão do processo
 Spec [`specs/20261128-180247-processo-revisao/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/specs/20261128-180247-processo-revisao)
 aprovada pelo dono (E66); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela, código ou banco.
