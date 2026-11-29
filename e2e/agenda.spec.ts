@@ -10,7 +10,9 @@ type Tipo = Parameters<typeof conta>[1]
 async function abrir(page: Page, info: TestInfo, tipo: Tipo, dia?: string): Promise<Conta> {
   const c = await entrarNaAgenda(page, info, tipo)
   if (dia) await page.goto(`/agenda?dia=${dia}`)
-  await expect(page.locator('.ds-grade')).toBeVisible()
+  // a tela pronta (sem coluna à vista não há grade)
+  await expect(page.locator('.agenda__conteudo')).toBeVisible()
+  await expect(page.locator('.ds-carregando')).toHaveCount(0)
   await esperarPagina(page)
   return c
 }
@@ -330,6 +332,8 @@ test('estudio_trocado: a tela recarrega uma vez, sem laço (plan.md §2.7)', asy
   await entrar(page, c, '/escolher-estudio')
   await page.getByRole('button', { name: um }).click()
   await page.waitForURL((url) => url.pathname === '/agenda')
+  // Um dia que não é hoje: a faixa fica em 08:00–20:00, sem a hora atual
+  await page.goto('/agenda?dia=2031-01-20')
   await expect(page.locator('.ds-grade')).toBeVisible()
   await esperarPagina(page)
 

@@ -8,7 +8,9 @@ import { conta, ehCelular, entrarNaAgenda, esperarPagina } from './preparo-globa
 async function abrir(page: Page, info: TestInfo, tipo: Parameters<typeof conta>[1], dia: string) {
   await entrarNaAgenda(page, info, tipo)
   await page.goto(`/agenda?dia=${dia}`)
-  await expect(page.locator('.ds-grade')).toBeVisible()
+  // a tela pronta (sem coluna à vista não há grade)
+  await expect(page.locator('.agenda__conteudo')).toBeVisible()
+  await expect(page.locator('.ds-carregando')).toHaveCount(0)
   await esperarPagina(page)
 }
 

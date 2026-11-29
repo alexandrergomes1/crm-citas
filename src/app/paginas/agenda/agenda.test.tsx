@@ -147,6 +147,7 @@ describe('Agenda · estados (DESIGN.md §8; E70·1·A; RF-24; RN-08)', () => {
       expect(html).toMatch(/<button aria-disabled="true"[^>]*class="ds-botao ds-botao--claro"[^>]*><span class="ds-botao__texto">Ver equipe/)
       expect(html).toMatch(/<button[^>]*disabled=""[^>]*>[\s\S]*?Hoje/)
       expect(html).not.toContain('Equipe ')
+      expect(html).not.toContain('class="ds-grade"')
     }
     expect(desenhar(dados([]), 'computador')).toMatch(/<button[^>]*disabled=""[^>]*>(?:(?!<\/button>)[\s\S])*Filtros/)
   })

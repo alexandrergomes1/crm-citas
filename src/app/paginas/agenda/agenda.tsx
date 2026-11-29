@@ -274,7 +274,9 @@ export function Agenda({
     </>
   )
 
-  const grade = (
+  // Sem coluna à vista (sem profissional, ou todas escondidas no Equipe) não há grade: uma caixa que rola sem nada
+  // focável não chega pelo teclado (WCAG 2.1.1; axe scrollable-region-focusable)
+  const grade = aVista.length === 0 ? null : (
     <div className="agenda__grade">
       <GradeDaAgenda
         textos={textos}
