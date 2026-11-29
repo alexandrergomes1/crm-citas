@@ -315,6 +315,24 @@ describe('Agenda · data, horários, campo só leitura, atalho e lupa (DESIGN.md
     expect(renderToString(<SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho="botao" />)).toContain(
       'lucide-chevron-down',
     )
+    expect(html).toContain('>sex, 4 dez 2026</span>')
+  })
+
+  it('a data sem o ano: à vista sem o ano, o nome no leitor completo e começando pelo texto à vista', () => {
+    for (const desenho of ['botao', 'pilula'] as const) {
+      const html = renderToString(
+        <SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho={desenho} semAno />,
+      )
+      expect(html).toContain('>sex, 4 dez</span>')
+      expect(html).not.toContain('>sex, 4 dez 2026</span>')
+      expect(html).toContain('aria-label="sex, 4 dez 2026, escolher data"')
+    }
+    expect(
+      renderToString(<SeletorData valor="2031-01-21" idioma="es-ES" rotuloEscolher="elegir fecha" desenho="pilula" semAno />),
+    ).toContain('>mar, 21 ene</span>')
+    expect(renderToString(<SeletorData valor="" idioma="pt" rotuloEscolher="escolher data" desenho="botao" semAno />)).toContain(
+      'class="ds-seletor-data__texto"></span>',
+    )
   })
 
   it('lista de horários: listbox, só o atual escolhido, com check e o Tab', () => {

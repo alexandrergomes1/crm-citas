@@ -313,7 +313,11 @@ test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ pa
   await lupa.click({ force: true })
   await expect(bloqueio.getByRole('status').filter({ hasText: 'A busca na Agenda está em desenvolvimento.' })).toBeVisible()
 
-  await expect(quadro(page, 'Agenda · Data').getByRole('button', { name: 'sex, 4 dez 2026, escolher data' })).toHaveCount(2)
+  const datas = quadro(page, 'Agenda · Data').getByRole('button', { name: 'sex, 4 dez 2026, escolher data' })
+  await expect(datas).toHaveCount(4)
+  // os dois últimos são os da Agenda: texto à vista sem o ano, nome no leitor completo
+  await expect(datas.nth(2)).toHaveText('sex, 4 dez')
+  await expect(datas.nth(3)).toHaveText('sex, 4 dez')
 })
 
 test('RA-2 · todo botão visível tem área de toque de 44 (celular) ou 40 (computador)', async ({ page }) => {

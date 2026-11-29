@@ -58,7 +58,7 @@ export function BarraDaGrade(p: Readonly<ControlesDoDia>) {
       </Botao>
       <BotaoIcone nome={t.diaAnterior} icone="chevron-left" onClick={p.onAnterior} />
       <BotaoIcone nome={t.diaSeguinte} icone="chevron-right" onClick={p.onSeguinte} />
-      <SeletorData valor={p.dia} idioma={p.idioma} rotuloEscolher={t.escolherData} desenho="pilula" onMudar={p.onData} />
+      <SeletorData valor={p.dia} idioma={p.idioma} rotuloEscolher={t.escolherData} desenho="pilula" semAno onMudar={p.onData} />
       <MenuAcoes
         nome={t.dia}
         gatilho="botao"
@@ -102,7 +102,7 @@ export function CabecalhoDaAgenda(p: Readonly<CabecalhoDaAgendaProps>) {
       <BotaoIcone nome={t.modoDeVer} icone="menu" aria-haspopup="dialog" aria-expanded={modoAberto} onClick={() => setModoAberto(true)} />
       <div className="ds-cabecalho__titulo">
         <h2 className="ds-cabecalho__nome">{t.titulo}</h2>
-        <SeletorData valor={p.dia} idioma={p.idioma} rotuloEscolher={t.escolherData} desenho="botao" onMudar={p.onData} />
+        <SeletorData valor={p.dia} idioma={p.idioma} rotuloEscolher={t.escolherData} desenho="botao" semAno onMudar={p.onData} />
       </div>
       <div className="ds-cabecalho__fim">
         <BotaoIcone nome={t.buscarEmDesenvolvimento} icone="search" esmaecido onClick={p.onLupa} />

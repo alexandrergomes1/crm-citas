@@ -727,8 +727,10 @@ export function Vitrine() {
           <Fila>
             <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="botao" onMudar={setDia} />
             <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="pilula" onMudar={setDia} />
+            <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="botao" semAno onMudar={setDia} />
+            <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="pilula" semAno onMudar={setDia} />
           </Fila>
-          <Legenda>Botão ▾ abaixo do título (celular) · pílula com o calendário (computador)</Legenda>
+          <Legenda>Botão ▾ abaixo do título (celular) · pílula com o calendário (computador) · os dois sem o ano, como na Agenda</Legenda>
         </Quadro>
 
         <Quadro titulo="Agenda · Lista de horários">
