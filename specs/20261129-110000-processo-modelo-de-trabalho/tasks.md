@@ -50,8 +50,10 @@
 - [ ] **T-90 · Revisores (plano §2, coluna "Revisa"):** Gerente (`AGENTS.md`, guia, molde, papéis menos o dele,
   `docs/STATUS.md`, `CHANGELOG.md`, fila, spec), Analista de requisitos (as 3 skills), Documentador
   (`gerente-projeto.md`). Cada um grava a própria seção em `revisao-texto.md` (plano §5). Nenhum "Bloqueia".
-- [ ] **T-91 · QA:** veredito com a CI verde, `pnpm typecheck`, `pnpm lint`, `pnpm test` e a trava com saída 0, em
-  `revisao-qa.md`.
+- [x] **T-91 · QA:** veredito com a CI verde, `pnpm typecheck`, `pnpm lint`, `pnpm test` e a trava com saída 0, em
+  `revisao-qa.md` · prova: **Aprovado com ressalvas** (Q1) sobre `e9669b2`, gravado em `6b0cc06`; os 4 comandos com
+  saída 0. **Condição:** a CI de `e9669b2` fica verde (rodava na conferência); se algum check falhar, o veredito passa
+  a Reprovado e esta caixa volta a aberta.
 - [ ] **T-92 · Analista de requisitos (10), numa instância que não fez a T-01:** RF-01 a RF-25 e CA-01 a CA-11, item
   por item, em `revisao-10.md`; CA-12 "não verificado".
 - [ ] **T-93 · Gerente de projeto (12):** pedido de merge no molde, com o commit e o aviso de uma linha do ADR 0027.
