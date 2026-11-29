@@ -122,8 +122,10 @@ observação da E81 (item 5·0). E77·A, E79 e E80 viram regra só pelo PR de pr
 Seguem abertos, de antes:
 1. **Ordem da fila:** quando entra a proposta de 28/11 que segue sem ordem (custo medido antes das opções; a
    autonomia do Designer já está em `designer-produto.md`, e a regra de conversa grande já foi juntada, PR #9), [fila](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/BACKLOG.md), seção sem ordem.
-2. **D2:** pedido ainda não feito ao dono sobre o que fazer com os PRs abertos do Dependabot e com a `main`
-   (vem do estado de 27/11, sem linha nas decisões; irá com os cliques exatos).
+2. **Ligar os alertas de vulnerabilidade e as atualizações de segurança do Dependabot**, hoje desligados no GitHub
+   (acesso; o Gerente de projeto pede com link e cliques; fila, seção sem ordem). A antiga D2 estava errada: não há
+   PR do Dependabot, e a parte da branch foi resolvida pela E35 (`previas` como branch padrão)
+   ([auditoria de segurança de 29/11](https://github.com/alexandrergomes1/crm-citas/blob/chore/processo-modelo-de-trabalho/docs/auditorias/2026-11-29-seguranca-p7.md)).
 3. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
 
 A E38·A1 (travas em `.claude/`) já foi respondida e é o item 2 da fila, ainda não feito; quando entra está a decidir
