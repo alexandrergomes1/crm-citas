@@ -1,6 +1,6 @@
 # Ficha visual · Agenda (versão 4: respostas E59 e E60)
 
-> **Em dia com:** E74 (28/11/2026)
+> **Em dia com:** E83 (29/11/2026)
 
 - **Spec:** `spec.md` (§3, §4, RF-01 a RF-15, RF-21, RF-22, RN-03 a RN-10, CA-05, CA-13, CA-15, CA-16; respostas na
   §12 e na §14) · **Tarefa:** P3
@@ -127,6 +127,7 @@ As perguntas e as recomendações estão na spec (§12, Analista de requisitos);
 | Vazio da Agenda, botão do meio fora da Agenda, `users` no Equipe, profissional sem Equipe | E70·1·A, E70·2·A, E70·3·A, E70·4·A (seção "Ficha T7") |
 | Canto do horário vazio, janelinha de excluir, pessoa sem nome, hora repetida, texto do teto de 200 colunas; e o "sim" à v4 inteira | **E71·1·B, E71·2·A, E71·3·A, E71·4 (B com o ajuste do dono), "sim à ficha"**, 28/11/2026, fala literal na seção "Resposta E71", [conversa](https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) |
 | Agenda do celular sem "+ Adicionar" no topo; comportamentos da E72·1 (na spec) | **E72·1·A, E72·2·A**, mesma fala |
+| Dia vazio da Agenda: só a grade com as linhas, sem texto e sem botão (também depois do Agendamento: leitura da fala, a confirmar no pedido de merge) | **E83·C**, 29/11/2026: "E83·C, pq racionalmente, é uma agenda, vazio quer dizer que ta "livre" e a pessoa utiliza por clique ou botao de adicionar para fazer algum agendamento ou bloqueio, etc.. qdo tem agendamento ja exibe ai.. é simples." [conversa](https://claude.ai/code/session_018cV8b6MGJqnFC7sdYkFYAX) |
 
 ### Mensagem ao dono (respondida em 28/11 (E71))
 
