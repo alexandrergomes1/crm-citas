@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi, useNavigate, useRouter } from '@tanstack/react-router'
+import { createFileRoute, getRouteApi, useLocation, useNavigate, useRouter } from '@tanstack/react-router'
 import { textosDe } from '@/app/i18n/textos'
 import { useAreaDoApp } from '@/app/paginas/adicionar'
 import { Agenda, type DadosDaAgenda } from '@/app/paginas/agenda/agenda'
@@ -111,7 +111,9 @@ function PaginaAgenda() {
 
 function PaginaDaAgenda({ dados, situacao }: Readonly<{ dados: DadosDaAgenda | null; situacao?: 'carregando' | 'erro' }>) {
   const { sessao } = agenda.useRouteContext()
-  const { dia: diaPedido } = agenda.useSearch()
+  // O dia do endereço que está carregando (state.location já é o novo; o useSearch do match ainda pode ser o antigo
+  // enquanto a moldura de "carregando" aparece): as setas andam a partir dele
+  const diaPedido = useLocation({ select: (l) => (l.search as { dia?: unknown }).dia })
   const navegar = useNavigate({ from: '/agenda' })
   const router = useRouter()
   const { suaConta, pedidoBloqueio, limparPedidoBloqueio } = useAreaDoApp()
@@ -122,7 +124,7 @@ function PaginaDaAgenda({ dados, situacao }: Readonly<{ dados: DadosDaAgenda | n
       idioma={sessao.idioma}
       dados={dados}
       situacao={situacao}
-      diaPedido={diaPedido}
+      diaPedido={ehDataLocal(diaPedido) ? diaPedido : undefined}
       onTentar={() => void router.invalidate()}
       // Fuso do estúdio, só para "hoje" e "agora" (plan.md §3.2 e §5.3; nunca o do navegador, E74)
       fuso={dados?.lido.fuso ?? null}

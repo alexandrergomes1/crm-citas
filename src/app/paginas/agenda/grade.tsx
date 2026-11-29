@@ -99,6 +99,10 @@ export function GradeDaAgenda({
     if (!el) return
     el.style.setProperty('--ini', String(ESTADO_DE - (faixa.inicio - dia.inicio) / MINUTO))
     el.style.setProperty('--dur', String(ESTADO_ATE - ESTADO_DE))
+    // o texto fica no meio da parte à vista das colunas, mesmo com colunas rolando para o lado (celular)
+    const caixa = rolagem.current
+    const horas = caixa?.querySelector<HTMLElement>('.ds-grade__horas')
+    if (caixa && horas) el.style.setProperty('--largura-visivel', `${caixa.clientWidth - horas.offsetWidth}px`)
   }
 
   const doColuna = (id: string) => todos.filter((i) => i.profissionalId === id)

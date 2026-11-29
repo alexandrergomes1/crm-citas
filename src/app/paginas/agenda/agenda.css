@@ -87,8 +87,8 @@
   top: calc(var(--ini, 0) * var(--h-hora) / 60);
   right: 0;
   left: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
   height: calc(var(--dur, 0) * var(--h-hora) / 60);
   border-top: var(--borda) solid var(--line);
   border-bottom: var(--borda) solid var(--line);
@@ -102,6 +102,12 @@
 
 .agenda-grade-estado > * {
   pointer-events: auto;
+}
+
+.agenda-grade-estado > .ds-estado {
+  position: sticky;
+  left: var(--w-horas);
+  width: var(--largura-visivel, 100%);
 }
 
 .agenda__grade .ds-grade__vazio:focus-visible,

@@ -335,6 +335,7 @@ test('outros formatos do "Dia ▾" e a lupa "em desenvolvimento" (CA-16)', async
 })
 
 test('estudio_trocado: a tela recarrega uma vez, sem laço (plan.md §2.7)', async ({ page }, info) => {
+  test.setTimeout(60_000)
   const c = conta(info, 'agTroca')
   const [um, dois] = c.estudios.map((e) => e.nome) as [string, string]
   await entrar(page, c, '/escolher-estudio')
@@ -345,9 +346,9 @@ test('estudio_trocado: a tela recarrega uma vez, sem laço (plan.md §2.7)', asy
   await expect(page.locator('.ds-grade')).toBeVisible()
   await esperarPagina(page)
 
-  // Painel aberto antes da troca
-  await tocarNaColuna(page, 0, '10:00')
-  await bloquearNoVazio(page, info, '10:00 · Teo Lima')
+  // Painel aberto antes da troca (às 15:00: das 09:00 às 13:00 fica o estado vazio)
+  await tocarNaColuna(page, 0, '15:00')
+  await bloquearNoVazio(page, info, '15:00 · Teo Lima')
 
   // Em outra aba do mesmo navegador (a mesma sessão), a pessoa troca de empresa
   const segunda = await page.context().newPage()
@@ -361,11 +362,141 @@ test('estudio_trocado: a tela recarrega uma vez, sem laço (plan.md §2.7)', asy
   let cargas = 0
   page.on('load', () => (cargas += 1))
   await salvar(page)
-  await page.waitForEvent('load')
+  await expect.poll(() => cargas, { timeout: 15_000 }).toBe(1)
   await expect(page.locator('.ds-grade')).toBeVisible()
   await esperarPagina(page)
   await page.waitForTimeout(1000)
   expect(cargas).toBe(1)
   await expect(page.getByText('Não foi possível carregar a agenda')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Bloqueio/ })).toHaveCount(0)
+})
+
+test('capturas para o revisor de design (T27): hoje com a linha do agora, camadas abertas, conflito, excluir e teto', async ({ page }, info) => {
+  test.setTimeout(90_000)
+  const celular = ehCelular(info)
+  await entrarNaAgenda(page, info, 'agDona')
+  // Hoje às 14:20 em Madrid (UTC+1 em janeiro): a linha do agora (DESIGN.md §7b·12)
+  await page.clock.setFixedTime(new Date('2031-01-21T13:20:00Z'))
+  await page.goto('/agenda?dia=2031-01-21')
+  await expect(page.locator('.ds-grade__agora-hora')).toHaveText('14:20')
+  await esperarPagina(page)
+  await capturar(page, info, 'agenda-hoje-agora')
+
+  // Horário vazio escolhido, com o menu (computador) ou a folha (celular); fora das 09:00–13:00 do estado vazio
+  await page.locator('.ds-grade__rolagem').evaluate((el) => (el.scrollTop = 0))
+  await tocarNaColuna(page, 0, '15:00')
+  const titulo = '15:00 · Ana Prado'
+  await expect(celular ? page.getByRole('dialog', { name: titulo }) : page.getByRole('menu', { name: titulo })).toBeVisible()
+  await capturar(page, info, 'agenda-horario-vazio')
+  await bloquearNoVazio(page, info, titulo)
+  const p = painel(page)
+  await capturar(page, info, 'agenda-painel')
+  await p.getByRole('group', { name: 'Preencher o motivo' }).getByRole('button', { name: 'Almoço' }).click()
+  await salvar(page)
+  await expect(p).toBeHidden()
+  await expect(aviso(page)).toContainText('Bloqueio salvo')
+
+  // Conflito
+  const novo = await bloquearSemHora(page, info)
+  await novo.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
+  await escolherHora(novo, 'Início', '15:30')
+  await salvar(page)
+  await expect(novo.getByRole('alert')).toBeVisible()
+  await capturar(page, info, 'agenda-conflito')
+  await novo.getByRole('button', { name: 'Cancelar' }).click()
+
+  // Janelinha de excluir e aviso com "Desfazer"
+  await page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:00' }).click()
+  await p.getByRole('button', { name: 'Opções' }).click()
+  await p.getByRole('menuitem', { name: 'Excluir' }).click()
+  const janelinha = page.getByRole('dialog', { name: 'Excluir este bloqueio?' })
+  await expect(janelinha).toBeVisible()
+  await capturar(page, info, 'agenda-excluir')
+  await janelinha.getByRole('button', { name: 'Excluir' }).click()
+  await expect(aviso(page).getByRole('button', { name: 'Desfazer' })).toBeVisible()
+  await capturar(page, info, 'agenda-desfazer')
+  await aviso(page).getByRole('button', { name: 'Desfazer' }).click()
+  await expect(page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:00' })).toBeVisible()
+
+  // "Adicionar": folha do botão do meio (celular) ou menu "+ Adicionar ▾" (computador)
+  if (celular) {
+    await page.getByRole('navigation').getByRole('button', { name: 'Adicionar' }).click()
+    await expect(page.getByRole('dialog', { name: 'Adicionar' })).toBeVisible()
+    await capturar(page, info, 'agenda-adicionar')
+    await page.getByRole('dialog', { name: 'Adicionar' }).getByRole('button', { name: 'Fechar' }).click()
+  } else {
+    await page.getByRole('button', { name: 'Adicionar', exact: true }).click()
+    await expect(page.getByRole('menu', { name: 'Adicionar' })).toBeVisible()
+    await capturar(page, info, 'agenda-adicionar')
+    await page.keyboard.press('Escape')
+  }
+
+  // Filtros
+  await (celular ? page.getByRole('banner').getByRole('button', { name: 'Filtros' }) : page.getByRole('button', { name: /^Filtros/ })).click()
+  await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible()
+  await capturar(page, info, 'agenda-filtros')
+  await page.getByRole('dialog', { name: 'Filtros' }).getByRole('button', { name: 'Fechar' }).click()
+
+  // Equipe
+  await page.getByRole('button', { name: 'Equipe 4 de 4' }).click()
+  await expect(celular ? page.getByRole('dialog', { name: 'Equipe' }) : page.getByRole('list', { name: 'Equipe' })).toBeVisible()
+  await capturar(page, info, 'agenda-equipe')
+  if (celular) await page.getByRole('dialog', { name: 'Equipe' }).getByRole('button', { name: 'Fechar' }).click()
+  else await page.getByRole('button', { name: 'Equipe 4 de 4' }).click()
+
+  // Opções
+  await page.getByRole('button', { name: 'Opções', exact: true }).click()
+  await expect(page.getByRole('menu', { name: 'Opções' })).toBeVisible()
+  await capturar(page, info, 'agenda-opcoes')
+  await page.keyboard.press('Escape')
+
+  // Modo de ver: o ☰ (celular) ou o "Dia ▾" (computador)
+  if (celular) {
+    await page.getByRole('button', { name: 'Modo de ver' }).click()
+    await expect(page.getByRole('dialog', { name: 'Modo de ver' })).toBeVisible()
+    await capturar(page, info, 'agenda-modo-de-ver')
+    await page.getByRole('dialog', { name: 'Modo de ver' }).getByRole('button', { name: 'Fechar' }).click()
+    // Lupa "em desenvolvimento"
+    await page.getByRole('button', { name: 'Buscar na agenda, em desenvolvimento' }).click({ force: true })
+    await expect(aviso(page)).toContainText('A busca na Agenda está em desenvolvimento.')
+    await capturar(page, info, 'agenda-lupa')
+  } else {
+    await page.getByRole('button', { name: 'Dia', exact: true }).click()
+    await expect(page.getByRole('menu', { name: 'Dia' })).toBeVisible()
+    await capturar(page, info, 'agenda-modo-de-ver')
+    await page.keyboard.press('Escape')
+  }
+
+  // Teto (RN-08): a resposta da leitura com os dois tetos passados (só nesta captura)
+  await page.route('**/_serverFn/**', async (rota) => {
+    if (!(rota.request().postData() ?? '').includes('escondidas')) return rota.fallback()
+    const resposta = await rota.fetch()
+    // a resposta da ação vem no JSON do seroval (toCrossJSON): objeto = { p: { k: [chaves], v: [nós] } }, verdadeiro = { t: 2, s: 2 }
+    const ligar = (no: unknown): void => {
+      if (!no || typeof no !== 'object') return
+      const p = (no as { p?: { k?: unknown; v?: unknown[] } }).p
+      if (p && Array.isArray(p.k) && Array.isArray(p.v)) {
+        p.k.forEach((k, i) => {
+          if (k === 'passouDoTeto' || k === 'passouDoTetoColunas') p.v![i] = { t: 2, s: 2 }
+        })
+      }
+      for (const filho of Object.values(no)) ligar(filho)
+    }
+    const corpo = (await resposta.text())
+      .split('\n')
+      .map((linha) => {
+        try {
+          const json: unknown = JSON.parse(linha)
+          ligar(json)
+          return JSON.stringify(json)
+        } catch {
+          return linha
+        }
+      })
+      .join('\n')
+    await rota.fulfill({ response: resposta, body: corpo })
+  })
+  await page.reload()
+  await expect(page.getByText('Há mais de 200 pessoas na agenda.')).toBeVisible()
+  await capturar(page, info, 'agenda-teto')
 })

@@ -14,6 +14,14 @@ async function naLeitura(page: Page, fazer: (rota: Route) => Promise<void>) {
   })
 }
 
+/** A moldura da Agenda à vista: título e barra da grade (computador) ou cabeçalho com ☰ e faixa (celular). */
+async function moldura(page: Page, info: TestInfo) {
+  await expect(page.getByRole('heading', { name: 'Agenda', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Dia seguinte' })).toBeVisible()
+  if (ehCelular(info)) await expect(page.getByRole('button', { name: 'Modo de ver' })).toBeVisible()
+  else await expect(page.getByRole('button', { name: 'Adicionar', exact: true })).toBeVisible()
+}
+
 async function abrir(page: Page, info: TestInfo, tipo: Parameters<typeof conta>[1], dia: string) {
   await entrarNaAgenda(page, info, tipo)
   await page.goto(`/agenda?dia=${dia}`)
@@ -36,6 +44,8 @@ test('carregando: linhas cinza depois de 0,3 s, anunciado ao leitor (CA-06)', as
   await expect(carregando).toBeVisible()
   await expect(carregando).toHaveAttribute('role', 'status')
   await expect(carregando).toContainText('Carregando a agenda')
+  // Dentro da tela: o título e a barra (computador) ou o cabeçalho e a faixa (celular) seguem à vista (DESIGN.md §8)
+  await moldura(page, info)
   await capturar(page, info, 'agenda-carregando')
   liberar()
   await expect(page.locator('.ds-grade')).toBeVisible()
@@ -47,8 +57,15 @@ test('vazio: grade à vista, frase e "Bloquear horário" com contorno, que abre 
   await expect(page.getByText('Bloqueie um horário quando alguém não puder atender.')).toBeVisible()
   const botao = page.locator('.ds-estado').getByRole('button', { name: 'Bloquear horário' })
   await expect(botao).toHaveClass(/ds-botao--contorno/)
-  // O mesmo nome do item do "+ Adicionar ▾" / da folha "Adicionar"
-  await expect(page.locator('.ds-grade')).toBeVisible()
+  // Só o nome, sem o "+"; ícone calendar; dentro da grade, das 09:00 às 13:00 (ficha v4)
+  await expect(botao.locator('svg')).toHaveCount(0)
+  await expect(page.locator('.agenda-grade-estado .ds-estado__icone .lucide-calendar')).toHaveCount(1)
+  const estado = await page.locator('.agenda-grade-estado').boundingBox()
+  const horas = page.locator('.ds-grade__hora')
+  const nove = await horas.filter({ hasText: '09:00' }).boundingBox()
+  const treze = await horas.filter({ hasText: '13:00' }).boundingBox()
+  expect(Math.round(estado!.y)).toBe(Math.round(nove!.y))
+  expect(Math.round(estado!.y + estado!.height)).toBe(Math.round(treze!.y))
   await capturar(page, info, 'agenda-vazio')
   await botao.click()
   await expect(page.getByRole('dialog', { name: 'Bloqueio de horário' })).toBeVisible()
@@ -69,6 +86,9 @@ test('sem resultado: o que foi filtrado e "Limpar filtros" em botão claro (CA-0
   await filtros.getByRole('button', { name: /^Mostrar/ }).click()
   await expect(page.getByText('Nenhum item com os filtros ligados')).toBeVisible()
   await expect(page.getByText('Os filtros escondem todos os itens deste dia.')).toBeVisible()
+  // O funil, nunca a lupa; dentro da grade
+  await expect(page.locator('.agenda-grade-estado .lucide-funnel')).toHaveCount(1)
+  await expect(page.locator('.agenda-grade-estado .lucide-search')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Limpar filtros' })).toHaveClass(/ds-botao--claro/)
   await capturar(page, info, 'agenda-sem-resultado')
 })
@@ -88,6 +108,9 @@ test('erro: o que houve e "Tentar de novo", que lê de novo (CA-06)', async ({ p
   await naLeitura(page, (rota) => rota.abort())
   await page.reload()
   await expect(page.getByText('Não foi possível carregar a agenda')).toBeVisible()
+  // Só o título e "Tentar de novo", dentro da moldura (ficha v4)
+  await expect(page.locator('.agenda__erro .ds-estado__frase')).toBeHidden()
+  await moldura(page, info)
   const tentar = page.getByRole('button', { name: 'Tentar de novo' })
   await expect(tentar).toHaveClass(/ds-botao--claro/)
   await capturar(page, info, 'agenda-erro')
