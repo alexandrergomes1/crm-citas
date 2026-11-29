@@ -5,8 +5,7 @@
 // Horário vazio (RF-13): cada coluna em que a pessoa grava (pode.criar) tem um ponto de Tab; ↑ e ↓ andam de 15 em 15
 // min pelos horários livres da coluna, dentro da faixa; Enter (ou o toque no quarto de hora) abre o menu (computador) ou
 // a folha (celular) com "HH:MM · nome" no topo e Novo agendamento · Bloquear horário; Esc fecha e devolve o foco.
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Textos } from '@/app/i18n/textos'
 import { preencher } from '@/app/i18n/formatar'
 import { OPCOES_ADICIONAR, opcoesVisiveis, textosAdicionarDe, type OpcaoAdicionar } from '@/app/paginas/adicionar'
@@ -86,25 +85,9 @@ export function GradeDaAgenda({
   const t = textos.agenda
   const faixa = faixaVisivel(dia, todos, agora)
   const horas = horasDaFaixa(faixa, dia).slice(0, -1)
-  const rolagem = useRef<HTMLDivElement | null>(null)
   const vazios = useRef<Record<string, HTMLButtonElement | null>>({})
   const [posicoes, setPosicoes] = useState<Record<string, MomentoLocal>>({})
   const [escolha, setEscolha] = useState<Escolha | null>(null)
-  // O estado vai para dentro da área das colunas da peça (que rola com a grade); a peça não recebe filhos
-  const [areaDasColunas, setAreaDasColunas] = useState<HTMLElement | null>(null)
-  useLayoutEffect(() => {
-    setAreaDasColunas(rolagem.current?.querySelector<HTMLElement>('.ds-grade__colunas') ?? null)
-  }, [colunas.length])
-  const posicaoDoEstado = (el: HTMLElement | null) => {
-    if (!el) return
-    el.style.setProperty('--ini', String(ESTADO_DE - (faixa.inicio - dia.inicio) / MINUTO))
-    el.style.setProperty('--dur', String(ESTADO_ATE - ESTADO_DE))
-    // o texto fica no meio da parte à vista das colunas, mesmo com colunas rolando para o lado (celular)
-    const caixa = rolagem.current
-    const horas = caixa?.querySelector<HTMLElement>('.ds-grade__horas')
-    if (caixa && horas) el.style.setProperty('--largura-visivel', `${caixa.clientWidth - horas.offsetWidth}px`)
-  }
-
   const doColuna = (id: string) => todos.filter((i) => i.profissionalId === id)
   const posicaoDe = (id: string): MomentoLocal | null => {
     const guardada = posicoes[id]
@@ -114,35 +97,6 @@ export function GradeDaAgenda({
   }
   const nomeDe = (c: ColunaDoDia) => nomeDaColuna(textos, c.nome)
   const rotuloDoVazio = (c: ColunaDoDia, m: MomentoLocal) => preencher(t.horarioVazio, { hora: rotuloNoDia(m, dia), nome: nomeDe(c) })
-
-  // Rolagem inicial (DESIGN.md §7b·2): 08:00, ou a hora atual a um terço do alto; ao mudar de dia, de novo
-  const pxPorMinuto = () => {
-    const el = rolagem.current
-    const h = el ? Number.parseFloat(getComputedStyle(el).getPropertyValue('--h-hora')) : Number.NaN
-    return Number.isFinite(h) && h > 0 ? h / 60 : 0
-  }
-  useLayoutEffect(() => {
-    const el = rolagem.current
-    const px = pxPorMinuto()
-    if (!el || px === 0) return
-    const topo = el.querySelector('.ds-grade__topo')?.getBoundingClientRect().height ?? 0
-    const visivel = Math.max(0, (el.clientHeight - topo) / px)
-    el.scrollTop = rolagemInicial(faixa, agora, visivel) * px
-    // só ao abrir o dia: a mudança do "agora" é tratada abaixo, sem salto
-  }, [dia.data])
-
-  // A faixa alargada pelo "agora" depois de montar: a mesma hora fica no alto, sem salto (ADR 0006 · D17)
-  const inicioAntes = useRef(faixa.inicio)
-  const diaAntes = useRef(dia.data)
-  useLayoutEffect(() => {
-    const el = rolagem.current
-    if (el && diaAntes.current === dia.data && faixa.inicio !== inicioAntes.current) {
-      el.scrollTop += ((inicioAntes.current - faixa.inicio) / MINUTO) * pxPorMinuto()
-    }
-    inicioAntes.current = faixa.inicio
-    diaAntes.current = dia.data
-  }, [faixa.inicio, dia.data])
-
 
   function abrir(colunaId: string, momento: MomentoLocal) {
     setPosicoes((p) => ({ ...p, [colunaId]: momento }))
@@ -250,7 +204,18 @@ export function GradeDaAgenda({
         horas={horas.map((h) => ({ id: h.rotulo, rotulo: h.rotulo }))}
         colunas={colunasDaPeca}
         agora={agoraNaGrade}
-        refRolagem={rolagem}
+        // Rolagem inicial (DESIGN.md §7b·2): 08:00, ou a hora atual a um terço do alto; de novo ao mudar de dia. A faixa
+        // alargada pelo "agora" no mesmo dia mantém a hora no alto (ADR 0006 · D17). A peça mede e rola.
+        rolagem={{
+          chave: dia.data,
+          minutoInicial: (visiveis) => rolagemInicial(faixa, agora, visiveis),
+          inicioDaFaixa: (faixa.inicio - dia.inicio) / MINUTO,
+        }}
+        estado={
+          estado
+            ? { conteudo: estado, inicioMin: ESTADO_DE - (faixa.inicio - dia.inicio) / MINUTO, duracaoMin: ESTADO_ATE - ESTADO_DE }
+            : undefined
+        }
         onTocarVazio={(colunaId, minuto) => {
           const coluna = colunas.find((c) => c.id === colunaId)
           const momento = faixa.inicio + minuto * MINUTO
@@ -262,14 +227,6 @@ export function GradeDaAgenda({
           if (item?.tipo === 'bloqueio') onAbrirBloqueio(item)
         }}
       />
-      {estado && areaDasColunas
-        ? createPortal(
-            <div ref={posicaoDoEstado} className="agenda-grade-estado">
-              {estado}
-            </div>,
-            areaDasColunas,
-          )
-        : null}
       {desenho === 'computador' ? (
         // Menu do horário vazio (computador): o MenuAcoes aberto por fora, ancorado no horário, com "HH:MM · nome" no
         // topo; Esc ou tocar fora fecha e devolve o foco ao horário (RF-13)

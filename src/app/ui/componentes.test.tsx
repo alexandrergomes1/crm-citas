@@ -11,7 +11,7 @@ import { categoriaDaOrdem } from './bloco-lista'
 import { nomesIcones } from './icone'
 import { CampoSoLeitura, dataLonga, dataPorExtenso } from './campos'
 import { BotaoAtalho } from './botao'
-import { AvisoTeto, GradeAgenda, posicaoDoAgora, tamanhoDoCartao, textoDoCartao, type CartaoAgenda } from './grade-agenda'
+import { AvisoTeto, GradeAgenda, ajusteSemSalto, estiloDaPilulaDoAgora, rolagemAoAbrir, tamanhoDoCartao, textoDoCartao, type CartaoAgenda } from './grade-agenda'
 import { SeletorData } from './seletor-data'
 import { CampoHorario, ListaHorarios } from './lista-horarios'
 import { BarraBaixo, BotaoAdicionar } from './estrutura'
@@ -363,7 +363,45 @@ describe('Agenda · grade do dia (DESIGN.md §7b)', () => {
     [419, 12, 6, 59],
     [720, 12, 11, 60],
   ] as const)('pílula do agora: minuto %d em %d horas → hora cheia %d e %d minutos dentro dela', (minuto, horas, hora, dentro) => {
-    expect(posicaoDoAgora(minuto, horas)).toEqual({ '--hora-cheia': hora, '--min-na-hora': dentro })
+    expect(estiloDaPilulaDoAgora(minuto, horas)).toEqual({ '--hora-cheia': hora, '--min-na-hora': dentro })
+  })
+
+  it('estado da grade: desenhado pela peça dentro da área das colunas, antes das colunas, com o conteúdo à parte', () => {
+    const html = renderToString(
+      <GradeAgenda
+        nome="g"
+        horas={[{ id: '08', rotulo: '08:00' }]}
+        colunas={[{ id: 'p', nome: 'Lia', iniciais: 'L', cartoes: [] }]}
+        estado={{ conteudo: <p>Ainda não há bloqueios</p>, inicioMin: 60, duracaoMin: 240 }}
+      />,
+    )
+    expect(html).toMatch(
+      /<div class="ds-grade__colunas"><div class="ds-grade__estado"><div class="ds-grade__estado-conteudo"><p>Ainda não há bloqueios<\/p><\/div><\/div><div class="ds-grade__coluna"/,
+    )
+  })
+
+  it('sem estado, nada a mais na área das colunas', () => {
+    const html = renderToString(<GradeAgenda nome="g" horas={[{ id: '08', rotulo: '08:00' }]} colunas={[{ id: 'p', nome: 'Lia', iniciais: 'L', cartoes: [] }]} />)
+    expect(html).not.toContain('ds-grade__estado')
+  })
+
+  it('rolagem ao abrir: minutos à vista = altura da caixa menos o cabeçalho, em px por minuto', () => {
+    const pedidos: number[] = []
+    const minuto = (visiveis: number) => {
+      pedidos.push(visiveis)
+      return 120
+    }
+    // 64 px por hora: caixa de 684 com cabeçalho de 44 → 600 minutos à vista; o alto no minuto 120 → 128 px
+    expect(rolagemAoAbrir(684, 44, 64 / 60, minuto)).toBeCloseTo(128)
+    expect(pedidos[0]).toBeCloseTo(600)
+    expect(rolagemAoAbrir(684, 44, 0, minuto)).toBe(0)
+    expect(rolagemAoAbrir(30, 44, 1, () => 0)).toBe(0)
+  })
+
+  it('faixa alargada no mesmo dia: soma a diferença do começo, sem salto', () => {
+    // a faixa começava às 08:00 (480) e passou a começar às 07:00 (420): +60 min = +64 px
+    expect(ajusteSemSalto(480, 420, 64 / 60)).toBeCloseTo(64)
+    expect(ajusteSemSalto(480, 480, 64 / 60)).toBe(0)
   })
 
   it('aviso do teto com circle-alert, anunciado', () => {

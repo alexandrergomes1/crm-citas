@@ -80,41 +80,6 @@
   flex: 1;
 }
 
-/* Vazio e sem resultado dentro da grade, das 09:00 às 13:00, sobre as linhas (ficha v4; DESIGN.md §8) */
-.agenda-grade-estado {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--ini, 0) * var(--h-hora) / 60);
-  right: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  height: calc(var(--dur, 0) * var(--h-hora) / 60);
-  border-top: var(--borda) solid var(--line);
-  border-bottom: var(--borda) solid var(--line);
-  background: var(--card);
-}
-
-/* O estado não esconde o horário vazio com o foco nem tira o toque das colunas (WCAG 2.4.11) */
-.agenda-grade-estado {
-  pointer-events: none;
-}
-
-.agenda-grade-estado > * {
-  pointer-events: auto;
-}
-
-.agenda-grade-estado > .ds-estado {
-  position: sticky;
-  left: var(--w-horas);
-  width: var(--largura-visivel, 100%);
-}
-
-.agenda__grade .ds-grade__vazio:focus-visible,
-.agenda__grade .ds-grade__vazio--escolhido {
-  z-index: 3;
-}
-
 /* Carregando e erro: no lugar da grade, no meio */
 .agenda__vazio-de-grade {
   display: grid;
