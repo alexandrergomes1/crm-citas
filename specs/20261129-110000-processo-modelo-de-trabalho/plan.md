@@ -10,12 +10,14 @@
   branch).
 
 ## 1. Como fica (resumo)
-1. A regra entra curta no `AGENTS.md` (§4 sprint e M1 a M4; §5 resposta na hora, proposta no arquivo da área,
-   Documentador em lote; §7 Painel e uma conversa por sprint; §9 fatia e retrospectiva).
+1. A regra entra curta no `AGENTS.md` (§4 sprint e M1 a M4; §5 resposta na hora, proposta na fila ou no arquivo da
+   área, Documentador em lote; §7 Painel e uma conversa por sprint; §9 fatia e retrospectiva).
 2. O guia `processo-sdd.md` ganha as 6 fases por cima das etapas de hoje, sem renumerar (ADR 0027, Decisão 1).
 3. O molde ganha o "Painel do dono" e a "Troca de conversa" passa ao gatilho novo; os papéis e as skills só apontam.
-4. Os registros que estavam só na `fix/agenda-vazio-sem-bloquear` já estão nesta branch (cherry-pick `3edb058` a
-   `4818e6e`); este PR não espera o PR do item 5·0 (ADR 0027, Decisão 7).
+4. **A ordem é do dono.** Este PR é a parte (4) do item 5a (Sprint 0 de base, E80·3·A: "as regras novas (E77, E79,
+   E80)"), feito agora, em paralelo ao item 5·0, por ordem do dono de 29/11/2026: "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa … e depois começa pela ordem adequada". Por isso não espera o PR
+   do 5·0. Os registros que estavam só na `fix/agenda-vazio-sem-bloquear` já estão nesta branch (cherry-pick
+   `3edb058` a `4818e6e`; ADR 0027, Decisão 7). A fala ainda não tem linha em `docs/decisoes/`: o Documentador grava.
 5. O texto foi escrito direto nos arquivos (commits `436aa9f` a `cc494fe`); é o texto que a etapa 5 e a 5b revisam
    (ADR 0027, Decisão 8). `docs/STATUS.md`, `CHANGELOG.md` e a fila: o Documentador grava o texto do §3.6 a §3.8.
 
@@ -36,10 +38,17 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 | 10 | `CHANGELOG.md` | entrada "Em revisão" (§3.7) | spec §6 item 8; `AGENTS.md` §9 | Documentador | Gerente |
 | 11 | `docs/BACKLOG.md` | seção sem ordem: 8 linhas tiradas (§3.8), as outras com gatilho, papel e destino, mais os itens 1 e 7 do `SECURITY.md` §7, pela auditoria de 29/11 (`919b070`, `f63a0e9`); nada nos itens 5·0 e 5a (CA-10). Já mudou pelo cherry-pick `5d6832a` e `2a90a02` | `AGENTS.md` §9 (controle no mesmo PR) | Documentador | Gerente |
 | 12 | `docs/decisoes/2026-11-27-fundacao.md`, `docs/auditorias/conversas/2026-11-29-sessao-7dZ.md` | nada além do cherry-pick (`3edb058`, `2a90a02`, `7bfc0f6`, `4818e6e`); resposta nova do dono neste PR, em linha nova | spec §6 item 9 | Documentador | Gerente |
-| 13 | `specs/20261129-110000-processo-modelo-de-trabalho/spec.md` | §8 com o fato do ADR 0027 (Contexto 5); "Aprovação do merge" na etapa 13 | spec §8 | Analista (merge: Engenheiro de DevOps) | Gerente |
+| 13 | `specs/20261129-110000-processo-modelo-de-trabalho/spec.md` | linha "Aprovação do dono" numa linha só (`5d6aafa`); fontes, RF-23, Assumption 7, §8 e §9 com o fato do ADR 0027 (`2c83326`); "Aprovação do merge" na etapa 13 | spec §8 | Analista (merge: Engenheiro de DevOps) | Gerente |
 | 14 | `specs/20261129-110000-processo-modelo-de-trabalho/plan.md`, `tasks.md` | estes arquivos | — | Arquiteto | Gerente (5b) |
 | 15 | `docs/adr/0027-modelo-de-trabalho-fases-relatorios-e-registros.md` (novo) | "Aceito" depois da 5b sem "Bloqueia" | spec §8 | Arquiteto | Gerente (5b) |
-| 16 | `specs/20261129-110000-processo-modelo-de-trabalho/revisao-*.md` (novos: `revisao-5.md`, `revisao-5b.md`, `revisao-7b.md`, `revisao-texto.md`, `revisao-qa.md`, `revisao-10.md`) | relatório de quem revisa, uma seção por rodada | RF-16 | o próprio revisor (§5) | — |
+| 16 | `specs/20261129-110000-processo-modelo-de-trabalho/revisao-*.md` (novos: `revisao-5.md`, `revisao-5b.md`, `revisao-7b.md`, `revisao-texto.md`, `revisao-risco.md`, `revisao-qa.md`, `revisao-10.md`) | relatório de quem revisa, uma seção por rodada | RF-16 | o próprio revisor (§5) | — |
+| 17 | `SECURITY.md` | §7: gitleaks e Dependabot marcados, com prova (`131e00b`) | faxina da auditoria de 29/11 (d13); `AGENTS.md` §9 (controle em dia no mesmo PR); não é RF desta spec | Engenheiro de segurança | Auditor de risco (feito, "Libera com ressalvas", S1 a S3) |
+| 18 | `docs/adr/0002`, `0003`, `0004`, `0005`, `0006`, `0018`, `0019` | só o cabeçalho de status e revisão, com a prova (`3bff8b9`) | faxina da auditoria de 29/11 (a11, d4, d12); `AGENTS.md` §3 item 3 (decisão escrita e em dia); não é RF desta spec | Arquiteto | Gerente |
+| 19 | `docs/auditorias/2026-11-29-pendencias.md` (novo) | auditoria do que está aberto, do Gerente, gravada palavra por palavra (`eef1759`) | origem da faxina; `docs/guias/pastas.md` (auditorias em `docs/auditorias/`) | Documentador (texto do Gerente) | — (registro) |
+| 20 | `docs/auditorias/2026-11-29-seguranca-p7.md` (novo) | prova do `SECURITY.md` §7 (`131e00b`) | prova da linha 17 | Engenheiro de segurança | Auditor de risco (feito) |
+
+As linhas 17 a 20 entraram depois do plano, pela auditoria do Gerente de 29/11 (`docs/auditorias/2026-11-29-pendencias.md`),
+para que os documentos de controle fiquem em dia no mesmo PR (`AGENTS.md` §9). Não mudam regra nem requisito.
 
 Fora da lista, nada muda: `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`, `.claude/settings.json`,
 `.claude/hooks/`, `DESIGN.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, os outros agentes (spec §7). Os agentes
@@ -47,7 +56,8 @@ Fora da lista, nada muda: `src/`, `supabase/`, `e2e/`, `.github/`, `CLAUDE.md`, 
 que não mudou (ADR 0027, Decisão 1), e ficam como estão.
 
 ## 3. O que muda em cada arquivo
-O texto exato dos itens 1 a 8 do §2 é o dos arquivos nos commits citados (ADR 0027, Decisão 8). Achado de revisão
+O texto exato dos itens 1 a 8 do §2 é o dos arquivos nos commits citados, mais as correções da 1ª rodada de
+revisão (§3.9) (ADR 0027, Decisão 8). Achado de revisão
 muda o arquivo, com uma linha em "Mudanças" deste plano.
 
 ### 3.1 `AGENTS.md`
@@ -55,8 +65,9 @@ muda o arquivo, com uma linha em "Mudanças" deste plano.
 - §4: item "Sprint": item da fila ou fatia, meta, entregas e fatias antes; item grande vira fatias ou mais sprints;
   M1 a M4 (M4 por fatia); fora deles, só o que a norma não decide e é tema do dono, ou o que a spec não cobre; troca
   de conversa e publicação seguem paradas próprias. §3 item 1 não muda (CA-01).
-- §5: resposta do dono na hora em `docs/decisoes/`, com o texto das opções; proposta do dono em `docs/decisoes/` e a
-  do papel no arquivo da área; Documentador em lote no fim de cada fatia, ou no fechamento.
+- §5: resposta do dono na hora em `docs/decisoes/`, com o texto das opções; proposta no mesmo turno na fila ou no
+  arquivo da área, como antes (a frase "a do dono em `docs/decisoes/`" saiu: não tinha fonte do dono, B3·5);
+  Documentador em lote no fim de cada fatia, ou no fechamento.
 - §7: item "Painel do dono" (o que é, única leitura, mensagem aponta, não é registro, sem segredo nem dado pessoal);
   item "Conversa grande" com o título "uma conversa por sprint", o gatilho novo e "o Gerente confere uma vez; de
   novo só com Bloqueia". O resto do fechamento fica como estava (CA-03). O nome "Conversa grande" fica no título,
@@ -141,6 +152,37 @@ Motivo: a seção sem ordem guarda só o que falta decidir ou fazer (`AGENTS.md`
 engana quem lê a fila. Isto troca a regra de antes ("não tira linha antes do merge", que vinha do PR #9): as linhas
 saem no mesmo PR que as cumpre, e o histórico fica no git e na auditoria. Os itens 5·0 e 5a não mudaram (CA-10).
 
+### 3.9 Correções da 1ª rodada de revisão (29/11/2026)
+Fontes: revisão do Gerente de projeto (5b, 7b e texto, no `bf8228e`), do Auditor de risco e a etapa 5
+(`revisao-5.md`). Commits: `414c187` (`AGENTS.md`), `da5d492` (guia), `17b3c9a` (molde), `7432328` (skills),
+`5451d5d` (papéis) e o deste plano, com o ADR 0027 e as tarefas.
+- **B1:** a ordem deste PR é do dono (§1.4; ADR 0027, Decisão 7).
+- **B3·5:** a proposta volta à fila ou ao arquivo da área (`AGENTS.md` §5, guia, skill, `documentador.md`).
+- **C1, B2, L6:** linhas 13 e 17 a 20 do §2.
+- **T1:** o Gerente monta o Painel e a conversa principal publica (molde, skill, `gerente-projeto.md`).
+- **T2, R4:** uma branch por fatia, a partir da `previas`; o PR da fatia vai à `previas`, com os 5 checks
+  (`AGENTS.md` §9, guia etapa 2, `construir-tarefa`).
+- **T3, I1:** a retrospectiva sai em cada fechamento; se a conversa fecha antes do fim do sprint, o sprint segue na
+  conversa nova, com o mesmo Painel (`AGENTS.md` §7 e §9, guia fase 6, molde, `gerente-projeto.md`).
+- **T4:** com lista de peças, o Revisor de código entra sempre na 5b (E79·3·A, corte 2; guia etapa 5b).
+- **T5:** as decisões da ficha vão dentro da mensagem "Aprovação da spec" (molde, `planejar-tarefa`).
+- **T6:** o link do arquivo vai em "Só para informar" (molde, "Pergunta").
+- **T7:** cabeçalho das 3 skills com quem revisa as mudanças de 29/11 (Analista, pendente).
+- **T8:** linha "Ferramentas" no `engenheiro-dados.md`.
+- **T9:** passo 7b no `planejar-tarefa`.
+- **T10, L4:** quebra da linha longa do `AGENTS.md` §7.
+- **T11:** "(RF-15)" do `designer-produto.md` cita a spec `specs/20261128-180247-processo-revisao/`.
+- **I2:** o estado no Painel segue o `tasks.md` e os relatórios (molde, `gerente-projeto.md`).
+- **L1:** `gerente-projeto.md` cita "E73 e E79·2·A". **L2:** `documentador.md` sem o parêntese da `feat/agenda`.
+  **L3:** "se a IA não vê o resumo, vale só o PR" no guia e no molde. **L5:** contagem do `tasks.md`.
+- **R1:** nos 6 papéis com Write (e no `engenheiro-dados.md`), no guia §3 e no `construir-tarefa`: até a trava do
+  E38·A existir, o QA confere em cada fatia, com `git diff --stat`, que os commits dos revisores mexem só em
+  `revisao-*.md`.
+- **R2:** item (f) do Painel (riscos altos e ressalvas de risco e segurança, nas palavras deles) e, no M2, os pontos
+  de acesso, saúde, dinheiro e produção da spec.
+- **R3:** "acesso, dado de cliente ou de saúde, dinheiro e produção vão sempre ao dono" (`AGENTS.md` §4).
+- **R5:** "mais as conferências depois de Bloqueia" (`AGENTS.md` §9, guia, `construir-tarefa`).
+
 ## 4. Fase de cada etapa e o que se juntou (RF-21)
 | Etapa de hoje | Fase | O que muda | Motivo e norma |
 |---|---|---|---|
@@ -185,7 +227,7 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 ## 8. Riscos
 | Risco | Como se trata |
 |---|---|
-| Revisor com Write edita o que revisa | linha "Ferramentas" de cada papel; na revisão do PR, o diff de cada revisor só tem o próprio `revisao-*.md` |
+| Revisor com Write edita o que revisa | linha "Ferramentas" de cada papel; até a trava do E38·A, o QA confere em cada fatia, com `git diff --stat`, que os commits dos revisores só têm `revisao-*.md` (R1 do Auditor de risco) |
 | Texto escrito antes da 5 e da 5b | o texto revisado é o dos commits citados; achado muda o arquivo; nada se junta sem 5b e 7b (ADR 0027, Decisão 8) |
 | Conflito com a `fix/agenda-vazio-sem-bloquear` | conflito **esperado** no `docs/STATUS.md` (4 trechos) e no `docs/BACKLOG.md` (1 trecho), pelo `git merge-tree` desta branch (`4b5a7d3`) com a `fix/` (`c9522f6`); o Documentador da `fix/` resolve ao trazer a `previas`, como no caso A do ADR 0026 (ADR 0027, Decisão 7) |
 | `docs/STATUS.md` fica com "viram regra só pelo PR de processo, ainda por fazer" em "Esperando o dono" | de propósito (§3.6); o Documentador da `fix/` atualiza ao trazer a `previas` |
@@ -220,4 +262,5 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 | Data | O que mudou | Motivo |
 |---|---|---|
 | 29/11/2026 | plano criado | spec `dfa887d` |
+| 29/11/2026 | §1.4 com a ordem do dono (B1); §2 com as linhas 17 a 20 (C1, B2) e a linha 13 ampliada (L6); §3.1 com a proposta de volta à fila (B3·5) | revisão 5b do Gerente e etapa 5 (`revisao-5.md`) no `bf8228e` |
 | 29/11/2026 | §3.8 diz o que o Documentador fez na fila (8 linhas tiradas); §3.6, §8 e §10 com o conflito esperado no merge com a `fix/` | fila em `919b070` e `f63a0e9`; `git merge-tree` no `4b5a7d3` |
