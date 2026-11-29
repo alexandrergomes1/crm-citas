@@ -14,8 +14,18 @@ import { dataPorExtenso } from '@/app/ui/campos'
 import { Folha } from '@/app/ui/camadas'
 import { GradeAgenda, tamanhoDoCartao, type CartaoAgenda, type ColunaAgenda } from '@/app/ui/grade-agenda'
 import { posicaoDoAgora, rotuloNoDia } from '@/domain/agenda/dia'
-import { arrumarLadoALado, faixaVisivel, horasDaFaixa, minutosNaFaixa, rolagemInicial, type FaixaDaGrade } from '@/domain/agenda/grade'
-import type { BloqueioDaGrade, DiaDoEstudio, Intervalo, ItemDaGrade, MomentoLocal } from '@/domain/agenda/tipos'
+import {
+  arrumarLadoALado,
+  faixaVisivel,
+  horasDaFaixa,
+  minutosNaFaixa,
+  primeiroLivre,
+  proximoLivre,
+  quartoLivre,
+  rolagemInicial,
+  type FaixaDaGrade,
+} from '@/domain/agenda/grade'
+import type { BloqueioDaGrade, DiaDoEstudio, ItemDaGrade, MomentoLocal } from '@/domain/agenda/tipos'
 import type { Idioma } from '@/domain/idioma'
 import type { ColunaDoDia } from '@/server/agenda/ler-dia'
 
@@ -33,28 +43,6 @@ export function iniciaisDe(nome: string | null): string {
 
 /** Nome da coluna: o de exibição ou "Sem nome", igual para todas (RF-21; E71·3·A). Nunca o e-mail. */
 export const nomeDaColuna = (textos: Textos, nome: string | null): string => nome ?? textos.agenda.semNome
-
-const cruza = (a: Intervalo, b: Intervalo) => a.inicio < b.fim && b.inicio < a.fim
-
-/** O quarto de hora [m, m + 15) está livre na coluna (nenhum item, mesmo escondido pelo filtro, o ocupa). */
-export function quartoLivre(itens: readonly Intervalo[], momento: MomentoLocal): boolean {
-  return !itens.some((i) => cruza(i, { inicio: momento, fim: momento + PASSO }))
-}
-
-/** Próximo quarto livre da coluna, andando `passo` (±1) a partir de `de`, dentro da faixa; nenhum → null. */
-export function proximoLivre(faixa: Intervalo, itens: readonly Intervalo[], de: MomentoLocal, passo: 1 | -1): MomentoLocal | null {
-  for (let m = de + passo * PASSO; m >= faixa.inicio && m + PASSO <= faixa.fim; m += passo * PASSO) {
-    if (quartoLivre(itens, m)) return m
-  }
-  return null
-}
-
-/** Primeiro quarto livre a partir da abertura (08:00) e, sem nenhum, do começo da faixa. */
-function primeiroLivre(faixa: FaixaDaGrade, itens: readonly Intervalo[]): MomentoLocal | null {
-  const inicio = Math.max(faixa.inicio, faixa.abertura)
-  if (inicio + PASSO <= faixa.fim && quartoLivre(itens, inicio)) return inicio
-  return proximoLivre(faixa, itens, inicio, 1) ?? proximoLivre(faixa, itens, inicio, -1)
-}
 
 export interface GradeDaAgendaProps {
   textos: Textos

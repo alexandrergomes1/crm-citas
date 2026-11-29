@@ -166,6 +166,7 @@ export function Agenda({
     itens: [],
     passouDoTeto: false,
     passouDoTetoColunas: false,
+    criarSoNaPropria: false,
   }
   const diaLido = diaDoEstudio(lido.dia)
   // sem leitura e sem dia na URL, um dia qualquer só para as contas (nada dele aparece: a data fica em branco)
@@ -192,7 +193,8 @@ export function Agenda({
   function abrirNovo() {
     if (!podeBloquear) return
     const { inicio, fim } = inicioPadrao(dia, agora ?? Number.NaN)
-    abrirPainel({ tipo: 'criar', data: dia.data, inicio, fim, profissionalId: gravaveis.length === 1 ? gravaveis[0]!.id : null })
+    // Com "próprios" (criarSoNaPropria), a própria pessoa; com "todos", vazio e obrigatório, mesmo com uma coluna só (B1)
+    abrirPainel({ tipo: 'criar', data: dia.data, inicio, fim, profissionalId: lido.criarSoNaPropria ? (gravaveis[0]?.id ?? null) : null })
   }
 
   /** Do horário vazio (RF-13): a hora e a pessoa da coluna, com 1 h (RN-10). */
@@ -376,6 +378,7 @@ export function Agenda({
           aberto={painel.aberto}
           abertura={painel.abertura}
           pessoas={pessoasDoPainel}
+          soNaPropria={lido.criarSoNaPropria}
           podeExcluir={colunaDoPainel?.pode.remover === true}
           criar={chamadas.criar}
           alterar={chamadas.alterar}

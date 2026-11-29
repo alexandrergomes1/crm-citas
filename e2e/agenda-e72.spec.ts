@@ -3,7 +3,7 @@
 // o bloqueio das 01:00 continua às 01:00 num dia de troca de horário: 25/10/2026 também é de troca em Europe/Madrid,
 // o fuso da empresa fictícia).
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
-import { conta, ehCelular, entrarNaAgenda, esperarPagina } from './preparo-global'
+import { capturar, conta, ehCelular, entrarNaAgenda, esperarPagina } from './preparo-global'
 
 async function abrir(page: Page, info: TestInfo, tipo: Parameters<typeof conta>[1], dia: string) {
   await entrarNaAgenda(page, info, tipo)
@@ -181,8 +181,9 @@ test('RF-21 · "Sem nome" com o ícone user nos 5 lugares, nenhum e-mail na tela
   if (!ehCelular(info)) await expect(page.locator('.agenda-vazio__topo')).toHaveText('08:00 · Sem nome')
   await caixa.getByRole(ehCelular(info) ? 'button' : 'menuitem', { name: 'Bloquear horário' }).click()
   const p = painel(page)
-  await expect(p.getByLabel('Profissional')).toHaveValue('Sem nome')
-  await expect(p.getByText('Você bloqueia só a sua agenda.')).toBeVisible()
+  // Dona ("todos") que é a única coluna: do horário vazio, o Profissional vem com a coluna tocada, e a escolha mostra
+  // "Sem nome" (B1: não se decide pela quantidade de colunas)
+  await expect(p.getByLabel('Profissional').locator('option:checked')).toHaveText('Sem nome')
   const parteDoEmail = c.email.split('@')[0]!
   const textos = await page.evaluate(() =>
     [document.body.innerText, ...[...document.querySelectorAll('[aria-label]')].map((el) => el.getAttribute('aria-label') ?? '')].join('\n'),
@@ -224,4 +225,22 @@ test('E74 · dia de troca de horário (25/10/2026, Europe/Madrid): 96 horários,
   const horas = await page.locator('.ds-grade__hora').allTextContents()
   expect(horas[0]).toBe('01:00')
   expect(new Set(horas).size).toBe(horas.length)
+})
+
+test('B1 · Profissional: com "todos" vazio e obrigatório mesmo com uma coluna só; com "próprios" preso à própria coluna', async ({ page }, info) => {
+  // Dona que é a única coluna ("todos"): vazio e obrigatório
+  await abrir(page, info, 'um', '2031-02-12')
+  let p = await bloquearSemHora(page, info)
+  await expect(p.getByLabel('Profissional')).toHaveValue('')
+  await expect(p.getByLabel('Profissional').locator('option')).toHaveText(['', 'Sem nome'])
+  await expect(p.getByText('Você bloqueia só a sua agenda.')).toHaveCount(0)
+  await p.getByRole('button', { name: 'Cancelar' }).click()
+
+  // Profissional ("próprios"): só leitura com o próprio nome e a frase do motivo
+  await abrir(page, info, 'agBia', '2031-02-12')
+  p = await bloquearSemHora(page, info)
+  await expect(p.getByLabel('Profissional')).toHaveValue('Bia Costa')
+  await expect(p.getByLabel('Profissional')).toHaveAttribute('readonly', '')
+  await expect(p.getByText('Você bloqueia só a sua agenda.')).toBeVisible()
+  await capturar(page, info, 'agenda-profissional-so-leitura')
 })

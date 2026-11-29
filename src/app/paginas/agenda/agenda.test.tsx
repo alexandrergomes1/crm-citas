@@ -10,7 +10,7 @@ import type { ColunaDoDia, DiaDaAgenda } from '@/server/agenda/ler-dia'
 import { Agenda, podeBloquearEmAlguma, type AgendaProps, type DadosDaAgenda, type Desenho } from './agenda'
 import { BloqueioPainel, dadosDaAbertura } from './bloqueio-painel'
 import { guardarEscondidas, lerEscondidas } from './equipe-guardada'
-import { iniciaisDe, proximoLivre, quartoLivre } from './grade'
+import { iniciaisDe } from './grade'
 
 const ORG = '00000000-0000-4000-8000-000000000001'
 const ANA = '00000000-0000-4000-8000-0000000000a1'
@@ -23,7 +23,7 @@ const coluna = (id: string, nome: string | null, pode = tudo): ColunaDoDia => ({
 function dados(colunas: ColunaDoDia[], extra: Partial<DiaDaAgenda> = {}): DadosDaAgenda {
   return {
     orgId: ORG,
-    lido: { dia: '2030-01-07', fuso: 'Europe/Madrid', colunas, escondidas: [], itens: [], passouDoTeto: false, passouDoTetoColunas: false, ...extra },
+    lido: { dia: '2030-01-07', fuso: 'Europe/Madrid', criarSoNaPropria: false, colunas, escondidas: [], itens: [], passouDoTeto: false, passouDoTetoColunas: false, ...extra },
   }
 }
 
@@ -212,6 +212,7 @@ describe('Bloqueio · painel (RF-15, RF-22, RF-23; CA-15)', () => {
     desenho: 'computador' as const,
     aberto: true,
     podeExcluir: true,
+    soNaPropria: false,
     criar: resposta,
     alterar: resposta,
     excluir: async () => ({ ok: true as const, valor: null }),
@@ -247,10 +248,23 @@ describe('Bloqueio · painel (RF-15, RF-22, RF-23; CA-15)', () => {
     expect(html).not.toContain('Médico')
   })
 
-  it('com uma coluna só em que grava: Profissional só leitura com "Você bloqueia só a sua agenda."', () => {
+  it('com uma coluna só, mas "todos": Profissional vazio e obrigatório (B1)', () => {
     const html = renderToString(
       <BloqueioPainel
         {...base}
+        abertura={{ tipo: 'criar', data: '2030-01-07', inicio: h('08:00'), fim: h('09:00'), profissionalId: null }}
+        pessoas={[{ id: ANA, nome: 'Ana Prado' }]}
+      />,
+    )
+    expect(html).toMatch(/<select[^>]*required=""/)
+    expect(html).not.toContain('Você bloqueia só a sua agenda.')
+  })
+
+  it('com "próprios" (criarSoNaPropria): Profissional só leitura com "Você bloqueia só a sua agenda."', () => {
+    const html = renderToString(
+      <BloqueioPainel
+        {...base}
+        soNaPropria
         abertura={{ tipo: 'criar', data: '2030-01-07', inicio: h('08:00'), fim: h('09:00'), profissionalId: SEM }}
         pessoas={[{ id: SEM, nome: 'Sem nome' }]}
       />,
@@ -258,21 +272,6 @@ describe('Bloqueio · painel (RF-15, RF-22, RF-23; CA-15)', () => {
     expect(html).toContain('readOnly=""')
     expect(html).toContain('value="Sem nome"')
     expect(html).toContain('Você bloqueia só a sua agenda.')
-  })
-})
-
-describe('Grade · horário vazio livre (RF-13)', () => {
-  const h = (hora: string) => Date.UTC(2030, 0, 7, Number(hora.slice(0, 2)), Number(hora.slice(3)))
-  const faixa = { inicio: h('08:00'), fim: h('20:00') }
-  const itens = [{ inicio: h('09:00'), fim: h('10:00') }]
-
-  it('anda de 15 em 15 min pulando o que está ocupado, sem sair da faixa', () => {
-    expect(quartoLivre(itens, h('08:45'))).toBe(true)
-    expect(quartoLivre(itens, h('09:45'))).toBe(false)
-    expect(proximoLivre(faixa, itens, h('08:45'), 1)).toBe(h('10:00'))
-    expect(proximoLivre(faixa, itens, h('10:00'), -1)).toBe(h('08:45'))
-    expect(proximoLivre(faixa, itens, h('08:00'), -1)).toBeNull()
-    expect(proximoLivre(faixa, itens, h('19:45'), 1)).toBeNull()
   })
 })
 

@@ -53,6 +53,11 @@ export interface BloqueioPainelProps {
   abertura: AberturaDoPainel
   /** colunas em que a pessoa grava nesta abertura (pode.criar ao criar; pode.editar ao alterar) */
   pessoas: readonly PessoaDoPainel[]
+  /**
+   * `criarSoNaPropria` da leitura do dia: o Profissional fica preso à própria coluna (só leitura); senão, a escolha,
+   * vazia e obrigatória ao criar (RF-23; B1). Não se decide pela quantidade de colunas.
+   */
+  soNaPropria: boolean
   /** o ⋮ com Excluir só onde a coluna tem pode.remover (RF-11) */
   podeExcluir: boolean
   criar: (dados: DadosDoBloqueio) => Promise<Resultado<{ id: string }>>
@@ -79,6 +84,7 @@ export function BloqueioPainel({
   aberto,
   abertura,
   pessoas,
+  soNaPropria,
   podeExcluir,
   criar,
   alterar,
@@ -120,9 +126,8 @@ export function BloqueioPainel({
   const opcaoDe = (momento: MomentoLocal) => ({ valor: String(minutosDoDia(dia, momento)), rotulo: rotuloNoDia(momento, dia) })
   const inicios = opcoesDeInicio(dia).map((h) => opcaoDe(h.momento))
   const fins = opcoesDeFim(dia, inicio).map((h) => opcaoDe(h.momento))
-  // Com "próprios" (uma coluna só em que grava), o campo é só leitura com a própria pessoa (spec §4; RF-23)
-  const soLeitura = pessoas.length === 1
-  const unica = soLeitura ? pessoas[0] : undefined
+  // Com "próprios", o campo é só leitura com a própria pessoa (spec §4; RF-23)
+  const unica = soNaPropria ? (pessoas.find((p) => p.id === abertura.profissionalId) ?? pessoas[0]) : undefined
   const profissional = unica ? unica.id : profissionalId
 
   function escolherInicio(valor: string) {
