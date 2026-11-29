@@ -75,3 +75,26 @@ inclusive a 16, que é a fonte da linha nova do `AGENTS.md` §8.
 - Se a avaliação de skills do mercado (P2) foi feita na conversa sem ser gravada.
 - A CI do PR #11.
 - Se os papéis e skills carregados numa pasta de trabalho são os da branch ou os da pasta principal (plano §10).
+
+## Rodada 2 · 29/11/2026
+
+Papel: Analista de requisitos · Norma: IEEE 29148 e BABOK · rodada 2 · 29/11/2026 · commit revisado `b3fe990`
+(correções em `412cf0e`, P3, e `b3fe990`, P2 e P4). Confiro só P2 a P4 (E16·2); o P1 vai ao dono no pedido de merge.
+
+**Veredito final: Cumprido.** O pedido do dono (E77·A, E79·1·A a ·3·A, E80·1·A a ·3·A e a ordem de 29/11) está
+escrito como regra, item por item; RF-01 a RF-25 e CA-01 a CA-11 cumpridos; CA-12 "não verificado". Resta só o P1,
+que não é falha de texto: é a leitura da Assumption 13, que o dono aceita ou recusa pelo número.
+
+| # | Resultado | Onde (no `b3fe990`) |
+|---|---|---|
+| P1 | **com o dono:** a Assumption 13 ("todos os revisores" lido como "os do tipo") vai em uma linha no pedido de merge (T-93), pelo Gerente de projeto | spec §5, Assumption 13 |
+| P2 | corrigido: a avaliação das skills do mercado está escrita, com a conclusão (nenhuma nova; o Spec Kit fica; `speckit-analyze` na 5b; skill nova só por ADR) e a norma (`AGENTS.md` §3 itens 3 e 6). O Gerente diz isso ao dono em uma linha no pedido de merge | ADR 0027, Decisão 10; plano §9 item 10 |
+| P3 | corrigido: o Revisor de código entra na 5b em todo sprint com lista de peças, também só de tela, e "confere quais peças vão ser criadas" (E79·3·A, corte 2). O `gerente-projeto.md` (7b) também cita o Revisor de código com lista de peças | `revisor-codigo.md` (descrição, "Quando", "Faz"); `gerente-projeto.md` "Faz" |
+| P4 | corrigido: (a) o plano cita o `AGENTS.md` §8 no §2 linha 1, no §3.1 e em "Mudanças"; (b) a linha da 5b juntada no §4 tem norma (Kanban e guia de revisão de código do Google), como o RF-21 pede | plano §2, §3.1, §4, "Mudanças" |
+
+Para o "Pronto" (`AGENTS.md` §9) continuam fora desta etapa: T-04 (7b, 3ª rodada), o resto da T-90, T-91 (QA), T-93
+e T-94.
+
+### Não verificado
+- P2: que a avaliação foi feita mesmo pela conversa principal em 29/11 (ADR 0027 diz isso; não vi a conversa).
+- Os mesmos da rodada 1 (CA-12, Painel do dono, CI do PR #11, papéis carregados na pasta de trabalho).
