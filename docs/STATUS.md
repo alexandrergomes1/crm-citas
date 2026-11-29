@@ -189,8 +189,11 @@ E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70�
 
 **Branch de início: `feat/agenda`**
 
-Regra (ordens do dono de 28/11): toda troca de conversa registra aqui o prompt e a branch de início; o prompt vai
-sempre num bloco de copiar, com a branch na primeira linha.
+Regra (`AGENTS.md` §7, "Conversa grande", E73): esta seção guarda sempre o prompt e a branch de início da próxima
+conversa e é reescrita pelo Documentador a cada troca, antes de a mensagem ir ao dono; vale só o que está aqui (o
+anterior fica no histórico do git). O prompt vai num bloco de copiar, com `Branch de início: <branch>` na primeira
+linha, igual letra por letra ao da mensagem. A branch de início existe no GitHub com o commit da revisão e desta
+seção; a `previas` só serve se nenhum registro do fechamento estiver esperando merge.
 
 **Prompt pronto para o dono colar**
 
