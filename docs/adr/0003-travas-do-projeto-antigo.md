@@ -1,9 +1,11 @@
 # ADR 0003 · Travas do projeto antigo, CI e Dependabot da fundação
 
-- **Status:** Proposto · decisões técnicas (`AGENTS.md` §5) · 28/11/2026. Vale quando a spec
-  `specs/20261128-005000-fundacao-tecnica/spec.md` for aprovada pelo dono.
+- **Status:** Aceito · a spec `specs/20261128-005000-fundacao-tecnica/spec.md` foi aprovada pelo dono (E37·A,
+  28/11/2026) e juntada na `previas` pelo PR #4 (commit `d4aa972`, CI verde nos 5 jobs; "Aprovação do merge" na
+  spec) · decisões técnicas (`AGENTS.md` §5) · escrito em 28/11/2026.
 - **Autor:** Engenheiro de DevOps · Norma: trunk-based development e DORA; OWASP ASVS 4.0.3 V1.1, V1.4 e V14.2; ISO 31000
-- **Conferência (E16·1):** pendente · Auditor de risco (decisões, passo 15b) · Revisor de código (código das travas, 15c) ·
+- **Conferência (E16·1):** pendente, sem prova gravada (conferido em 29/11/2026): o `tasks.md` da spec pede a conferência (passos 15, 15b e 15c), mas
+  nenhum relatório está no repositório nem no corpo do PR #4 · Auditor de risco (decisões, passo 15b) · Revisor de código (código das travas, 15c) ·
   Engenheiro de segurança (`settings.json` e CI, 15)
 - **Origem:** spec R17 e E22·B; `plan.md` §8 e §13. Lido só para isto em `/home/user/crm-agenda` (só leitura), em 28/11/2026:
   `.githooks/`, `.claude/hooks/`, `.claude/settings.json`, `.github/`. Nada de dado real ou segredo veio.

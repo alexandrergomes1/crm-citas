@@ -1,11 +1,14 @@
 # ADR 0005 · Base da trava por estúdio: o que vem do antigo, tabela por tabela, e a função de acesso
 
-- **Status:** Proposto · decisões técnicas (`AGENTS.md` §5) · 28/11/2026. Vale quando a spec
-  `specs/20261128-010000-banco-ligacao/spec.md` for aprovada pelo dono.
+- **Status:** Aceito · a spec `specs/20261128-010000-banco-ligacao/spec.md` foi aprovada pelo dono (28/11/2026, "Aprovo as specs: …",
+  conversa `session_018cV8b8F1poNHjA4eEd3VyN`) e juntada na `previas` dentro do PR #7 (squash `2dad348`, E49·A; o PR #5 segue aberto sem uso; "Aprovação do merge"
+  na spec) · decisões técnicas (`AGENTS.md` §5) · escrito em 28/11/2026.
 - **Autor:** Engenheiro de dados · **Norma:** boas práticas oficiais do Postgres (CREATE POLICY, SECURITY DEFINER com
   `search_path` fixo, privilégios por coluna) e do Supabase (guia de RLS e recomendações de desempenho de RLS, linter do
   banco), RGPD art. 5(1)(c) (minimização), OWASP ASVS 4.0.3 V4.1 e V4.2 (controle de acesso).
-- **Conferência (E16·1, RG-02):** pendente · Engenheiro de dados (outra instância, que não escreveu) e Auditor de risco.
+- **Conferência (E16·1, RG-02):** sem relatório gravado (passo 15 do `tasks.md`): o corpo do PR #7 (lido em 29/11/2026) diz "Revisores (código, design, segurança, auditor de risco,
+  dados): 'Libera com ressalvas', nenhum 'Bloqueia'. QA: 'Libera com ressalvas'"; os relatórios não estão gravados
+  no repositório, e não há prova de que este ADR foi conferido item por item · Engenheiro de dados (outra instância, que não escreveu) e Auditor de risco.
   Acesso: Engenheiro de segurança.
 - **Aviso ao dono:** em uma linha, junto do pedido de aprovação da spec (`AGENTS.md` §3 regra 3).
 - **Detalhe:** `specs/20261128-010000-banco-ligacao/plan.md` §3 a §6.
