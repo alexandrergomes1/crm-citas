@@ -57,6 +57,26 @@ test('carregando: linhas cinza depois de 0,3 s, anunciado ao leitor (CA-06)', as
   await expect(page.locator('.ds-grade')).toBeVisible()
 })
 
+test('carregando: a tela é uma árvore só; Sua conta aberta no carregando continua aberta quando a leitura chega (R8)', async ({ page }, info) => {
+  await abrir(page, info, 'agDona', '2031-03-03')
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  let liberar: () => void = () => undefined
+  const segurado = new Promise<void>((pronto) => (liberar = pronto))
+  await naLeitura(page, async (rota) => {
+    await segurado
+    await rota.fallback()
+  })
+  await page.getByRole('button', { name: 'Dia seguinte' }).click()
+  await expect(page.locator('.ds-carregando')).toBeAttached()
+  await page.getByRole('button', { name: 'Sua conta' }).click()
+  const caixa = ehCelular(info) ? page.getByRole('dialog', { name: 'Sua conta' }) : page.getByRole('menu', { name: 'Sua conta' })
+  await expect(caixa).toBeVisible()
+  liberar()
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  await expect(page.locator('.ds-carregando')).toHaveCount(0)
+  await expect(caixa).toBeVisible()
+})
+
 test('vazio: grade à vista, frase e "Bloquear horário" com contorno, que abre o bloqueio (CA-06, E70·1·A)', async ({ page }, info) => {
   await abrir(page, info, 'agDona', '2031-03-04')
   await expect(page.getByText('Ainda não há bloqueios neste dia')).toBeVisible()
