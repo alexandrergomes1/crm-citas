@@ -20,7 +20,9 @@
 ## Revisão do plano (etapas 5, 5b e 7b)
 - [ ] **T-01 · Analista de requisitos (5):** análise do Spec Kit de spec, plano, tarefas, ADR 0027 e dos arquivos
   da T-10, sem problema crítico, em `revisao-5.md`. Na mesma tarefa, a spec §8 com o fato do ADR 0027 (Contexto 5:
-  E77·A a E80·3·A já na `previas`; o resto, por cherry-pick), com linha em "Mudanças".
+  E77·A a E80·3·A já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". **Antes de tudo**, a linha "Aprovação do dono" numa linha
+  só, com as falas, a data e o link: a trava `decisao-com-prova.mjs origin/previas` lê só a primeira linha do campo e
+  hoje sai 1 ("sem: data, link da conversa"; conferido no `1a9849e`). A CI do job `travas` fica vermelha até isso.
 - [ ] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
   confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
 - [ ] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano; com a
