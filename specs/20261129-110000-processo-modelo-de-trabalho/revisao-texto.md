@@ -140,3 +140,44 @@ Arquivos principais:
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/adr/0027-modelo-de-trabalho-fases-relatorios-e-registros.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/moldes/pergunta.md
 - /tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/wt-modelo/docs/decisoes/2026-11-27-fundacao.md
+
+---
+
+## Documentador · gerente-projeto.md · rodada 1
+
+Papel: Documentador · Norma: Diátaxis · rodada 1 · 29/11/2026 · commit revisado `f41f712` (último commit do arquivo:
+`5451d5d`). T-90, plano §2 linha 7. Conferi `.claude/agents/gerente-projeto.md` contra `AGENTS.md` (§4, §7 e §9),
+`docs/guias/processo-sdd.md` (§2, §3 "Relatório" e fase 6), `docs/moldes/pergunta.md` ("Painel do dono"), a spec
+(RF-05, RF-12, RF-13, RF-16, RF-16a, RF-20, CA-04, CA-09, Assumptions 13 e 14) e o ADR 0027 (Decisões 3 a 5).
+
+**Veredito: Libera com ressalvas.** O texto é claro e não tem regra fora da spec. Nenhum achado é contradição que
+mude o que o Gerente faz; são quatro lacunas baixas, para o Arquiteto.
+
+**Bate, sem achado**
+- M1 (corte para caber numa conversa e o "por que cabe" no Painel) = RF-12, guia etapa 1.
+- O Gerente monta o conteúdo do Painel e a conversa principal publica = molde l. 26-27, ADR 0027 (o T1 da 1ª rodada
+  do Gerente está fechado neste arquivo).
+- Estado do Painel pelo `tasks.md` e pelos relatórios = molde l. 27-29 (I2).
+- Uma conferência do fechamento, de novo só depois de "Bloqueia" = RF-13, RF-16a (E79·3·A, corte 4); é o mesmo texto
+  do `documentador.md`.
+- Retrospectiva de 3 linhas em cada fechamento = guia l. 57-58 (RF-20).
+- Relatório próprio em `revisao-5b.md`, `revisao-7b.md`, `revisao-texto.md` e `revisao-fechamento.md`, rodada nova
+  acrescenta = guia §3 "Relatório" (RF-16).
+- "Ferramentas": Write, Edit e Bash só para os próprios relatórios, e a conferência do QA com `git diff --stat` até a
+  trava = ADR 0027 l. 56-57, Assumption 18.
+- Nunca põe no Painel segredo ou dado pessoal ou de saúde = `AGENTS.md` §6 e §7 (RF-10).
+
+**Ressalvas (baixas; quem corrige: Arquiteto)**
+| # | Achado | Onde | Sugestão |
+|---|---|---|---|
+| D1 | Na 7b, "o relatório de design está gravado antes de a ficha ir ao dono" diz menos que o guia, que pede todos os relatórios da 5 e da 5b "gravados antes do M2". | `gerente-projeto.md` l. 12; guia l. 43 | "que os relatórios da 5 e da 5b estão gravados antes do M2" |
+| D2 | Na 7b, "da 5b (todos os revisores do tipo)" não diz que, com lista de peças, o Revisor de código entra sempre (Assumption 13). | `gerente-projeto.md` l. 12; guia l. 41; spec l. 241 | "(os revisores do tipo; com lista de peças, também o Revisor de código)" |
+| D3 | "Lê a fila e pega o primeiro item livre" não tem "ou o pedido literal do dono", que estão no `AGENTS.md` §5 e na etapa 1 do guia. Vem de antes deste PR, mas a etapa 1 mudou aqui. | `gerente-projeto.md` l. 3 e l. 12; guia l. 35 | "o primeiro item livre da fila ou o pedido literal do dono" |
+| D4 | O `description` (l. 3), que escolhe o agente, não cita a etapa 9 (revisão de texto) nem que ele grava o próprio relatório; o corpo (l. 11 e 12) cita. | `gerente-projeto.md` l. 3 | acrescentar "9 (texto)" e "grava o próprio relatório" |
+
+O Painel (f) e o item do M2 (Assumption 14) não estão escritos no papel, mas o papel aponta para o molde "Painel do
+dono", que os tem: não é achado.
+
+**Não verificado**
+- Se o agente carregado nesta sessão é o desta branch (plano §10): li o arquivo, não o agente em uso.
+- Os outros 9 papéis e as 3 skills (não são desta revisão).
