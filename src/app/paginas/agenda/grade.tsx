@@ -5,13 +5,14 @@
 // Horário vazio (RF-13): cada coluna em que a pessoa grava (pode.criar) tem um ponto de Tab; ↑ e ↓ andam de 15 em 15
 // min pelos horários livres da coluna, dentro da faixa; Enter (ou o toque no quarto de hora) abre o menu (computador) ou
 // a folha (celular) com "HH:MM · nome" no topo e Novo agendamento · Bloquear horário; Esc fecha e devolve o foco.
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { Textos } from '@/app/i18n/textos'
 import { preencher } from '@/app/i18n/formatar'
-import { OPCOES_ADICIONAR, opcoesVisiveis, type OpcaoAdicionar } from '@/app/paginas/adicionar'
+import { OPCOES_ADICIONAR, opcoesVisiveis, textosAdicionarDe, type OpcaoAdicionar } from '@/app/paginas/adicionar'
+import { itensDeAdicionar } from './adicionar'
 import { dataPorExtenso } from '@/app/ui/campos'
-import { Folha } from '@/app/ui/camadas'
+import { Folha, MenuAcoes } from '@/app/ui/camadas'
 import { GradeAgenda, tamanhoDoCartao, type CartaoAgenda, type ColunaAgenda } from '@/app/ui/grade-agenda'
 import { posicaoDoAgora, rotuloNoDia } from '@/domain/agenda/dia'
 import {
@@ -87,8 +88,6 @@ export function GradeDaAgenda({
   const horas = horasDaFaixa(faixa, dia).slice(0, -1)
   const rolagem = useRef<HTMLDivElement | null>(null)
   const vazios = useRef<Record<string, HTMLButtonElement | null>>({})
-  const menu = useRef<HTMLDivElement>(null)
-  const itensMenu = useRef<Array<HTMLButtonElement | null>>([])
   const [posicoes, setPosicoes] = useState<Record<string, MomentoLocal>>({})
   const [escolha, setEscolha] = useState<Escolha | null>(null)
   // O estado vai para dentro da área das colunas da peça (que rola com a grade); a peça não recebe filhos
@@ -140,35 +139,10 @@ export function GradeDaAgenda({
     diaAntes.current = dia.data
   }, [faixa.inicio, dia.data])
 
-  // Menu do horário vazio (computador): perto do horário, primeiro item com o foco, fecha ao tocar fora
-  useLayoutEffect(() => {
-    if (!escolha?.menu || desenho !== 'computador') return
-    const el = menu.current
-    const alvo = vazios.current[escolha.colunaId]
-    if (!el || !alvo) return
-    const r = alvo.getBoundingClientRect()
-    el.style.setProperty('--vazio-x', `${Math.round(r.left)}px`)
-    el.style.setProperty('--vazio-y', `${Math.round(r.top)}px`)
-    itensMenu.current[0]?.focus()
-  }, [escolha, desenho])
-  useEffect(() => {
-    if (!escolha?.menu || desenho !== 'computador') return
-    function fora(evento: MouseEvent) {
-      if (menu.current && !menu.current.contains(evento.target as Node)) setEscolha(null)
-    }
-    document.addEventListener('mousedown', fora)
-    return () => document.removeEventListener('mousedown', fora)
-  }, [escolha, desenho])
 
   function abrir(colunaId: string, momento: MomentoLocal) {
     setPosicoes((p) => ({ ...p, [colunaId]: momento }))
     setEscolha({ colunaId, momento, menu: true })
-  }
-
-  function fecharMenu(devolverFoco: boolean) {
-    const id = escolha?.colunaId
-    setEscolha(null)
-    if (devolverFoco && id) vazios.current[id]?.focus()
   }
 
   function escolher(opcao: OpcaoAdicionar) {
@@ -244,49 +218,22 @@ export function GradeDaAgenda({
   const tituloDoMenu = escolha && colunaEscolhida ? rotuloDoVazio(colunaEscolhida, escolha.momento) : ''
   const opcoes = opcoesVisiveis(colunaEscolhida?.pode.criar === true)
 
-  function tecladoMenu(evento: KeyboardEvent<HTMLDivElement>) {
-    const atual = itensMenu.current.findIndex((el) => el === document.activeElement)
-    const ultimo = opcoes.length - 1
-    const destino: Record<string, number> = { ArrowDown: atual >= ultimo ? 0 : atual + 1, ArrowUp: atual <= 0 ? ultimo : atual - 1, Home: 0, End: ultimo }
-    if (evento.key === 'Escape') {
-      evento.preventDefault()
-      fecharMenu(true)
-      return
-    }
-    if (evento.key === 'Tab') {
-      fecharMenu(false)
-      return
-    }
-    const alvo = destino[evento.key]
-    if (alvo === undefined) return
-    evento.preventDefault()
-    itensMenu.current[alvo]?.focus()
-  }
-
-  const botaoDaOpcao = (opcao: (typeof OPCOES_ADICIONAR)[number], indice: number, papel: 'menuitem' | undefined) => (
+  /** Opção da folha do horário vazio (celular), com "em desenvolvimento" ao lado de "Novo agendamento" (DESIGN.md §8). */
+  const botaoDaOpcao = (opcao: (typeof OPCOES_ADICIONAR)[number]) => (
     <button
       key={opcao.id}
-      ref={(el) => {
-        itensMenu.current[indice] = el
-      }}
       type="button"
-      role={papel}
-      tabIndex={papel ? -1 : undefined}
       aria-disabled={opcao.emDesenvolvimento ? true : undefined}
-      className={
-        papel
-          ? `ds-menu__item${opcao.emDesenvolvimento ? ' ds-menu__item--em-desenvolvimento' : ''}`
-          : `ds-folha-opcoes__botao${opcao.emDesenvolvimento ? ' ds-folha-opcoes__botao--em-desenvolvimento' : ''}`
-      }
+      className={`ds-folha-opcoes__botao${opcao.emDesenvolvimento ? ' ds-folha-opcoes__botao--em-desenvolvimento' : ''}`}
       onClick={() => {
         if (!opcao.emDesenvolvimento) escolher(opcao.id)
       }}
     >
-      <span className={papel ? 'ds-menu__rotulo' : 'ds-folha-opcoes__nome'}>{textos.navegacao[opcao.id]}</span>
+      <span className="ds-folha-opcoes__nome">{textos.navegacao[opcao.id]}</span>
       {opcao.emDesenvolvimento ? (
         <>
           {' '}
-          <span className={papel ? 'ds-menu__nota' : 'ds-folha-opcoes__nota'}>{textos.comum.emDesenvolvimento}</span>
+          <span className="ds-folha-opcoes__nota">{textos.comum.emDesenvolvimento}</span>
         </>
       ) : null}
     </button>
@@ -319,20 +266,25 @@ export function GradeDaAgenda({
             areaDasColunas,
           )
         : null}
-      {desenho === 'computador' && escolha?.menu ? (
-        <div ref={menu} className="ds-menu__lista agenda-vazio" onKeyDown={tecladoMenu}>
-          <p className="agenda-vazio__topo">{tituloDoMenu}</p>
-          <div role="menu" aria-label={tituloDoMenu} className="agenda-vazio__itens">
-            {opcoes.map((o, i) => botaoDaOpcao(o, i, 'menuitem'))}
-          </div>
-        </div>
+      {desenho === 'computador' ? (
+        // Menu do horário vazio (computador): o MenuAcoes aberto por fora, ancorado no horário, com "HH:MM · nome" no
+        // topo; Esc ou tocar fora fecha e devolve o foco ao horário (RF-13)
+        <MenuAcoes
+          nome={tituloDoMenu}
+          titulo={tituloDoMenu}
+          aberto={escolha?.menu === true}
+          onFechar={() => setEscolha(null)}
+          ancora={escolha ? (vazios.current[escolha.colunaId] ?? null) : null}
+          notaEmDesenvolvimento={textos.comum.emDesenvolvimento}
+          itens={itensDeAdicionar(textosAdicionarDe(textos), colunaEscolhida?.pode.criar === true, escolher)}
+        />
       ) : null}
       {desenho === 'celular' ? (
         <Folha aberta={escolha?.menu === true} onFechar={() => setEscolha(null)} titulo={tituloDoMenu} nomeFechar={textos.comum.fechar}>
           <ul className="ds-lista">
-            {opcoes.map((o, i) => (
+            {opcoes.map((o) => (
               <li key={o.id} className="ds-folha-opcoes__linha">
-                {botaoDaOpcao(o, i, undefined)}
+                {botaoDaOpcao(o)}
               </li>
             ))}
           </ul>

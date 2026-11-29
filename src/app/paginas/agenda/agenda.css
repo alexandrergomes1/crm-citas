@@ -242,26 +242,6 @@
   border-top: var(--borda) solid var(--line);
 }
 
-/* Menu do horário vazio (computador): perto do horário escolhido, com "HH:MM · nome" no topo (§7b·13) */
-.agenda-vazio {
-  position: fixed;
-  top: var(--vazio-y, 0);
-  left: var(--vazio-x, 0);
-  translate: none;
-}
-
-.agenda-vazio__topo {
-  padding: var(--sp-4) var(--sp-12) var(--sp-8);
-  color: var(--ink2);
-  font-size: var(--fs-13);
-  font-weight: var(--fw-forte);
-}
-
-.agenda-vazio__itens {
-  display: flex;
-  flex-direction: column;
-}
-
 /* Bloqueio (painel e folha): campos um embaixo do outro; Início e Fim lado a lado */
 .agenda-bloqueio {
   display: flex;

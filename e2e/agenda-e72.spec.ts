@@ -178,7 +178,7 @@ test('RF-21 · "Sem nome" com o ícone user nos 5 lugares, nenhum e-mail na tela
   await page.keyboard.press('Enter')
   const caixa = ehCelular(info) ? page.getByRole('dialog', { name: '08:00 · Sem nome' }) : page.getByRole('menu', { name: '08:00 · Sem nome' })
   await expect(caixa).toBeVisible()
-  if (!ehCelular(info)) await expect(page.locator('.agenda-vazio__topo')).toHaveText('08:00 · Sem nome')
+  if (!ehCelular(info)) await expect(page.locator('.ds-menu__topo:visible')).toHaveText('08:00 · Sem nome')
   await caixa.getByRole(ehCelular(info) ? 'button' : 'menuitem', { name: 'Bloquear horário' }).click()
   const p = painel(page)
   // Dona ("todos") que é a única coluna: do horário vazio, o Profissional vem com a coluna tocada, e a escolha mostra
