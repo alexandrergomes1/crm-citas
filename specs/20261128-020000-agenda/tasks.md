@@ -90,10 +90,10 @@
   ordem de 28/11 e a E58·A; ADR 0021); `supabase/matriz/matriz.test.ts` verde com a linha nova do `110_`.
 - [ ] **T7** · `tipos.ts` (`MomentoLocal` numérico, `DataLocal`), `dia.ts` + `dia.test.ts` (RN-01 com todo dia de 24 h em
   hora de parede, também 29/03/2026 e 25/10/2026; `posicaoDoAgora` da RF-14; `agoraNoFuso(agora, fuso)` e
-  `hojeNoFuso(agora, fuso)` como os únicos usos de `Intl`, com `hourCycle: 'h23'` e os casos do `plan.md` §5.2; o bloco
-  "sem data lida pelo fuso da máquina", que proíbe `get`/`set` de `Hours`, `Date`, `Month`, `FullYear`, `Day` e
-  `Minutes`, `toLocale…`, `Date.parse` e `new Date` com texto, e permite `new Date(número)` e `Date.UTC` com
-  `getUTC*`; E74; a RN-02 não vale para bloqueio). O texto `HoraLocal` fica em `src/data/agenda/bloqueios.ts` (T14).
+  `hojeNoFuso(agora, fuso)` como os únicos usos de `Intl`, com `hourCycle: 'h23'` e os casos do `plan.md` §5.2; o arquivo
+  próprio **`sem-data-local.test.ts`**, que lê as fontes da pasta (sem os testes) e proíbe `get`/`set` de `Hours`,
+  `Date`, `Month`, `FullYear`, `Day`, `Minutes`, `Seconds`, `Milliseconds`, `TimezoneOffset` e `Year`, `toLocale…`,
+  `Date.parse` e `new Date` com texto, e permite `new Date(número)` e `Date.UTC` com `getUTC*`; E74; a RN-02 não vale para bloqueio). O texto `HoraLocal` fica em `src/data/agenda/bloqueios.ts` (T14).
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: **96 horários** de 15 em 15 min em todo dia, cada hora
   uma vez, também nos dias de troca de horário, mais a borda 24:00 só para o Fim (E71·4·B, E74); `estaNoPasso`;
   `fimSugerido` = Início + 1 h em hora de parede, parando às 24:00; `inicioPadrao` da RF-23 (E72·1·A; D20: 10:00:00 e
