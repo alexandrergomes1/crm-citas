@@ -202,6 +202,8 @@ describe.skipIf(!bancoPronto)('Agenda (integração)', () => {
       const esperado = ehColuna({ usuarioId: m.user_id, papel: m.papel, ativo: m.ativo, nome: null })
       const r = await criar('dona', m.user_id, inicio, fim)
       expect(r.ok, `${m.papel} ativo=${m.ativo}`).toBe(esperado)
+      // F1: quem não é coluna é recusado pela política (42501) → sem_permissao, nunca erro_interno
+      if (!esperado) expect(r, `${m.papel} ativo=${m.ativo}`).toEqual({ ok: false, codigo: 'sem_permissao' })
     }
   })
 

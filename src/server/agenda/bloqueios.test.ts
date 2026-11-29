@@ -200,6 +200,7 @@ describe('bloqueio · criar (RF-07, RN-03, RN-04, RN-09; CA-15)', () => {
     })
     // a leitura do conflito: só a coluna, só o dia em hora de parede
     const [leu] = leituras()
+    expect(leu!.busca.get('org_id')).toBe(`eq.${ORG}`)
     expect(leu!.busca.get('profissional_id')).toBe(`in.(${EU})`)
     expect(leu!.busca.getAll('inicio')).toEqual(['gte.2026-10-25T00:00:00', 'lt.2026-10-26T00:00:00'])
   })
@@ -298,6 +299,16 @@ describe('bloqueio · criar (RF-07, RN-03, RN-04, RN-09; CA-15)', () => {
     expect(r.texto).not.toContain(MOTIVO)
   })
 
+  it.each([
+    ['42501 (a pessoa deixou de ser coluna)', 403, '42501', 'sem_permissao'],
+    ['23503 (o vínculo sumiu)', 409, '23503', 'conflito'],
+  ])('F1: banco recusa a gravação com %s → %s, sem o motivo', async (_nome, status, code, esperado) => {
+    const { cliente } = bancoFalso([], { status, code })
+    const r = await recusa(trabalhoDeCriarBloqueio(ctx(cliente.banco), CERTO))
+    expect(r.codigo).toBe(esperado)
+    expect(r.texto).not.toContain(MOTIVO)
+  })
+
   it('banco recusa por regra (23514) → erro_interno, sem o motivo', async () => {
     const { cliente } = bancoFalso([], { status: 400, code: '23514' })
     const r = await recusa(trabalhoDeCriarBloqueio(ctx(cliente.banco), CERTO))
@@ -315,6 +326,7 @@ describe('bloqueio · alterar (ADR 0006 · D6; CA-15)', () => {
     const { cliente, leituras, gravacoes } = bancoFalso([MEU])
     expect(await trabalhoDeAlterarBloqueio(ctx(cliente.banco), ALTERAR)).toEqual({ id: ID })
     expect(leituras()).toHaveLength(1)
+    expect(leituras()[0]!.busca.get('org_id')).toBe(`eq.${ORG}`)
     expect(leituras()[0]!.busca.get('or')).toBe(
       `(id.eq.${ID},and(profissional_id.eq.${EU},inicio.gte."2026-10-25T00:00:00",inicio.lt."2026-10-26T00:00:00"))`,
     )
@@ -377,6 +389,14 @@ describe('bloqueio · alterar (ADR 0006 · D6; CA-15)', () => {
     const { cliente } = bancoFalso([MEU], { status: 409, code: '23P01' })
     expect((await recusa(trabalhoDeAlterarBloqueio(ctx(cliente.banco), ALTERAR))).codigo).toBe('conflito')
   })
+
+  it.each([
+    ['42501', 403, 'sem_permissao'],
+    ['23503', 409, 'conflito'],
+  ])('F1: banco recusa a alteração com %s → %s', async (code, status, esperado) => {
+    const { cliente } = bancoFalso([MEU], { status, code })
+    expect((await recusa(trabalhoDeAlterarBloqueio(ctx(cliente.banco), ALTERAR))).codigo).toBe(esperado)
+  })
 })
 
 describe('bloqueio · excluir', () => {
@@ -386,6 +406,8 @@ describe('bloqueio · excluir', () => {
     const { cliente, leituras, gravacoes } = bancoFalso([MEU])
     expect(await trabalhoDeExcluirBloqueio(proprios(cliente.banco), { id: ID })).toBeNull()
     expect(leituras()).toHaveLength(1)
+    expect(leituras()[0]!.busca.get('org_id')).toBe(`eq.${ORG}`)
+    expect(leituras()[0]!.busca.get('id')).toBe(`eq.${ID}`)
     expect(gravacoes().map((g) => [g.metodo, g.busca.get('id')])).toEqual([['DELETE', `eq.${ID}`]])
     expect(cliente.violou).toBe(false)
   })

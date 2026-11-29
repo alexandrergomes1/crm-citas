@@ -283,6 +283,8 @@ describe('agenda.dia.ler · colunas e itens (RF-03, RF-04, RF-10, RN-08; ADR 000
     expect(lido.passouDoTeto).toBe(true)
     const [lidos] = doTipo(pedidos, 'bloqueios')
     expect(lidos!.busca.get('limit')).toBe('501')
+    // ADR 0007 · D9 (B2): o estúdio da sessão no filtro, além da trava
+    expect(lidos!.busca.get('org_id')).toBe(`eq.${ORG}`)
     expect(lidos!.busca.get('order')).toBe('inicio.asc,id.asc')
     expect(lidos!.busca.getAll('inicio')).toEqual(['gte.2026-10-25T00:00:00', 'lt.2026-10-26T00:00:00'])
     expect(lidos!.busca.get('select')).toBe('id,profissional_id,inicio,fim,motivo')
