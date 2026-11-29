@@ -83,3 +83,10 @@ R3 · plan.md:824 → Arquiteto: ainda manda marcar o DESIGN.md "(a aprovar, E83
 R4 · tasks.md:285-293 → Documentador: T32 a T34 feitas e sem marca [x]. ficha-visual.md:120-129 → Designer: a tabela "Sim do dono" não tem a linha da E83·C (a fala está só em :473).
 R5 · DESIGN.md:104-105, :183, :248, :264 (0a5822b) → Revisor de design: o texto novo da E83·C não foi conferido por ele; conferir na T39, junto com as capturas. src/app/AGENTS.md ("toda tela tem vazio") vale com a exceção do dono, que tem precedência.
 Não verificado: a CI (não há código); o diff de cada commit (li o estado dos arquivos e .git/logs/HEAD); as imagens e83-*.png; a 5b é minha (só confirmei que não tem Bloqueia); não há revisão da etapa 5 do Analista para o item 5·0.
+
+## Item 5·0 · 2ª rodada · 29/11/2026 · Gerente de projeto · Scrum Guide e Kanban (E16·2)
+Veredito: Passa com ressalvas. A construção pode começar (T36). Conferido no estado atual (3f689ba do Arquiteto, 85687a1 do Designer).
+B1 resolvido · "Em dia com: E83" em spec.md:3, plan.md:3, tasks.md:3, ficha-visual.md:3 e DESIGN.md:3. R1 a R3 resolvidos · plan.md:804-822: vale só a C; saem o ramo do vazio e as 4 chaves `vazio*` dos 3 idiomas; a leitura "depois do Agendamento" fica para o pedido de merge; não há mais "(a aprovar, E83)" nem "três opções".
+R4 resolvido · tasks.md:285-295: T32 a T34 marcadas [x], com a prova; ficha-visual.md:130: a linha da E83·C com a fala literal e o link. Ressalva de forma: a prova da T34 (tasks.md:295) não cita o 85687a1 → Arquiteto, sem bloquear.
+R5 segue aberta → Revisor de design, na T39: conferir o texto da E83·C no DESIGN.md (0a5822b) junto com as capturas `agenda-vazio`.
+Não verificado: a CI (não há código); o diff de cada commit (li os arquivos e .git/logs/HEAD); as imagens e83-*.png; não há revisão da etapa 5 do Analista para o item 5·0.
