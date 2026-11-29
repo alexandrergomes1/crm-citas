@@ -75,14 +75,21 @@
   color: var(--danger);
 }
 
-/* Item que ainda não existe: nome esmaecido 60 %, "em desenvolvimento" legível ao lado (DESIGN.md §8);
-   item atual com o check à direita (DESIGN.md §5) */
+/* Item que ainda não existe: nome esmaecido 60 %, "em desenvolvimento" legível na linha de baixo, alinhado ao nome
+   (DESIGN.md §8; ADR 0006 · D12); item atual com o check à direita (DESIGN.md §5) */
 .ds-menu__rotulo {
   flex: 1;
 }
 
+.ds-menu__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--sp-4) 0;
+}
+
 .ds-menu__nota {
-  margin-left: var(--sp-12);
   font-size: var(--fs-13);
   color: var(--ink2);
 }
@@ -160,6 +167,13 @@
 .ds-camada__titulo {
   flex: 1;
   font-size: var(--fs-18);
+}
+
+/* Ações do cabeçalho (o ⋮), antes do ✕ (§7b·17) */
+.ds-camada__acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
 }
 
 .ds-camada__corpo {

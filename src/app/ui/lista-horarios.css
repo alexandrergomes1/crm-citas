@@ -36,3 +36,25 @@
 .ds-horarios__item:focus-visible {
   outline-offset: calc(var(--foco-afastado) * -1);
 }
+
+/* Campo de horário (Início e Fim): botão de seleção em pílula com ▾ que abre a lista flutuante (§7b·14, §8) */
+.ds-campo-horario {
+  position: relative;
+}
+
+.ds-campo-horario__botao {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ds-campo-horario__lista {
+  top: calc(100% + var(--sp-4));
+  left: 0;
+  width: 100%;
+}
+
+.ds-campo-horario__lista .ds-horarios {
+  /* a lista é a referência do offsetTop: o horário atual abre à vista, no meio (ListaHorarios) */
+  position: relative;
+}

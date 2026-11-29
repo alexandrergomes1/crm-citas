@@ -23,7 +23,7 @@ interface MenuAcoesBase {
   itens: readonly ItemMenu[]
   /** lado do botão em que o menu se alinha: 'inicio' (botão à esquerda) ou 'fim' (⋮ no fim da linha, barra do topo) */
   alinhar?: 'inicio' | 'fim'
-  /** texto ao lado do item que ainda não existe: "em desenvolvimento" (recebido pronto, RC-23) */
+  /** nota embaixo do nome do item que ainda não existe: "em desenvolvimento" (recebido pronto, RC-23) */
   notaEmDesenvolvimento?: string
 }
 
@@ -203,13 +203,15 @@ export function MenuAcoes(props: Readonly<MenuAcoesProps>) {
     >
       {item.emDesenvolvimento || item.atual ? (
         <>
-          <span className="ds-menu__rotulo">{item.rotulo}</span>
           {item.emDesenvolvimento && notaEmDesenvolvimento ? (
-            <>
-              {' '}
+            // a nota na linha de baixo, alinhada ao nome (ADR 0006 · D12): ao lado, o menu estreito quebra em duas colunas
+            <span className="ds-menu__textos">
+              <span className="ds-menu__rotulo">{item.rotulo}</span>{' '}
               <span className="ds-menu__nota">{notaEmDesenvolvimento}</span>
-            </>
-          ) : null}
+            </span>
+          ) : (
+            <span className="ds-menu__rotulo">{item.rotulo}</span>
+          )}
           {item.atual ? <Icone nome="check" tamanho="18" /> : null}
         </>
       ) : (
@@ -300,9 +302,11 @@ interface CamadaProps {
   nomeFechar?: string
   children: ReactNode
   rodape?: ReactNode
+  /** ações no cabeçalho, antes do ✕ (o ⋮ do bloqueio, DESIGN.md §7b·17); só folha e painel */
+  acoes?: ReactNode
 }
 
-function Camada({ tipo, aberta, onFechar, titulo, nomeFechar, children, rodape }: Readonly<CamadaProps>) {
+function Camada({ tipo, aberta, onFechar, titulo, nomeFechar, children, rodape, acoes }: Readonly<CamadaProps>) {
   const dialogo = useRef<HTMLDialogElement>(null)
   const anterior = useRef<HTMLElement | null>(null)
   const idTitulo = useId()
@@ -336,6 +340,7 @@ function Camada({ tipo, aberta, onFechar, titulo, nomeFechar, children, rodape }
         <h2 id={idTitulo} className="ds-camada__titulo">
           {titulo}
         </h2>
+        {acoes ? <div className="ds-camada__acoes">{acoes}</div> : null}
         {nomeFechar ? <BotaoIcone nome={nomeFechar} icone="x" onClick={() => dialogo.current?.close()} /> : null}
       </div>
       <div className="ds-camada__corpo">{children}</div>
@@ -394,6 +399,8 @@ export interface FolhaPainelProps {
   children: ReactNode
   /** botões do rodapé; o de confirmar é o preto da camada */
   rodape?: ReactNode
+  /** ações no cabeçalho, depois do título e antes do ✕ (ordem do DESIGN.md §7b·17: ⋮ e depois ✕) */
+  acoes?: ReactNode
 }
 
 /** Folha de baixo (celular): canto 28 no topo */

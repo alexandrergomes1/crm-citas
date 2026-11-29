@@ -104,6 +104,15 @@ export interface GradeAgendaProps {
 const MINUTOS_POR_HORA = 60
 const PASSO = 15
 
+/**
+ * A hora cheia do agora (0 = a primeira da faixa) e os minutos dentro dela, para a pílula da hora (grade-agenda.css):
+ * o agora no fim exato da faixa fica na última hora, com 60 minutos.
+ */
+export function posicaoDoAgora(minuto: number, horas: number): { '--hora-cheia': number; '--min-na-hora': number } {
+  const hora = Math.max(0, Math.min(Math.floor(minuto / MINUTOS_POR_HORA), horas - 1))
+  return { '--hora-cheia': hora, '--min-na-hora': minuto - hora * MINUTOS_POR_HORA }
+}
+
 /** Os três conteúdos do cartão pela duração (DESIGN.md §7b·4): 1 h ou mais, 45 min, menos */
 export function tamanhoDoCartao(duracaoMin: number): 'grande' | 'medio' | 'curto' {
   if (duracaoMin >= 60) return 'grande'
@@ -288,7 +297,12 @@ export function GradeAgenda({ nome, horas, colunas, agora, onTocarVazio, onAbrir
                 </span>
               ))}
               {agora ? (
-                <span className="ds-grade__agora-hora" ref={variaveis({ '--ini': agora.minuto })}>
+                // a hora cheia e os minutos dentro dela: a pílula fica entre o rótulo desta hora e o da seguinte, sem
+                // cobrir nenhum (ADR 0006 · D12; grade-agenda.css)
+                <span
+                  className="ds-grade__agora-hora"
+                  ref={variaveis(posicaoDoAgora(agora.minuto, horas.length))}
+                >
                   {agora.rotulo}
                 </span>
               ) : null}

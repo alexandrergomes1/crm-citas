@@ -1,7 +1,7 @@
 // Data da Agenda (DESIGN.md §7b·6; E55·3·A): no celular, botão ▾ abaixo do título; no computador, pílula com o
 // calendário. O calendário do navegador abre ao tocar ou com Enter e Espaço (mesmo caminho do CampoData). Texto
 // recebido pronto (RC-23); a data aparece por extenso no idioma do estúdio. Com `semAno`, o texto à vista sai sem o
-// ano ("sex, 4 dez"); o nome no leitor mantém a data completa e começa pelo texto à vista (WCAG 2.5.3).
+// ano ("Sex, 4 dez"); o nome no leitor mantém a data completa e começa pelo texto à vista (WCAG 2.5.3).
 import { useRef } from 'react'
 import { dataPorExtenso } from './campos'
 import { Icone } from './icone'
@@ -21,16 +21,10 @@ export interface SeletorDataProps {
   onMudar?: (iso: string) => void
 }
 
-/** Tira o ano do fim: `dataPorExtenso` sempre o põe por último, depois de um espaço. */
-function semOAno(completa: string): string {
-  const fim = completa.lastIndexOf(' ')
-  return fim > 0 ? completa.slice(0, fim) : completa
-}
-
 export function SeletorData({ valor, idioma, rotuloEscolher, desenho, semAno, disabled, onMudar }: Readonly<SeletorDataProps>) {
   const nativo = useRef<HTMLInputElement>(null)
   const completa = dataPorExtenso(valor, idioma)
-  const texto = semAno ? semOAno(completa) : completa
+  const texto = semAno ? dataPorExtenso(valor, idioma, { semAno: true }) : completa
 
   function abrirCalendario() {
     if (disabled) return
