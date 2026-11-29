@@ -3,26 +3,39 @@
 // (página de trás inerte, Esc fecha); o foco volta a quem abriu. Texto recebido pronto (RC-23).
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Botao, BotaoIcone } from './botao'
-import { Icone } from './icone'
+import { Icone, type NomeIcone } from './icone'
 
 export interface ItemMenu {
   id: string
   rotulo: string
   /** Excluir: texto vermelho */
   perigo?: boolean
+  /** a função ainda não existe: nome esmaecido, com a nota "em desenvolvimento", sem efeito (DESIGN.md §8) */
+  emDesenvolvimento?: boolean
+  /** a escolha atual (ex.: "Dia" no "Dia ▾"): o `check` ao lado (DESIGN.md §5) */
+  atual?: boolean
   onSelecionar?: () => void
 }
 
 export interface MenuAcoesProps {
   /** "Opções" (computador: botão claro "Opções ▾"; celular e linha: ⋮ com este nome) */
   nome: string
-  gatilho: 'botao' | 'icone'
+  /**
+   * botao = claro ("Opções ▾", "Dia ▾"); principal = preto, a ação principal da tela ("+ Adicionar ▾", DESIGN.md §5;
+   * uma por tela); icone = ⋮
+   */
+  gatilho: 'botao' | 'principal' | 'icone'
+  /** ícone do gatilho com nome ("+ Adicionar ▾": plus; "Dia ▾": calendar-range) */
+  icone?: NomeIcone
   itens: readonly ItemMenu[]
   /** lado do botão em que o menu se alinha: 'inicio' (botão à esquerda) ou 'fim' (⋮ no fim da linha, barra do topo) */
   alinhar?: 'inicio' | 'fim'
+  /** texto ao lado do item que ainda não existe: "em desenvolvimento" (recebido pronto, RC-23) */
+  notaEmDesenvolvimento?: string
+  disabled?: boolean
 }
 
-export function MenuAcoes({ nome, gatilho, itens, alinhar = 'inicio' }: Readonly<MenuAcoesProps>) {
+export function MenuAcoes({ nome, gatilho, icone, itens, alinhar = 'inicio', notaEmDesenvolvimento, disabled }: Readonly<MenuAcoesProps>) {
   const [aberto, setAberto] = useState(false)
   const idMenu = useId()
   const botao = useRef<HTMLButtonElement>(null)
@@ -92,6 +105,7 @@ export function MenuAcoes({ nome, gatilho, itens, alinhar = 'inicio' }: Readonly
 
   const comum = {
     ref: botao,
+    disabled,
     'aria-haspopup': 'menu' as const,
     'aria-expanded': aberto,
     'aria-controls': idMenu,
@@ -101,12 +115,12 @@ export function MenuAcoes({ nome, gatilho, itens, alinhar = 'inicio' }: Readonly
 
   return (
     <div className="ds-menu" ref={raiz}>
-      {gatilho === 'botao' ? (
-        <Botao {...comum} variante="claro" seta>
+      {gatilho === 'icone' ? (
+        <BotaoIcone {...comum} nome={nome} icone="ellipsis-vertical" />
+      ) : (
+        <Botao {...comum} variante={gatilho === 'principal' ? 'principal' : 'claro'} icone={icone} seta>
           {nome}
         </Botao>
-      ) : (
-        <BotaoIcone {...comum} nome={nome} icone="ellipsis-vertical" />
       )}
       <div ref={lista} id={idMenu} role="menu" aria-label={nome} className={`ds-menu__lista ds-menu__lista--${alinhar}`} hidden={!aberto} onKeyDown={tecladoMenu}>
         {itens.map((item, indice) => (
@@ -118,13 +132,34 @@ export function MenuAcoes({ nome, gatilho, itens, alinhar = 'inicio' }: Readonly
             type="button"
             role="menuitem"
             tabIndex={-1}
-            className={item.perigo ? 'ds-menu__item ds-menu__item--perigo' : 'ds-menu__item'}
+            aria-disabled={item.emDesenvolvimento ? true : undefined}
+            className={[
+              'ds-menu__item',
+              item.perigo ? 'ds-menu__item--perigo' : '',
+              item.emDesenvolvimento ? 'ds-menu__item--em-desenvolvimento' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
             onClick={() => {
+              if (item.emDesenvolvimento) return
               item.onSelecionar?.()
               fechar(true)
             }}
           >
-            {item.rotulo}
+            {item.emDesenvolvimento || item.atual ? (
+              <>
+                <span className="ds-menu__rotulo">{item.rotulo}</span>
+                {item.emDesenvolvimento && notaEmDesenvolvimento ? (
+                  <>
+                    {' '}
+                    <span className="ds-menu__nota">{notaEmDesenvolvimento}</span>
+                  </>
+                ) : null}
+                {item.atual ? <Icone nome="check" tamanho="18" /> : null}
+              </>
+            ) : (
+              item.rotulo
+            )}
           </button>
         ))}
       </div>

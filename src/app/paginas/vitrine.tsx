@@ -483,6 +483,22 @@ export function Vitrine() {
           <Legenda>Opções e ⋮: branco com sombra; Editar · Duplicar · Arquivar · Excluir</Legenda>
         </Quadro>
 
+        <Quadro titulo="Agenda · + Adicionar ▾">
+          <Fila>
+            <MenuAcoes
+              nome={textosAdicionar.adicionar}
+              gatilho="principal"
+              icone="plus"
+              itens={[
+                { id: 'novoAgendamento', rotulo: textosAdicionar.novoAgendamento, emDesenvolvimento: true },
+                { id: 'bloquearHorario', rotulo: textosAdicionar.bloquearHorario },
+              ]}
+              notaEmDesenvolvimento={textosAdicionar.emDesenvolvimento}
+            />
+          </Fila>
+          <Legenda>Gatilho preto (a ação principal da tela) · item que ainda não existe, esmaecido e com a nota</Legenda>
+        </Quadro>
+
         <Quadro titulo="RC-14 · Janelinha de confirmação">
           <Fila>
             <Botao variante="claro" onClick={() => setJanelinha(true)}>
