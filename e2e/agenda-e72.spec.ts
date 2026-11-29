@@ -15,9 +15,16 @@ async function abrir(page: Page, info: TestInfo, tipo: Parameters<typeof conta>[
 }
 
 const painel = (page: Page) => page.getByRole('dialog', { name: 'Bloqueio de horário' })
+// Início e Fim: botão de seleção ("Início 10:00") que abre a lista de horários (DESIGN.md §7b·14)
+const campoHora = (p: Locator, lista: 'Início' | 'Fim') => p.getByRole('button', { name: new RegExp(`^${lista} `) })
 const opcoes = (p: Locator, lista: 'Início' | 'Fim') => p.getByRole('listbox', { name: lista }).getByRole('option')
 const opcao = (p: Locator, lista: 'Início' | 'Fim', hora: string) =>
   p.getByRole('listbox', { name: lista }).getByRole('option', { name: hora, exact: true })
+async function escolherHora(p: Locator, lista: 'Início' | 'Fim', hora: string) {
+  await campoHora(p, lista).click()
+  await opcao(p, lista, hora).click()
+  await expect(p.getByRole('listbox')).toHaveCount(0)
+}
 
 async function bloquearSemHora(page: Page, info: TestInfo): Promise<Locator> {
   if (ehCelular(info)) {
@@ -36,8 +43,8 @@ test('RF-13 · horário vazio por teclado: ↑ e ↓ de 15 em 15 min pelos livre
   // Um bloqueio da Ana de 08:30 a 09:00, para o ↓ pular o ocupado
   const p = await bloquearSemHora(page, info)
   await p.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
-  await opcao(p, 'Início', '08:30').click()
-  await opcao(p, 'Fim', '09:00').click()
+  await escolherHora(p, 'Início', '08:30')
+  await escolherHora(p, 'Fim', '09:00')
   await p.getByRole('button', { name: 'Salvar' }).click()
   await expect(page.getByRole('button', { name: '08:30 Bloqueio, 08:30–09:00' })).toBeVisible()
 
@@ -67,8 +74,8 @@ test('RF-23 · "Bloquear horário" sem hora tocada em outro dia: Data à vista, 
   await abrir(page, info, 'agRecepcao', '2031-02-04')
   const p = await bloquearSemHora(page, info)
   await expect(p.getByLabel('Data')).toHaveValue('ter, 4 fev 2031')
-  await expect(opcao(p, 'Início', '08:00')).toHaveAttribute('aria-selected', 'true')
-  await expect(opcao(p, 'Fim', '09:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 08:00')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 09:00')
   const profissional = p.getByLabel('Profissional')
   await expect(profissional).toHaveValue('')
   await expect(profissional).toHaveAttribute('required', '')
@@ -91,8 +98,8 @@ test('RF-23 · no dia de hoje, o Início é o próximo quarto de hora depois de 
   await page.goto('/agenda?dia=2031-02-11')
   await expect(page.locator('.ds-grade')).toBeVisible()
   let p = await bloquearSemHora(page, info)
-  await expect(opcao(p, 'Início', '10:15')).toHaveAttribute('aria-selected', 'true')
-  await expect(opcao(p, 'Fim', '11:15')).toHaveAttribute('aria-selected', 'true')
+  await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 10:15')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 11:15')
   await p.getByRole('button', { name: 'Cancelar' }).click()
   await expect(p).toBeHidden()
 
@@ -101,25 +108,36 @@ test('RF-23 · no dia de hoje, o Início é o próximo quarto de hora depois de 
   await page.reload()
   await expect(page.locator('.ds-grade')).toBeVisible()
   p = await bloquearSemHora(page, info)
-  await expect(opcao(p, 'Início', '23:45')).toHaveAttribute('aria-selected', 'true')
-  await expect(opcao(p, 'Fim', '24:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 23:45')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 24:00')
   await expect(p.getByLabel('Data')).toHaveValue('ter, 11 fev 2031')
 })
 
 test('RF-15 · a lista do Fim só tem horários depois do Início, e o Fim acompanha o Início', async ({ page }, info) => {
   await abrir(page, info, 'agDona', '2031-02-05')
   const p = await bloquearSemHora(page, info)
-  await opcao(p, 'Início', '10:00').click()
-  await expect(opcao(p, 'Fim', '11:00')).toHaveAttribute('aria-selected', 'true')
+  await escolherHora(p, 'Início', '10:00')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 11:00')
   await expect(p.locator('[aria-live="polite"]')).toHaveText('Fim mudou para 11:00')
+  // A lista não fica aberta; abre no botão, com o atual marcado, e Esc fecha devolvendo o foco
+  await expect(p.getByRole('listbox')).toHaveCount(0)
+  await campoHora(p, 'Fim').click()
+  await expect(opcao(p, 'Fim', '11:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(opcao(p, 'Fim', '11:00')).toBeFocused()
   await expect(opcoes(p, 'Fim').first()).toHaveText('10:15')
   await expect(opcoes(p, 'Fim').last()).toHaveText('24:00')
   await expect(opcao(p, 'Fim', '10:00')).toHaveCount(0)
   await expect(opcao(p, 'Fim', '09:45')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(p.getByRole('listbox')).toHaveCount(0)
+  await expect(p).toBeVisible()
+  await expect(campoHora(p, 'Fim')).toBeFocused()
   // Depois das 23:45: 23:45–24:00
-  await opcao(p, 'Início', '23:45').click()
-  await expect(opcao(p, 'Fim', '24:00')).toHaveAttribute('aria-selected', 'true')
+  await escolherHora(p, 'Início', '23:45')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 24:00')
+  await campoHora(p, 'Fim').click()
   await expect(opcoes(p, 'Fim')).toHaveCount(1)
+  await page.keyboard.press('Escape')
 })
 
 test('RF-24 · sem profissional: Hoje, Dia ▾ e Filtros (ou o funil) esmaecidos, sem o botão Equipe', async ({ page }, info) => {
@@ -189,14 +207,15 @@ test('E74 · dia de troca de horário (25/10/2026, Europe/Madrid): 96 horários,
   await abrir(page, info, 'agDona', '2026-10-25')
   const p = await bloquearSemHora(page, info)
   await p.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
+  await campoHora(p, 'Início').click()
   await expect(opcoes(p, 'Início')).toHaveCount(96)
   const inicios = await opcoes(p, 'Início').allTextContents()
   expect(new Set(inicios).size).toBe(96)
   expect(inicios.filter((h) => h === '01:00')).toHaveLength(1)
   await opcao(p, 'Início', '01:00').click()
   // O Início voltou para antes do Fim (09:00): o Fim fica (RN-10); escolhe-se 02:00
-  await opcao(p, 'Fim', '02:00').click()
-  await expect(opcao(p, 'Fim', '02:00')).toHaveAttribute('aria-selected', 'true')
+  await escolherHora(p, 'Fim', '02:00')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 02:00')
   await p.getByRole('button', { name: 'Salvar' }).click()
   await expect(p).toBeHidden()
 

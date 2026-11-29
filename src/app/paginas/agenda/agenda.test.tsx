@@ -8,7 +8,7 @@ import { textosDe } from '@/app/i18n/textos'
 import { itensDaBarra, itensDoMenu } from '@/app/navegacao'
 import type { ColunaDoDia, DiaDaAgenda } from '@/server/agenda/ler-dia'
 import { Agenda, podeBloquearEmAlguma, type AgendaProps, type DadosDaAgenda, type Desenho } from './agenda'
-import { BloqueioPainel } from './bloqueio-painel'
+import { BloqueioPainel, dadosDaAbertura } from './bloqueio-painel'
 import { guardarEscondidas, lerEscondidas } from './equipe-guardada'
 import { iniciaisDe, proximoLivre, quartoLivre } from './grade'
 
@@ -51,6 +51,27 @@ function desenhar(d: DadosDaAgenda, desenho: Desenho, idioma: 'pt' | 'es' | 'en'
 /** A tela sem as camadas fechadas (o preto de confirmar de uma camada só conta com ela aberta, DESIGN.md §8b). */
 const semCamadas = (html: string) => html.replace(/<dialog[\s\S]*?<\/dialog>/g, '')
 
+function desenharSem(desenho: Desenho, situacao: 'carregando' | 'erro', dia: string): string {
+  return renderToString(
+    <Agenda
+      textos={textosDe('pt')}
+      idioma="pt"
+      dados={null}
+      situacao={situacao}
+      diaPedido={dia}
+      fuso={null}
+      chamadas={{ criar: resposta, alterar: resposta, excluir: async () => ({ ok: true as const, valor: null }) }}
+      irParaDia={nada}
+      mudarEscondidas={nada}
+      recarregar={nada}
+      suaConta={null}
+      pedidoBloqueio={false}
+      limparPedidoBloqueio={nada}
+      desenho={desenho}
+    />,
+  )
+}
+
 const nomesDosBotoes = (html: string) => [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, '').trim())
 
 const bloqueio = {
@@ -77,8 +98,8 @@ describe('Agenda · peças e nomes (DESIGN.md §1, §5, §6; spec RF-08, RF-25)'
   it('celular: nenhuma peça preta nem "+ Adicionar" no topo (quem cria é o botão do meio, RF-25)', () => {
     const html = desenhar(dados([coluna(ANA, 'Ana Prado'), coluna(BIA, 'Bia Costa')]), 'celular')
     expect(semCamadas(html)).not.toContain('ds-botao--principal')
-    // o único contorno é o "Bloquear horário" do estado vazio (E70·1·A), fora do topo
-    expect(semCamadas(html).match(/ds-botao--contorno/g)).toHaveLength(1)
+    // nenhum contorno: o "Bloquear horário" do vazio vai dentro da grade, depois de montar (grade.tsx)
+    expect(semCamadas(html)).not.toContain('ds-botao--contorno')
     const cabecalho = /<header[\s\S]*?<\/header>/.exec(html)![0]
     expect(cabecalho).not.toContain('Adicionar')
     // Lupa esmaecida e tocável "em desenvolvimento" (§7b·16, CA-16)
@@ -133,11 +154,21 @@ describe('Agenda · colunas e nomes (RF-21; E71·3·A)', () => {
 })
 
 describe('Agenda · estados (DESIGN.md §8; E70·1·A; RF-24; RN-08)', () => {
-  it('vazio da v1: "Ainda não há bloqueios neste dia" e "Bloquear horário" com contorno, com a grade à vista', () => {
-    const html = desenhar(dados([coluna(ANA, 'Ana Prado')]), 'computador')
-    expect(html).toContain('Ainda não há bloqueios neste dia')
-    expect(html).toMatch(/ds-botao--contorno[\s\S]*?Bloquear horário/)
-    expect(html).toContain('class="ds-grade"')
+  it('carregando e erro dentro da moldura: barra do topo e barra da grade à vista; o erro só com o título (DESIGN.md §8)', () => {
+    const base = dados([coluna(ANA, 'Ana Prado')])
+    for (const desenho of ['computador', 'celular'] as const) {
+      const props = { ...base, lido: { ...base.lido, dia: '2030-01-07' } }
+      const carregando = desenharSem(desenho, 'carregando', props.lido.dia)
+      expect(carregando).toContain('>Agenda</h2>')
+      expect(carregando).toContain('ds-carregando')
+      expect(carregando).toContain('aria-label="Dia seguinte"')
+      expect(carregando).not.toContain('class="ds-grade"')
+      const erro = desenharSem(desenho, 'erro', props.lido.dia)
+      expect(erro).toContain('>Agenda</h2>')
+      expect(erro).toContain('Não foi possível carregar a agenda')
+      expect(erro).toContain('Tentar de novo')
+      expect(erro).not.toContain('Não foi possível concluir')
+    }
   })
 
   it('sem profissional: frase, "Ver equipe" claro e Hoje, Dia ▾ e Filtros esmaecidos; sem o botão Equipe', () => {
@@ -190,7 +221,7 @@ describe('Bloqueio · painel (RF-15, RF-22, RF-23; CA-15)', () => {
   }
   const h = (hora: string) => Date.UTC(2030, 0, 7, Number(hora.slice(0, 2)), Number(hora.slice(3)))
 
-  it('nenhum campo de digitar hora: Início e Fim são listas de 15 em 15 min; o Fim só depois do Início', () => {
+  it('nenhum campo de digitar hora: Início e Fim são botões de seleção que abrem a lista; Motivo em várias linhas', () => {
     const html = renderToString(
       <BloqueioPainel
         {...base}
@@ -202,13 +233,12 @@ describe('Bloqueio · painel (RF-15, RF-22, RF-23; CA-15)', () => {
       />,
     )
     expect(html).not.toMatch(/type="time"/)
-    const listas = [...html.matchAll(/role="listbox" aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/ul>/g)]
-    expect(listas.map((l) => l[1])).toEqual(['Início', 'Fim'])
-    expect(listas[0]![2]!.match(/role="option"/g)).toHaveLength(96)
-    // Fim: de 08:15 a 24:00
-    expect(listas[1]![2]!.match(/role="option"/g)).toHaveLength(64)
-    expect(listas[1]![2]).toContain('>24:00<')
-    expect(listas[1]![2]).not.toContain('>08:00<')
+    // A lista não fica aberta: dois botões de seleção com o horário escolhido
+    expect(html).not.toContain('role="listbox"')
+    const botoes = [...html.matchAll(/<button[^>]*aria-haspopup="listbox"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1])
+    expect(botoes).toEqual(['08:00', '09:00'])
+    // Motivo: campo de várias linhas, até 200 caracteres (DESIGN.md §8; RN-03)
+    expect(html).toMatch(/<textarea[^>]*maxLength="200"/)
     // Profissional vazio e obrigatório para quem grava em mais de uma coluna (RF-23)
     expect(html).toMatch(/<select[^>]*required=""/)
     expect(html).toContain('<option value="" selected="">')
@@ -283,5 +313,15 @@ describe('Equipe guardada no aparelho (Assumption 2; ADR 0006 · D5)', () => {
     expect(lerEscondidas(ORG)).toEqual([])
     guardarEscondidas(ORG, [])
     expect(lugar.size).toBe(0)
+  })
+})
+
+describe('Desfazer do excluir (ADR 0006 · D4; revisão de código B2)', () => {
+  it('recria o bloqueio como foi lido, não o que está nos campos', () => {
+    const h = (hora: string) => Date.UTC(2030, 0, 7, Number(hora.slice(0, 2)), Number(hora.slice(3)))
+    expect(
+      dadosDaAbertura({ tipo: 'alterar', id: ANA, data: '2030-01-07', inicio: h('10:00'), fim: h('11:30'), profissionalId: BIA, motivo: 'Almoço' }),
+    ).toEqual({ profissionalId: BIA, inicio: '2030-01-07T10:00', fim: '2030-01-07T11:30', motivo: 'Almoço' })
+    expect(dadosDaAbertura({ tipo: 'criar', data: '2030-01-07', inicio: h('10:00'), fim: h('11:00'), profissionalId: null })).toBeNull()
   })
 })

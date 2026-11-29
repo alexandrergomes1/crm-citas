@@ -80,13 +80,46 @@
   flex: 1;
 }
 
-.agenda__estado {
-  background: var(--card);
+/* Vazio e sem resultado dentro da grade, das 09:00 às 13:00, sobre as linhas (ficha v4; DESIGN.md §8) */
+.agenda-grade-estado {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  right: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  height: calc(var(--dur, 0) * var(--h-hora) / 60);
+  border-top: var(--borda) solid var(--line);
   border-bottom: var(--borda) solid var(--line);
+  background: var(--card);
 }
 
-.agenda__estado > .ds-estado {
-  padding-block: var(--sp-16);
+/* O estado não esconde o horário vazio com o foco nem tira o toque das colunas (WCAG 2.4.11) */
+.agenda-grade-estado {
+  pointer-events: none;
+}
+
+.agenda-grade-estado > * {
+  pointer-events: auto;
+}
+
+.agenda__grade .ds-grade__vazio:focus-visible,
+.agenda__grade .ds-grade__vazio--escolhido {
+  z-index: 3;
+}
+
+/* Erro da Agenda: só o título e "Tentar de novo" (ficha v4); a peça Erro sempre desenha a frase */
+.agenda__erro .ds-estado__frase:empty {
+  display: none;
+}
+
+/* Carregando e erro: no lugar da grade, no meio */
+.agenda__vazio-de-grade {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  background: var(--card);
 }
 
 /* Aviso depois de uma ação: embaixo, acima da barra de baixo no celular */
@@ -236,31 +269,38 @@
   gap: var(--sp-16);
 }
 
-.agenda-bloqueio__opcoes {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: calc(var(--sp-8) * -1);
-}
-
 .agenda-bloqueio__horas {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-12);
 }
 
-.agenda-bloqueio__hora {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  min-width: 0;
+/* O ⋮ no cabeçalho do painel, ao lado do ✕ (§7b·17) */
+.agenda-bloqueio__opcoes {
+  display: inline-flex;
+  margin-left: auto;
 }
 
-.agenda-bloqueio__hora .ds-horarios {
+/* Início e Fim: botão de seleção em pílula com ▾ que abre a lista de horários (§7b·14) */
+.agenda-horario {
+  position: relative;
+}
+
+.agenda-horario__botao {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.agenda-horario__lista {
+  top: calc(100% + var(--sp-4));
+  left: 0;
+  width: 100%;
+}
+
+.agenda-horario__lista .ds-horarios {
   /* a lista é a referência do offsetTop: o horário atual abre à vista, no meio (lista-horarios.tsx) */
   position: relative;
-  max-height: calc(var(--h-item-horario) * 4);
-  border-radius: var(--r-campo-multi);
-  box-shadow: inset 0 0 0 var(--borda) var(--line);
 }
 
 .agenda-bloqueio__atalhos {

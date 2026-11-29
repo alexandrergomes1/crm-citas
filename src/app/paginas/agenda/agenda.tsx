@@ -10,8 +10,7 @@ import type { Textos } from '@/app/i18n/textos'
 import { textosAdicionarDe, type OpcaoAdicionar } from '@/app/paginas/adicionar'
 import { Botao, BotaoIcone } from '@/app/ui/botao'
 import { Aviso, MenuAcoes } from '@/app/ui/camadas'
-import { dataPorExtenso } from '@/app/ui/campos'
-import { Carregando, EstadoVazio, Erro, SemResultado } from '@/app/ui/estados'
+import { Carregando, Erro } from '@/app/ui/estados'
 import { BarraTopo } from '@/app/ui/estrutura'
 import { AvisoTeto } from '@/app/ui/grade-agenda'
 import { Icone } from '@/app/ui/icone'
@@ -38,6 +37,15 @@ export function podeBloquearEmAlguma(dados: DadosDaAgenda | undefined): boolean 
 }
 
 export type Desenho = 'computador' | 'celular'
+
+/** Data por extenso, sem o ano, para o subtítulo do computador ("Sábado, 28 de novembro"; ficha v4). */
+export function dataLonga(iso: string, idioma: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
+  if (!m) return ''
+  const data = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
+  const texto = new Intl.DateTimeFormat(idioma, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(data)
+  return texto.charAt(0).toLocaleUpperCase(idioma) + texto.slice(1)
+}
 
 /** O desenho escolhido pelo tokens.css (ponto único de troca; E25·3), como em sua-conta.tsx. */
 function desenhoAtual(): Desenho {
@@ -87,7 +95,14 @@ export interface ChamadasDaAgenda {
 export interface AgendaProps {
   textos: Textos
   idioma: Idioma
-  dados: DadosDaAgenda
+  /** a leitura do dia; null enquanto carrega ou depois de um erro (a moldura da tela fica à vista, DESIGN.md §8) */
+  dados: DadosDaAgenda | null
+  /** sem `dados`: carregando ou erro */
+  situacao?: 'carregando' | 'erro'
+  /** o dia da URL, para a moldura enquanto não há leitura (sem ele, a data fica em branco até a leitura) */
+  diaPedido?: string
+  /** "Tentar de novo" do erro */
+  onTentar?: () => void
   /**
    * Fuso do estúdio (`agenda.dia.ler` · `fuso`), só para "hoje" e "agora" (RN-01; E74; plan.md §5.3): linha do agora,
    * faixa até a hora atual e Início padrão de hoje. Fuso que o Intl não conhece → como outro dia (falha fechada).
@@ -126,6 +141,9 @@ export function Agenda({
   textos,
   idioma,
   dados,
+  situacao = 'carregando',
+  diaPedido,
+  onTentar,
   fuso,
   chamadas,
   irParaDia,
@@ -139,8 +157,19 @@ export function Agenda({
   const t = textos.agenda
   const desenho = useDesenho(forcado)
   const agora = useAgora(fuso)
-  const { lido } = dados
-  const dia: DiaDoEstudio = diaDoEstudio(lido.dia)!
+  const pronta = dados !== null
+  const lido: DiaDaAgenda = dados?.lido ?? {
+    dia: diaPedido ?? '',
+    fuso: fuso ?? '',
+    colunas: [],
+    escondidas: [],
+    itens: [],
+    passouDoTeto: false,
+    passouDoTetoColunas: false,
+  }
+  const diaLido = diaDoEstudio(lido.dia)
+  // sem leitura e sem dia na URL, um dia qualquer só para as contas (nada dele aparece: a data fica em branco)
+  const dia: DiaDoEstudio = diaLido ?? diaDoEstudio('2000-01-01')!
   const [filtros, setFiltros] = useState<FiltrosDaGrade>(FILTROS_PADRAO)
   const [filtrosAbertos, setFiltrosAbertos] = useState(false)
   const [painel, setPainel] = useState<Aberto | null>(null)
@@ -150,7 +179,7 @@ export function Agenda({
   const aVista = lido.colunas.filter((c) => !escondidas.has(c.id))
   const todos = itensDoDia(lido)
   const itens = aplicarFiltros(todos, filtros)
-  const semProfissional = lido.colunas.length === 0
+  const semProfissional = pronta && lido.colunas.length === 0
   const gravaveis = lido.colunas.filter((c) => c.pode.criar)
   const podeBloquear = gravaveis.length > 0
   const pessoa = (c: { id: string; nome: string | null }) => ({ id: c.id, nome: nomeDaColuna(textos, c.nome) })
@@ -179,11 +208,11 @@ export function Agenda({
 
   // O botão do meio pediu "Bloquear horário" (ADR 0006 · D18): abre aqui e limpa o pedido
   useEffect(() => {
-    if (!pedidoBloqueio) return
+    if (!pedidoBloqueio || !pronta) return
     limparPedidoBloqueio()
     abrirNovo()
-    // o pedido é lido uma vez, com a leitura do dia que estiver à vista
-  }, [pedidoBloqueio])
+    // o pedido é lido uma vez, com a leitura do dia que estiver à vista (espera ela chegar)
+  }, [pedidoBloqueio, pronta])
 
   function escolherAdicionar(opcao: OpcaoAdicionar) {
     if (opcao === 'bloquearHorario') abrirNovo()
@@ -207,15 +236,15 @@ export function Agenda({
   const controles: ControlesDoDia = {
     textos,
     idioma,
-    dia: dia.data,
+    dia: diaLido ? dia.data : '',
     semProfissional,
     onHoje: () => irParaDia(null),
     onAnterior: () => {
-      const d = diaAnterior(dia.data)
+      const d = diaLido ? diaAnterior(dia.data) : null
       if (d) irParaDia(d)
     },
     onSeguinte: () => {
-      const d = diaSeguinte(dia.data)
+      const d = diaLido ? diaSeguinte(dia.data) : null
       if (d) irParaDia(d)
     },
     onData: (d) => {
@@ -232,12 +261,24 @@ export function Agenda({
     ),
     filtrosLigados: contarFiltrosLigados(filtros),
     onFiltros: () => {
-      if (!semProfissional) setFiltrosAbertos(true)
+      if (pronta && !semProfissional) setFiltrosAbertos(true)
     },
   }
 
+  // Estados (DESIGN.md §8): carregando e erro dentro da tela, com a moldura; sem profissional no lugar da grade; vazio
+  // e sem resultado dentro da grade, nas faixas de 09:00 a 13:00 (grade.tsx)
   let estado: ReactNode = null
-  if (semProfissional) {
+  let estadoNaGrade: ReactNode = null
+  if (!pronta) {
+    estado =
+      situacao === 'erro' ? (
+        <div className="agenda__erro">
+          <Erro titulo={t.erroTitulo} frase="" rotuloTentar={textos.comum.tentarDeNovo} onTentar={onTentar} />
+        </div>
+      ) : (
+        <Carregando rotulo={t.carregando} linhas={6} />
+      )
+  } else if (semProfissional) {
     estado = (
       <div className="ds-estado">
         <span className="ds-estado__icone">
@@ -252,18 +293,34 @@ export function Agenda({
       </div>
     )
   } else if (todos.length === 0) {
-    estado = (
-      <EstadoVazio
-        icone="lock"
-        titulo={t.vazioBloqueiosTitulo}
-        frase={t.vazioBloqueiosFrase}
-        rotuloAdicionar={textos.navegacao.bloquearHorario}
-        onAdicionar={abrirNovo}
-      />
+    // Vazio (E70·1·A): ícone calendar, frase e "Bloquear horário" com contorno, só o nome (o nome do item do menu)
+    estadoNaGrade = (
+      <div className="ds-estado">
+        <span className="ds-estado__icone">
+          <Icone nome="calendar" />
+        </span>
+        <p className="ds-estado__titulo">{t.vazioBloqueiosTitulo}</p>
+        <p className="ds-estado__frase">{t.vazioBloqueiosFrase}</p>
+        {podeBloquear ? (
+          <Botao variante="contorno" onClick={abrirNovo}>
+            {textos.navegacao.bloquearHorario}
+          </Botao>
+        ) : null}
+      </div>
     )
   } else if (itens.length === 0) {
-    estado = (
-      <SemResultado titulo={t.semResultadoTitulo} frase={t.semResultadoFrase} rotuloLimpar={t.limparFiltros} onLimpar={() => setFiltros(FILTROS_PADRAO)} />
+    // Sem resultado: o funil (o que esconde é o filtro) e "Limpar filtros" em botão claro
+    estadoNaGrade = (
+      <div className="ds-estado">
+        <span className="ds-estado__icone">
+          <Icone nome="funnel" />
+        </span>
+        <p className="ds-estado__titulo">{t.semResultadoTitulo}</p>
+        <p className="ds-estado__frase">{t.semResultadoFrase}</p>
+        <Botao variante="claro" onClick={() => setFiltros(FILTROS_PADRAO)}>
+          {t.limparFiltros}
+        </Botao>
+      </div>
     )
   }
 
@@ -276,7 +333,7 @@ export function Agenda({
 
   // Sem coluna à vista (sem profissional, ou todas escondidas no Equipe) não há grade: uma caixa que rola sem nada
   // focável não chega pelo teclado (WCAG 2.1.1; axe scrollable-region-focusable)
-  const grade = aVista.length === 0 ? null : (
+  const grade = !pronta || aVista.length === 0 ? null : (
     <div className="agenda__grade">
       <GradeDaAgenda
         textos={textos}
@@ -289,6 +346,7 @@ export function Agenda({
         agora={agora}
         onAbrirBloqueio={abrirBloqueio}
         onBloquearEm={abrirNoVazio}
+        estado={estadoNaGrade}
       />
     </div>
   )
@@ -353,7 +411,7 @@ export function Agenda({
         <main className="agenda__conteudo">
           <FaixaDaGrade {...controles} />
           {tetos}
-          {estado ? <div className="agenda__estado">{estado}</div> : null}
+          {estado ? <div className="agenda__vazio-de-grade">{estado}</div> : null}
           {grade}
         </main>
         {camadas}
@@ -366,7 +424,7 @@ export function Agenda({
     <div className="agenda agenda--computador">
       <BarraTopo
         titulo={t.titulo}
-        subtitulo={dataPorExtenso(dia.data, idioma)}
+        subtitulo={diaLido ? dataLonga(dia.data, idioma) : undefined}
         busca={{ rotulo: nav.buscarNoSistema, atalho: nav.atalhoBusca }}
         opcoes={
           <MenuAcoes nome={t.opcoes} gatilho="botao" alinhar="fim" itens={opcoesDaTela(textos)} notaEmDesenvolvimento={textos.comum.emDesenvolvimento} />
@@ -384,33 +442,11 @@ export function Agenda({
         <div className="ds-bloco agenda__bloco">
           <BarraDaGrade {...controles} />
           {tetos}
-          {estado ? <div className="agenda__estado">{estado}</div> : null}
+          {estado ? <div className="agenda__vazio-de-grade">{estado}</div> : null}
           {grade}
         </div>
       </main>
       {camadas}
     </div>
-  )
-}
-
-/** Carregando da rota (pendingComponent): linhas cinza só depois de 0,3 s, anunciado ao leitor. */
-export function AgendaCarregando({ textos }: Readonly<{ textos: Textos }>) {
-  return (
-    <main className="agenda__conteudo agenda__conteudo--estado">
-      <div className="ds-bloco agenda__bloco">
-        <Carregando rotulo={textos.agenda.carregando} linhas={6} />
-      </div>
-    </main>
-  )
-}
-
-/** Erro da rota (errorComponent): o que houve e "Tentar de novo" em botão claro. */
-export function AgendaErro({ textos, frase, onTentar }: Readonly<{ textos: Textos; frase: string; onTentar: () => void }>) {
-  return (
-    <main className="agenda__conteudo agenda__conteudo--estado">
-      <div className="ds-bloco agenda__bloco">
-        <Erro titulo={textos.agenda.erroTitulo} frase={frase} rotuloTentar={textos.comum.tentarDeNovo} onTentar={onTentar} />
-      </div>
-    </main>
   )
 }

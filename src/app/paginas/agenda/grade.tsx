@@ -5,7 +5,8 @@
 // Horário vazio (RF-13): cada coluna em que a pessoa grava (pode.criar) tem um ponto de Tab; ↑ e ↓ andam de 15 em 15
 // min pelos horários livres da coluna, dentro da faixa; Enter (ou o toque no quarto de hora) abre o menu (computador) ou
 // a folha (celular) com "HH:MM · nome" no topo e Novo agendamento · Bloquear horário; Esc fecha e devolve o foco.
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import type { Textos } from '@/app/i18n/textos'
 import { preencher } from '@/app/i18n/formatar'
 import { OPCOES_ADICIONAR, opcoesVisiveis, type OpcaoAdicionar } from '@/app/paginas/adicionar'
@@ -70,11 +71,29 @@ export interface GradeDaAgendaProps {
   agora: MomentoLocal | null
   onAbrirBloqueio: (bloqueio: BloqueioDaGrade) => void
   onBloquearEm: (colunaId: string, inicio: MomentoLocal) => void
+  /** vazio ou sem resultado: desenhado dentro da grade, nas faixas de 09:00 a 13:00 (ficha v4; DESIGN.md §8) */
+  estado?: ReactNode
 }
+
+/** Faixas de hora inteiras em que o estado da grade fica (09:00 a 13:00). */
+const ESTADO_DE = 9 * 60
+const ESTADO_ATE = 13 * 60
 
 type Escolha = { colunaId: string; momento: MomentoLocal; menu: boolean }
 
-export function GradeDaAgenda({ textos, idioma, desenho, dia, colunas, todos, itens, agora, onAbrirBloqueio, onBloquearEm }: Readonly<GradeDaAgendaProps>) {
+export function GradeDaAgenda({
+  textos,
+  idioma,
+  desenho,
+  dia,
+  colunas,
+  todos,
+  itens,
+  agora,
+  onAbrirBloqueio,
+  onBloquearEm,
+  estado,
+}: Readonly<GradeDaAgendaProps>) {
   const t = textos.agenda
   const faixa = faixaVisivel(dia, todos, agora)
   const horas = horasDaFaixa(faixa, dia).slice(0, -1)
@@ -84,6 +103,16 @@ export function GradeDaAgenda({ textos, idioma, desenho, dia, colunas, todos, it
   const itensMenu = useRef<Array<HTMLButtonElement | null>>([])
   const [posicoes, setPosicoes] = useState<Record<string, MomentoLocal>>({})
   const [escolha, setEscolha] = useState<Escolha | null>(null)
+  // O estado vai para dentro da área das colunas da peça (que rola com a grade); a peça não recebe filhos
+  const [areaDasColunas, setAreaDasColunas] = useState<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    setAreaDasColunas(rolagem.current?.querySelector<HTMLElement>('.ds-grade__colunas') ?? null)
+  }, [colunas.length])
+  const posicaoDoEstado = (el: HTMLElement | null) => {
+    if (!el) return
+    el.style.setProperty('--ini', String(ESTADO_DE - (faixa.inicio - dia.inicio) / MINUTO))
+    el.style.setProperty('--dur', String(ESTADO_ATE - ESTADO_DE))
+  }
 
   const doColuna = (id: string) => todos.filter((i) => i.profissionalId === id)
   const posicaoDe = (id: string): MomentoLocal | null => {
@@ -294,6 +323,14 @@ export function GradeDaAgenda({ textos, idioma, desenho, dia, colunas, todos, it
           if (item?.tipo === 'bloqueio') onAbrirBloqueio(item)
         }}
       />
+      {estado && areaDasColunas
+        ? createPortal(
+            <div ref={posicaoDoEstado} className="agenda-grade-estado">
+              {estado}
+            </div>,
+            areaDasColunas,
+          )
+        : null}
       {desenho === 'computador' && escolha?.menu ? (
         <div ref={menu} className="ds-menu__lista agenda-vazio" onKeyDown={tecladoMenu}>
           <p className="agenda-vazio__topo">{tituloDoMenu}</p>

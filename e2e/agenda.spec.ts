@@ -49,8 +49,15 @@ async function bloquearNoVazio(page: Page, info: TestInfo, titulo: string) {
   await expect(painel(page)).toBeVisible()
 }
 
+// Início e Fim: botão de seleção ("Início 10:00") que abre a lista de horários (DESIGN.md §7b·14)
+const campoHora = (p: Locator, lista: 'Início' | 'Fim') => p.getByRole('button', { name: new RegExp(`^${lista} `) })
 const opcao = (p: Locator, lista: 'Início' | 'Fim', hora: string) =>
   p.getByRole('listbox', { name: lista }).getByRole('option', { name: hora, exact: true })
+async function escolherHora(p: Locator, lista: 'Início' | 'Fim', hora: string) {
+  await campoHora(p, lista).click()
+  await opcao(p, lista, hora).click()
+  await expect(p.getByRole('listbox')).toHaveCount(0)
+}
 
 async function salvar(page: Page) {
   await painel(page).getByRole('button', { name: 'Salvar' }).click()
@@ -171,8 +178,8 @@ test('grade de 08:00 a 20:00, alargada por item antes e depois (CA-05, RN-11)', 
   ] as const) {
     const p = await bloquearSemHora(page, info)
     await p.getByLabel('Profissional').selectOption({ label: 'Bia Costa' })
-    await opcao(p, 'Início', inicio).click()
-    await opcao(p, 'Fim', fim).click()
+    await escolherHora(p, 'Início', inicio)
+    await escolherHora(p, 'Fim', fim)
     await salvar(page)
     await expect(p).toBeHidden()
   }
@@ -228,12 +235,13 @@ test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusa
   const p = painel(page)
   // Só seletor de horários, sem campo de digitar hora (CA-15)
   await expect(p.locator('input[type="time"]')).toHaveCount(0)
-  await expect(p.getByRole('listbox')).toHaveCount(2)
+  await expect(p.getByRole('listbox')).toHaveCount(0)
+  await expect(p.getByRole('button', { name: /^(Início|Fim) / })).toHaveCount(2)
   await expect(p.getByLabel('Profissional')).toHaveValue(/.+/)
   await expect(p.getByLabel('Profissional').locator('option:checked')).toHaveText('Ana Prado')
   // Nasce com 1 h (RN-10)
-  await expect(opcao(p, 'Início', '10:00')).toHaveAttribute('aria-selected', 'true')
-  await expect(opcao(p, 'Fim', '11:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 10:00')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 11:00')
   // Atalho de motivo (RF-22)
   await p.getByRole('group', { name: 'Preencher o motivo' }).getByRole('button', { name: 'Almoço' }).click()
   await expect(p.getByLabel('Motivo', { exact: true })).toHaveValue('Almoço')
@@ -247,7 +255,7 @@ test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusa
   // Alterar: Fim 11:30
   await cartao.click()
   await expect(p).toBeVisible()
-  await opcao(p, 'Fim', '11:30').click()
+  await escolherHora(p, 'Fim', '11:30')
   await salvar(page)
   await expect(p).toBeHidden()
   await expect(page.getByRole('button', { name: 'Bloqueio · Almoço 10:00–11:30' })).toBeVisible()
@@ -255,7 +263,7 @@ test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusa
   // Conflito: outro bloqueio da Ana às 11:00 é recusado, e a tela diz por quê
   const novo = await bloquearSemHora(page, info)
   await novo.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
-  await opcao(novo, 'Início', '11:00').click()
+  await escolherHora(novo, 'Início', '11:00')
   await salvar(page)
   await expect(novo.getByRole('alert')).toHaveText('Já há um bloqueio ou agendamento neste horário. Escolha outro horário.')
   await novo.getByRole('button', { name: 'Cancelar' }).click()

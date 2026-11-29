@@ -1,7 +1,7 @@
-import { createFileRoute, getRouteApi, useRouter } from '@tanstack/react-router'
+import { createFileRoute, getRouteApi, useNavigate, useRouter } from '@tanstack/react-router'
 import { textosDe } from '@/app/i18n/textos'
 import { useAreaDoApp } from '@/app/paginas/adicionar'
-import { Agenda, AgendaCarregando, AgendaErro, type DadosDaAgenda } from '@/app/paginas/agenda/agenda'
+import { Agenda, type DadosDaAgenda } from '@/app/paginas/agenda/agenda'
 import { guardarEscondidas, lerEscondidas } from '@/app/paginas/agenda/equipe-guardada'
 import { ehDataLocal } from '@/domain/agenda/dia'
 import {
@@ -93,42 +93,47 @@ export const Route = createFileRoute('/_app/agenda')({
   component: PaginaAgenda,
 })
 
-const area = getRouteApi('/_app')
+const agenda = getRouteApi('/_app/agenda')
 
+/** Carregando (pendingComponent): a tela com a moldura e as linhas cinza no lugar da grade (DESIGN.md §8). */
 function PaginaCarregando() {
-  const { sessao } = area.useRouteContext()
-  return <AgendaCarregando textos={textosDe(sessao.idioma)} />
+  return <PaginaDaAgenda dados={null} situacao="carregando" />
 }
 
-function PaginaErro({ error }: Readonly<{ error: unknown }>) {
-  const { sessao } = area.useRouteContext()
-  const router = useRouter()
-  const textos = textosDe(sessao.idioma)
-  const codigo: CodigoDeErro = error instanceof ErroDaLeitura ? error.codigo : 'erro_interno'
-  return <AgendaErro textos={textos} frase={textos.erros[codigo]} onTentar={() => void router.invalidate()} />
+/** Erro (errorComponent): a moldura, o título e "Tentar de novo" (ficha v4); o código não aparece. */
+function PaginaErro() {
+  return <PaginaDaAgenda dados={null} situacao="erro" />
 }
 
 function PaginaAgenda() {
-  const { sessao } = Route.useRouteContext()
-  const dados = Route.useLoaderData()
-  const navegar = Route.useNavigate()
+  return <PaginaDaAgenda dados={Route.useLoaderData()} />
+}
+
+function PaginaDaAgenda({ dados, situacao }: Readonly<{ dados: DadosDaAgenda | null; situacao?: 'carregando' | 'erro' }>) {
+  const { sessao } = agenda.useRouteContext()
+  const { dia: diaPedido } = agenda.useSearch()
+  const navegar = useNavigate({ from: '/agenda' })
   const router = useRouter()
   const { suaConta, pedidoBloqueio, limparPedidoBloqueio } = useAreaDoApp()
+  const orgId = dados?.orgId ?? sessao.orgId ?? ''
   return (
     <Agenda
       textos={textosDe(sessao.idioma)}
       idioma={sessao.idioma}
       dados={dados}
+      situacao={situacao}
+      diaPedido={diaPedido}
+      onTentar={() => void router.invalidate()}
       // Fuso do estúdio, só para "hoje" e "agora" (plan.md §3.2 e §5.3; nunca o do navegador, E74)
-      fuso={dados.lido.fuso}
+      fuso={dados?.lido.fuso ?? null}
       chamadas={{
-        criar: (d) => comTroca(chamarCriar({ data: { estudioDaTela: dados.orgId, dados: d } })),
-        alterar: (d) => comTroca(chamarAlterar({ data: { estudioDaTela: dados.orgId, dados: d } })),
-        excluir: (id) => comTroca(chamarExcluir({ data: { estudioDaTela: dados.orgId, dados: { id } } })),
+        criar: (d) => comTroca(chamarCriar({ data: { estudioDaTela: orgId, dados: d } })),
+        alterar: (d) => comTroca(chamarAlterar({ data: { estudioDaTela: orgId, dados: d } })),
+        excluir: (id) => comTroca(chamarExcluir({ data: { estudioDaTela: orgId, dados: { id } } })),
       }}
       irParaDia={(dia) => void navegar({ search: dia ? { dia } : {} })}
       mudarEscondidas={(escondidas) => {
-        guardarEscondidas(dados.orgId, escondidas)
+        guardarEscondidas(orgId, escondidas)
         void router.invalidate()
       }}
       recarregar={() => void router.invalidate()}

@@ -4,7 +4,8 @@
 // 15 em 15 min, nunca digitados; o Fim só depois do Início e acompanha o Início (fimSugerido). Hora de parede do estúdio,
 // todo dia com 96 horários (E74). Ao editar, ⋮ com Excluir, com a janelinha só com o título (E71·2·A).
 // As regras são do domínio (horarios.ts); quem decide de fato é o servidor (CA-15) e o banco.
-import { useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import type { Textos } from '@/app/i18n/textos'
 import { preencher } from '@/app/i18n/formatar'
 import type { Idioma } from '@/domain/idioma'
@@ -15,8 +16,9 @@ import { horaDoMomento } from '@/server/agenda/esquemas'
 import type { CodigoDeErro, Resultado } from '@/server/portas/erros'
 import { Botao, BotaoAtalho } from '@/app/ui/botao'
 import { Folha, Janelinha, MenuAcoes, Painel } from '@/app/ui/camadas'
-import { CampoData, CampoSelecao, CampoSoLeitura, CampoTexto, ErroFormulario } from '@/app/ui/campos'
-import { ListaHorarios } from '@/app/ui/lista-horarios'
+import { CampoData, CampoMultilinha, CampoSelecao, CampoSoLeitura, ErroFormulario } from '@/app/ui/campos'
+import { Icone } from '@/app/ui/icone'
+import { ListaHorarios, type OpcaoHorario } from '@/app/ui/lista-horarios'
 
 const MINUTO = 60_000
 /** Motivo até 200 caracteres (RN-03; o servidor e o banco conferem de novo). */
@@ -97,6 +99,20 @@ export function BloqueioPainel({
   const [anuncio, setAnuncio] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [confirmarExclusao, setConfirmarExclusao] = useState(false)
+  // O ⋮ fica no topo do painel, ao lado do ✕ (DESIGN.md §7b·17): a peça Painel/Folha não recebe ações no cabeçalho,
+  // então ele vai num lugar posto antes do ✕, no cabeçalho da camada
+  const formulario = useRef<HTMLFormElement>(null)
+  const [topo, setTopo] = useState<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    const cabecalho = formulario.current?.closest('dialog')?.querySelector('.ds-camada__cabecalho')
+    const fechar = cabecalho?.querySelector(':scope > .ds-botao-icone')
+    if (!cabecalho || !fechar) return
+    const lugar = document.createElement('span')
+    lugar.className = 'agenda-bloqueio__opcoes'
+    cabecalho.insertBefore(lugar, fechar)
+    setTopo(lugar)
+    return () => lugar.remove()
+  }, [])
 
   const dia = diaDoEstudio(data) ?? diaInicial
   const inicio = dia.inicio + inicioMin * MINUTO
@@ -153,7 +169,8 @@ export function BloqueioPainel({
   async function confirmarExcluir() {
     if (abertura.tipo !== 'alterar') return
     setErro(undefined)
-    const guardados = dados()
+    // "Desfazer" recria o bloqueio como foi lido, não o que está nos campos agora (ADR 0006 · D4)
+    const guardados = dadosDaAbertura(abertura)!
     try {
       const r = await excluir(abertura.id)
       if (r.ok) {
@@ -188,17 +205,18 @@ export function BloqueioPainel({
           </>
         }
       >
-        <form id={idFormulario} className="agenda-bloqueio" onSubmit={(e) => void salvar(e)}>
-          {abertura.tipo === 'alterar' && podeExcluir ? (
-            <div className="agenda-bloqueio__opcoes">
-              <MenuAcoes
-                nome={t.opcoes}
-                gatilho="icone"
-                alinhar="fim"
-                itens={[{ id: 'excluir', rotulo: t.excluir, perigo: true, onSelecionar: () => setConfirmarExclusao(true) }]}
-              />
-            </div>
-          ) : null}
+        <form ref={formulario} id={idFormulario} className="agenda-bloqueio" onSubmit={(e) => void salvar(e)}>
+          {abertura.tipo === 'alterar' && podeExcluir && topo
+            ? createPortal(
+                <MenuAcoes
+                  nome={t.opcoes}
+                  gatilho="icone"
+                  alinhar="fim"
+                  itens={[{ id: 'excluir', rotulo: t.excluir, perigo: true, onSelecionar: () => setConfirmarExclusao(true) }]}
+                />,
+                topo,
+              )
+            : null}
           {unica ? (
             <CampoSoLeitura rotulo={t.profissional} obrigatorio valor={unica.nome} motivo={t.soASuaAgenda} />
           ) : (
@@ -220,20 +238,8 @@ export function BloqueioPainel({
             }}
           />
           <div className="agenda-bloqueio__horas">
-            <div className="agenda-bloqueio__hora">
-              <span className="ds-campo__rotulo" aria-hidden="true">
-                {t.inicio}
-                <span className="ds-campo__obrigatorio">{' *'}</span>
-              </span>
-              <ListaHorarios nome={t.inicio} opcoes={inicios} valor={String(inicioMin)} onEscolher={escolherInicio} />
-            </div>
-            <div className="agenda-bloqueio__hora">
-              <span className="ds-campo__rotulo" aria-hidden="true">
-                {t.fim}
-                <span className="ds-campo__obrigatorio">{' *'}</span>
-              </span>
-              <ListaHorarios nome={t.fim} opcoes={fins} valor={String(fimMin)} onEscolher={(v) => setFimMin(Number(v))} />
-            </div>
+            <CampoHorario rotulo={t.inicio} opcoes={inicios} valor={String(inicioMin)} onEscolher={escolherInicio} />
+            <CampoHorario rotulo={t.fim} opcoes={fins} valor={String(fimMin)} onEscolher={(v) => setFimMin(Number(v))} />
           </div>
           <p className="ds-so-leitor" aria-live="polite">
             {anuncio}
@@ -245,12 +251,13 @@ export function BloqueioPainel({
               </BotaoAtalho>
             ))}
           </div>
-          <CampoTexto
+          {/* Motivo: campo de várias linhas, canto 16 (DESIGN.md §8), até 200 caracteres (RN-03) */}
+          <CampoMultilinha
             rotulo={t.motivo}
             placeholder={t.exemploMotivo}
             value={motivo}
             maxLength={MOTIVO_MAXIMO}
-            autoComplete="off"
+            rows={3}
             onChange={(e) => setMotivo(e.target.value)}
           />
           <ErroFormulario mensagem={erro} />
@@ -272,3 +279,97 @@ export function BloqueioPainel({
 
 /** Momento de `AAAA-MM-DDTHH:MM` que veio do servidor (24:00 chega como 00:00 do dia seguinte). */
 export const momentoDaHora = (hora: string): MomentoLocal | null => lerMomento(`${hora}:00`)
+
+/** Os dados do bloqueio como foi lido, para o "Desfazer" do excluir (ADR 0006 · D4). Só ao alterar; criar → null. */
+export function dadosDaAbertura(abertura: AberturaDoPainel): DadosDoBloqueio | null {
+  if (abertura.tipo !== 'alterar') return null
+  return {
+    profissionalId: abertura.profissionalId,
+    inicio: horaDoMomento(abertura.inicio),
+    fim: horaDoMomento(abertura.fim),
+    motivo: abertura.motivo,
+  }
+}
+
+/**
+ * Início e Fim: um botão de seleção, como os outros campos em pílula com ▾ (DESIGN.md §8), que abre a lista de
+ * horários do §7b·14 (a peça lista-horarios). Esc ou tocar fora fecha e devolve o foco; escolher fecha.
+ * PONTO A MUDAR: é composição desta tela; o lugar certo é uma peça "campo de horário" em src/app/ui/.
+ */
+function CampoHorario({
+  rotulo,
+  opcoes,
+  valor,
+  onEscolher,
+}: Readonly<{ rotulo: string; opcoes: readonly OpcaoHorario[]; valor: string; onEscolher: (valor: string) => void }>) {
+  const id = useId()
+  const [aberto, setAberto] = useState(false)
+  const raiz = useRef<HTMLDivElement>(null)
+  const botao = useRef<HTMLButtonElement>(null)
+  const atual = opcoes.find((o) => o.valor === valor)
+
+  useEffect(() => {
+    if (!aberto) return
+    raiz.current?.querySelector<HTMLElement>('[role="option"][tabindex="0"]')?.focus()
+    function fora(evento: MouseEvent) {
+      if (raiz.current && !raiz.current.contains(evento.target as Node)) setAberto(false)
+    }
+    document.addEventListener('mousedown', fora)
+    return () => document.removeEventListener('mousedown', fora)
+  }, [aberto])
+
+  function fechar() {
+    setAberto(false)
+    botao.current?.focus()
+  }
+
+  return (
+    <div className="ds-campo agenda-horario" ref={raiz}>
+      <span id={`${id}-rotulo`} className="ds-campo__rotulo">
+        {rotulo}
+        <span className="ds-campo__obrigatorio" aria-hidden="true">
+          {' *'}
+        </span>
+      </span>
+      <span className="ds-campo__caixa">
+        <button
+          ref={botao}
+          type="button"
+          id={`${id}-valor`}
+          className="ds-campo__controle ds-campo__controle--com-icone agenda-horario__botao"
+          aria-haspopup="listbox"
+          aria-expanded={aberto}
+          aria-labelledby={`${id}-rotulo ${id}-valor`}
+          onClick={() => setAberto((a) => !a)}
+        >
+          {atual?.rotulo ?? ''}
+        </button>
+        <Icone nome={aberto ? 'chevron-up' : 'chevron-down'} tamanho="18" className="ds-campo__icone-fim" />
+      </span>
+      {aberto ? (
+        <div
+          className="ds-menu__lista agenda-horario__lista"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault()
+              e.stopPropagation()
+              fechar()
+            } else if (e.key === 'Tab') {
+              setAberto(false)
+            }
+          }}
+        >
+          <ListaHorarios
+            nome={rotulo}
+            opcoes={opcoes}
+            valor={valor}
+            onEscolher={(v) => {
+              onEscolher(v)
+              fechar()
+            }}
+          />
+        </div>
+      ) : null}
+    </div>
+  )
+}
