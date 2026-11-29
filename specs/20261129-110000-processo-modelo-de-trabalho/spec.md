@@ -75,7 +75,10 @@ uma página do Claude (artefato) que o dono abre pelo link.
 - **RF-05 (E77·A; E79·1·A).** Cada sprint tem **um** Painel do dono, uma página (artefato do Claude), que mostra:
   (a) o que precisa do dono agora; (b) as etapas do sprint com o estado de cada uma; (c) o que o dono já aprovou, com
   as palavras dele; (d) as telas em imagem; (e) as decisões em aberto, cada uma com opções com código e recomendação
-  (o botão que copia a resposta: Assumption 9).
+  (o botão que copia a resposta: Assumption 9); (f) os riscos altos e as ressalvas do Auditor de risco e do
+  Engenheiro de segurança, nas palavras deles (Auditor de risco, R2; Assumption 14). No M2, o Painel mostra também os
+  pontos da spec de acesso, dado de cliente ou de saúde, dinheiro e produção, um por um (Auditor de risco, R2;
+  Assumption 14).
 - **RF-06 (E77·A, "ver o q me cabe"; pedido "pra eu saber qual é necessário […] eu ler").** O Painel é a única coisa
   que o dono precisa ler; os arquivos do repositório são da equipe. Nenhuma parada pede ao dono que leia um arquivo do
   repositório para decidir.
@@ -152,8 +155,8 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 - **CA-01 (RF-01 a RF-04).** `AGENTS.md` §4 diz que o trabalho anda por sprint (item da fila ou fatia), com os 4
   momentos do dono (M1 a M4, M4 por fatia), e que fora deles só se pergunta o que a norma não decide; `AGENTS.md` §3
   item 1 não muda.
-- **CA-02 (RF-05 a RF-10).** `docs/moldes/pergunta.md` tem a seção "Painel do dono" com os campos (a) a (e) do RF-05,
-  a regra de imagem e opções em decisão de tela, a frase de que a mensagem do chat aponta para o Painel, a regra de
+- **CA-02 (RF-05 a RF-10).** `docs/moldes/pergunta.md` tem a seção "Painel do dono" com os campos (a) a (f) do RF-05,
+  o item do M2 (pontos de acesso, dado de cliente ou de saúde, dinheiro e produção), a regra de imagem e opções em decisão de tela, a frase de que a mensagem do chat aponta para o Painel, a regra de
   gravar opções e respostas no repositório no mesmo turno e a proibição de segredo e dado pessoal ou de saúde.
   `AGENTS.md` §7 cita o Painel em um item.
 - **CA-03 (RF-11 a RF-13).** `AGENTS.md` §7 "Conversa grande" passa a dizer: uma conversa por sprint; fecha quando o
@@ -200,9 +203,9 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 - **E80·3·A:** Sprint 0 de base, item 5a; este PR é a parte (4) dele (RF-25).
 - **E81:** só contexto (merge da Agenda e o item 5·0, que vem antes do 5a).
 
-Sem dúvidas novas ao dono: o conteúdo é o das opções escolhidas; o que faltava de detalhe é processo, decidido pela
-norma em §5. As Assumptions 9 a 13 vão à vista do dono na próxima mensagem do Gerente de projeto (revisão 5b, B3),
-porque entraram depois da aprovação.
+O que faltava de detalhe é processo, decidido pela norma em §5. As Assumptions 9 a 18 vão à vista do dono na próxima
+mensagem do Gerente de projeto (revisão 5b, B3), porque entraram depois da aprovação.
+
 
 ## 5. Assumptions (o papel decidiu; recuse pelo número)
 1. "O sprint entregou" (RF-11 a) = o PR da **última** fatia do sprint foi juntado; o merge de uma fatia do meio não
@@ -240,8 +243,25 @@ porque entraram depois da aprovação.
    para um sprint de texto não chamar o revisor de banco. Quando há lista de peças, o **Revisor de código sempre
    entra** na 5b, mesmo em sprint só de tela (E79·3·A, corte 2: "o Revisor de código confere no plano quais peças").
    Norma: guia de revisão de código do Google (revisa quem conhece a área).
+14. **Riscos e temas do dono no Painel** (RF-05 f e o item do M2; fonte: Auditor de risco, R2, `revisao-risco.md`):
+   o Painel mostra os riscos altos e as ressalvas do Auditor de risco e do Engenheiro de segurança, nas palavras
+   deles, e, no M2, os pontos da spec de acesso, dado de cliente ou de saúde, dinheiro e produção, um por um. Nenhuma
+   linha de decisão descreve isso. Não decide nada de acesso, saúde, dinheiro ou produção (isso continua só com o
+   dono, `AGENTS.md` §4): só faz esses pontos chegarem ao dono na única página que ele lê (RF-06). Recusada, o
+   Arquiteto tira o texto do molde, e o risco do R2 volta: o dono pode aprovar sem ver um risco alto. Norma: ISO 31000
+   (comunicar o risco a quem decide).
+15. **Conversa que fecha antes do fim do sprint** (RF-11 b): o sprint segue na conversa nova, com o mesmo Painel, da
+   fase e da fatia onde parou (revisão 5b, T3). Norma: Scrum Guide (o sprint termina na meta, não na ferramenta).
+16. **Branch e PR por fatia** (RF-19): cada fatia tem a própria branch, que sai da `previas` (a da fatia seguinte,
+   depois do merge da anterior), e o PR dela vai à `previas`, com os 5 checks da CI (`AGENTS.md` §8, aplicado à
+   fatia; revisão 5b, T2). Norma: trunk-based development.
+17. **"Uma rodada de revisão"** (RF-19) conta a revisão da fatia; as conferências depois de um "Bloqueia" não contam
+   como rodada nova (E16·2). Norma: guia de revisão de código do Google.
+18. **Conferência dos commits dos revisores** (RF-16): até a trava do E38·A existir, o QA confere em cada fatia, com
+   `git diff --stat`, que os commits dos revisores mexem só em `revisao-*.md` (Auditor de risco, R1). Norma: ISO 31000
+   (controle do risco que a própria regra cria).
 
-Nada de acesso, dado de cliente ou de saúde, dinheiro ou produção está nestas Assumptions; a publicação continua só
+Nada de acesso, dado de cliente ou de saúde, dinheiro ou produção é decidido nestas Assumptions (a 14 só faz esses pontos chegarem ao dono); a publicação continua só
 com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 
 ## 6. Arquivos que mudam (a lista fechada é a do `plan.md` §2)
@@ -274,7 +294,7 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 - `AGENTS.md` §3 (regras fixas), §6 (travas) e §8 (branches, merge e publicação).
 - As regras do §7 já aprovadas (bloco "▶ PRECISA DE VOCÊ", link clicável, aviso no celular, prompt em bloco de
   copiar).
-- O item 5a (Sprint 0) e o item 5·0 da fila.
+- O item 5·0 da fila; o item 5a muda só o estado da parte (4) (RF-25).
 
 ## 8. Dependências e riscos (para o Arquiteto)
 - **Linhas de decisão de outra branch (resolvido no plano, ADR 0027, Contexto 5 e Decisão 7).** As linhas da
@@ -303,17 +323,18 @@ com pedido e autorização clara do dono (`AGENTS.md` §8), sem mudança.
 - A página "modelo de trabalho completo" do Painel, fonte das Assumptions 9 a 12: não a li; a fonte gravada é a fala
   19 da revisão da conversa 7dZ ("gostei desse formato"). Se a página disse outra coisa, vale a página, e o Analista
   corrige.
-- A fala da ordem do dono no topo ("Então arrume isso…"): veio da conversa principal; não a conferi no chat e ela
-  ainda não está em `docs/decisoes/` (o Documentador grava).
+- A fala da ordem do dono no topo ("Então arrume isso…"): veio da conversa principal; não a conferi no chat. Está
+  gravada em `docs/decisoes/2026-11-27-fundacao.md`, linha "Ordem do dono (organizar o processo agora)" (`a919485`).
 - Se o Claude Code mostra à IA o primeiro resumo automático, sem gancho (§8).
 - Se um subagente pode criar ou atualizar o Painel do dono (§8; ADR 0027, Decisão 5).
 - CA-12: só se verifica no primeiro sprint depois do merge.
-- A análise do Spec Kit (etapa 5) está em `revisao-5.md`; a 5b, o portão 7b e as revisões das etapas 9 e 10 ainda
-  não foram feitas.
+- A análise do Spec Kit (etapa 5, 2 rodadas) está em `revisao-5.md`; a 2ª rodada da 5b, o portão 7b e as revisões
+  das etapas 9 e 10 ainda não foram feitas.
 
 ## Mudanças
 | Data | Código | Fala literal | O que mudou | Commit |
 |---|---|---|---|---|
 | 29/11/2026 | E77·A, E79·1·A a E79·3·A, E80·1·A a E80·3·A | "E77a: o que quero é que façamos como uma empresa física…" · "E79·1·A, E79·2·A, E79·3·A" · "E80·1·A, E80·2·A, E80·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | spec criada com "Status: Approved" | `dfa887d` |
 | 29/11/2026 | — (etapa 5, `revisao-5.md`) | — (sem fala nova; texto e regra, sem tela, acesso, dado, dinheiro ou produção, `AGENTS.md` §4) | Fontes e §8 com o fato do ADR 0027 (Contexto 5 e 6, Decisões 5 a 7); RF-23 diz onde vai a proposta do dono (RF-22); Assumption 7: o estado no Painel segue o `tasks.md` e os relatórios, não o `docs/STATUS.md`; §9 em dia | `2c83326` |
-| 29/11/2026 | — (revisão 5b e 7b do Gerente, B1, B2, B3, R4, R5) | "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa e de modo que ela consiga entender no seguimento dela depois. … define tudo, configura tudo, tapa todo erro, avalia tudo se já tá organizado e pronto, revisa, estrutura, e depois começa pela ordem adequada" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | topo com a ordem do dono para este PR (B1); botão de copiar, ordem dentro da fatia, retrospectiva e Documentador em lote passam a Assumptions 9 a 12 (B3); leitura dos revisores da 5b e o Revisor de código com lista de peças na Assumption 13 (R4); este PR é a parte (4) do 5a (R5); §6 com a faxina (B2); RF-23 volta a falar só da proposta de papel; §9 em dia | (este commit) |
+| 29/11/2026 | — (revisão 5b e 7b do Gerente, B1, B2, B3, R4, R5) | "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa e de modo que ela consiga entender no seguimento dela depois. … define tudo, configura tudo, tapa todo erro, avalia tudo se já tá organizado e pronto, revisa, estrutura, e depois começa pela ordem adequada" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | topo com a ordem do dono para este PR (B1); botão de copiar, ordem dentro da fatia, retrospectiva e Documentador em lote passam a Assumptions 9 a 12 (B3); leitura dos revisores da 5b e o Revisor de código com lista de peças na Assumption 13 (R4); este PR é a parte (4) do 5a (R5); §6 com a faxina (B2); RF-23 volta a falar só da proposta de papel; §9 em dia | `9336dca` |
+| 29/11/2026 | — (etapa 5, 2ª rodada, `revisao-5.md`) | — (sem fala nova; as Assumptions novas não decidem acesso, dado, dinheiro nem produção: a 14 só leva esses pontos ao dono, `AGENTS.md` §4) | Assumptions 15 a 18 com o texto que a 1ª rodada de revisão acrescentou (conversa que fecha antes do fim do sprint, branch e PR por fatia, rodada de revisão, conferência dos commits dos revisores); RF-05 e CA-02 com o campo (f) do Painel e o item do M2 (Auditor de risco, R2), na Assumption 14; as de processo viram 15 a 18; §7: o item 5a muda só o estado da parte (4); §9 com a fala da ordem gravada (`a919485`) | (este commit) |
