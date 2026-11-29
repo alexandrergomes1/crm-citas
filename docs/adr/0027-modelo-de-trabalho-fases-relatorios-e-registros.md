@@ -65,11 +65,13 @@
    `SessionStart` com origem `compact` segue no ADR 0026, para o PR das travas, E38·A1).
 7. **Este PR não espera o PR do item 5·0.** Os registros do Contexto 5 já estão aqui, com o mesmo texto da
    `fix/agenda-vazio-sem-bloquear`. A outra conversa segue naquela branch e, depois deste merge, traz a `previas`.
-   Previsão do merge (git): `docs/decisoes/`, `docs/BACKLOG.md` e a revisão da conversa 7dZ estão iguais nas duas
-   branches, então juntam sem conflito; o `docs/STATUS.md` muda dos dois lados, e a linha nova deste PR (plano §3.6)
-   fica num trecho que a `fix/` não mexeu (o ponto "E77·A, E79 e E80"), para o git juntar sem conflito. Se houver
-   conflito, o Documentador daquela branch resolve como no ADR 0026: mantém as duas mudanças, sem editar linha de
-   decisão, e a trava `decisao-com-prova` sai 0.
+   **O conflito é esperado.** O `git merge-tree` desta branch (`4b5a7d3`) com a `fix/` (`c9522f6`) mostra conflito
+   no `docs/STATUS.md` (4 trechos: as duas branches reescreveram o estado) e no `docs/BACKLOG.md` (1 trecho: a
+   faxina da fila desta branch). `docs/decisoes/` e a revisão da conversa 7dZ juntam sem conflito. Quem resolve: o
+   Documentador da `fix/`, ao trazer a `previas` depois deste merge, como no caso A do ADR 0026, e o Gerente de
+   projeto confere. No `docs/BACKLOG.md` fica a versão da `previas` (a `fix/` não tem mudança própria na fila); no
+   `docs/STATUS.md`, as duas mudanças, com o item 5·0 da `fix/` e o modelo de trabalho já juntado. Nenhuma linha de
+   decisão se edita, e a trava `decisao-com-prova` sai 0.
 8. **Texto escrito antes das etapas 5 e 5b.** Por ordem da conversa principal, o texto foi escrito direto nos
    arquivos (commits `436aa9f` a `cc494fe`) junto do plano, em vez de ficar copiado no plano §3 (como no PR #9). O
    texto exato que se revisa é o dos arquivos nesses commits; achado da 5 ou da 5b muda o arquivo, com nota no
@@ -94,9 +96,14 @@
   gravada na hora em `docs/decisoes/`.
 - Para desfazer: um ADR novo que substitui este; as linhas das decisões ficam (só se acrescenta).
 
+## Mudanças
+| Data | O que mudou | Motivo |
+|---|---|---|
+| 29/11/2026 | Decisão 7: o merge com a `fix/agenda-vazio-sem-bloquear` tem conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md`, resolvido pelo Documentador da `fix/` como no caso A do ADR 0026 (antes dizia que juntava sem conflito) | `git merge-tree` no `4b5a7d3`, depois da faxina da fila (`f63a0e9`) e do estado (`11d7e4a`) |
+
 ## Não verificado
 - Se um subagente tem a ferramenta de artefato do Claude para criar ou atualizar o Painel (Decisão 5).
 - Se a IA vê, sem gancho, o primeiro resumo automático (Decisão 6; ADR 0026).
-- O resultado real do merge com a `fix/agenda-vazio-sem-bloquear` (Decisão 7): previsto pela forma dos arquivos
-  (`git diff` entre as duas branches nesta sessão), sem rodar o merge.
+- A resolução do conflito com a `fix/agenda-vazio-sem-bloquear` (Decisão 7): o `git merge-tree` mostra onde está;
+  a resolução só se confere na `fix/`, depois deste merge.
 - Se os agentes de `.claude/agents/` carregados numa pasta de trabalho são os da branch ou os da pasta principal.

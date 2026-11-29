@@ -7,7 +7,7 @@
   arquivos antes de devolver; proibido `git stash`, `git reset --hard` e `git checkout -- <arquivo>`. **[P]** = pode
   rodar junto (os arquivos não se cruzam).
 - **Fatia:** este PR é uma fatia só, de texto. O limite de 10 tarefas por fatia (E80·2·A) vale depois do merge; aqui
-  são 12 (2 já feitas e 10 abertas), porque as etapas 5, 5b e 7b ainda correm pelas regras da `previas`.
+  são 16 (7 já feitas e 9 abertas), porque as etapas 5, 5b e 7b ainda correm pelas regras da `previas`.
 - **Texto:** o texto exato é o dos arquivos nos commits do plano §2 (ADR 0027, Decisão 8). Achado de revisão muda o
   arquivo e ganha linha em "Mudanças" do plano.
 
@@ -18,11 +18,12 @@
   skills (`d243986`) e papéis (`cc494fe`) (plano §3.1 a §3.5).
 
 ## Revisão do plano (etapas 5, 5b e 7b)
+- [x] **T-01a · Analista de requisitos:** a linha "Aprovação do dono" numa linha só, com as falas, a data e o link;
+  a trava `decisao-com-prova.mjs origin/previas` sai 0 · prova: `5d6aafa`.
 - [ ] **T-01 · Analista de requisitos (5):** análise do Spec Kit de spec, plano, tarefas, ADR 0027 e dos arquivos
-  da T-10, sem problema crítico, em `revisao-5.md`. Na mesma tarefa, a spec §8 com o fato do ADR 0027 (Contexto 5:
-  E77·A a E80·3·A já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". **Antes de tudo**, a linha "Aprovação do dono" numa linha
-  só, com as falas, a data e o link: a trava `decisao-com-prova.mjs origin/previas` lê só a primeira linha do campo e
-  hoje sai 1 ("sem: data, link da conversa"; conferido no `1a9849e`). A CI do job `travas` fica vermelha até isso.
+  da T-10, sem problema crítico, em `revisao-5.md`; e a spec §8 com o fato do ADR 0027 (Contexto 5: E77·A a E80·3·A
+  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". Aberta: o `5d6aafa` só mudou a linha da
+  aprovação; `revisao-5.md` não existe e a §8 da spec não mudou (conferido no `4b5a7d3`).
 - [ ] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
   confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
 - [ ] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano; com a
@@ -31,9 +32,17 @@
   sem "Bloqueia", em `revisao-7b.md`. Falhou: nada mais entra.
 
 ## Controle (plano §3.6 a §3.8)
-- [ ] **T-11 · Documentador (depois da T-04):** `docs/STATUS.md` (§3.6), `CHANGELOG.md` (§3.7) e `docs/BACKLOG.md`
+- [x] **T-11 · Documentador** · prova: `919b070`: `docs/STATUS.md` (§3.6), `CHANGELOG.md` (§3.7) e `docs/BACKLOG.md`
   (§3.8), num commit. Confere: `git diff origin/fix/agenda-vazio-sem-bloquear -- docs/STATUS.md` mostra a linha nova
   fora dos trechos que a `fix/` mudou; trava `decisao-com-prova.mjs origin/previas` com saída 0.
+
+## Faxina da auditoria do Gerente (`docs/auditorias/2026-11-29-pendencias.md`, gravada em `eef1759`)
+- [x] **T-12 · Documentador:** fila sem as 8 linhas já feitas ou decididas, com gatilho, papel e destino nas outras
+  (plano §3.8) · prova: `f63a0e9`; estado e versões em dia · prova: `11d7e4a` e `8d69a39`.
+- [x] **T-13 · Arquiteto:** status dos ADRs 0002 a 0006, 0018 e 0019 com a prova (0002 e 0003 seguem com a revisão
+  pendente, sem relatório gravado) · prova: `3bff8b9`.
+- [x] **T-14 · Engenheiro de segurança:** `SECURITY.md` §7 com o gitleaks e o Dependabot marcados, com prova em
+  `docs/auditorias/2026-11-29-seguranca-p7.md` · prova: `131e00b`.
 
 ## Revisão e merge (etapas 9 a 13)
 - [ ] **T-90 · Revisores (plano §2, coluna "Revisa"):** Gerente (`AGENTS.md`, guia, molde, papéis menos o dele,
@@ -47,7 +56,8 @@
 - [ ] **T-94 · Engenheiro de DevOps (13):** grava "Aprovação do merge" e junta só o commit autorizado.
 
 ## Depois do merge (fora deste PR)
-- [ ] **Documentador da `fix/agenda-vazio-sem-bloquear`:** ao trazer a `previas`, confere que o merge saiu sem
-  conflito (ou resolve como no ADR 0026, sem editar linha de decisão), atualiza a frase "viram regra só pelo PR de
-  processo, ainda por fazer" do `docs/STATUS.md` e, no lote, tira da fila as linhas cumpridas (plano §3.8). O
-  Gerente de projeto confere.
+- [ ] **Documentador da `fix/agenda-vazio-sem-bloquear`:** ao trazer a `previas`, resolve o conflito esperado (ADR
+  0027, Decisão 7), como no caso A do ADR 0026: `docs/BACKLOG.md` com a versão da `previas`; `docs/STATUS.md` com as
+  duas mudanças (o item 5·0 e o modelo de trabalho juntado, sem a frase "viram regra só pelo PR de processo, ainda
+  por fazer"); nenhuma linha de decisão editada; a trava `decisao-com-prova.mjs origin/previas` sai 0. O Gerente de
+  projeto confere.
