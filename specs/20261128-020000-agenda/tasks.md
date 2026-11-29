@@ -44,6 +44,8 @@
 - **Revisões da construção (29/11/2026; código T24 2ª parte e design T27 2ª rodada):** T19 com `CampoHorario` em
   `lista-horarios`, `acoes` em `Painel`/`Folha`, `Erro` sem frase, `dataLonga`/`dataPorExtenso` com `semAno` e
   maiúscula, nota embaixo do nome e pílula do agora; T21 com a tela que só compõe essas peças.
+- **R8, R9 e ressalva do design (29/11/2026):** T20 sem `pendingComponent` (`e90804f`); T21 com `useLeituraDoDia`,
+  `key` = dia pedido, `situacaoDaLeitura` com teste e a medida do branco da primeira pintura.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -177,7 +179,8 @@
   "Adicionar" e o pedido "abrir bloqueio" na memória; visibilidade de "Bloquear horário" por `useMatch({ from:
   '/_app/agenda', shouldThrow: false })`), `src/app/routes/_app/agenda.tsx` (**`ssr: false`**; `validateSearch` só
   `dia`; `loaderDeps` com `dia`; `loader` lê `equipe-guardada.ts` e chama `lerDia` com `estudioDaTela` e `{ dia,
-  escondidas }`; `pendingComponent` = `Carregando` com `pendingMs: 0`; a trava de sessão fica no `beforeLoad` do `_app.tsx`, nunca no
+  escondidas }` e devolve `{ dia, dados: Promise }` sem esperar a leitura (sem `pendingComponent`, `e90804f`); `errorComponent` só para
+  erro fora da leitura; a trava de sessão fica no `beforeLoad` do `_app.tsx`, nunca no
   de `/agenda`; ADR 0006 · D5) e `src/app/routes/_app/index.tsx`
   com `throw redirect({ to: '/agenda' })` no `beforeLoad` (RF-12; D16); apagar `src/app/paginas/inicio.tsx` e
   `inicio.test.tsx`; `e2e/inicio.spec.ts` prova o redirecionamento; em `e2e/escolher-estudio.spec.ts`, só o endereço
@@ -203,7 +206,13 @@
   `Painel`/`Folha` (saem `querySelector`, `insertBefore`, `createPortal` e `useLayoutEffect` do cabeçalho); erro só com
   o título e "Tentar de novo" (`Erro` sem `frase`); subtítulo por `dataLonga(..., { semAno: true })` de `campos.tsx`
   (sai a `dataLonga` de `agenda.tsx`); saem de `agenda.css` `.agenda-horario*`, `.agenda-bloqueio__opcoes` e
-  `.agenda__erro .ds-estado__frase:empty`.
+  `.agenda__erro .ds-estado__frase:empty`. **Leitura do dia na mesma árvore (R8, `plan.md` §5.6; D5):** `useLeituraDoDia`
+  dá carregando, pronta ou erro, com a leitura anterior à vista enquanto o mesmo dia é lido de novo; a tela com `key` =
+  dia pedido; Sua conta aberta não se perde quando a leitura chega. **R9:** a decisão de `useLeituraDoDia` sai para a
+  função pura **`situacaoDaLeitura`** (em `agenda.tsx`), com teste de unidade em `agenda.test.tsx` (sem leitura →
+  carregando; mesma fonte → pronta ou erro; mesmo dia com dados anteriores → pronta com eles; outro dia → carregando).
+  **Ressalva do design:** `e2e/agenda-estados.spec.ts` mede o branco da primeira pintura da área da Agenda com rede e CPU
+  lentas; se passar de 1 s, a área mostra o carregando já na primeira pintura.
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
   `plan.md` §7, **inclusive o botão Equipe ausente para a profissional e para a dona que é a única coluna** (L2), M =
   colunas que a pessoa pode ver (R5), a profissional que escondeu a própria coluna continua vendo-a (R6), a escolha do

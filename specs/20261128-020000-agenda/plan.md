@@ -49,6 +49,10 @@
   `dataPorExtenso`, as duas com `semAno` e começando com maiúscula (R4, ressalva a); nota "em desenvolvimento" do
   `MenuAcoes` embaixo do nome; a pílula do agora não cobre a hora cheia (`grade-agenda`, já no §10) (§5.6, §6, §10; ADR
   0006 · D12).
+- **R8 e R9 da revisão de código e ressalva do design (29/11/2026; texto ao código `e90804f`):** a rota da Agenda sem
+  `pendingComponent`: o `loader` devolve `{ dia, dados: Promise }`, `useLeituraDoDia` dá carregando, pronta ou erro na
+  mesma árvore e a tela tem `key` = dia pedido (§5.6; ADR 0006 · D5); `situacaoDaLeitura` pura com teste (R9) e a
+  medida do branco da primeira pintura no e2e (T21).
 - **R8 da revisão de código (29/11/2026; decisão técnica de escopo):** `e2e/entrar.spec.ts` entra no §10 só na
   `abrirSuaConta` (esperar o fim do carregando da Agenda, que passou a ser o destino de `/` pela RF-12);
   `e2e/preparo-global.ts` não abre para isso (§10, §12).
@@ -447,8 +451,15 @@ recusado com `entrada_invalida`.
   Escolher empresa) fica no `beforeLoad` do `_app.tsx` e nunca vai para o `beforeLoad` de `/agenda`**, que com `ssr:
   false` não roda no servidor; quem decide de fato é a porta 1 em cada ação. `validateSearch` só `dia`; sem `dia`, o servidor usa hoje no
   fuso. `loaderDeps` só com `dia`. O `loader` lê as colunas escondidas de `equipe-guardada.ts` (por `orgId`) e chama
-  `lerDia` com `estudioDaTela = context.sessao.orgId` (§2.7) e `{ dia, escondidas }`. `pendingComponent` = `Carregando`
-  (que já espera 0,3 s) com `pendingMs: 0`; `errorComponent` = o estado de erro. Ao mudar o "Equipe", a tela guarda a
+  `lerDia` com `estudioDaTela = context.sessao.orgId` (§2.7) e `{ dia, escondidas }`, e **devolve `{ dia, dados: Promise }` sem esperar
+  a leitura** (sem `pendingComponent` nem `pendingMs`, que saíram em `e90804f`). **`useLeituraDoDia`** (`paginas/agenda/agenda.tsx`)
+  dá `carregando`, `pronta` ou `erro` **na mesma árvore** da tela: relida no mesmo dia (depois de gravar, do Equipe ou
+  do "Tentar de novo" com dados à vista), a leitura anterior fica à vista até a nova chegar; em outro dia, carregando.
+  A tela é montada de novo com **`key` = dia pedido** (o do endereço), na hora do toque; a chegada da leitura não monta
+  nada de novo. O layout lê a mesma situação para a visibilidade de "Bloquear horário" (D18). **`errorComponent`** fica só
+  para erro fora da leitura (a moldura, o título e "Tentar de novo"). Motivo: R8 da revisão de código; uma árvore de
+  carregando à parte saía quando a leitura chegava e montava de novo a moldura, e Sua conta (folha ou menu aberto) se
+  perdia. Ao mudar o "Equipe", a tela guarda a
   escolha e chama `router.invalidate()`. Folha `agenda.css` pelo `head` com `?url`.
 - **`/` abre a Agenda (RF-12):** `src/app/routes/_app/index.tsx` passa a redirecionar para `/agenda` (`redirect` do
   TanStack Router no `beforeLoad`); `src/app/paginas/inicio.tsx` e `inicio.test.tsx` saem (só a rota os usa);
@@ -728,7 +739,8 @@ fica como está; vale o ADR 0021).
   (`_app.tsx` ainda não desenha a barra), só a vitrine e o `e2e/vitrine.spec.ts`. Não verificado: se quem usa entende o
   botão sem nome escrito.
 - **Rota `/agenda` sem SSR (D5):** a grade só aparece depois do `loader` no navegador. Não verificado: o que o servidor
-  desenha para a rota antes disso (o `pendingComponent` ou nada); o e2e do carregando prova. O caminho de `useMatch` com
+  desenha para a rota antes disso (nada da área da Agenda até o `loader` rodar no navegador); o e2e mede o branco da
+  primeira pintura (T21). O caminho de `useMatch` com
   a árvore gerada (D18) não foi rodado.
 - O §2.6 e o §2.7 tocam arquivos do Entrar já juntados: se os revisores de D10/D11 recusarem, RF-11 e o envelope ficam
   sem caminho e o plano volta à 5b.
