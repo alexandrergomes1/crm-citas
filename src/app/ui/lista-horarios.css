@@ -1,0 +1,60 @@
+/* Lista de horários (DESIGN.md §7b·14): itens 44; o atual com fundo --btn, forte e check. Só var(--...). */
+.ds-horarios {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--h-item-horario) * 6);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ds-horarios__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  flex: none;
+  min-height: var(--h-item-horario);
+  padding: 0 var(--sp-16);
+  border-radius: var(--r-pilula);
+  color: var(--ink);
+  font-size: var(--fs-texto);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.ds-horarios__item:hover {
+  background: var(--btn);
+}
+
+.ds-horarios__item--atual {
+  background: var(--btn);
+  font-weight: var(--fw-forte);
+}
+
+.ds-horarios__item:focus-visible {
+  outline-offset: calc(var(--foco-afastado) * -1);
+}
+
+/* Campo de horário (Início e Fim): botão de seleção em pílula com ▾ que abre a lista flutuante (§7b·14, §8) */
+.ds-campo-horario {
+  position: relative;
+}
+
+.ds-campo-horario__botao {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ds-campo-horario__lista {
+  top: calc(100% + var(--sp-4));
+  left: 0;
+  width: 100%;
+}
+
+.ds-campo-horario__lista .ds-horarios {
+  /* a lista é a referência do offsetTop: o horário atual abre à vista, no meio (ListaHorarios) */
+  position: relative;
+}

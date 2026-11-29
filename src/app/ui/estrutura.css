@@ -1,29 +1,53 @@
 /* Estrutura (RC-5, RC-18, RC-19; DESIGN.md §2, §4, §5, §8b). Só var(--...). */
 
-/* Agendar: círculo 52 preto, ícone branco, nome 11 forte */
-.ds-agendar {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-4);
-  min-width: var(--toque);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: var(--fs-11);
-  font-weight: var(--fw-forte);
-  line-height: var(--lh-titulo);
-}
-
-.ds-agendar__circulo {
+/* Botão do meio da barra de baixo: círculo 52 preto, ícone branco, sem nome escrito (DESIGN.md §5, §8b; E60·2) */
+.ds-adicionar {
   display: grid;
   place-items: center;
+  flex: none;
   width: var(--d-agendar);
   height: var(--d-agendar);
+  padding: 0;
+  border: 0;
   border-radius: var(--r-pilula);
   background: var(--ink);
   color: var(--card);
+}
+
+/* Folha "Adicionar" do botão do meio (src/app/paginas/adicionar.tsx; ADR 0006 · D18): linhas de lista com linha fina;
+   a opção que ainda não existe fica esmaecida 60 % no nome, com "em desenvolvimento" ao lado (DESIGN.md §8) */
+.ds-folha-opcoes__linha + .ds-folha-opcoes__linha {
+  border-top: var(--borda) solid var(--line);
+}
+
+.ds-folha-opcoes__botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  width: 100%;
+  min-height: var(--h-linha-lista);
+  padding: 0 var(--sp-8);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-texto);
+  font-weight: var(--fw-medio);
+  text-align: left;
+}
+
+.ds-folha-opcoes__nota {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-normal);
+  color: var(--ink2);
+}
+
+.ds-folha-opcoes__botao--em-desenvolvimento {
+  cursor: not-allowed;
+}
+
+.ds-folha-opcoes__botao--em-desenvolvimento .ds-folha-opcoes__nome {
+  opacity: var(--opac-desativado);
 }
 
 /* Barra do topo do computador: 64, separada por linha de 1 px */

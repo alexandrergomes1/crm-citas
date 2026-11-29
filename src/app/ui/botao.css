@@ -85,3 +85,39 @@
 .ds-botao-icone--claro {
   background: var(--btn);
 }
+
+/* Lupa da Agenda no celular: esmaecida e tocável, "em desenvolvimento" (DESIGN.md §7b·16, §8) */
+.ds-botao-icone--esmaecido {
+  opacity: var(--opac-desativado);
+}
+
+/* Atalho de motivo: pílula clara de 36, texto 13, área de toque 44 (DESIGN.md §7b·15) */
+.ds-atalho {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: calc(var(--h-atalho) + var(--sp-8));
+  min-width: calc(var(--h-atalho) + var(--sp-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pilula);
+  background: transparent;
+  color: var(--ink);
+}
+
+.ds-atalho__desenho {
+  display: inline-flex;
+  align-items: center;
+  height: var(--h-atalho);
+  padding: 0 var(--sp-12);
+  border-radius: var(--r-pilula);
+  background: var(--btn);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medio);
+  white-space: nowrap;
+}
+
+.ds-atalho:focus-visible {
+  outline-offset: calc(var(--foco-afastado) * -1);
+}

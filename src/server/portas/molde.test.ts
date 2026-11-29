@@ -100,7 +100,7 @@ describe('catálogo (CA-21)', () => {
     ['ação da lista no modo estudio', { nome: 'sessao.sair' }],
     ['ação da lista em outro modo', { nome: 'sessao.ler', sessao: 'pessoa' }],
     ['permissão "qualquer" no modo estudio', { permissao: 'qualquer' }],
-    ['chave fora do catálogo', { permissao: chave('agenda.remover') }],
+    ['chave fora do catálogo', { permissao: chave('agenda.exportar') }],
     ['módulo fora do catálogo', { permissao: chave('clientes.ver') }],
     ['chave de outro módulo que o do nome', { permissao: chave('caixa.ver') }],
     ['chave sem ponto', { permissao: chave('agenda') }],

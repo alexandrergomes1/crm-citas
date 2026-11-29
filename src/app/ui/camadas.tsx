@@ -3,130 +3,261 @@
 // (página de trás inerte, Esc fecha); o foco volta a quem abriu. Texto recebido pronto (RC-23).
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Botao, BotaoIcone } from './botao'
-import { Icone } from './icone'
+import { Icone, type NomeIcone } from './icone'
 
 export interface ItemMenu {
   id: string
   rotulo: string
   /** Excluir: texto vermelho */
   perigo?: boolean
+  /** a função ainda não existe: nome esmaecido, com a nota "em desenvolvimento", sem efeito (DESIGN.md §8) */
+  emDesenvolvimento?: boolean
+  /** a escolha atual (ex.: "Dia" no "Dia ▾"): o `check` ao lado (DESIGN.md §5) */
+  atual?: boolean
   onSelecionar?: () => void
 }
 
-export interface MenuAcoesProps {
+interface MenuAcoesBase {
   /** "Opções" (computador: botão claro "Opções ▾"; celular e linha: ⋮ com este nome) */
   nome: string
-  gatilho: 'botao' | 'icone'
   itens: readonly ItemMenu[]
   /** lado do botão em que o menu se alinha: 'inicio' (botão à esquerda) ou 'fim' (⋮ no fim da linha, barra do topo) */
   alinhar?: 'inicio' | 'fim'
+  /** nota embaixo do nome do item que ainda não existe: "em desenvolvimento" (recebido pronto, RC-23) */
+  notaEmDesenvolvimento?: string
 }
 
-export function MenuAcoes({ nome, gatilho, itens, alinhar = 'inicio' }: Readonly<MenuAcoesProps>) {
-  const [aberto, setAberto] = useState(false)
+/** Com o próprio gatilho (o jeito de sempre). */
+export interface MenuAcoesComGatilho extends MenuAcoesBase {
+  /**
+   * botao = claro ("Opções ▾", "Dia ▾"); principal = preto, a ação principal da tela ("+ Adicionar ▾", DESIGN.md §5;
+   * uma por tela); icone = ⋮
+   */
+  gatilho: 'botao' | 'principal' | 'icone'
+  /** ícone do gatilho com nome ("+ Adicionar ▾": plus; "Dia ▾": calendar-range) */
+  icone?: NomeIcone
+  disabled?: boolean
+  aberto?: undefined
+}
+
+/**
+ * Aberto por um gatilho de fora (ADR 0006 · D12; menu do horário vazio da grade no computador): quem usa diz se está
+ * aberto e fecha em onFechar; a âncora é o elemento que abriu, que dá a posição do menu e recebe o foco de volta.
+ */
+export interface MenuAcoesAbertoDeFora extends MenuAcoesBase {
+  gatilho?: undefined
+  aberto: boolean
+  onFechar: () => void
+  ancora: HTMLElement | null
+  /** topo do menu, à vista: "10:00 · Lia Moura" (DESIGN.md §7b·13); também o nome do menu no leitor */
+  titulo?: string
+}
+
+export type MenuAcoesProps = MenuAcoesComGatilho | MenuAcoesAbertoDeFora
+
+/** O que uma tecla faz no menu aberto (padrão Menu Button do APG): ir a um item, fechar com ou sem devolver o foco. */
+export function teclaDoMenu(
+  tecla: string,
+  atual: number,
+  ultimo: number,
+): { foco: number } | { fechar: 'devolvendo' | 'sem-foco' } | null {
+  if (tecla === 'Escape') return { fechar: 'devolvendo' }
+  if (tecla === 'Tab') return { fechar: 'sem-foco' }
+  const destino: Record<string, number> = {
+    ArrowDown: atual >= ultimo ? 0 : atual + 1,
+    ArrowUp: atual <= 0 ? ultimo : atual - 1,
+    Home: 0,
+    End: ultimo,
+  }
+  const alvo = destino[tecla]
+  return alvo === undefined ? null : { foco: alvo }
+}
+
+/** Fecha o menu aberto de fora: avisa quem usa e, se pedido, devolve o foco à âncora. */
+export function fecharAbertoDeFora(
+  props: Readonly<{ onFechar: () => void; ancora: { focus: () => void } | null }>,
+  devolverFoco: boolean,
+) {
+  props.onFechar()
+  if (devolverFoco) props.ancora?.focus()
+}
+
+export function MenuAcoes(props: Readonly<MenuAcoesProps>) {
+  const { nome, itens, alinhar = 'inicio', notaEmDesenvolvimento } = props
+  const deFora = props.aberto !== undefined
+  const [abertoProprio, setAbertoProprio] = useState(false)
+  const aberto = props.aberto ?? abertoProprio
   const idMenu = useId()
   const botao = useRef<HTMLButtonElement>(null)
   const raiz = useRef<HTMLDivElement>(null)
   const refs = useRef<Array<HTMLButtonElement | null>>([])
   const lista = useRef<HTMLDivElement>(null)
+  // a âncora e o onFechar mais novos, para os efeitos não dependerem de cada render; useLayoutEffect, para já valer
+  // no cálculo da posição logo abaixo (os efeitos de layout rodam na ordem em que aparecem)
+  const deForaAgora = useRef(props)
+  useLayoutEffect(() => {
+    deForaAgora.current = props
+  })
 
-  // O menu aberto fica dentro da tela, a --margem de cada borda (DESIGN.md §4): desloca só o que sobrar
+  // O menu aberto fica dentro da tela, a --margem de cada borda (DESIGN.md §4): desloca só o que sobrar.
+  // Aberto de fora: fica logo abaixo da âncora; se não cabe embaixo, logo acima.
   useLayoutEffect(() => {
     const el = lista.current
     if (!aberto || !el) return
-    el.style.setProperty('--desloca-menu', '0')
-    const margem = Number.parseFloat(getComputedStyle(el).getPropertyValue('--margem')) || 0
-    const r = el.getBoundingClientRect()
+    const estilo = getComputedStyle(el)
+    const margem = Number.parseFloat(estilo.getPropertyValue('--margem')) || 0
     const largura = document.documentElement.clientWidth
+    if (deFora) {
+      const atual = deForaAgora.current
+      const ancora = atual.aberto !== undefined ? atual.ancora : null
+      if (!ancora) return
+      const folga = Number.parseFloat(estilo.getPropertyValue('--sp-4')) || 0
+      const a = ancora.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      const altura = document.documentElement.clientHeight
+      const x = Math.min(Math.max(a.left, margem), largura - margem - r.width)
+      const embaixo = a.bottom + folga
+      const y = embaixo + r.height <= altura - margem ? embaixo : Math.max(margem, a.top - folga - r.height)
+      el.style.setProperty('--ancora-x', `${Math.round(x)}px`)
+      el.style.setProperty('--ancora-y', `${Math.round(y)}px`)
+      return
+    }
+    el.style.setProperty('--desloca-menu', '0')
+    const r = el.getBoundingClientRect()
     let desloca = 0
     if (r.right > largura - margem) desloca = largura - margem - r.right
     if (r.left + desloca < margem) desloca = margem - r.left
     el.style.setProperty('--desloca-menu', `${desloca}px`)
-  }, [aberto])
+  }, [aberto, deFora])
 
   useEffect(() => {
     if (!aberto) return
     refs.current[0]?.focus()
     function fora(evento: MouseEvent) {
-      if (raiz.current && !raiz.current.contains(evento.target as Node)) setAberto(false)
+      const alvo = evento.target as Node
+      if (deFora) {
+        const atual = deForaAgora.current
+        if (atual.aberto === undefined) return
+        if (lista.current?.contains(alvo) || atual.ancora?.contains(alvo)) return
+        atual.onFechar()
+        return
+      }
+      if (raiz.current && !raiz.current.contains(alvo)) setAbertoProprio(false)
     }
     document.addEventListener('mousedown', fora)
     return () => document.removeEventListener('mousedown', fora)
-  }, [aberto])
+  }, [aberto, deFora])
 
   function fechar(devolverFoco: boolean) {
-    setAberto(false)
+    const atual = deForaAgora.current
+    if (atual.aberto !== undefined) {
+      fecharAbertoDeFora(atual, devolverFoco)
+      return
+    }
+    setAbertoProprio(false)
     if (devolverFoco) botao.current?.focus()
   }
 
   function tecladoMenu(evento: KeyboardEvent<HTMLDivElement>) {
     const atual = refs.current.findIndex((el) => el === document.activeElement)
-    const ultimo = itens.length - 1
-    const destino: Record<string, number> = {
-      ArrowDown: atual >= ultimo ? 0 : atual + 1,
-      ArrowUp: atual <= 0 ? ultimo : atual - 1,
-      Home: 0,
-      End: ultimo,
-    }
-    if (evento.key === 'Escape') {
-      evento.preventDefault()
-      fechar(true)
+    const acao = teclaDoMenu(evento.key, atual, itens.length - 1)
+    if (!acao) return
+    if ('fechar' in acao) {
+      if (acao.fechar === 'devolvendo') evento.preventDefault()
+      fechar(acao.fechar === 'devolvendo')
       return
     }
-    if (evento.key === 'Tab') {
-      fechar(false)
-      return
-    }
-    const alvo = destino[evento.key]
-    if (alvo === undefined) return
     evento.preventDefault()
-    refs.current[alvo]?.focus()
+    refs.current[acao.foco]?.focus()
   }
 
   function tecladoBotao(evento: KeyboardEvent<HTMLButtonElement>) {
     if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
       evento.preventDefault()
-      setAberto(true)
+      setAbertoProprio(true)
     }
   }
 
+  const botoesDosItens = itens.map((item, indice) => (
+    <button
+      key={item.id}
+      ref={(el) => {
+        refs.current[indice] = el
+      }}
+      type="button"
+      role="menuitem"
+      tabIndex={-1}
+      aria-disabled={item.emDesenvolvimento ? true : undefined}
+      className={[
+        'ds-menu__item',
+        item.perigo ? 'ds-menu__item--perigo' : '',
+        item.emDesenvolvimento ? 'ds-menu__item--em-desenvolvimento' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      onClick={() => {
+        if (item.emDesenvolvimento) return
+        item.onSelecionar?.()
+        fechar(true)
+      }}
+    >
+      {item.emDesenvolvimento || item.atual ? (
+        <>
+          {item.emDesenvolvimento && notaEmDesenvolvimento ? (
+            // a nota na linha de baixo, alinhada ao nome (ADR 0006 · D12): ao lado, o menu estreito quebra em duas colunas
+            <span className="ds-menu__textos">
+              <span className="ds-menu__rotulo">{item.rotulo}</span>{' '}
+              <span className="ds-menu__nota">{notaEmDesenvolvimento}</span>
+            </span>
+          ) : (
+            <span className="ds-menu__rotulo">{item.rotulo}</span>
+          )}
+          {item.atual ? <Icone nome="check" tamanho="18" /> : null}
+        </>
+      ) : (
+        item.rotulo
+      )}
+    </button>
+  ))
+
+  if (props.aberto !== undefined) {
+    const titulo = props.titulo
+    return (
+      <div ref={lista} className="ds-menu__lista ds-menu__lista--ancorado" hidden={!aberto} onKeyDown={tecladoMenu}>
+        {titulo ? (
+          <p className="ds-menu__topo" aria-hidden="true">
+            {titulo}
+          </p>
+        ) : null}
+        <div id={idMenu} role="menu" aria-label={titulo ?? nome} className="ds-menu__itens">
+          {botoesDosItens}
+        </div>
+      </div>
+    )
+  }
+
+  const { gatilho, icone, disabled } = props
   const comum = {
     ref: botao,
+    disabled,
     'aria-haspopup': 'menu' as const,
     'aria-expanded': aberto,
     'aria-controls': idMenu,
-    onClick: () => setAberto((a) => !a),
+    onClick: () => setAbertoProprio((a) => !a),
     onKeyDown: tecladoBotao,
   }
 
   return (
     <div className="ds-menu" ref={raiz}>
-      {gatilho === 'botao' ? (
-        <Botao {...comum} variante="claro" seta>
+      {gatilho === 'icone' ? (
+        <BotaoIcone {...comum} nome={nome} icone="ellipsis-vertical" />
+      ) : (
+        <Botao {...comum} variante={gatilho === 'principal' ? 'principal' : 'claro'} icone={icone} seta>
           {nome}
         </Botao>
-      ) : (
-        <BotaoIcone {...comum} nome={nome} icone="ellipsis-vertical" />
       )}
       <div ref={lista} id={idMenu} role="menu" aria-label={nome} className={`ds-menu__lista ds-menu__lista--${alinhar}`} hidden={!aberto} onKeyDown={tecladoMenu}>
-        {itens.map((item, indice) => (
-          <button
-            key={item.id}
-            ref={(el) => {
-              refs.current[indice] = el
-            }}
-            type="button"
-            role="menuitem"
-            tabIndex={-1}
-            className={item.perigo ? 'ds-menu__item ds-menu__item--perigo' : 'ds-menu__item'}
-            onClick={() => {
-              item.onSelecionar?.()
-              fechar(true)
-            }}
-          >
-            {item.rotulo}
-          </button>
-        ))}
+        {botoesDosItens}
       </div>
     </div>
   )
@@ -171,9 +302,11 @@ interface CamadaProps {
   nomeFechar?: string
   children: ReactNode
   rodape?: ReactNode
+  /** ações no cabeçalho, antes do ✕ (o ⋮ do bloqueio, DESIGN.md §7b·17); só folha e painel */
+  acoes?: ReactNode
 }
 
-function Camada({ tipo, aberta, onFechar, titulo, nomeFechar, children, rodape }: Readonly<CamadaProps>) {
+function Camada({ tipo, aberta, onFechar, titulo, nomeFechar, children, rodape, acoes }: Readonly<CamadaProps>) {
   const dialogo = useRef<HTMLDialogElement>(null)
   const anterior = useRef<HTMLElement | null>(null)
   const idTitulo = useId()
@@ -207,6 +340,7 @@ function Camada({ tipo, aberta, onFechar, titulo, nomeFechar, children, rodape }
         <h2 id={idTitulo} className="ds-camada__titulo">
           {titulo}
         </h2>
+        {acoes ? <div className="ds-camada__acoes">{acoes}</div> : null}
         {nomeFechar ? <BotaoIcone nome={nomeFechar} icone="x" onClick={() => dialogo.current?.close()} /> : null}
       </div>
       <div className="ds-camada__corpo">{children}</div>
@@ -265,6 +399,8 @@ export interface FolhaPainelProps {
   children: ReactNode
   /** botões do rodapé; o de confirmar é o preto da camada */
   rodape?: ReactNode
+  /** ações no cabeçalho, depois do título e antes do ✕ (ordem do DESIGN.md §7b·17: ⋮ e depois ✕) */
+  acoes?: ReactNode
 }
 
 /** Folha de baixo (celular): canto 28 no topo */

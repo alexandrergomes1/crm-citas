@@ -28,7 +28,7 @@ describe('CA-20 · arquivos de idioma', () => {
   })
 
   it('tem os blocos da base comum (ADR 0018 · D15)', () => {
-    expect(Object.keys(TEXTOS.pt)).toEqual(['comum', 'erros', 'entrar', 'escolherEstudio', 'suaConta'])
+    expect(Object.keys(TEXTOS.pt)).toEqual(['comum', 'erros', 'entrar', 'escolherEstudio', 'suaConta', 'navegacao', 'agenda'])
   })
 
   it.each(IDIOMAS)('%s tem exatamente as chaves do pt', (idioma) => {

@@ -28,6 +28,27 @@
   right: 0;
 }
 
+/* Aberto de fora (ADR 0006 · D12): preso à âncora, na tela, pela posição que a peça calcula */
+.ds-menu__lista--ancorado {
+  position: fixed;
+  top: var(--ancora-y, 0);
+  left: var(--ancora-x, 0);
+  translate: none;
+}
+
+/* Topo do menu aberto de fora: "10:00 · Lia Moura" (DESIGN.md §7b·13) */
+.ds-menu__topo {
+  padding: var(--sp-4) var(--sp-12) var(--sp-8);
+  color: var(--ink2);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-forte);
+}
+
+.ds-menu__itens {
+  display: flex;
+  flex-direction: column;
+}
+
 .ds-menu__lista[hidden] {
   display: none;
 }
@@ -52,6 +73,41 @@
 
 .ds-menu__item--perigo {
   color: var(--danger);
+}
+
+/* Item que ainda não existe: nome esmaecido 60 %, "em desenvolvimento" legível na linha de baixo, alinhado ao nome
+   (DESIGN.md §8; ADR 0006 · D12); item atual com o check à direita (DESIGN.md §5) */
+.ds-menu__rotulo {
+  flex: 1;
+}
+
+.ds-menu__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--sp-4) 0;
+}
+
+.ds-menu__nota {
+  font-size: var(--fs-13);
+  color: var(--ink2);
+}
+
+.ds-menu__item .ds-ic {
+  margin-left: var(--sp-12);
+}
+
+.ds-menu__item--em-desenvolvimento {
+  cursor: not-allowed;
+}
+
+.ds-menu__item--em-desenvolvimento .ds-menu__rotulo {
+  opacity: var(--opac-desativado);
+}
+
+.ds-menu__item--em-desenvolvimento:hover {
+  background: transparent;
 }
 
 /* <dialog>: a tela de trás não conta (sem cor de fundo extra: o DESIGN.md não define uma) */
@@ -111,6 +167,13 @@
 .ds-camada__titulo {
   flex: 1;
   font-size: var(--fs-18);
+}
+
+/* Ações do cabeçalho (o ⋮), antes do ✕ (§7b·17) */
+.ds-camada__acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
 }
 
 .ds-camada__corpo {

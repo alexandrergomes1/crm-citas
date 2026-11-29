@@ -1,7 +1,7 @@
 // Vitrine do design system (spec RV-1 a RV-3; plan.md §6.3). Página interna, dados fictícios (vitrine-dados.ts).
 // Cada quadro é uma região com título, sobre superfície branca, com no máximo uma ação preta.
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import { Botao, BotaoIcone } from '@/app/ui/botao'
+import { Botao, BotaoAtalho, BotaoIcone } from '@/app/ui/botao'
 import { Contador } from '@/app/ui/contador'
 import { Seletor } from '@/app/ui/seletor'
 import {
@@ -10,6 +10,7 @@ import {
   CampoData,
   CampoMultilinha,
   CampoSelecao,
+  CampoSoLeitura,
   CampoTexto,
   Caixinha,
   Interruptor,
@@ -19,7 +20,7 @@ import { Bloco, CabecalhoGrupo, LinhaLista, Lista, ResumoValores, Tabela, catego
 import { Aviso, Folha, Janelinha, LinhaQueAbre, MenuAcoes, MenuAcoesLinha, Painel } from '@/app/ui/camadas'
 import { Carregando, EstadoVazio, Erro, SemResultado } from '@/app/ui/estados'
 import {
-  Agendar,
+  BotaoAdicionar,
   BarraBaixo,
   BarraTopo,
   CabecalhoCelular,
@@ -28,15 +29,24 @@ import {
   Submenu,
 } from '@/app/ui/estrutura'
 import { Bolinha, InicialEstudio, LinhaDoTempo, SuaConta } from '@/app/ui/conteudo'
+import { FolhaAdicionar } from './adicionar'
+import { AvisoTeto, GradeAgenda } from '@/app/ui/grade-agenda'
+import { SeletorData } from '@/app/ui/seletor-data'
+import { CampoHorario, ListaHorarios } from '@/app/ui/lista-horarios'
 import {
   acoesLinha,
+  atalhosMotivo,
   barraBaixo,
   clientes,
+  colunasAgenda,
+  horariosAgenda,
+  horasAgenda,
   linhaDoTempo,
   menuPrincipal,
   secoesCatalogo,
   secoesFormularios,
   servicos,
+  textosAdicionar,
   tokensCor,
   tokensEspaco,
   tokensRaio,
@@ -130,6 +140,16 @@ export function Vitrine() {
   const [janelinha, setJanelinha] = useState(false)
   const [folha, setFolha] = useState(false)
   const [painel, setPainel] = useState(false)
+  const [adicionar, setAdicionar] = useState(false)
+  const [adicionarBarra, setAdicionarBarra] = useState(false)
+  const [dia, setDia] = useState('2026-12-04')
+  const [inicio, setInicio] = useState('10:00')
+  const [inicioCampo, setInicioCampo] = useState('10:00')
+  const [motivo, setMotivo] = useState('')
+  const [avisoLupa, setAvisoLupa] = useState('')
+  const [vazioAberto, setVazioAberto] = useState(false)
+  const [menuDeFora, setMenuDeFora] = useState(false)
+  const [ancoraMenu, setAncoraMenu] = useState<HTMLButtonElement | null>(null)
 
   const conteudoFiltros = (
     <>
@@ -257,11 +277,18 @@ export function Vitrine() {
           </Fila>
         </Quadro>
 
-        <Quadro titulo="RC-5 · Agendar">
+        <Quadro titulo="RC-5 · Adicionar">
           <Fila>
-            <Agendar rotulo="Agendar" />
+            <BotaoAdicionar rotulo={textosAdicionar.adicionar} aberto={adicionar} onClick={() => setAdicionar(true)} />
           </Fila>
-          <Legenda>Círculo 52 preto, no meio da barra de baixo</Legenda>
+          <Legenda>Botão do meio da barra de baixo: círculo 52 preto, só o ícone; o nome fica no leitor. Abre a folha Adicionar.</Legenda>
+          <FolhaAdicionar
+            aberta={adicionar}
+            onFechar={() => setAdicionar(false)}
+            textos={textosAdicionar}
+            podeBloquear
+            onEscolher={() => undefined}
+          />
         </Quadro>
 
         <Quadro titulo="RC-6 · Seletor">
@@ -459,6 +486,43 @@ export function Vitrine() {
           <Legenda>Opções e ⋮: branco com sombra; Editar · Duplicar · Arquivar · Excluir</Legenda>
         </Quadro>
 
+        <Quadro titulo="Agenda · + Adicionar ▾">
+          <Fila>
+            <MenuAcoes
+              nome={textosAdicionar.adicionar}
+              gatilho="principal"
+              icone="plus"
+              itens={[
+                { id: 'novoAgendamento', rotulo: textosAdicionar.novoAgendamento, emDesenvolvimento: true },
+                { id: 'bloquearHorario', rotulo: textosAdicionar.bloquearHorario },
+              ]}
+              notaEmDesenvolvimento={textosAdicionar.emDesenvolvimento}
+            />
+          </Fila>
+          <Legenda>Gatilho preto (a ação principal da tela) · item que ainda não existe, esmaecido e com a nota</Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Menu aberto de fora">
+          <Fila>
+            <Botao ref={setAncoraMenu} variante="claro" aria-haspopup="menu" aria-expanded={menuDeFora} onClick={() => setMenuDeFora((a) => !a)}>
+              Horário 10:00
+            </Botao>
+          </Fila>
+          <MenuAcoes
+            nome={textosAdicionar.adicionar}
+            aberto={menuDeFora}
+            onFechar={() => setMenuDeFora(false)}
+            ancora={ancoraMenu}
+            titulo="10:00 · Lia Moura"
+            itens={[
+              { id: 'novoAgendamento', rotulo: textosAdicionar.novoAgendamento, emDesenvolvimento: true },
+              { id: 'bloquearHorario', rotulo: textosAdicionar.bloquearHorario },
+            ]}
+            notaEmDesenvolvimento={textosAdicionar.emDesenvolvimento}
+          />
+          <Legenda>Aberto por um gatilho de fora (o horário vazio da grade): preso a ele, e o foco volta a ele</Legenda>
+        </Quadro>
+
         <Quadro titulo="RC-14 · Janelinha de confirmação">
           <Fila>
             <Botao variante="claro" onClick={() => setJanelinha(true)}>
@@ -592,7 +656,14 @@ export function Vitrine() {
               nome="Navegação principal"
               itens={barraBaixo}
               atual="mais"
-              agendar={{ rotulo: 'Agendar' }}
+              adicionar={{ rotulo: textosAdicionar.adicionar, aberto: adicionarBarra, onClick: () => setAdicionarBarra(true) }}
+            />
+            <FolhaAdicionar
+              aberta={adicionarBarra}
+              onFechar={() => setAdicionarBarra(false)}
+              textos={textosAdicionar}
+              podeBloquear
+              onEscolher={() => undefined}
             />
           </div>
         </Quadro>
@@ -622,6 +693,77 @@ export function Vitrine() {
               </>
             }
           />
+        </Quadro>
+
+        <Quadro titulo="Agenda · Grade do dia" largo>
+          <AvisoTeto mensagem="Há mais de 200 pessoas na agenda. Aparecem só as 200 primeiras, em ordem de nome." />
+          <div className="vt-agenda">
+            <GradeAgenda
+              nome="Agenda de sex, 4 dez 2026"
+              horas={horasAgenda}
+              agora={{ minuto: 162, rotulo: '10:42', nomeLeitor: 'Agora, 10:42' }}
+              colunas={colunasAgenda.map((c) =>
+                c.id === 'p3'
+                  ? {
+                      ...c,
+                      vazio: {
+                        inicioMin: 180,
+                        rotulo: '11:00 · Sem nome',
+                        escolhido: true,
+                        aberto: vazioAberto,
+                        onAbrir: () => setVazioAberto((a) => !a),
+                      },
+                    }
+                  : c,
+              )}
+            />
+          </div>
+          <Legenda>
+            Faixa 08:00–20:00 · cabeçalho 44 com bolinha 24 · cartões nos três tamanhos · três lado a lado e o "+N" · linha do
+            agora · horário vazio escolhido com canto 10 · "Sem nome" com o ícone na bolinha
+          </Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Data">
+          <Fila>
+            <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="botao" onMudar={setDia} />
+            <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="pilula" onMudar={setDia} />
+            <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="botao" semAno onMudar={setDia} />
+            <SeletorData valor={dia} idioma="pt" rotuloEscolher="escolher data" desenho="pilula" semAno onMudar={setDia} />
+          </Fila>
+          <Legenda>Botão ▾ abaixo do título (celular) · pílula com o calendário (computador) · os dois sem o ano, como na Agenda</Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Lista de horários">
+          <ListaHorarios nome="Início" opcoes={horariosAgenda} valor={inicio} onEscolher={setInicio} />
+          <Legenda>De 15 em 15 min, sem digitar; itens 44; o atual com fundo claro, forte e o visto</Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Campo de horário">
+          <CampoHorario rotulo="Início" obrigatorio opcoes={horariosAgenda} valor={inicioCampo} onEscolher={setInicioCampo} />
+          <Legenda>Início e Fim do bloqueio: pílula com ▾ que abre a lista de horários; Esc e escolher fecham, tocar fora fecha</Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Bloqueio">
+          <CampoSoLeitura rotulo="Profissional" obrigatorio valor="Lia Moura" motivo="Você bloqueia só a sua agenda." />
+          <Fila>
+            {atalhosMotivo.map((a) => (
+              <BotaoAtalho key={a} onClick={() => setMotivo(a)}>
+                {a}
+              </BotaoAtalho>
+            ))}
+          </Fila>
+          <CampoTexto rotulo="Motivo" placeholder="Exemplo: almoço" value={motivo} onChange={(e) => setMotivo(e.target.value)} autoComplete="off" />
+          <Legenda>Lupa esmaecida tocável do celular</Legenda>
+          <Fila>
+            <BotaoIcone
+              nome="Buscar na agenda, em desenvolvimento"
+              icone="search"
+              esmaecido
+              onClick={() => setAvisoLupa('A busca na Agenda está em desenvolvimento.')}
+            />
+          </Fila>
+          <Aviso mensagem={avisoLupa} />
         </Quadro>
       </div>
     </main>

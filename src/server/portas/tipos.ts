@@ -25,6 +25,12 @@ export type ContextoEstudio = {
   readonly orgId: string
   /** `todos` ou `proprios`; o que "próprios" quer dizer é regra do módulo (ADR 0020 · D3). */
   readonly alcance: Alcance
+  /**
+   * Alcance de cada chave do módulo da ação, pela mesma rotina protegida da porta 3; chave ausente = não pode
+   * (ADR 0006 · D11; plan.md §2.6). **Só para devolver à tela** (esconder botões, RF-11): autoriza só `alcance`.
+   * Nenhuma ação usa `alcances` para autorizar a si mesma nem a outra; quem autoriza é a porta 3 de cada ação e o banco.
+   */
+  readonly alcances: Readonly<Partial<Record<Chave, Alcance>>>
   readonly idioma: Idioma
   readonly fuso: string
   readonly moeda: string

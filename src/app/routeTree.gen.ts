@@ -14,6 +14,7 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as EscolherEstudioRouteImport } from './routes/escolher-estudio'
 import { Route as VitrineRouteImport } from './routes/vitrine'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppAgendaRouteImport } from './routes/_app/agenda'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -39,17 +40,24 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAgendaRoute = AppAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/entrar': typeof EntrarRoute
   '/escolher-estudio': typeof EscolherEstudioRoute
   '/vitrine': typeof VitrineRoute
+  '/agenda': typeof AppAgendaRoute
 }
 export interface FileRoutesByTo {
   '/entrar': typeof EntrarRoute
   '/escolher-estudio': typeof EscolherEstudioRoute
   '/vitrine': typeof VitrineRoute
+  '/agenda': typeof AppAgendaRoute
   '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -58,19 +66,21 @@ export interface FileRoutesById {
   '/entrar': typeof EntrarRoute
   '/escolher-estudio': typeof EscolherEstudioRoute
   '/vitrine': typeof VitrineRoute
+  '/_app/agenda': typeof AppAgendaRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/entrar' | '/escolher-estudio' | '/vitrine'
+  fullPaths: '/' | '/entrar' | '/escolher-estudio' | '/vitrine' | '/agenda'
   fileRoutesByTo: FileRoutesByTo
-  to: '/entrar' | '/escolher-estudio' | '/vitrine' | '/'
+  to: '/entrar' | '/escolher-estudio' | '/vitrine' | '/agenda' | '/'
   id:
     | '__root__'
     | '/_app'
     | '/entrar'
     | '/escolher-estudio'
     | '/vitrine'
+    | '/_app/agenda'
     | '/_app/'
   fileRoutesById: FileRoutesById
 }
@@ -118,14 +128,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/agenda': {
+      id: '/_app/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AppAgendaRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppAgendaRoute: typeof AppAgendaRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAgendaRoute: AppAgendaRoute,
   AppIndexRoute: AppIndexRoute,
 }
 

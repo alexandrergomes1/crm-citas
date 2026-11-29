@@ -1,0 +1,52 @@
+/* Data da Agenda (DESIGN.md §7b·6). Só var(--...). */
+.ds-seletor-data {
+  position: relative;
+  display: inline-flex;
+}
+
+.ds-seletor-data__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-ic);
+  min-height: var(--toque);
+  min-width: var(--toque);
+  border: 0;
+  border-radius: var(--r-pilula);
+  color: var(--ink);
+  font-weight: var(--fw-medio);
+  white-space: nowrap;
+}
+
+/* Celular: texto 13 com ▾, sem fundo, abaixo do título */
+.ds-seletor-data__botao--botao {
+  padding: 0 var(--sp-4);
+  background: transparent;
+  color: var(--ink2);
+  font-size: var(--fs-13);
+}
+
+/* Computador: pílula clara com o calendário */
+.ds-seletor-data__botao--pilula {
+  height: var(--h-controle);
+  padding: 0 var(--sp-16);
+  background: var(--btn);
+  font-size: var(--fs-texto);
+}
+
+.ds-seletor-data__botao:disabled {
+  opacity: var(--opac-desativado);
+  cursor: not-allowed;
+}
+
+/* O calendário do navegador fica embaixo do botão, invisível: só ancora o seletor que abre */
+.ds-seletor-data__nativo {
+  position: absolute;
+  bottom: 0;
+  left: var(--sp-16);
+  width: var(--borda);
+  height: var(--borda);
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}

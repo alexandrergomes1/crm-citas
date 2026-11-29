@@ -165,6 +165,40 @@ export function CampoMultilinha({ rotulo, obrigatorio, erro, rows = 3, ...resto 
   )
 }
 
+export interface CampoSoLeituraProps {
+  rotulo: string
+  obrigatorio?: boolean
+  /** o valor já pronto: "Lia Moura", "Sem nome" */
+  valor: string
+  /** por que não se muda: "Você bloqueia só a sua agenda." */
+  motivo: string
+}
+
+/**
+ * Campo só leitura: fundo --page, sem contorno, com a frase do motivo embaixo, ligada ao campo (DESIGN.md §7b·9;
+ * E55·3·A). Continua no foco e no leitor, com o valor e o motivo.
+ */
+export function CampoSoLeitura({ rotulo, obrigatorio, valor, motivo }: Readonly<CampoSoLeituraProps>) {
+  const id = useId()
+  const idMotivo = `${id}-motivo`
+  return (
+    <div className="ds-campo">
+      <label htmlFor={id} className="ds-campo__rotulo">
+        {rotulo}
+        {obrigatorio ? (
+          <span className="ds-campo__obrigatorio" aria-hidden="true">
+            {' *'}
+          </span>
+        ) : null}
+      </label>
+      <input id={id} type="text" readOnly value={valor} aria-describedby={idMotivo} className="ds-campo__controle ds-campo__controle--so-leitura" />
+      <p id={idMotivo} className="ds-campo__motivo">
+        {motivo}
+      </p>
+    </div>
+  )
+}
+
 export interface OpcaoSelecao {
   valor: string
   rotulo: string
@@ -201,18 +235,50 @@ export function CampoSelecao({ rotulo, obrigatorio, erro, opcoes, ...resto }: Re
   )
 }
 
-/**
- * Data por extenso no idioma do estúdio, como na imagem 06 ("sex, 4 dez 2026"), pelo Intl.
- * Recebe e devolve a data no formato ISO (AAAA-MM-DD); a conta é em UTC para não trocar o dia pelo fuso.
- */
-export function dataPorExtenso(iso: string, idioma: string): string {
+export interface OpcoesDaData {
+  /** sem o ano: "Sex, 4 dez" (botão ▾ e pílula da Agenda, subtítulo do computador) */
+  semAno?: boolean
+}
+
+/** A data de `AAAA-MM-DD` em UTC (a conta não troca o dia pelo fuso da máquina); fora da forma, null. */
+function dataUtc(iso: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
-  if (!m) return ''
-  const data = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
+  return m ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : null
+}
+
+/** A primeira letra em maiúscula, no idioma: a data começa o rótulo de um controle (ADR 0006 · D12). */
+function comMaiuscula(texto: string, idioma: string): string {
+  return texto.charAt(0).toLocaleUpperCase(idioma) + texto.slice(1)
+}
+
+/**
+ * Data por extenso, curta, no idioma do estúdio, como na imagem 06 ("Sex, 4 dez 2026"; com `semAno`, "Sex, 4 dez"),
+ * pelo Intl. Recebe a data no formato ISO (AAAA-MM-DD); texto fora da forma → vazio.
+ */
+export function dataPorExtenso(iso: string, idioma: string, opcoes: OpcoesDaData = {}): string {
+  const data = dataUtc(iso)
+  if (!data) return ''
   // cada parte sozinha: junta, o Intl troca o mês por número em alguns idiomas (ex.: pt-PT)
-  const parte = (opcoes: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(idioma, { ...opcoes, timeZone: 'UTC' }).format(data).replace(/\.$/, '')
-  return `${parte({ weekday: 'short' })}, ${parte({ day: 'numeric' })} ${parte({ month: 'short' })} ${parte({ year: 'numeric' })}`
+  const parte = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(idioma, { ...o, timeZone: 'UTC' }).format(data).replace(/\.$/, '')
+  const semAno = `${parte({ weekday: 'short' })}, ${parte({ day: 'numeric' })} ${parte({ month: 'short' })}`
+  return comMaiuscula(opcoes.semAno ? semAno : `${semAno} ${parte({ year: 'numeric' })}`, idioma)
+}
+
+/**
+ * Data por extenso, longa, no idioma do estúdio ("Sábado, 28 de novembro de 2026"; com `semAno`, "Sábado, 28 de
+ * novembro", o subtítulo do computador da Agenda), pelo Intl em UTC. Texto fora da forma → vazio.
+ */
+export function dataLonga(iso: string, idioma: string, opcoes: OpcoesDaData = {}): string {
+  const data = dataUtc(iso)
+  if (!data) return ''
+  const texto = new Intl.DateTimeFormat(idioma, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    ...(opcoes.semAno ? {} : { year: 'numeric' }),
+    timeZone: 'UTC',
+  }).format(data)
+  return comMaiuscula(texto, idioma)
 }
 
 export interface CampoDataProps extends CampoBase {

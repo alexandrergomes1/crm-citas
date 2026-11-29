@@ -104,7 +104,8 @@ test('escolher, carregando, erro, trocar e sair, com o idioma de cada estúdio (
 
   // Escolher o estúdio em espanhol: a área com sessão passa a espanhol (RF-35, CA-20)
   await lista.getByRole('button', { name: nube }).click()
-  await page.waitForURL((url) => url.pathname === '/')
+  // "/" abre a Agenda (spec da Agenda RF-12)
+  await page.waitForURL((url) => url.pathname === '/agenda')
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
   await expect(page.locator('.ds-bolinha')).toHaveText(c.email[0]!.toUpperCase())
   const tuCuenta = await abrirConta(page, 'Tu cuenta', celular)
@@ -121,7 +122,7 @@ test('escolher, carregando, erro, trocar e sair, com o idioma de cada estúdio (
   await capturar(page, info, 'trocar-estudio')
   expect(await violacoes(page)).toEqual([])
   await listaEs.getByRole('button', { name: lirio }).click()
-  await page.waitForURL((url) => url.pathname === '/')
+  await page.waitForURL((url) => url.pathname === '/agenda')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt')
 
   // Sua conta com mais de uma empresa: "Trocar de empresa" aparece (RF-14)

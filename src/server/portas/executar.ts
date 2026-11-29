@@ -11,6 +11,7 @@ import { z } from 'zod'
 import { ehCookieDaSessao } from '@/data/cliente'
 import { codigoDe, ErroDoBanco } from '@/data/erros'
 import type { Conexao, ContextoDaSessao } from '@/data/sessao'
+import { CHAVES, moduloDaChave } from '@/domain/acesso/chaves'
 import { alcancePadrao } from '@/domain/acesso/matriz'
 import { idiomaDoNavegador } from '@/domain/idioma'
 import { codigoDoErro, falha, sucesso, type CodigoDeErro, type Resultado } from './erros'
@@ -49,6 +50,25 @@ function alcanceDaSessao(fonte: FonteDeAlcance, sessao: ContextoDaSessao, chave:
   } catch {
     return null
   }
+}
+
+// Porta 3, para a tela (ADR 0006 · D11; plan.md §2.6): o alcance de cada chave do módulo da ação, pela mesma rotina
+// protegida. Falha fechada por chave: a que falha fica ausente, e a ação não é recusada por ela. Só informa a tela; quem
+// autoriza é `alcance` (a chave da própria ação).
+function alcancesDoModulo(
+  fonte: FonteDeAlcance,
+  sessao: ContextoDaSessao,
+  chave: Chave,
+  alcance: Alcance,
+): Readonly<Partial<Record<Chave, Alcance>>> {
+  const modulo = moduloDaChave(chave)
+  const alcances: Partial<Record<Chave, Alcance>> = { [chave]: alcance }
+  for (const outra of CHAVES) {
+    if (outra === chave || moduloDaChave(outra) !== modulo) continue
+    const daOutra = alcanceDaSessao(fonte, sessao, outra)
+    if (daOutra !== null) alcances[outra] = daOutra
+  }
+  return Object.freeze(alcances)
 }
 
 // Recusa nas etapas 2 a 5 grava uma linha; sem_login nunca (não há quem; RF-28).
@@ -171,9 +191,12 @@ export async function executar<E extends z.ZodType, S, M extends Modo>(
     if (comEstudio && (sessao.orgId === null || sessao.papel === null)) return recusar(conexao, def.nome, 'sem_estudio')
     // Porta 3: modo estudio pela chave e pela fonte; fora dele só 'qualquer' (o molde já confere; aqui, falha fechada).
     let alcance: Alcance | null = null
+    let alcances: Readonly<Partial<Record<Chave, Alcance>>> = {}
     if (comEstudio) {
-      alcance = alcanceDaSessao(infra.alcanceDe ?? alcanceDaMatrizDoCodigo, sessao, def.permissao as Chave)
+      const fonte = infra.alcanceDe ?? alcanceDaMatrizDoCodigo
+      alcance = alcanceDaSessao(fonte, sessao, def.permissao as Chave)
       if (alcance === null) return recusar(conexao, def.nome, 'sem_permissao')
+      alcances = alcancesDoModulo(fonte, sessao, def.permissao as Chave, alcance)
     } else if (def.permissao !== 'qualquer') {
       return recusar(conexao, def.nome, 'sem_permissao')
     }
@@ -193,6 +216,7 @@ export async function executar<E extends z.ZodType, S, M extends Modo>(
         usuarioId: sessao.usuarioId,
         orgId: sessao.orgId,
         alcance,
+        alcances,
         idioma,
         fuso: sessao.fuso,
         moeda: sessao.moeda,

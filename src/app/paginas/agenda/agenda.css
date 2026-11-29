@@ -1,0 +1,233 @@
+/* Agenda e a moldura da área com sessão (DESIGN.md §2, §4, §5, §7b, §8, §8b; plan.md §5.6). Só var(--...); o ponto de
+ * troca celular × computador mora no tokens.css (--mostra-celular, --mostra-computador). */
+
+/* Moldura (src/app/routes/_app.tsx): menu principal à esquerda no computador; barra de baixo fixa no celular */
+.area {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.area__menu {
+  position: sticky;
+  top: 0;
+  flex: none;
+  height: 100dvh;
+  border-right: var(--borda) solid var(--line);
+}
+
+.area__menu > .ds-menu-principal {
+  height: 100%;
+}
+
+.area__tela {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.area__barra {
+  position: fixed;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  flex-direction: column;
+}
+
+/* A tela ocupa a altura da janela; a grade é quem rola */
+.agenda {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.agenda__conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--entre-blocos);
+  min-height: 0;
+}
+
+.agenda--computador .agenda__conteudo,
+.agenda__conteudo--estado {
+  padding: var(--margem);
+}
+
+/* Celular: a grade termina acima da barra de baixo (72) */
+.agenda--celular .agenda__conteudo {
+  gap: 0;
+  padding-bottom: var(--h-barra-baixo);
+}
+
+.agenda__bloco {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.agenda__grade {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.agenda__grade > .ds-grade {
+  flex: 1;
+}
+
+/* Carregando e erro: no lugar da grade, no meio */
+.agenda__vazio-de-grade {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  background: var(--card);
+}
+
+/* Carregando: as linhas cinza na largura do bloco, a partir do alto (ficha agenda-carregando) */
+.agenda__vazio-de-grade--carregando {
+  place-items: start stretch;
+}
+
+/* Aviso depois de uma ação: embaixo, acima da barra de baixo no celular */
+.agenda__aviso {
+  position: fixed;
+  z-index: 6;
+  right: var(--margem);
+  bottom: var(--margem);
+  left: var(--margem);
+  pointer-events: none;
+}
+
+.agenda--celular .agenda__aviso {
+  bottom: calc(var(--h-barra-baixo) + var(--sp-12));
+}
+
+.agenda__aviso .ds-aviso {
+  pointer-events: auto;
+}
+
+/* Barra da grade (computador): dentro do bloco branco */
+.agenda-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-12) var(--sp-16);
+  border-bottom: var(--borda) solid var(--line);
+}
+
+/* Cabeçalho do celular: o título com a data ▾ embaixo */
+.agenda-cabecalho {
+  position: relative;
+  z-index: 4;
+  padding-left: var(--sp-4);
+}
+
+.agenda-cabecalho .ds-cabecalho__titulo {
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.agenda-cabecalho .ds-seletor-data,
+.agenda-cabecalho .ds-seletor-data__botao {
+  max-width: 100%;
+}
+
+.agenda-cabecalho .ds-seletor-data__texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agenda-cabecalho .ds-seletor-data__botao--botao {
+  min-height: var(--sp-24);
+  padding: 0;
+}
+
+.agenda-cabecalho .ds-cabecalho__fim {
+  gap: 0;
+}
+
+/* Faixa da grade do celular, colada ao cabeçalho */
+.agenda-faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-8) var(--sp-8) var(--sp-4);
+  border-bottom: var(--borda) solid var(--line);
+  background: var(--card);
+}
+
+.agenda-faixa__dia {
+  display: flex;
+  align-items: center;
+}
+
+.agenda-faixa__fim {
+  margin-left: auto;
+}
+
+/* Botão "em desenvolvimento" (Lista de espera, Ver equipe): esmaecido, com a nota ao lado */
+.agenda .ds-botao[aria-disabled='true'],
+.agenda__conteudo .ds-botao[aria-disabled='true'] {
+  opacity: var(--opac-desativado);
+  cursor: not-allowed;
+}
+
+.agenda-folha__com-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+/* Equipe: caixinhas no menu (computador) e na folha (celular) */
+.agenda-equipe__painel {
+  max-height: calc(var(--h-item-horario) * 8);
+  overflow-y: auto;
+}
+
+.agenda-equipe__lista,
+.agenda-filtros__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda-equipe__linha,
+.agenda-filtros__linha {
+  display: flex;
+  align-items: center;
+  min-height: var(--toque);
+  padding: 0 var(--sp-8);
+}
+
+/* Filtros: a linha dos bloqueios */
+.agenda-filtros__bloqueios {
+  display: flex;
+  align-items: center;
+  min-height: var(--h-linha-lista);
+  border-top: var(--borda) solid var(--line);
+}
+
+/* Bloqueio (painel e folha): campos um embaixo do outro; Início e Fim lado a lado */
+.agenda-bloqueio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+}
+
+.agenda-bloqueio__horas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-12);
+}
+
+.agenda-bloqueio__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
