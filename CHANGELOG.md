@@ -3,10 +3,24 @@
 
 ## Ainda não lançado
 
-### Em revisão (PR #10, branch `feat/agenda`) · item 5 da fila, Agenda (primeira versão)
-Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/agenda/specs/20261128-020000-agenda)
-aprovada pelo dono (E54 a E60, E70 a E72, E74, "sim à ficha"); revisões sem bloqueio, QA Aprovado com ressalvas,
-CI verde em `296f8e5`; o merge ainda espera o pedido e a autorização do dono. Banco só local.
+### Em revisão (branch `chore/processo-modelo-de-trabalho`) · modelo de trabalho
+Spec [`specs/20261129-110000-processo-modelo-de-trabalho/`](https://github.com/alexandrergomes1/crm-citas/tree/chore/processo-modelo-de-trabalho/specs/20261129-110000-processo-modelo-de-trabalho)
+aprovada pelo dono (E77·A, E79, E80); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela,
+código ou banco.
+- O trabalho anda por sprint, com 4 momentos do dono: aprovar meta, entregas e fatias; aprovar a spec e as telas em
+  imagem; ver as telas prontas; autorizar o merge de cada fatia.
+- Um Painel do dono por sprint é a única coisa que o dono precisa ler; opções e respostas continuam gravadas no
+  repositório.
+- Uma conversa por sprint: fecha quando o PR da última fatia é juntado ou no primeiro resumo automático.
+- Antes do código, os revisores leem juntos o plano e a lista de peças; os PRs vão em fatias de até 10 tarefas; cada
+  revisor grava o próprio relatório, e o Documentador atualiza fila e estado numa passada só por fatia.
+
+### Juntado (PR #10, E81·1·A, commit `a2c723a`) · item 5 da fila, Agenda (primeira versão)
+Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/specs/20261128-020000-agenda)
+aprovada pelo dono (E54 a E60, E70 a E72, E74, "sim à ficha"); revisões sem bloqueio, QA Aprovado com ressalvas;
+merge autorizado pela E81·1·A (commit pedido `d6f60cb`) e juntado na `previas` por squash no commit `a2c723a`. Banco
+só local. O vão de até 0,54 s na primeira pintura foi aceito nesta versão (E81·2·A); o ajuste do dia vazio sem
+"Bloquear horário" é o item 5·0 da fila.
 - A Agenda do dia abre no lugar da tela inicial: uma coluna por pessoa da equipe, a linha do agora e a grade das
   08:00 às 20:00, que se alarga quando há item fora dela.
 - Bloquear horário: criar, alterar e excluir um bloqueio no mesmo dia, de 15 em 15 minutos, com atalhos de motivo
@@ -55,7 +69,7 @@ Os itens 3 (ligar o banco, PR #5) e 4 (design system no código, PR #6) entraram
 
 ### Juntado dentro do PR #7 (PR #5 segue aberto sem uso) · item 3 da fila, ligar o banco
 Spec `specs/20261128-010000-banco-ligacao/`; entrou na `previas` dentro do PR #7 (commit `2dad348`). A "Aprovação do
-merge" dos itens 3 e 4 está gravada nas specs (`5cf0e08` na `feat/agenda`, `f56c4dc` na `chore/processo-revisao`).
+merge" dos itens 3 e 4 está gravada nas specs (na `previas` pelo squash do PR #8, `bb0d07a`).
 - Fase A: migrations de estúdios, membros, trava por estúdio e políticas base (ADR 0005), com 77 testes de banco.
 - Nada aplicado em banco remoto. Fase B (aplicar no banco de desenvolvimento pela CI): E24·1·A e E24·2·A já
   respondidas; não faz parte deste merge.

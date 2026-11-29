@@ -1,12 +1,15 @@
 # ADR 0019 · Banco da entrada: registro, sessão, limite de tentativas e pré-pedido
 
-- **Status:** Proposto · decisões técnicas (`AGENTS.md` §5) · 28/11/2026. Vale quando a spec
-  `specs/20261128-030000-entrar-servico/spec.md` for aprovada pelo dono.
+- **Status:** Aceito · a spec `specs/20261128-030000-entrar-servico/spec.md` foi aprovada pelo dono (28/11/2026, "Aprovo as specs: …",
+  conversa `session_018cV8b8F1poNHjA4eEd3VyN`) e juntada na `previas` pelo PR #7 (commit pedido `f47837e`, squash `2dad348`, E49·A; "Aprovação do merge"
+  na spec) · decisões técnicas (`AGENTS.md` §5) · escrito em 28/11/2026.
 - **Autor:** Engenheiro de dados · **Norma:** boas práticas oficiais do Postgres (`SECURITY DEFINER` com `search_path`
   fixo, privilégios explícitos, gatilhos, `ALTER ROLE ... SET`) e do Supabase (guias "Securing your API" — pré-pedido,
   `request.headers`, `raise sqlstate 'PGRST'` —, "Row Level Security", "Testing", "Signing keys", "CLI config"); PostgREST
   16 ("Transactions", "Errors"); OWASP ASVS 4.0.3 (V2.2.1, V3.3, V4.1, V7.1 a V7.3); RGPD art. 5(1)(c) e (e).
-- **Conferência (E16·1):** pendente · Engenheiro de dados que não escreveu (item por item), Auditor de risco e
+- **Conferência (E16·1):** sem relatório gravado (tarefas R2 a R4 do `tasks.md`): o corpo do PR #7 (lido em 29/11/2026) diz "Revisores (código, design, segurança, auditor de risco,
+  dados): 'Libera com ressalvas', nenhum 'Bloqueia'. QA: 'Libera com ressalvas'"; os relatórios não estão gravados
+  no repositório, e não há prova de que este ADR foi conferido item por item · Engenheiro de dados que não escreveu (item por item), Auditor de risco e
   Engenheiro de segurança (tarefas R2 a R4).
 - **Dentro de:** `plan.md` §6 e ADR 0018 (D3 a D8, D16, D17). **Projeto antigo:** nada copiado.
 - **Aviso ao dono:** em uma linha, junto do pedido de aprovação da spec (`AGENTS.md` §3 regra 3).
