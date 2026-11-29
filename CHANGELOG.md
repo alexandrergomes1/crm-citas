@@ -3,17 +3,34 @@
 
 ## Ainda não lançado
 
-### Em revisão (branch `chore/processo-conversa-grande`) · regra de conversa grande
-Spec [`specs/20261128-213456-processo-conversa-grande/`](https://github.com/alexandrergomes1/crm-citas/tree/chore/processo-conversa-grande/specs/20261128-213456-processo-conversa-grande)
-aprovada pelo dono (E73); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela, código ou banco.
+### Em revisão (PR #10, branch `feat/agenda`) · item 5 da fila, Agenda (primeira versão)
+Spec [`specs/20261128-020000-agenda/`](https://github.com/alexandrergomes1/crm-citas/tree/feat/agenda/specs/20261128-020000-agenda)
+aprovada pelo dono (E54 a E60, E70 a E72, E74, "sim à ficha"); revisões sem bloqueio, QA Aprovado com ressalvas,
+CI verde em `296f8e5`; o merge ainda espera o pedido e a autorização do dono. Banco só local.
+- A Agenda do dia abre no lugar da tela inicial: uma coluna por pessoa da equipe, a linha do agora e a grade das
+  08:00 às 20:00, que se alarga quando há item fora dela.
+- Bloquear horário: criar, alterar e excluir um bloqueio no mesmo dia, de 15 em 15 minutos, com atalhos de motivo
+  (Almoço, Folga, Reunião, Curso, Pessoal) e sem sobrepor outro bloqueio.
+- Hora fixa do relógio do estúdio: o que foi marcado às 01:00 fica às 01:00, também na troca do horário de verão;
+  todo dia tem 96 horários (E74).
+- A profissional vê e grava só na própria coluna; a recepção e a dona veem a equipe e escolhem quem aparece no
+  botão Equipe, que some para quem vê uma coluna só.
+- Botão do meio só com o ícone, em todo o app, e "+ Adicionar" com Novo agendamento (em desenvolvimento) e Bloquear
+  horário; filtros, estados de carregando, vazio e erro, em português, espanhol e inglês.
+
+### Juntado (PR #9, E76, commit `c8fe9e3`) · regra de conversa grande
+Spec [`specs/20261128-213456-processo-conversa-grande/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/specs/20261128-213456-processo-conversa-grande)
+aprovada pelo dono (E73); merge autorizado pela E76 ("E76 juntar", commit aprovado `c854855`) e juntado na `previas`
+por squash no commit `c8fe9e3`. Só muda texto e regra; nada de tela, código ou banco.
 - Quando a conversa fica grande, o Gerente de projeto avisa e propõe conversa nova; antes, a conversa é revista e o
   fechamento é conferido por outro papel.
 - O prompt da conversa nova vai num bloco de copiar, com a branch de início na primeira linha, e fica gravado em
   `docs/STATUS.md`.
 
-### Em revisão (branch `chore/processo-revisao`) · item 4b da fila, revisão do processo
+### Juntado (PR #8, E69·A, commit `bb0d07a`) · item 4b da fila, revisão do processo
 Spec [`specs/20261128-180247-processo-revisao/`](https://github.com/alexandrergomes1/crm-citas/tree/previas/specs/20261128-180247-processo-revisao)
-aprovada pelo dono (E66); o merge ainda espera a autorização dele. Só muda texto e regra; nada de tela, código ou banco.
+aprovada pelo dono (E66); merge autorizado pela E69·A ("E69 juntar") e juntado na `previas` por squash no commit
+`bb0d07a`. Só muda texto e regra; nada de tela, código ou banco.
 - Toda mensagem ao dono começa com o bloco "▶ PRECISA DE VOCÊ" e diz o que é e o que muda antes das opções, com
   link clicável em todo arquivo para ler.
 - Sete das oito travas aprovadas (E65) nas regras e nos papéis: revisão de design item por item, ficha que não cria
