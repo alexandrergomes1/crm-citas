@@ -20,10 +20,11 @@
 ## Revisão do plano (etapas 5, 5b e 7b)
 - [x] **T-01a · Analista de requisitos:** a linha "Aprovação do dono" numa linha só, com as falas, a data e o link;
   a trava `decisao-com-prova.mjs origin/previas` sai 0 · prova: `5d6aafa`.
-- [ ] **T-01 · Analista de requisitos (5):** análise do Spec Kit de spec, plano, tarefas, ADR 0027 e dos arquivos
+- [x] **T-01 · Analista de requisitos (5):** análise do Spec Kit de spec, plano, tarefas, ADR 0027 e dos arquivos
   da T-10, sem problema crítico, em `revisao-5.md`; e a spec §8 com o fato do ADR 0027 (Contexto 5: E77·A a E80·3·A
-  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". **1ª rodada feita** no `2c83326`: a §8 da spec está em dia; a análise deu **Não passa** pelo C1 (plano §2
-  sem 10 arquivos que o PR muda). Fica aberta até a 2ª rodada, depois da correção do C1 pelo Arquiteto.
+  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças" · prova: 1ª rodada `2c83326` (Não passa, C1);
+  2ª rodada no commit filho de `358282b` que grava a "2ª rodada" em `revisao-5.md` (**Passa**; as Assumptions 9 a 18
+  vão à vista do dono antes do pedido de merge).
 - [ ] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
   confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
 - [ ] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano; com a

@@ -69,3 +69,73 @@ Não verificado:
   verificado).
 - O texto do Painel do dono (artefato), que não li; valeu o de `docs/decisoes/`.
 - A permissão do dono para os arquivos de `.claude/` (E38·A): li o texto, não a permissão.
+
+## 2ª rodada · 29/11/2026
+
+Papel: Analista de requisitos · Norma: IEEE 29148 e BABOK
+
+**Etapa 5 · `/speckit-analyze` (Spec Kit 1.4.5, só leitura), de novo sobre `spec.md`, `plan.md`, `tasks.md`, ADR 0027
+e os arquivos da T-10, no commit `358282b`**, depois das correções da 1ª rodada (plano §3.9; `414c187`, `da5d492`,
+`17b3c9a`, `7432328`, `5451d5d`, `8be9963`) e da spec (`9336dca`). `.specify/extensions.yml` não existe (sem
+ganchos). Conferi com `git diff --name-only a2c723a..358282b` os 40 arquivos mudados: todos estão no plano §2, linhas
+1 a 20. Conferi com git a linha da ordem do dono em `docs/decisoes/` (`a919485`).
+
+### O que fechou da 1ª rodada
+- **C1:** fechado. O plano §2 tem as linhas 17 a 20 (`SECURITY.md`, ADRs 0002 a 0006, 0018 e 0019, as duas auditorias
+  de 29/11), com quem escreve, quem revisa e o motivo; a spec §6 tem o item 10 (`9336dca`).
+- **I1:** fechado (`gerente-projeto.md`: "Em cada fechamento (fase 6), escreve a retrospectiva"; guia, fase 6).
+- **I2:** fechado (molde "Painel do dono" e `gerente-projeto.md`: estado pelo `tasks.md` e pelos relatórios).
+- **L1 a L4:** fechados (`gerente-projeto.md` cita "E73 e E79·2·A"; `documentador.md` sem o parêntese; guia e molde
+  com "se a IA não vê o resumo, vale só o PR"; `AGENTS.md` §7 quebrado). **L5, L6:** fechados (`tasks.md` l. 9-10;
+  plano §2, linha 13, até o `2c83326`).
+- **U1:** trocado. Pela ordem do Gerente (B3·5), o RF-23 voltou a falar só da proposta de papel (`9336dca`), e o
+  `AGENTS.md` §5 voltou a "na fila ou no arquivo da área" (`414c187`). Spec e texto batem.
+
+Também neste commit, pela revisão do Gerente: a spec §7 diz que o item 5a muda só o estado da parte (4), e a §9
+diz que a fala do dono está em `docs/decisoes/` (`a919485`).
+
+### Achados novos
+
+| ID | Categoria | Gravidade | Onde (arquivo:linha) | Achado | Recomendação | Volta a |
+|---|---|---|---|---|---|---|
+| H1 | Cobertura (texto sem requisito, tema do dono) | HIGH, corrigido | pergunta.md:33-36; plan.md:181-182 (R2); spec.md:75-81 (RF-05), 155-158 (CA-02), 246-252 (Assumption 14) | O R2 do Auditor de risco pôs no molde o item (f) do Painel (riscos altos e ressalvas de risco e segurança) e, no M2, os pontos da spec de acesso, dado de cliente ou de saúde, dinheiro e produção. Nenhuma linha de decisão descreve isso, e a spec não o tinha. **Corrigido neste commit:** o RF-05 e o CA-02 ganharam o campo (f) e o item do M2, com a fonte "Auditor de risco, R2", e a Assumption 14, que o dono pode recusar. A Assumption não decide nada de acesso, saúde, dinheiro ou produção (`AGENTS.md` §4): só faz esses pontos chegarem ao dono. Recusada, o Arquiteto tira o texto do molde. | O Gerente mostra a Assumption 14 ao dono com as outras (9 a 18), dizendo em uma linha o risco de recusar. | Gerente de projeto |
+| I3 | Cobertura (texto sem requisito, processo) | MEDIUM | AGENTS.md:126, 140-142; processo-sdd.md:36, 52-53, 58, 86 | A 1ª rodada de revisão acrescentou regras que a spec não tinha: o sprint segue na conversa nova (T3), branch e PR por fatia à `previas` (T2, R4), "uma rodada" mais as conferências depois de "Bloqueia" (R5) e a conferência do QA nos commits dos revisores (R1). São de processo. **Gravado neste commit** como Assumptions 15 a 18, à vista do dono com as 9 a 14. O R3 ("acesso, dado… vão sempre ao dono", `AGENTS.md` §4) só repete o §4 e o §5 e não precisa de requisito. | Nada mais. | Analista de requisitos (feito) |
+| L7 | Fato desatualizado | LOW | plan.md:20 | "A fala ainda não tem linha em `docs/decisoes/`: o Documentador grava": a linha existe desde o `a919485`. | Citar a linha "Ordem do dono (organizar o processo agora)" e o `a919485`. | Arquiteto de software |
+| L8 | Escopo (descrição) e rastreio | LOW | plan.md:29, 34, 41 | A linha 13 do §2 para no `2c83326`; não cita o `9336dca` nem este commit (topo, RF-05 (f), CA-02, Assumptions 9 a 18, RF-24, RF-25, §6, §7). As linhas 1 e 6 citam o RF-24, que agora aponta para a Assumption 12. | Ampliar o "O que muda" da linha 13; nas linhas 1 e 6, "RF-22, RF-23, Assumption 12". | Arquiteto de software |
+| L9 | Estado | LOW | tasks.md:29-33 | A T-03 diz que o B3 (itens 1 a 4) e o R4 "são do Analista"; já estão na spec (`9336dca`). | Atualizar na próxima passada das tarefas. | Arquiteto de software |
+
+### Cobertura (mudou desde a 1ª rodada)
+
+| Requisito | Tem texto e tarefa? | Onde | Nota |
+|---|---|---|---|
+| RF-05 (e), Assumption 9 | sim | molde "Painel do dono" · T-10 | — |
+| RF-05 (f) e M2, Assumption 14 | sim | molde l. 33-36 · T-10 | H1 |
+| RF-18, Assumption 13 | sim | guia etapa 5b · T-10 | Revisor de código com lista de peças |
+| RF-20, Assumptions 10 e 11 | sim | guia §2, fase 4 e 6 · `gerente-projeto.md` · T-10 | — |
+| RF-24, Assumption 12 | sim | `AGENTS.md` §5 · guia etapa 11 · `documentador.md` · T-10 | — |
+| RF-25 | sim | spec topo · plano §1.4 · ADR 0027 D7 · `docs/decisoes/` (`a919485`) | parte (4) do 5a |
+| Assumptions 15 a 18 | sim | `AGENTS.md` §7 e §9 · guia · papéis · T-10 | I3 |
+| CA-11 | sim | plano §2, linhas 1 a 20 · T-90, T-92 | C1 fechado |
+| As outras linhas da 1ª rodada | sim | sem mudança | — |
+
+**Constituição:** sem conflito com regra "deve" do `AGENTS.md`. Escopo estrito: os 40 arquivos do diff estão no plano
+§2. Nada de acesso, dado, dinheiro ou produção é decidido nas Assumptions; a 14 só leva esses pontos ao dono.
+**Tarefas sem requisito:** T-12, T-13 e T-14 seguem sem RF, agora com motivo escrito (controle, `AGENTS.md` §9; plano
+§2, linhas 17 a 20; spec §6, item 10). Aceito.
+**Métricas:** 26 requisitos (RF-01 a RF-25 e RF-16a) · 18 Assumptions · 12 CA · 16 tarefas ·
+cobertura 26/26 (100%) · ambiguidade 0 · duplicação 0 · CRITICAL 0 · HIGH 1 (H1, corrigido) · MEDIUM 1 (I3,
+corrigido) · LOW 3.
+
+**Próximos passos:** o Gerente leva ao dono, numa mensagem só, as Assumptions 9 a 18 (a 14 com o risco de recusar). Os L7 a L9
+vão na próxima passada do Arquiteto. Depois disso, a 2ª rodada da 5b.
+
+**Veredito: Passa** (nenhum problema CRITICAL, critério da etapa 5 no `docs/guias/processo-sdd.md` §2). As Assumptions 9 a 18
+entraram depois da aprovação e vão à vista do dono antes do pedido de merge.
+
+Não verificado:
+- A fala da ordem do dono (B1) no chat: conferi só a linha gravada em `docs/decisoes/` (`a919485`).
+- A página "modelo de trabalho completo" do Painel (fonte das Assumptions 9 a 12): não a li.
+- A CI e `pnpm typecheck`, `lint` e `test` (não rodei; tipo texto). Rodei só a trava `decisao-com-prova.mjs`.
+- Se o Claude Code mostra à IA o primeiro resumo automático, e se um subagente cria o Painel (ADR 0027).
+- O conteúdo do `SECURITY.md` e dos ADRs da faxina: conferi só que estão na lista do plano, não o texto (é do
+  Auditor de risco e do Gerente).
