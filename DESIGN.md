@@ -1,6 +1,6 @@
 # DESIGN.md · design system do crm-citas
 
-> **Em dia com:** E74 (28/11/2026)
+> **Em dia com:** E81 (29/11/2026)
 >
 > **Aprovado pelo dono em 27/11/2026** (o design feito com ele nesse dia) e em 28/11/2026 (E66: §10 item 9, E65·1; E70·1·A a E70·4·A, ficha T7 da Agenda: "E70-1a, e70-2a, e70-3 a, e70-4a"; E71·1·B, E71·2·A, E71·3·A, E71·4 com o ajuste do dono, "sim à ficha" v4 da Agenda, E72·2·A: "E71·1·B, E71·2·A, E71·3·A, E71·4·B, sim à ficha, E72·1·A, E72·2·A, [...] E71-4: deve exibir uma única vez e o horário marcado já deve ser considerando o horário de verão."). Fonte única de aparência e comportamento
 > das telas: toda tela segue só o que está aqui. Peça, cor, nome ou medida que não está aqui **não se usa**: entra

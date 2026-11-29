@@ -452,6 +452,25 @@ redondo no "Nunca"; E60·1·A, E60·2, E60·5, decisão do Designer) · §5 Adic
 - **B:** aparece "Equipe 1 de 1" esmaecido. ![](ficha/t7-e70-4-b-equipe-desativado-390.png) ![](ficha/t7-e70-4-b-equipe-desativado-1440.png)
 - **Recomendo A:** um botão sem escolha só ocupa lugar (Nielsen 8). Mensagem: seção "Ficha T7", acima.
 
+## E83 · dia vazio sem Bloquear horário (item 5·0)
+> Pergunta aberta (spec §4 "Estados" e §12). Fonte: observação da E81, 29/11/2026: o vazio não deve induzir a bloquear;
+> o foco é o novo agendamento. O "Bloquear horário" segue no "+ Adicionar ▾", na folha do botão do meio e no menu do
+> horário vazio. Imagens tiradas da tela real (Playwright, banco local), com o bloco do vazio trocado na página para
+> cada opção; não é o código final.
+
+- **Antes** (v1 de hoje: "Ainda não há bloqueios neste dia" e "Bloquear horário" com contorno): ![](ficha/e83-antes-390.png) ![](ficha/e83-antes-1440.png)
+- **A (recomendada):** ícone `calendar`, "Ainda não há agendamentos neste dia" e "Os agendamentos do dia aparecem
+  aqui.", sem botão; "Novo agendamento" com contorno entra quando o Agendamento existir (E70·1·A). Segue o `DESIGN.md`
+  §8 (estado vazio com ícone e frase). ![](ficha/e83-a-390.png) ![](ficha/e83-a-1440.png)
+- **B:** o mesmo, com "Novo agendamento" com contorno, esmaecido (60 %), e a nota "em desenvolvimento" ao lado
+  (`DESIGN.md` §8, botões especiais). Na imagem o esmaecido veio do atributo `disabled`; o código vai usar
+  `aria-disabled` (como "Ver equipe"), e o Designer confere na tela construída se fica esmaecido e onde a linha quebra
+  em 390 (na imagem, a nota chega quase à borda direita). ![](ficha/e83-b-390.png) ![](ficha/e83-b-1440.png)
+- **C, *muda regra aprovada*** (`DESIGN.md` §8 pede estado vazio em toda tela): sem mensagem, só a grade; quem abre não
+  sabe se carregou ou se o dia está vazio. ![](ficha/e83-c-390.png) ![](ficha/e83-c-1440.png)
+- **Recomendo A:** o foco é o novo agendamento (fala do dono) e não se põe na tela um botão que ainda não funciona
+  (Nielsen 8, design minimalista); a frase diz o que vai aparecer. Volta atrás trocando a frase ou pondo o botão depois.
+
 ## Para outros papéis (não toco nos arquivos deles)
 - **Arquiteto de software:** a grade da E59·A precisa do primeiro e do último item do dia e da hora atual (D17); nada
   novo no banco.
