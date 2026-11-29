@@ -1,0 +1,259 @@
+/* Grade do dia da Agenda (DESIGN.md §7b·1 a ·5, ·8, ·12, ·13). Só var(--...).
+   Posição de cada peça: --ini e --dur (minutos), --lado e --lados, --horas, gravados pela tela; a medida é --h-hora. */
+.ds-grade {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--card);
+}
+
+.ds-grade__rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Colunas escondidas à direita: esmaecido na ponta (DESIGN.md §7b·6, como o seletor que rola) */
+.ds-grade__rolagem--rola {
+  mask-image: linear-gradient(to right, var(--ink) calc(100% - var(--sp-32)), transparent);
+}
+
+.ds-grade__tabela {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 100%;
+}
+
+/* Cabeçalho das colunas: 44, bolinha 24 e nome 13 forte (§7b·3); fica no alto ao rolar */
+.ds-grade__topo {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  background: var(--card);
+  border-bottom: var(--borda) solid var(--line);
+}
+
+.ds-grade__canto {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  width: var(--w-horas);
+  background: var(--card);
+}
+
+.ds-grade__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex: 1 0 var(--w-coluna-agenda);
+  width: var(--w-coluna-agenda);
+  min-width: 0;
+  height: var(--h-cab-coluna);
+  padding: 0 var(--sp-8);
+  border-left: var(--borda) solid var(--line);
+}
+
+.ds-grade__bolinha {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--d-bolinha-coluna);
+  height: var(--d-bolinha-coluna);
+  border-radius: var(--r-pilula);
+  background: var(--btn);
+  color: var(--ink2);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-forte);
+  line-height: 1;
+}
+
+.ds-grade__nome {
+  overflow: hidden;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-forte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-grade__corpo {
+  display: flex;
+}
+
+/* Coluna das horas: 56 (computador) e 44 (celular), hora 11 --ink3 (§7b·1) */
+.ds-grade__horas {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--w-horas);
+  background: var(--card);
+}
+
+.ds-grade__hora {
+  flex: none;
+  height: var(--h-hora);
+  padding: var(--sp-4) var(--sp-4) 0 0;
+  color: var(--ink3);
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Linhas --line a cada hora sobre --card (§7b·1) */
+.ds-grade__colunas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  height: calc(var(--horas, 0) * var(--h-hora));
+  background-image: linear-gradient(var(--line) var(--borda), transparent var(--borda));
+  background-size: 100% var(--h-hora);
+}
+
+.ds-grade__coluna {
+  position: relative;
+  flex: 1 0 var(--w-coluna-agenda);
+  width: var(--w-coluna-agenda);
+  border-left: var(--borda) solid var(--line);
+}
+
+/* Cartão do agendamento e do bloqueio: --btn, canto 10; altura mínima 44/40; no máximo 3 lado a lado (§7b·4, ·5) */
+.ds-grade__cartao {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  left: calc(100% * var(--lado, 0) / var(--lados, 1));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  width: calc(100% / var(--lados, 1) - var(--sp-4));
+  height: max(var(--toque), calc(var(--dur, 0) * var(--h-hora) / 60 - var(--borda)));
+  padding: var(--sp-4) var(--sp-8);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-cartao);
+  background: var(--btn);
+  color: var(--ink);
+  font-size: var(--fs-12);
+  text-align: left;
+}
+
+.ds-grade__cartao--curto {
+  justify-content: center;
+}
+
+.ds-grade__cartao--mais {
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-grade__linha {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-grade__titulo,
+.ds-grade__texto,
+.ds-grade__detalhe {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-grade__titulo {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-forte);
+}
+
+.ds-grade__detalhe {
+  max-width: 100%;
+  color: var(--ink2);
+}
+
+.ds-grade__hora-cartao {
+  font-weight: var(--fw-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-grade__cadeado {
+  flex: none;
+  color: var(--ink2);
+}
+
+.ds-grade__mais {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-forte);
+}
+
+/* Horário vazio: ponto de Tab da coluna; escolhido, 1 h em --btn com o anel do escolhido e canto 10 (§7b·13; E71·1·B) */
+.ds-grade__vazio {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  left: 0;
+  width: calc(100% - var(--sp-4));
+  height: calc(var(--dur, 60) * var(--h-hora) / 60 - var(--borda));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-cartao);
+  background: transparent;
+}
+
+.ds-grade__vazio--escolhido,
+.ds-grade__vazio:focus-visible {
+  background: var(--btn);
+  box-shadow: var(--sombra-escolhido);
+}
+
+/* Linha do agora: 2 px --id na largura das colunas, atrás dos cartões, sem toque (§7b·12; E60·3·A) */
+.ds-grade__agora {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  right: 0;
+  left: 0;
+  height: var(--w-linha-agora);
+  background: var(--id);
+  pointer-events: none;
+}
+
+/* A hora do agora, na coluna das horas: pílula --id com texto branco 11 forte */
+.ds-grade__agora-hora {
+  position: absolute;
+  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  right: var(--sp-4);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pilula);
+  background: var(--id);
+  color: var(--card);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-forte);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-texto);
+  transform: translateY(-50%);
+}
+
+/* Linha de aviso do teto, acima da grade, com circle-alert (§7b·8) */
+.ds-grade-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-12);
+  color: var(--ink2);
+  font-size: var(--fs-13);
+}
+
+.ds-grade-aviso .ds-ic {
+  flex: none;
+}

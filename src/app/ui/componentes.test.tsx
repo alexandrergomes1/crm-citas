@@ -9,7 +9,13 @@ import { Seletor } from './seletor'
 import { EstadoVazio } from './estados'
 import { categoriaDaOrdem } from './bloco-lista'
 import { nomesIcones } from './icone'
-import { dataPorExtenso } from './campos'
+import { CampoSoLeitura, dataPorExtenso } from './campos'
+import { BotaoAtalho } from './botao'
+import { AvisoTeto, GradeAgenda, tamanhoDoCartao, type CartaoAgenda } from './grade-agenda'
+import { SeletorData } from './seletor-data'
+import { ListaHorarios } from './lista-horarios'
+import { BarraBaixo, BotaoAdicionar } from './estrutura'
+import { FolhaAdicionar, OPCOES_ADICIONAR, opcoesVisiveis } from '@/app/paginas/adicionar'
 
 describe('Contador (RC-4)', () => {
   it('zero não desenha nada', () => {
@@ -121,6 +127,14 @@ describe('Sem texto fixo de módulo (RC-23)', () => {
   })
 })
 
+describe('Ícones da Agenda (DESIGN.md §5)', () => {
+  it('menu, list-ordered, calendar-range e check estão no mapa do icone.tsx', () => {
+    for (const nome of ['menu', 'list-ordered', 'calendar-range', 'check', 'calendar-plus', 'users', 'user', 'lock']) {
+      expect(nomesIcones).toContain(nome)
+    }
+  })
+})
+
 describe('Campo de data (RC-7)', () => {
   it('mostra a data por extenso no idioma do estúdio, como na imagem 06', () => {
     expect(dataPorExtenso('2026-12-04', 'pt')).toBe('sex, 4 dez 2026')
@@ -130,5 +144,188 @@ describe('Campo de data (RC-7)', () => {
   it('data inválida ou vazia não mostra nada', () => {
     expect(dataPorExtenso('', 'pt-PT')).toBe('')
     expect(dataPorExtenso('04/12/2026', 'pt-PT')).toBe('')
+  })
+})
+
+describe('Botão do meio (E60·2; ADR 0006 · D18)', () => {
+  it('só o ícone, sem nome escrito, com o nome no leitor e o estado da folha', () => {
+    const html = renderToString(<BotaoAdicionar rotulo="Adicionar" aberto={false} />)
+    expect(html).toContain('aria-label="Adicionar"')
+    expect(html).toContain('aria-haspopup="dialog"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('class="ds-adicionar"')
+    expect([...html.matchAll(/>([^<>]+)</g)].map((m) => m[1]?.trim()).filter(Boolean)).toEqual([])
+    expect(renderToString(<BotaoAdicionar rotulo="Adicionar" aberto />)).toContain('aria-expanded="true"')
+  })
+
+  it('a barra de baixo põe o botão do meio entre Clientes e Catálogo; o Agendar saiu', () => {
+    const html = renderToString(
+      <BarraBaixo
+        nome="Navegação principal"
+        atual="agenda"
+        itens={[
+          { id: 'agenda', rotulo: 'Agenda' },
+          { id: 'clientes', rotulo: 'Clientes' },
+          { id: 'catalogo', rotulo: 'Catálogo' },
+          { id: 'mais', rotulo: 'Mais' },
+        ]}
+        adicionar={{ rotulo: 'Adicionar', aberto: false }}
+      />,
+    )
+    const ordem = [...html.matchAll(/<span>([^<]+)<\/span>|aria-label="(Adicionar)"/g)].map((m) => m[1] ?? m[2])
+    expect(ordem).toEqual(['Agenda', 'Clientes', 'Adicionar', 'Catálogo', 'Mais'])
+    expect(html).not.toContain('Agendar')
+  })
+})
+
+describe('Folha "Adicionar" com opções fixas (E70·2·A; ADR 0006 · D18)', () => {
+  const textos = {
+    adicionar: 'Adicionar',
+    novoAgendamento: 'Novo agendamento',
+    bloquearHorario: 'Bloquear horário',
+    emDesenvolvimento: 'em desenvolvimento',
+    fechar: 'Fechar',
+  }
+  const folha = (podeBloquear: boolean) =>
+    renderToString(<FolhaAdicionar aberta={false} onFechar={() => {}} textos={textos} podeBloquear={podeBloquear} onEscolher={() => {}} />)
+
+  it('uma constante só: Novo agendamento · Bloquear horário, nesta ordem', () => {
+    expect(OPCOES_ADICIONAR.map((o) => o.id)).toEqual(['novoAgendamento', 'bloquearHorario'])
+  })
+
+  it('título "Adicionar" e as duas opções; Novo agendamento em desenvolvimento', () => {
+    const html = folha(true)
+    expect(html).toContain('Adicionar')
+    expect(html.indexOf('Novo agendamento')).toBeLessThan(html.indexOf('Bloquear horário'))
+    expect(html).toMatch(/aria-disabled="true"[^>]*><span class="ds-folha-opcoes__nome">Novo agendamento<\/span><span class="ds-folha-opcoes__nota">em desenvolvimento</)
+    expect(html).not.toContain('Agendar')
+    expect(html).not.toMatch(/>Novo</)
+  })
+
+  it('sem coluna com pode.criar, "Bloquear horário" não aparece (RF-11)', () => {
+    expect(folha(false)).not.toContain('Bloquear horário')
+    expect(opcoesVisiveis(false).map((o) => o.id)).toEqual(['novoAgendamento'])
+  })
+})
+
+describe('Agenda · grade do dia (DESIGN.md §7b)', () => {
+  const cartao = (c: Partial<CartaoAgenda>): CartaoAgenda => ({
+    id: 'x', tipo: 'agendamento', inicioMin: 0, duracaoMin: 60, titulo: 'Nina Seixas', hora: '09:00',
+    intervalo: '09:00–10:00', servico: 'Design', status: { tipo: 'confirmado', rotulo: 'Confirmado' }, nome: 'Nina Seixas, 09:00', ...c,
+  })
+  const grade = (cartoes: CartaoAgenda[], extra: Partial<Parameters<typeof GradeAgenda>[0]> = {}) =>
+    renderToString(
+      <GradeAgenda
+        nome="Agenda de hoje"
+        horas={[{ id: '08', rotulo: '08:00' }, { id: '09', rotulo: '09:00' }]}
+        colunas={[{ id: 'p1', nome: 'Lia Moura', iniciais: 'LM', cartoes }]}
+        {...extra}
+      />,
+    )
+
+  it('três conteúdos pela duração: 1 h ou mais, 45 min, menos (§7b·4)', () => {
+    expect([90, 60, 59, 45, 44, 15].map(tamanhoDoCartao)).toEqual(['grande', 'grande', 'medio', 'medio', 'curto', 'curto'])
+  })
+
+  it('1 h: nome, "início–fim · serviço" e o status com ícone e palavra', () => {
+    const html = grade([cartao({})])
+    expect(html).toContain('ds-grade__cartao--grande')
+    expect(html).toContain('09:00–10:00<!-- --> · Design')
+    expect(html).toMatch(/ds-marca[^"]*"><svg[^>]*>.*<\/svg>Confirmado</)
+    expect(html).toContain('aria-label="Nina Seixas, 09:00"')
+  })
+
+  it('cartão curto: hora + nome e só o ícone do status, com o nome no leitor', () => {
+    const html = grade([cartao({ duracaoMin: 30 })])
+    expect(html).toContain('ds-grade__cartao--curto')
+    expect(html).toContain('role="img" aria-label="Confirmado"')
+  })
+
+  it('bloqueio com o cadeado e "Bloqueio · motivo"; o "+N" no 3º lugar', () => {
+    const html = grade([
+      cartao({ id: 'b', tipo: 'bloqueio', titulo: 'Bloqueio · Almoço', status: undefined, servico: undefined }),
+      cartao({ id: 'm', tipo: 'mais', titulo: '+2', lado: 2, lados: 3 }),
+    ])
+    expect(html).toContain('ds-grade__cadeado')
+    expect(html).toContain('Bloqueio · Almoço')
+    expect(html).toMatch(/ds-grade__cartao--mais[^>]*>.*\+2/)
+  })
+
+  it('cabeçalho com nome de exibição e iniciais; sem nome, "Sem nome" e o ícone user (E71·3·A)', () => {
+    const html = renderToString(
+      <GradeAgenda nome="g" horas={[{ id: '08', rotulo: '08:00' }]} colunas={[{ id: 'p', nome: 'Sem nome', iniciais: '', cartoes: [] }]} />,
+    )
+    expect(html).toMatch(/ds-grade__bolinha" aria-hidden="true"><svg[^>]*lucide-user/)
+    expect(html).toContain('>Sem nome<')
+    expect(html).not.toContain('@')
+  })
+
+  it('horário vazio escolhido: botão com o nome "HH:MM · nome", abre menu; linha do agora e o nome no leitor', () => {
+    const html = renderToString(
+      <GradeAgenda
+        nome="g"
+        horas={[{ id: '08', rotulo: '08:00' }]}
+        agora={{ minuto: 30, rotulo: '08:30', nomeLeitor: 'Agora, 08:30' }}
+        colunas={[{ id: 'p', nome: 'Lia', iniciais: 'L', cartoes: [], vazio: { inicioMin: 0, rotulo: '08:00 · Lia', escolhido: true, aberto: false } }]}
+      />,
+    )
+    expect(html).toContain('ds-grade__vazio ds-grade__vazio--escolhido')
+    expect(html).toMatch(/aria-label="08:00 · Lia" aria-haspopup="menu" aria-expanded="false"/)
+    expect(html).toContain('class="ds-grade__agora"')
+    expect(html).toContain('ds-so-leitor">Agora, 08:30<')
+    expect(html).toContain('<section class="ds-grade" aria-label="g"')
+  })
+
+  it('aviso do teto com circle-alert, anunciado', () => {
+    const html = renderToString(<AvisoTeto mensagem="Este dia tem mais de 500 itens e nem todos aparecem." />)
+    expect(html).toContain('role="status"')
+    expect(html).toContain('lucide-circle-alert')
+  })
+})
+
+describe('Agenda · data, horários, campo só leitura, atalho e lupa (DESIGN.md §7b)', () => {
+  it('a data por extenso, com o nome do leitor começando pela data', () => {
+    const html = renderToString(<SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho="pilula" />)
+    expect(html).toContain('aria-label="sex, 4 dez 2026, escolher data"')
+    expect(html).toContain('lucide-calendar-days')
+    expect(renderToString(<SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho="botao" />)).toContain(
+      'lucide-chevron-down',
+    )
+  })
+
+  it('lista de horários: listbox, só o atual escolhido, com check e o Tab', () => {
+    const opcoes = ['09:45', '10:00', '10:15'].map((r) => ({ valor: r, rotulo: r }))
+    const html = renderToString(<ListaHorarios nome="Início" opcoes={opcoes} valor="10:00" onEscolher={() => {}} />)
+    expect(html).toContain('role="listbox" aria-label="Início"')
+    expect(html.match(/role="option"/g)).toHaveLength(3)
+    expect(html.match(/aria-selected="true"/g)).toHaveLength(1)
+    expect(html).toMatch(/aria-selected="true" tabindex="0" class="ds-horarios__item ds-horarios__item--atual"><span[^>]*>10:00<\/span><svg[^>]*lucide-check/)
+    expect(html).not.toContain('<input')
+  })
+
+  it('lista sem o atual: o primeiro recebe o Tab', () => {
+    const html = renderToString(<ListaHorarios nome="Fim" opcoes={[{ valor: 'a', rotulo: '11:00' }]} onEscolher={() => {}} />)
+    expect(html).toContain('aria-selected="false" tabindex="0"')
+  })
+
+  it('campo só leitura com a frase do motivo ligada', () => {
+    const html = renderToString(<CampoSoLeitura rotulo="Profissional" valor="Lia Moura" motivo="Você bloqueia só a sua agenda." />)
+    const id = /aria-describedby="([^"]+)"/.exec(html)?.[1]
+    expect(html).toContain('readOnly=""')
+    expect(html).toContain('ds-campo__controle--so-leitura')
+    expect(html).toContain(`id="${id}" class="ds-campo__motivo">Você bloqueia só a sua agenda.<`)
+  })
+
+  it('atalho de motivo: botão com o desenho de 36 dentro', () => {
+    expect(renderToString(<BotaoAtalho>Almoço</BotaoAtalho>)).toBe(
+      '<button type="button" class="ds-atalho"><span class="ds-atalho__desenho">Almoço</span></button>',
+    )
+  })
+
+  it('lupa esmaecida e tocável: aria-disabled, sem disabled', () => {
+    const html = renderToString(<BotaoIcone nome="Buscar na agenda, em desenvolvimento" icone="search" esmaecido />)
+    expect(html).toContain('ds-botao-icone--esmaecido')
+    expect(html).toContain('aria-disabled="true"')
+    expect(html).not.toMatch(/ disabled=""/)
   })
 })

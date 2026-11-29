@@ -7,7 +7,7 @@ const quadros = [
   'RC-2 · Botão de ícone',
   'RC-3 · Botão com ícone e nome',
   'RC-4 · Contador',
-  'RC-5 · Agendar',
+  'RC-5 · Adicionar',
   'RC-6 · Seletor',
   'RC-7 · Campos',
   'RC-8 · Busca',
@@ -25,6 +25,10 @@ const quadros = [
   'RC-20 · Bolinha e Sua conta',
   'RC-21 · Linha do tempo',
   'RC-22 · Resumo de valores',
+  'Agenda · Grade do dia',
+  'Agenda · Data',
+  'Agenda · Lista de horários',
+  'Agenda · Bloqueio',
 ] as const
 
 const quadro = (page: Page, nome: (typeof quadros)[number]) => page.getByRole('region', { name: nome, exact: true })
@@ -109,7 +113,8 @@ test('CA-4 · medidas do DESIGN.md §4 e §8b', async ({ page }) => {
   expect((await caixa(seletor.getByRole('tab', { name: 'Resumo' }))).height).toBe(44)
   expect((await caixa(seletor.locator('.ds-seletor__desenho').first())).height).toBe(36)
 
-  expect((await caixa(quadro(page, 'RC-5 · Agendar').locator('.ds-agendar__circulo'))).height).toBe(52)
+  const meio = await caixa(quadro(page, 'RC-5 · Adicionar').getByRole('button', { name: 'Adicionar', exact: true }))
+  expect([meio.width, meio.height]).toEqual([52, 52])
   const pilula = await caixa(quadro(page, 'RC-4 · Contador').locator('.ds-contador').first())
   expect(pilula.height).toBe(20)
   expect(pilula.width).toBeGreaterThanOrEqual(20)
@@ -150,6 +155,103 @@ test('CA-4 · medidas do DESIGN.md §4 e §8b', async ({ page }) => {
     await quadro(page, 'RC-13 · Menu aberto').getByRole('button', { name: 'Opções', exact: true }).click()
     expect((await caixa(page.getByRole('menu', { name: 'Opções' }))).width).toBe(240)
   }
+})
+
+test('RC-5 · botão do meio: só o ícone, nome "Adicionar" no leitor, abre a folha Adicionar (E60·2, E70·2·A)', async ({ page }) => {
+  const quadroMeio = quadro(page, 'RC-5 · Adicionar')
+  const meio = quadroMeio.getByRole('button', { name: 'Adicionar', exact: true })
+  await expect(meio).toHaveAttribute('aria-haspopup', 'dialog')
+  await expect(meio).toHaveAttribute('aria-expanded', 'false')
+  // nenhum texto à vista: o nome está só no aria-label
+  expect((await meio.innerText()).trim()).toBe('')
+  expect(await meio.evaluate((b) => getComputedStyle(b).borderRadius)).not.toBe('0px')
+  await meio.click()
+  const folha = page.getByRole('dialog', { name: 'Adicionar' })
+  await expect(folha).toBeVisible()
+  await expect(meio).toHaveAttribute('aria-expanded', 'true')
+  const opcoes = folha.locator('.ds-folha-opcoes__botao')
+  await expect(opcoes).toHaveCount(2)
+  await expect(opcoes.nth(0)).toContainText('Novo agendamento')
+  await expect(opcoes.nth(0)).toContainText('em desenvolvimento')
+  await expect(opcoes.nth(1)).toHaveText('Bloquear horário')
+  await expect(folha.getByRole('button', { name: /Novo agendamento/ })).toHaveAttribute('aria-disabled', 'true')
+  await expect(folha.getByRole('button', { name: /^(Novo|Agendar)$/ })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(folha).toBeHidden()
+  await expect(meio).toBeFocused()
+  await expect(meio).toHaveAttribute('aria-expanded', 'false')
+
+  if (ehCelular()) {
+    const barra = page.getByRole('navigation', { name: 'Navegação principal' })
+    const daBarra = barra.getByRole('button', { name: 'Adicionar', exact: true })
+    const c = await caixa(daBarra)
+    expect([c.width, c.height]).toEqual([52, 52])
+    expect((await daBarra.innerText()).trim()).toBe('')
+    await expect(barra.getByText('Agendar')).toHaveCount(0)
+  }
+})
+
+test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ page }) => {
+  const grade = quadro(page, 'Agenda · Grade do dia')
+  await expect(grade.getByRole('status').filter({ hasText: 'Há mais de 200 pessoas na agenda.' })).toBeVisible()
+  const regiao = grade.getByRole('region', { name: 'Agenda de sex, 4 dez 2026' })
+  await expect(regiao).toBeVisible()
+  // cabeçalho 44 com bolinha 24; 64 por hora; coluna das horas 44/56
+  expect((await caixa(regiao.locator('.ds-grade__cabecalho').first())).height).toBe(44)
+  expect((await caixa(regiao.locator('.ds-grade__bolinha').first())).width).toBe(24)
+  expect((await caixa(regiao.locator('.ds-grade__hora').first())).height).toBe(64)
+  expect((await caixa(regiao.locator('.ds-grade__horas'))).width).toBe(ehCelular() ? 44 : 56)
+  // cartão de 1 h = 64 de altura (menos a linha), canto 10; curto com a altura mínima 44/40
+  const grande = regiao.getByRole('button', { name: /^Nina Seixas, 09:00–10:00/ })
+  expect(Math.round((await caixa(grande)).height)).toBe(63)
+  expect(await grande.evaluate((b) => getComputedStyle(b).borderRadius)).toBe('10px')
+  const curto = regiao.getByRole('button', { name: 'Bloqueio, 14:00–14:30' })
+  expect((await caixa(curto)).height).toBeGreaterThanOrEqual(ehCelular() ? 44 : 40)
+  await expect(regiao.getByRole('button', { name: 'Mais 2 itens às 10:00' })).toContainText('+2')
+  // linha do agora com a cor de --id; horário vazio escolhido com canto 10 (E71·1·B)
+  const id = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--id').trim())
+  const corAgora = await regiao.locator('.ds-grade__agora').evaluate((el) => getComputedStyle(el).backgroundColor)
+  const corId = await page.evaluate((c) => {
+    const el = document.createElement('span')
+    el.style.color = c
+    document.body.append(el)
+    const cor = getComputedStyle(el).color
+    el.remove()
+    return cor
+  }, id)
+  expect(corAgora).toBe(corId)
+  await expect(regiao.getByText('Agora, 10:42')).toBeAttached()
+  const vazio = regiao.getByRole('button', { name: '11:00 · Sem nome' })
+  expect(await vazio.evaluate((b) => getComputedStyle(b).borderRadius)).toBe('10px')
+  await expect(regiao.locator('.ds-grade__cabecalho').filter({ hasText: 'Sem nome' }).locator('svg')).toHaveCount(1)
+
+  const lista = quadro(page, 'Agenda · Lista de horários').getByRole('listbox', { name: 'Início' })
+  await expect(lista.getByRole('option')).toHaveCount(96)
+  const atual = lista.getByRole('option', { name: '10:00' })
+  await expect(atual).toHaveAttribute('aria-selected', 'true')
+  expect((await caixa(atual)).height).toBe(44)
+  await atual.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(lista.getByRole('option', { name: '10:15' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(lista.getByRole('option', { name: '10:15' })).toHaveAttribute('aria-selected', 'true')
+  await expect(lista.locator('[aria-selected="true"]')).toHaveCount(1)
+
+  const bloqueio = quadro(page, 'Agenda · Bloqueio')
+  const profissional = bloqueio.getByRole('textbox', { name: 'Profissional' })
+  await expect(profissional).toHaveAttribute('readonly', '')
+  await expect(profissional).toHaveAccessibleDescription('Você bloqueia só a sua agenda.')
+  const almoco = bloqueio.getByRole('button', { name: 'Almoço' })
+  expect((await caixa(almoco)).height).toBe(44)
+  expect((await caixa(almoco.locator('.ds-atalho__desenho'))).height).toBe(36)
+  await almoco.click()
+  await expect(bloqueio.getByRole('textbox', { name: 'Motivo' })).toHaveValue('Almoço')
+  const lupa = bloqueio.getByRole('button', { name: 'Buscar na agenda, em desenvolvimento' })
+  await expect(lupa).toHaveAttribute('aria-disabled', 'true')
+  await lupa.click()
+  await expect(bloqueio.getByRole('status').filter({ hasText: 'A busca na Agenda está em desenvolvimento.' })).toBeVisible()
+
+  await expect(quadro(page, 'Agenda · Data').getByRole('button', { name: 'sex, 4 dez 2026, escolher data' })).toHaveCount(2)
 })
 
 test('RA-2 · todo botão visível tem área de toque de 44 (celular) ou 40 (computador)', async ({ page }) => {

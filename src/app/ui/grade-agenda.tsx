@@ -1,0 +1,302 @@
+// Grade do dia da Agenda (DESIGN.md §7b·1 a ·5, ·8, ·12, ·13; ADR 0006 · D12). Só desenha: a faixa de horas, a
+// posição de cada cartão (minuto, lado a lado, "+N") e o "agora" chegam prontos de quem usa (domínio grade.ts e
+// dia.ts). Texto recebido pronto (RC-23). Todo dia tem 24 h na hora de parede do estúdio (E74): a coluna das horas
+// mostra cada hora uma vez, como vier.
+// Posição: minutos e lados vão para variáveis CSS pela referência do elemento (como o --desloca-menu de
+// camadas.tsx); a medida em si fica no tokens.css (--h-hora, RT-9).
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type Ref } from 'react'
+import { Icone } from './icone'
+import { Status, StatusIcone, type TipoStatus } from './etiqueta-status'
+
+/** Grava números em variáveis CSS do elemento (sem medida: a medida é do tokens.css). */
+function variaveis(valores: Readonly<Record<string, number>>) {
+  return (el: HTMLElement | null) => {
+    if (!el) return
+    for (const [nome, valor] of Object.entries(valores)) el.style.setProperty(nome, String(valor))
+  }
+}
+
+/** Liga a referência interna e a de quem usa (função ou objeto). */
+function juntarRefs<T>(interna: { current: T | null }, externa?: Ref<T>) {
+  return (el: T | null) => {
+    interna.current = el
+    if (typeof externa === 'function') externa(el)
+    else if (externa) externa.current = el
+  }
+}
+
+export interface HoraDaGrade {
+  id: string
+  /** "08:00" */
+  rotulo: string
+}
+
+export interface CartaoAgenda {
+  id: string
+  /** mais = o cartão "+N" no 3º lugar, quando há 4 ou mais lado a lado (DESIGN.md §7b·5) */
+  tipo: 'agendamento' | 'bloqueio' | 'mais'
+  /** minutos desde o começo da faixa */
+  inicioMin: number
+  duracaoMin: number
+  /** lugar lado a lado: 0, 1 ou 2 de `lados` (no máximo 3) */
+  lado?: number
+  lados?: number
+  /** nome da cliente · "Bloqueio · Almoço" · "Bloqueio" · "+2" */
+  titulo: string
+  /** "10:00" */
+  hora: string
+  /** "10:00–11:00" */
+  intervalo: string
+  servico?: string
+  status?: { tipo: TipoStatus; rotulo: string }
+  /** nome completo no leitor */
+  nome: string
+}
+
+export interface HorarioVazioDaColuna {
+  /** minutos desde o começo da faixa (no quarto de hora) */
+  inicioMin: number
+  /** nome no leitor: "10:00 · Lia Moura" */
+  rotulo: string
+  /** escolhido (1 h em --btn com o anel do escolhido e canto 10; E71·1·B); sem isso, só o ponto de Tab */
+  escolhido: boolean
+  /** o menu do horário está aberto */
+  aberto: boolean
+  onAbrir?: () => void
+  onTecla?: (evento: KeyboardEvent<HTMLButtonElement>) => void
+  ref?: Ref<HTMLButtonElement>
+}
+
+export interface ColunaAgenda {
+  id: string
+  /** nome de exibição; sem ele, "Sem nome" (E71·3·A) */
+  nome: string
+  /** iniciais já prontas; vazio → o ícone `user` na bolinha (E71·3·A) */
+  iniciais: string
+  cartoes: readonly CartaoAgenda[]
+  /** ponto de Tab "horário vazio" e o horário escolhido (spec RF-13); ausente onde a pessoa não grava (RF-11) */
+  vazio?: HorarioVazioDaColuna
+}
+
+export interface AgoraDaGrade {
+  /** minutos desde o começo da faixa */
+  minuto: number
+  /** "10:42" */
+  rotulo: string
+  /** "Agora, 10:42" */
+  nomeLeitor: string
+}
+
+export interface GradeAgendaProps {
+  /** nome da região: "Agenda de sex, 4 dez 2026" */
+  nome: string
+  horas: readonly HoraDaGrade[]
+  colunas: readonly ColunaAgenda[]
+  /** só no dia de hoje (DESIGN.md §7b·12) */
+  agora?: AgoraDaGrade
+  /** toque num lugar vazio da coluna: o minuto do quarto de hora tocado, desde o começo da faixa (§7b·13) */
+  onTocarVazio?: (colunaId: string, minuto: number) => void
+  onAbrirCartao?: (colunaId: string, cartaoId: string) => void
+  /** a caixa que rola (para a rolagem inicial da página) */
+  refRolagem?: Ref<HTMLDivElement>
+}
+
+const MINUTOS_POR_HORA = 60
+const PASSO = 15
+
+/** Os três conteúdos do cartão pela duração (DESIGN.md §7b·4): 1 h ou mais, 45 min, menos */
+export function tamanhoDoCartao(duracaoMin: number): 'grande' | 'medio' | 'curto' {
+  if (duracaoMin >= 60) return 'grande'
+  if (duracaoMin >= 45) return 'medio'
+  return 'curto'
+}
+
+function Marca({ cartao, so }: Readonly<{ cartao: CartaoAgenda; so: 'icone' | 'palavra' }>) {
+  if (cartao.tipo === 'bloqueio') return <Icone nome="lock" tamanho="14" className="ds-grade__cadeado" />
+  if (!cartao.status) return null
+  return so === 'icone' ? <StatusIcone {...cartao.status} /> : <Status {...cartao.status} />
+}
+
+function Conteudo({ cartao }: Readonly<{ cartao: CartaoAgenda }>) {
+  if (cartao.tipo === 'mais') return <span className="ds-grade__mais">{cartao.titulo}</span>
+  const tamanho = tamanhoDoCartao(cartao.duracaoMin)
+  const servico = cartao.servico ? ` · ${cartao.servico}` : ''
+  if (tamanho === 'curto') {
+    return (
+      <span className="ds-grade__linha">
+        <span className="ds-grade__texto">
+          <span className="ds-grade__hora-cartao">{cartao.hora}</span> {cartao.titulo}
+        </span>
+        <Marca cartao={cartao} so="icone" />
+      </span>
+    )
+  }
+  if (tamanho === 'medio') {
+    return (
+      <>
+        <span className="ds-grade__linha">
+          {cartao.tipo === 'bloqueio' ? <Marca cartao={cartao} so="icone" /> : null}
+          <span className="ds-grade__titulo">{cartao.titulo}</span>
+          {cartao.tipo === 'agendamento' ? <Marca cartao={cartao} so="icone" /> : null}
+        </span>
+        <span className="ds-grade__detalhe">
+          {cartao.hora}
+          {servico}
+        </span>
+      </>
+    )
+  }
+  return (
+    <>
+      <span className="ds-grade__linha">
+        {cartao.tipo === 'bloqueio' ? <Marca cartao={cartao} so="icone" /> : null}
+        <span className="ds-grade__titulo">{cartao.titulo}</span>
+      </span>
+      <span className="ds-grade__detalhe">
+        {cartao.intervalo}
+        {servico}
+      </span>
+      {cartao.tipo === 'agendamento' ? <Marca cartao={cartao} so="palavra" /> : null}
+    </>
+  )
+}
+
+function Coluna({
+  coluna,
+  minutosDaFaixa,
+  onTocarVazio,
+  onAbrirCartao,
+}: Readonly<{
+  coluna: ColunaAgenda
+  minutosDaFaixa: number
+  onTocarVazio?: GradeAgendaProps['onTocarVazio']
+  onAbrirCartao?: GradeAgendaProps['onAbrirCartao']
+}>) {
+  function tocar(evento: MouseEvent<HTMLDivElement>) {
+    // só o toque no fundo da coluna: cartão e horário vazio têm o próprio botão
+    if (evento.target !== evento.currentTarget || !onTocarVazio) return
+    const r = evento.currentTarget.getBoundingClientRect()
+    if (r.height <= 0) return
+    const minuto = ((evento.clientY - r.top) / r.height) * minutosDaFaixa
+    const quarto = Math.min(Math.max(Math.floor(minuto / PASSO) * PASSO, 0), minutosDaFaixa - PASSO)
+    onTocarVazio(coluna.id, quarto)
+  }
+  const vazio = coluna.vazio
+  return (
+    <div className="ds-grade__coluna" onClick={tocar}>
+      {vazio ? (
+        <button
+          ref={(el) => {
+            variaveis({ '--ini': vazio.inicioMin, '--dur': MINUTOS_POR_HORA })(el)
+            if (typeof vazio.ref === 'function') vazio.ref(el)
+            else if (vazio.ref) vazio.ref.current = el
+          }}
+          type="button"
+          className={vazio.escolhido ? 'ds-grade__vazio ds-grade__vazio--escolhido' : 'ds-grade__vazio'}
+          aria-label={vazio.rotulo}
+          aria-haspopup="menu"
+          aria-expanded={vazio.aberto}
+          onClick={vazio.onAbrir}
+          onKeyDown={vazio.onTecla}
+        />
+      ) : null}
+      {coluna.cartoes.map((cartao) => (
+        <button
+          key={cartao.id}
+          ref={variaveis({
+            '--ini': cartao.inicioMin,
+            '--dur': cartao.duracaoMin,
+            '--lado': cartao.lado ?? 0,
+            '--lados': cartao.lados ?? 1,
+          })}
+          type="button"
+          className={`ds-grade__cartao ds-grade__cartao--${cartao.tipo === 'mais' ? 'mais' : tamanhoDoCartao(cartao.duracaoMin)}`}
+          aria-label={cartao.nome}
+          onClick={() => onAbrirCartao?.(coluna.id, cartao.id)}
+        >
+          <Conteudo cartao={cartao} />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function GradeAgenda({ nome, horas, colunas, agora, onTocarVazio, onAbrirCartao, refRolagem }: Readonly<GradeAgendaProps>) {
+  const rolagem = useRef<HTMLDivElement | null>(null)
+  const [rolaParaOLado, setRolaParaOLado] = useState(false)
+  const minutosDaFaixa = horas.length * MINUTOS_POR_HORA
+
+  // Esmaecido na ponta só enquanto há colunas escondidas à direita (DESIGN.md §7b·6)
+  useEffect(() => {
+    const el = rolagem.current
+    if (!el) return
+    const conferir = () => setRolaParaOLado(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
+    conferir()
+    el.addEventListener('scroll', conferir, { passive: true })
+    const observador = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(conferir)
+    observador?.observe(el)
+    return () => {
+      el.removeEventListener('scroll', conferir)
+      observador?.disconnect()
+    }
+  }, [colunas.length])
+
+  return (
+    <section className="ds-grade" aria-label={nome}>
+      <div
+        ref={juntarRefs(rolagem, refRolagem)}
+        className={rolaParaOLado ? 'ds-grade__rolagem ds-grade__rolagem--rola' : 'ds-grade__rolagem'}
+      >
+        <div className="ds-grade__tabela" ref={variaveis({ '--horas': horas.length })}>
+          <div className="ds-grade__topo">
+            <div className="ds-grade__canto" />
+            {colunas.map((c) => (
+              <div key={c.id} className="ds-grade__cabecalho">
+                <span className="ds-grade__bolinha" aria-hidden="true">
+                  {c.iniciais === '' ? <Icone nome="user" tamanho="14" /> : c.iniciais}
+                </span>
+                <span className="ds-grade__nome">{c.nome}</span>
+              </div>
+            ))}
+          </div>
+          <div className="ds-grade__corpo">
+            <div className="ds-grade__horas" aria-hidden="true">
+              {horas.map((h) => (
+                <span key={h.id} className="ds-grade__hora">
+                  {h.rotulo}
+                </span>
+              ))}
+              {agora ? (
+                <span className="ds-grade__agora-hora" ref={variaveis({ '--ini': agora.minuto })}>
+                  {agora.rotulo}
+                </span>
+              ) : null}
+            </div>
+            <div className="ds-grade__colunas">
+              {agora ? <span className="ds-grade__agora" ref={variaveis({ '--ini': agora.minuto })} aria-hidden="true" /> : null}
+              {colunas.map((c) => (
+                <Coluna key={c.id} coluna={c} minutosDaFaixa={minutosDaFaixa} onTocarVazio={onTocarVazio} onAbrirCartao={onAbrirCartao} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      {agora ? <span className="ds-so-leitor">{agora.nomeLeitor}</span> : null}
+    </section>
+  )
+}
+
+export interface AvisoTetoProps {
+  /** "Há mais de 200 pessoas na agenda. ..." ou "Este dia tem mais de 500 itens ..." (DESIGN.md §7b, nomes) */
+  mensagem: string
+}
+
+/** Linha de aviso do teto, acima da grade, com circle-alert (DESIGN.md §7b·8; spec RN-08) */
+export function AvisoTeto({ mensagem }: Readonly<AvisoTetoProps>) {
+  return (
+    <p className="ds-grade-aviso" role="status">
+      <Icone nome="circle-alert" tamanho="18" />
+      <span>{mensagem}</span>
+    </p>
+  )
+}

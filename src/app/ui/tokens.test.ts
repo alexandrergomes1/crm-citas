@@ -68,6 +68,8 @@ const esperadoRaiz: Record<string, string> = {
   '--margem': '16px', '--entre-blocos': '12px',
   '--r-pilula': '999px', '--r-bloco': '20px', '--r-campo-multi': '16px', '--r-menu-recolhido': '16px',
   '--r-janelinha': '24px', '--r-folha': '28px', '--r-inicial': '10px', '--r-caixinha': '7px', '--r-contador': '10px',
+  // DESIGN.md §4: cartão da Agenda e horário vazio escolhido (E70·1·A, E71·1·B)
+  '--r-cartao': '10px',
   '--sombra-flutua': '0 16px 40px rgba(22,24,29,.18)',
   '--sombra-escolhido': '0 0 0 1px var(--selRing), 0 1px 3px rgba(22,24,29,.14)',
   '--sombra-cabecalho': '0 1px 0 var(--line), 0 6px 14px -10px rgba(22,24,29,.25)',
@@ -83,6 +85,10 @@ const esperadoRaiz: Record<string, string> = {
   '--d-bolinha-tabela': '24px', '--d-bolinha-tempo': '36px', '--d-ponto': '8px', '--w-faixa': '4px', '--w-linha-tempo': '2px',
   '--foco-cor': 'var(--ink3)', '--foco-largura': '2px', '--foco-afastado': '2px', '--opac-desativado': '.6',
   '--atraso-carregando': '300ms',
+  // DESIGN.md §7b (Agenda): coluna das horas 44 no celular, 64 por hora, colunas de 160, cabeçalho 44 com bolinha 24,
+  // linha do agora 2, atalho de motivo 36, itens da lista de horários 44
+  '--w-horas': '44px', '--h-hora': '64px', '--w-coluna-agenda': '160px', '--h-cab-coluna': '44px',
+  '--d-bolinha-coluna': '24px', '--w-linha-agora': '2px', '--h-atalho': '36px', '--h-item-horario': '44px',
 }
 
 /** Os 5 tokens fora do plan.md §4, aceitos e registrados no fim do tokens.css */
@@ -100,14 +106,16 @@ const esperadoComputador: Record<string, string> = {
   '--margem': '24px',
   '--h-controle': '40px',
   '--toque': '40px',
+  // DESIGN.md §7b·1: coluna das horas 56 no computador
+  '--w-horas': '56px',
 }
 
 describe('CA-1 · tokens iguais ao DESIGN.md', () => {
   const cores = coresDoDesign()
 
-  it('a tabela do DESIGN.md §3 foi lida (21 cores, de --page a --c4)', () => {
+  it('a tabela do DESIGN.md §3 foi lida (23 cores, de --page a --c4, com o --selRing da E70·1·A)', () => {
     expect(cores.map(([n]) => n)).toEqual([
-      '--page', '--card', '--btn', '--track', '--line', '--ink', '--ink2', '--ink3', '--field', '--id', '--brand',
+      '--page', '--card', '--btn', '--track', '--line', '--ink', '--ink2', '--ink3', '--field', '--selRing', '--id', '--brand',
       '--warn', '--warnSoft', '--ok', '--okInk', '--okSoft', '--danger', '--dangerSoft', '--c1', '--c2', '--c3', '--c4',
     ])
   })

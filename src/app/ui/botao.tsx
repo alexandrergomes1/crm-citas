@@ -71,22 +71,49 @@ export interface BotaoIconeProps extends Omit<AtributosBotao, 'aria-label'> {
   contador?: ContadorProps
   /** fundo claro (funil com filtro ligado, no celular) */
   claro?: boolean
+  /**
+   * esmaecido e tocável: a função ainda não existe e o toque mostra o aviso "em desenvolvimento" (lupa da Agenda no
+   * celular, DESIGN.md §7b·16; E57·B). Fica no foco e no leitor, com aria-disabled.
+   */
+  esmaecido?: boolean
   ref?: Ref<HTMLButtonElement>
 }
 
-export function BotaoIcone({ nome, icone, contador, claro = false, type = 'button', ref, ...resto }: Readonly<BotaoIconeProps>) {
+export function BotaoIcone({ nome, icone, contador, claro = false, esmaecido = false, type = 'button', ref, ...resto }: Readonly<BotaoIconeProps>) {
   const temContador = Boolean(contador && contador.total > 0)
   const classes = [
     'ds-botao-icone',
     temContador ? 'ds-botao-icone--contador' : '',
     claro ? 'ds-botao-icone--claro' : '',
+    esmaecido ? 'ds-botao-icone--esmaecido' : '',
   ]
     .filter(Boolean)
     .join(' ')
   return (
-    <button {...resto} ref={ref} type={type} className={classes} aria-label={nome}>
+    <button
+      {...resto}
+      ref={ref}
+      type={type}
+      className={classes}
+      aria-label={nome}
+      aria-disabled={esmaecido ? true : resto['aria-disabled']}
+    >
       <Icone nome={icone} />
       {temContador && contador ? <Contador {...contador} decorativo /> : null}
+    </button>
+  )
+}
+
+export interface BotaoAtalhoProps extends AtributosBotao {
+  ref?: Ref<HTMLButtonElement>
+  children: ReactNode
+}
+
+/** Atalho de motivo do bloqueio: pílula clara de 36, texto 13, toque 44 (DESIGN.md §7b·15; E54·3) */
+export function BotaoAtalho({ type = 'button', ref, children, ...resto }: Readonly<BotaoAtalhoProps>) {
+  return (
+    <button {...resto} ref={ref} type={type} className="ds-atalho">
+      <span className="ds-atalho__desenho">{children}</span>
     </button>
   )
 }
