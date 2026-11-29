@@ -5,10 +5,13 @@
 ## Onde estamos (29/11, conversa `session_018cV8b7dZ8LuQJTZX4sMo68`, a fechar: o PR #9 foi juntado nela, sinal de troca, `AGENTS.md` §7)
 - **Agenda (item 5), construção feita** na `feat/agenda` (PR #10, rascunho; 29/11). Revisões da construção (vereditos
   dados pelo coordenador; relatórios ainda não gravados): design T27 **Libera**; código T24, 1ª e 2ª parte, **Libera
-  com ressalvas**; banco T25 **Libera**; segurança T26 **Libera**; risco **Libera com ressalvas**. **Em correção:** a R8
-  do Revisor de código (um toque em Sua conta ou em outro controle da moldura durante o carregando pode se perder;
-  [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem), pelo
-  Engenheiro de software em outra pasta de trabalho. **Falta:** T28 (QA, veredito CA-01 a CA-17); T29 (Analista de
+  com ressalvas**; banco T25 **Libera**; segurança T26 **Libera**; risco **Libera com ressalvas**. **R8 do Revisor de código
+  corrigida** (um toque em Sua conta ou em outro controle da moldura durante o carregando podia se perder): uma árvore
+  só no carregando, sem pendingComponent, merge `e3c3add` (`e90804f`, `ec32f0e`); e2e 116 de 116, duas vezes, pelo
+  construtor. **Falta a revisão de código e de design da R8** (ao abrir ou recarregar a página, a área da Agenda fica
+  em branco até a página ficar interativa, onde antes aparecia o carregando) e **o Arquiteto decidir** o ajuste da
+  espera em `e2e/entrar.spec.ts` e `e2e/preparo-global.ts`, fora do §10 do plano
+  ([fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem). **Falta também:** T28 (QA, veredito CA-01 a CA-17); T29 (Analista de
   requisitos, etapa 10); T30 (Documentador: `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md` e `docs/decisoes/`,
   **e gravar literalmente** em `specs/20261128-020000-agenda/revisao-*.md` os relatórios da construção ainda não
   gravados: código T24 partes 1 e 2 e rodadas, banco T25, segurança T26, risco, design T27 e a 3ª rodada de dados;
@@ -23,7 +26,8 @@
 - **Revisão desta conversa:** [`docs/auditorias/conversas/2026-11-29-sessao-7dZ.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-29-sessao-7dZ.md)
   (8 falas conferidas, 2 faltavam e foram gravadas, 2 pendências do dono). Revisão do fechamento pelo Gerente de
   projeto: 1ª conferência **Bloqueia** pelo item d (a linha "Regra de conversa grande" sai da fila, ADR 0026 caso A,
-  E75·A; tirada em `b174861`), com as ressalvas a e c; **2ª conferência: Aprovado** (29/11; relatórios literais no arquivo da revisão).
+  E75·A; tirada em `b174861`), com as ressalvas a e c; **2ª conferência: Aprovado** (29/11; relatórios literais no arquivo da revisão). Depois do Aprovado, o
+  "Próximo passo" do prompt mudou (a R8 entrou, `e3c3add`): **3ª conferência pendente**; o prompt não sai antes dela.
 - **E74 e E75·A respondidas** (28/11): E74 substitui a leitura da 1ª passagem registrada na E71·4·B (hora de parede
   fixa, todo dia com 24 h; ponto da Agenda abaixo); E75·A: o PR da regra de conversa grande entra antes da Agenda
   (ponto dessa regra abaixo). Falas em
@@ -208,7 +212,8 @@ E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70�
 
 **Onde estão as coisas**
 - Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `feat/agenda` (Agenda, item 5, PR #10),
-  pelas tarefas T28 a T31 de `specs/20261128-020000-agenda/tasks.md`, depois da correção R8.
+  pela revisão da correção R8 (já entrou, `e3c3add`) e depois pelas tarefas T28 a T31 de
+  `specs/20261128-020000-agenda/tasks.md`.
 - Respostas do dono: `docs/decisoes/2026-11-27-fundacao.md`.
 - Projeto antigo (`crm-agenda`): **só se lê com autorização do dono, item por item** (`AGENTS.md` §3 regra 4).
 
@@ -228,7 +233,7 @@ Repositório: alexandrergomes1/crm-citas
 
 Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md, docs/BACKLOG.md e specs/20261128-020000-agenda/tasks.md.
 Valem as regras: AGENTS.md inteiro, com a regra de conversa grande (§7, E73); molde docs/moldes/pergunta.md, com o bloco "▶ PRECISA DE VOCÊ" logo depois do título; toda resposta minha e toda proposta futura gravadas no arquivo certo, no mesmo turno; travas E65; cada agente na sua própria pasta de trabalho (ADR 0023), com commit só dos seus arquivos; papéis de .claude/agents e skills de .claude/skills, e cada entrega diz qual papel fala e qual norma seguiu.
-Próximo passo: Agenda (item 5 da fila, PR #10): conferir se a correção R8 entrou (toque em Sua conta ou em outro controle da moldura durante o carregando); se não, terminar. Depois T28 (QA), T29 (Analista de requisitos), T30 (Documentador, com os relatórios de revisão da construção gravados literalmente em specs/20261128-020000-agenda/revisao-*.md) e T31 (Gerente de projeto: pedido de merge no molde). Pendente: E77 (plano da conversa, recomendada a A), sem resposta minha; o pedido de merge da Agenda ainda não foi feito.
+Próximo passo: Agenda (item 5 da fila, PR #10): a correção R8 entrou (e3c3add); falta a revisão de código e de design dela (branco na primeira pintura) e o Arquiteto decidir o ajuste de e2e/entrar.spec.ts e e2e/preparo-global.ts, que estão fora do §10. Depois T28 (QA), T29 (Analista de requisitos), T30 (Documentador, com os relatórios de revisão da construção gravados literalmente em specs/20261128-020000-agenda/revisao-*.md) e T31 (Gerente de projeto: pedido de merge no molde). Pendente: E77 (plano da conversa, recomendada a A), sem resposta minha; o pedido de merge da Agenda ainda não foi feito.
 
 O que é meu vai numa mensagem só, no molde.
 Nada se copia do projeto antigo sem a minha autorização item por item.
