@@ -4,7 +4,7 @@
 // atribuído a uma variável; por isso o molde tem duas partes, sempre juntas):
 //
 //   export const criarBloqueio = acaoPost.handler(
-//     acao({ nome: 'agenda.bloqueio.criar', metodo: 'POST', sessao: 'estudio', permissao: 'agenda.criar',
+//     acao({ nome: 'modulo.recurso.criar', metodo: 'POST', sessao: 'estudio', permissao: 'modulo.criar',
 //            entrada: z.strictObject({ ... }), grava: true, trabalho: async (ctx, dados) => { ... } }),
 //   )
 //
