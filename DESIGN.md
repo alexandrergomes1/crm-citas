@@ -192,7 +192,9 @@ agenda" · "Este dia tem mais de 500 itens e nem todos aparecem. Escolha menos p
 - **Campos:** rótulo acima; obrigatório com * cinza; erro com contorno vermelho e mensagem com ícone embaixo; seleção e data em pílula com ▾ ou calendário; nota em campo de várias linhas (canto 16); caixinha e interruptor pretos quando ligados.
   Erro que não pode dizer qual campo falhou: numa linha acima da ação, com ícone e palavra, `role="alert"`, sem contorno
   vermelho. Carregando de envio: botão esmaecido com "…ndo" (ex.: "Entrando…"), campos só leitura, sem linhas cinza.
-- **Botões especiais:** Excluir com texto vermelho; desativado esmaecido (opacidade 60 %); quando a função ainda não existe, o texto ao lado diz "em desenvolvimento".
+  Data escrita num controle (botão de data, pílula da barra, campo Data, subtítulo) começa com maiúscula ("Sáb, 28 nov",
+  "Sábado, 28 de novembro"); no meio de uma frase, segue o idioma (ficha v4 da Agenda, "sim à ficha", E71).
+- **Botões especiais:** Excluir com texto vermelho; desativado esmaecido (opacidade 60 %); quando a função ainda não existe, o texto ao lado diz "em desenvolvimento"; num item de menu, a nota fica embaixo do nome, na linha de baixo, alinhada a ele (ficha v4 da Agenda, "sim à ficha", E71).
 - **Por cima:** menu aberto (Opções e ⋮) branco com sombra; janelinha de confirmação para o que não se desfaz; aviso embaixo depois de uma ação, com "Desfazer" quando der; folha de baixo no celular (filtros, menus) com linhas que abrem com ▾/▴; painel à direita no computador (filtros; agendamento com 480 px).
 - **Estados de toda tela:** vazio (ícone, frase, "Adicionar <coisa>" com contorno; na Agenda, o nome do item do "Adicionar ▾", E70·1·A), sem resultado (o que foi buscado e "Limpar filtros" em botão claro `--btn`), carregando (linhas cinza só depois de 0,3 s, anunciado ao leitor de tela), erro (o que houve e "Tentar de novo" em botão claro `--btn`), sucesso (aviso). Outro botão de estado que não cria (ex.: "Ver equipe") também é claro `--btn`, nunca só contorno sobre branco (decisão do Designer, Agenda v4; é o que a imagem 06 mostra).
 
