@@ -51,6 +51,11 @@ export type DiaDaAgenda = {
    * "hoje" e "agora" (RF-14, RF-23, RN-11), nunca o fuso do navegador (ADR 0006 · D2; E74).
    */
   readonly fuso: string
+  /**
+   * `agenda.criar` é "próprios" (ADR 0006 · D11): só para a tela pôr a própria pessoa no campo Profissional (RF-23).
+   * Chave ausente = false. Não autoriza nada: quem decide é a porta 3 de `agenda.bloqueio.criar` e o banco.
+   */
+  readonly criarSoNaPropria: boolean
 }
 
 /** Papéis que são coluna, tirados de `ehColuna` (a regra mora num lugar só; ADR 0006 · D8). */
@@ -123,6 +128,7 @@ export async function trabalhoDeLerDia(
     passouDoTeto: itens.passou,
     passouDoTetoColunas: teto.passou,
     fuso: ctx.fuso,
+    criarSoNaPropria: ctx.alcances['agenda.criar'] === 'proprios',
   }
 }
 

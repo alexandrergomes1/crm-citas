@@ -195,6 +195,7 @@ describe('agenda.dia.ler · colunas e itens (RF-03, RF-04, RF-10, RN-08; ADR 000
     ])
     expect(Object.keys(lido).sort()).toEqual([
       'colunas',
+      'criarSoNaPropria',
       'dia',
       'escondidas',
       'fuso',
@@ -380,6 +381,21 @@ describe('agenda.dia.ler · pode por coluna (RF-11; ADR 0006 · D11)', () => {
     const porId = Object.fromEntries(lido.colunas.map((c) => [c.id, c.pode]))
     expect(porId[EU]).toEqual({ criar: true, editar: true, remover: false })
     expect(porId[ANA]).toEqual({ criar: true, editar: false, remover: false })
+  })
+
+  it('criarSoNaPropria: "próprios" em agenda.criar → true; "todos" ou chave ausente → false (ADR 0006 · D11)', async () => {
+    const casos: [Partial<Record<Chave, Alcance>>, boolean][] = [
+      [PROPRIOS, true],
+      [{ ...TODOS, 'agenda.criar': 'proprios' }, true],
+      [TODOS, false],
+      [{ 'agenda.ver': 'todos' }, false],
+      [{}, false],
+    ]
+    for (const [alcances, esperado] of casos) {
+      const { cliente } = bancoFalso(responderCom(EQUIPE))
+      const lido = await trabalhoDeLerDia(ctx(cliente.banco, { alcances }), DIA)
+      expect(lido.criarSoNaPropria, JSON.stringify(alcances)).toBe(esperado)
+    }
   })
 
   it('próprios: pode só na própria coluna', async () => {
