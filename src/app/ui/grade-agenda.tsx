@@ -49,7 +49,7 @@ export interface CartaoAgenda {
   intervalo: string
   servico?: string
   status?: { tipo: TipoStatus; rotulo: string }
-  /** nome completo no leitor */
+  /** nome completo no leitor; começa pelo texto à vista, `textoDoCartao` (WCAG 2.5.3) */
   nome: string
 }
 
@@ -117,6 +117,22 @@ function Marca({ cartao, so }: Readonly<{ cartao: CartaoAgenda; so: 'icone' | 'p
   return so === 'icone' ? <StatusIcone {...cartao.status} /> : <Status {...cartao.status} />
 }
 
+/**
+ * O texto à vista do cartão, na ordem em que aparece, com um espaço entre as partes. O nome no leitor (`nome`) tem de
+ * começar por ele (WCAG 2.5.3): o leitor e o comando de voz acham o cartão pelo que se lê.
+ */
+export function textoDoCartao(cartao: CartaoAgenda): string {
+  if (cartao.tipo === 'mais') return cartao.titulo
+  const servico = cartao.servico ? ` · ${cartao.servico}` : ''
+  const tamanho = tamanhoDoCartao(cartao.duracaoMin)
+  // nos cartões menores o status é só o ícone (nome dele no leitor, fora do texto à vista)
+  if (tamanho === 'curto') return `${cartao.hora} ${cartao.titulo}`
+  if (tamanho === 'medio') return `${cartao.titulo} ${cartao.hora}${servico}`
+  const status = cartao.tipo === 'agendamento' && cartao.status ? ` ${cartao.status.rotulo}` : ''
+  return `${cartao.titulo} ${cartao.intervalo}${servico}${status}`
+}
+
+// Entre as partes vai um espaço de texto ({' '}): o flex não o desenha, mas o texto do cartão não cola as palavras.
 function Conteudo({ cartao }: Readonly<{ cartao: CartaoAgenda }>) {
   if (cartao.tipo === 'mais') return <span className="ds-grade__mais">{cartao.titulo}</span>
   const tamanho = tamanhoDoCartao(cartao.duracaoMin)
@@ -126,7 +142,7 @@ function Conteudo({ cartao }: Readonly<{ cartao: CartaoAgenda }>) {
       <span className="ds-grade__linha">
         <span className="ds-grade__texto">
           <span className="ds-grade__hora-cartao">{cartao.hora}</span> {cartao.titulo}
-        </span>
+        </span>{' '}
         <Marca cartao={cartao} so="icone" />
       </span>
     )
@@ -136,9 +152,9 @@ function Conteudo({ cartao }: Readonly<{ cartao: CartaoAgenda }>) {
       <>
         <span className="ds-grade__linha">
           {cartao.tipo === 'bloqueio' ? <Marca cartao={cartao} so="icone" /> : null}
-          <span className="ds-grade__titulo">{cartao.titulo}</span>
+          <span className="ds-grade__titulo">{cartao.titulo}</span>{' '}
           {cartao.tipo === 'agendamento' ? <Marca cartao={cartao} so="icone" /> : null}
-        </span>
+        </span>{' '}
         <span className="ds-grade__detalhe">
           {cartao.hora}
           {servico}
@@ -151,12 +167,17 @@ function Conteudo({ cartao }: Readonly<{ cartao: CartaoAgenda }>) {
       <span className="ds-grade__linha">
         {cartao.tipo === 'bloqueio' ? <Marca cartao={cartao} so="icone" /> : null}
         <span className="ds-grade__titulo">{cartao.titulo}</span>
-      </span>
+      </span>{' '}
       <span className="ds-grade__detalhe">
         {cartao.intervalo}
         {servico}
       </span>
-      {cartao.tipo === 'agendamento' ? <Marca cartao={cartao} so="palavra" /> : null}
+      {cartao.tipo === 'agendamento' && cartao.status ? (
+        <>
+          {' '}
+          <Marca cartao={cartao} so="palavra" />
+        </>
+      ) : null}
     </>
   )
 }
