@@ -2,7 +2,27 @@
 
 > Aprovado pelo dono em 27/11/2026 (E18). Escrito por: Documentador · Revisado por: Gerente de projeto
 
-## Onde estamos (28/11, conversa nova `session_018cV8b7dZ8LuQJTZX4sMo68`; a anterior foi fechada pelo dono depois das 21:14)
+## Onde estamos (29/11, conversa `session_018cV8b7dZ8LuQJTZX4sMo68`, a fechar: o PR #9 foi juntado nela, sinal de troca, `AGENTS.md` §7)
+- **Agenda (item 5), construção feita** na `feat/agenda` (PR #10, rascunho; 29/11). Revisões da construção (vereditos
+  dados pelo coordenador; relatórios ainda não gravados): design T27 **Libera**; código T24, 1ª e 2ª parte, **Libera
+  com ressalvas**; banco T25 **Libera**; segurança T26 **Libera**; risco **Libera com ressalvas**. **Em correção:** a R8
+  do Revisor de código (um toque em Sua conta ou em outro controle da moldura durante o carregando pode se perder;
+  [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem), pelo
+  Engenheiro de software em outra pasta de trabalho. **Falta:** T28 (QA, veredito CA-01 a CA-17); T29 (Analista de
+  requisitos, etapa 10); T30 (Documentador: `docs/STATUS.md`, `docs/BACKLOG.md`, `CHANGELOG.md` e `docs/decisoes/`,
+  **e gravar literalmente** em `specs/20261128-020000-agenda/revisao-*.md` os relatórios da construção ainda não
+  gravados: código T24 partes 1 e 2 e rodadas, banco T25, segurança T26, risco, design T27 e a 3ª rodada de dados;
+  o `CHANGELOG.md` ainda diz "Em revisão" no 4b e na regra de conversa grande, os dois já juntados); T31 (Gerente
+  de projeto: pedido de merge no molde, com o commit e a CI verde; sem prévia publicada, porque a prévia na
+  Cloudflare é item da fila: vão as capturas). **Notas para o pedido de merge (T31):** o botão Equipe some para quem
+  tem uma coluna só (linha R5 da revisão de risco); a tradução es/en não foi revista por outro papel; risco do limite
+  de entradas no e2e.
+- **Regra de conversa grande: juntada** à `previas` (PR #9, squash `c8fe9e3`, 29/11; E76, "E76 juntar", commit
+  aprovado `c854855`). A `feat/agenda` trouxe a `previas` pelo caso A do ADR 0026 (`3f73bf1`): decisões do lado da
+  `feat/agenda` (as 8 linhas copiadas, uma vez só) e o parágrafo "Regra" de §Como continuar da `previas`.
+- **Revisão desta conversa:** [`docs/auditorias/conversas/2026-11-29-sessao-7dZ.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-29-sessao-7dZ.md)
+  (8 falas conferidas, 2 faltavam e foram gravadas, 2 pendências do dono). Revisão do fechamento pelo Gerente de
+  projeto: pendente.
 - **E74 e E75·A respondidas** (28/11): E74 substitui a leitura da 1ª passagem registrada na E71·4·B (hora de parede
   fixa, todo dia com 24 h; ponto da Agenda abaixo); E75·A: o PR da regra de conversa grande entra antes da Agenda
   (ponto dessa regra abaixo). Falas em
@@ -25,7 +45,7 @@
   sem 1ª/2ª passagem; cada hora uma vez na lista e na grade; Fim = Início + 1 h (RN-10), D20 continua; "agora" = hora
   de parede atual no fuso do estúdio. Direção técnica (Arquiteto formaliza no ADR 0006 · D15): data e hora local
   sem fuso, sem conversão para UTC na regra da agenda. Spec, plano, tarefas, ADR 0006 e `DESIGN.md` (marca "a
-  confirmar, E74") ainda por ajustar pelos papéis de cada área. **Construção: em curso.** A lista a–f foi leitura do Documentador e o Gerente a
+  confirmar, E74") ainda por ajustar pelos papéis de cada área. **Construção: feita (29/11, ponto da Agenda acima).** A lista a–f foi leitura do Documentador e o Gerente a
   confirmou no passo (f). (a) etapa 5 **passou na 3ª rodada** (`2850aa3`,
   [`revisao-5.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/revisao-5.md));
   (b) etapa 5b **Libera com ressalvas, corrigidas** (`revisao-5b.md`; R1/R3 `cf6ce8a`, R4/R6 `c05580e`, R5/R7
@@ -45,12 +65,11 @@
     dono à ficha v4; (f) novo portão 7b. A lista foi leitura do Documentador, sem relatório do Gerente; o Gerente a
     confirmou no passo (f). Link: https://claude.ai/code/session_018cV8b958nnbLyXPMKPeaNK
 - **Regra nova pedida (28/11, 21:14):** conversa grande → o Gerente avisa e propõe conversa nova, com revisão do que
-  foi gravado e prompt pronto. A aplicar por PR de processo: **spec aprovada (E73·1·A a E73·3·A)**, segue para
-  plano e construção na branch `chore/processo-conversa-grande` (spec liberada antes pelo Gerente de projeto na 2ª
-  rodada, `ae1db50`). **E75·A (28/11): esse PR entra antes da Agenda**; quando a `feat/agenda` trouxer a `previas`,
-  o Documentador junta as linhas (caso A do plano dessa branch) e o Gerente de projeto confere. Revisão da conversa anterior, com a revisão de texto do Gerente de projeto:
+  foi gravado e prompt pronto. **Feita:** spec aprovada (E73·1·A a E73·3·A), juntada pelo PR #9 (ponto acima).
+  Revisão da conversa anterior:
   [parte 2](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-28-sessao-958-parte2.md).
-- **Na `previas`:** PRs #1 a #4, o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
+- **Na `previas`:** PRs #1 a #4, o **PR #9 (regra de conversa grande), juntado** no commit `c8fe9e3` (squash; E76),
+  o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
   E69·A, "E69 juntar"), e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
   (E49·A, "E49a juntar"). Os PRs #5 (trava por estúdio no banco) e #6 (design system no código) entraram dentro
   do #7 e **seguem abertos sem uso**; a "Aprovação do merge" dos itens 3 e 4 está gravada nas specs (`5cf0e08` na
@@ -69,9 +88,9 @@
   `previas`, commit `180376b`; (2) auditoria velha apagada e ideias movidas para
   `docs/produto/avaliacao-crm-agenda/agenda-ideias.md`, commits `a7a5a76` e `e148c29`; (3) ficha T7, respondida
   (E70); (4) spec reescrita limpa, commits `27d81dd` a `c14fabe`. **Portão 7b passou** (ponto acima); dia de 25 h
-  destravado pela E74 (hora de parede fixa); construção em curso.
+  destravado pela E74 (hora de parede fixa); construção feita (ponto da Agenda no topo).
   [Spec](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/specs/20261128-020000-agenda/spec.md) com
-  "Status: Approved", Em dia com E72; histórico na §14 "Mudanças". Sem código ainda.
+  "Status: Approved"; histórico na §14 "Mudanças".
 - **Planos da Agenda e do Agendamento voltam à etapa 5b** (conferência do Gerente de projeto), porque a 5b deles foi
   feita antes da aprovação da spec do Entrar (revisão 9ep, B11).
 - **Ordem da fila (E57·B):** a Agenda sai antes sem as visões, que aparecem "em desenvolvimento"; a spec
@@ -88,9 +107,13 @@
 ## Esperando o dono
 Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
 
+Desta conversa:
+- **E77 · plano da conversa** (proposta do Gerente de projeto; recomendada a A): sem resposta.
+- **Pedido de merge da Agenda (PR #10):** ainda não feito; vem depois da T28 a T31.
+
 Seguem abertos, de antes:
 1. **Ordem da fila:** quando entram as 2 propostas novas de 28/11 que seguem sem ordem (custo medido antes das
-   opções, autonomia do Designer; a regra de conversa grande já segue pela E73), [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem.
+   opções, autonomia do Designer; a regra de conversa grande já foi juntada, PR #9), [fila](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/BACKLOG.md), seção sem ordem.
 2. **D2:** pedido ainda não feito ao dono sobre o que fazer com os PRs abertos do Dependabot e com a `main`
    (vem do estado de 27/11, sem linha nas decisões; irá com os cliques exatos).
 3. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
@@ -154,6 +177,7 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 | E73·1·A a E73·3·A | spec da regra de conversa grande aprovada (sinal da ferramenta ou PR juntado; termina o passo atual com commit; uma parada só), branch `chore/processo-conversa-grande` |
 | E74 | Agenda na hora de parede fixa do estúdio: o marcado não muda com o horário de verão; todo dia tem 24 h (96 horários), cada hora uma vez; Fim = Início + 1 h; substitui a leitura da 1ª passagem da E71·4·B |
 | E75·A | o PR da regra de conversa grande entra antes da Agenda; o Documentador junta as linhas quando a `feat/agenda` trouxer a `previas` e o Gerente confere |
+| E76 | merge do PR #9 (regra de conversa grande) na `previas`, commit aprovado `c854855`, squash `c8fe9e3` |
 
 E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70·3·A).
 
@@ -182,8 +206,8 @@ E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70�
 ## Como continuar numa conversa nova
 
 **Onde estão as coisas**
-- Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `feat/agenda` (Agenda, item 5), pelos
-  passos do item 5 da fila (o item 4b já está na `previas`, E69·A).
+- Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `feat/agenda` (Agenda, item 5, PR #10),
+  pelas tarefas T28 a T31 de `specs/20261128-020000-agenda/tasks.md`, depois da correção R8.
 - Respostas do dono: `docs/decisoes/2026-11-27-fundacao.md`.
 - Projeto antigo (`crm-agenda`): **só se lê com autorização do dono, item por item** (`AGENTS.md` §3 regra 4).
 
@@ -201,23 +225,9 @@ seção; a `previas` só serve se nenhum registro do fechamento estiver esperand
 Branch de início: feat/agenda
 Repositório: alexandrergomes1/crm-citas
 
-Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md e docs/BACKLOG.md.
-Use os papéis de .claude/agents e as skills de .claude/skills em tudo; cada entrega diz qual papel fala e qual norma seguiu.
-
-Valem as regras do item 4b (revisão do processo, já na previas):
-- molde docs/moldes/pergunta.md, com o bloco "▶ PRECISA DE VOCÊ" logo depois do título;
-- toda resposta minha e toda proposta futura gravadas no arquivo certo, no mesmo turno;
-- travas E65;
-- cada agente na sua própria pasta de trabalho (ADR 0023), com commit só dos seus arquivos.
-
-Próximo passo: o portão 7b da Agenda (item 5 da fila):
-a) etapa 5 pelo Analista de requisitos;
-b) etapa 5b pelo Gerente de projeto;
-c) revisão dos ADRs 0006 e 0021;
-d) revisão da ficha v4 inteira pelo Revisor de design, incluindo o canto 10 do horário vazio nas imagens;
-e) meu "sim" à ficha v4;
-f) novo portão.
-Depois, a construção da Agenda, com revisões e QA, até o pedido de merge.
+Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md, docs/BACKLOG.md e specs/20261128-020000-agenda/tasks.md.
+Valem as regras: AGENTS.md inteiro, com a regra de conversa grande (§7, E73); molde docs/moldes/pergunta.md, com o bloco "▶ PRECISA DE VOCÊ" logo depois do título; toda resposta minha e toda proposta futura gravadas no arquivo certo, no mesmo turno; travas E65; cada agente na sua própria pasta de trabalho (ADR 0023), com commit só dos seus arquivos; papéis de .claude/agents e skills de .claude/skills, e cada entrega diz qual papel fala e qual norma seguiu.
+Próximo passo: Agenda (item 5 da fila, PR #10): conferir se a correção R8 entrou (toque em Sua conta ou em outro controle da moldura durante o carregando); se não, terminar. Depois T28 (QA), T29 (Analista de requisitos), T30 (Documentador, com os relatórios de revisão da construção gravados literalmente em specs/20261128-020000-agenda/revisao-*.md) e T31 (Gerente de projeto: pedido de merge no molde). Pendente: E77 (plano da conversa, recomendada a A), sem resposta minha; o pedido de merge da Agenda ainda não foi feito.
 
 O que é meu vai numa mensagem só, no molde.
 Nada se copia do projeto antigo sem a minha autorização item por item.
