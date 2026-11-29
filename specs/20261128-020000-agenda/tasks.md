@@ -30,8 +30,10 @@
 - **Regra de tempo do dono, E74 (28/11/2026):** hora de parede fixa, todo dia com 24 h e 96 horários, `timestamp
   without time zone`, `tsrange`, fuso só para "hoje" e "agora" (`plan.md` §3.1, §4.3, §5; ADR 0006). T0c fechada; T3,
   T5, T7, T8, T10, T14, T16, T21 e T22b reescritas; saem os dias de 23 e 25 h, a 2ª passagem e Santiago.
-- **Ressalvas da 4ª rodada do Revisor de código e ADR 0007 (29/11/2026):** T7 com `hourCycle: 'h23'` e o
-  `sem-data-local.test.ts`; T8 e T15 com a janela de `dia` e Início e o Fim até 2100-01-01T00:00; T14 com a conversão do
+- **B1 do Revisor de código na T24 (29/11/2026):** T7 com os nomes construídos (`agoraNoFuso`, `hojeNoFuso`,
+  `MomentoLocal`; `HoraLocal` só na T14).
+- **Ressalvas da 4ª rodada do Revisor de código e ADR 0007 (29/11/2026):** T7 com `hourCycle: 'h23'` e a regra
+  contra data no fuso da máquina; T8 e T15 com a janela de `dia` e Início e o Fim até 2100-01-01T00:00; T14 com a conversão do
   texto do `timestamp` e a leitura `inicio >= dia and inicio < dia + 1`; T17 com a ida e volta e o 23:45–24:00; T18 com
   a linha da lista de blocos do `i18n.test.ts`.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
@@ -86,10 +88,12 @@
 - [ ] **T6** · `src/domain/acesso/chaves.ts` (`MODULOS.agenda` com `ver`, `criar`, `editar`, `remover`), `matriz.ts`
   (8 linhas, resposta ao lado) e `matriz.test.ts` (com o caso explícito `profissional × agenda.ver → proprios`, citando a
   ordem de 28/11 e a E58·A; ADR 0021); `supabase/matriz/matriz.test.ts` verde com a linha nova do `110_`.
-- [ ] **T7** · `tipos.ts` (`HoraLocal`), `dia.ts` + `dia.test.ts` (RN-01 com todo dia de 24 h em hora de parede, também
-  29/03/2026 e 25/10/2026; `posicaoDoAgora` da RF-14; `hojeEAgoraNoFuso` como o único uso de `Intl`, com
-  `hourCycle: 'h23'` e os casos do `plan.md` §5.2; **`sem-data-local.test.ts`**, que falha se o domínio usar `new Date(`,
-  `Date.parse` ou métodos locais; E74; a RN-02 não vale para bloqueio).
+- [ ] **T7** · `tipos.ts` (`MomentoLocal` numérico, `DataLocal`), `dia.ts` + `dia.test.ts` (RN-01 com todo dia de 24 h em
+  hora de parede, também 29/03/2026 e 25/10/2026; `posicaoDoAgora` da RF-14; `agoraNoFuso(agora, fuso)` e
+  `hojeNoFuso(agora, fuso)` como os únicos usos de `Intl`, com `hourCycle: 'h23'` e os casos do `plan.md` §5.2; o bloco
+  "sem data lida pelo fuso da máquina", que proíbe `get`/`set` de `Hours`, `Date`, `Month`, `FullYear`, `Day` e
+  `Minutes`, `toLocale…`, `Date.parse` e `new Date` com texto, e permite `new Date(número)` e `Date.UTC` com
+  `getUTC*`; E74; a RN-02 não vale para bloqueio). O texto `HoraLocal` fica em `src/data/agenda/bloqueios.ts` (T14).
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: **96 horários** de 15 em 15 min em todo dia, cada hora
   uma vez, também nos dias de troca de horário, mais a borda 24:00 só para o Fim (E71·4·B, E74); `estaNoPasso`;
   `fimSugerido` = Início + 1 h em hora de parede, parando às 24:00; `inicioPadrao` da RF-23 (E72·1·A; D20: 10:00:00 e

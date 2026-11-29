@@ -231,7 +231,7 @@ Sai a grade de 24 h. Vale a faixa de **08:00 a 20:00 que se alarga**:
   rolada com a hora atual a um terço do alto, sem passar do fim da grade. Cálculo puro em `grade.ts`
   (`rolagemInicial(faixa, agora, alturaVisivel)`), a tela só aplica.
 - **Tela:** o "agora" da faixa e da linha vem do relógio do navegador, levado à hora de parede do fuso do estúdio
-  por `hojeEAgoraNoFuso` (nunca o fuso do navegador; E74), relido a cada minuto (a faixa do
+  por `agoraNoFuso` (nunca o fuso do navegador; E74), relido a cada minuto (a faixa do
   servidor sai sem o "agora" e a tela a alarga depois de montar, mantendo a mesma hora no alto, sem salto; prova no
   e2e, §7); `grade.tsx` desenha só a faixa; o menu do horário vazio (RF-13) só existe dentro dela; a linha do "agora" em
   `--id` aparece sempre que o dia é hoje (D17).
@@ -360,22 +360,20 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 ### 5.2 `src/domain/agenda/` (TypeScript puro, com teste; Engenheiro de software)
 | Arquivo | O que tem | Regras |
 |---|---|---|
-| `tipos.ts` | `HoraLocal` (data e hora de parede `AAAA-MM-DDTHH:MM`, sem fuso; E74), `Intervalo`, `DiaDoEstudio`, `ItemDaGrade` (`bloqueio`, `agendamento`), `Coluna`, `MembroDaEquipe` | — |
-| `dia.ts` | limites do dia em hora de parede (00:00 a 24:00, sempre 24 h; aritmética de data pura, sem fuso), dia anterior e seguinte, corte do item na borda, `posicaoDoAgora`; **só** `hojeEAgoraNoFuso(fuso, instanteAtual)` usa `Intl.DateTimeFormat`, com `hourCycle: 'h23'` (meia-noite = 00, nunca 24) e `formatToParts`; o resto do domínio trata data e hora **só por inteiros ou texto**, nunca `new Date('AAAA-MM-DDTHH:MM')`, `Date.parse` nem métodos locais (`getHours`, `getDate`, `setHours`, `toLocale…`) (ADR 0006 · D2) | RN-01, RF-01, RF-02, RF-14 (RN-02 não vale para bloqueio) |
+| `tipos.ts` | `MomentoLocal` (número: milissegundos da hora de parede contados como se fosse UTC, por `Date.UTC`; não é instante UTC; E74), `DataLocal` (`AAAA-MM-DD`), `Intervalo` (`[inicio, fim)` em `MomentoLocal`), `DiaDoEstudio`, `ItemDaGrade` (`bloqueio`, `agendamento`), `Coluna`, `MembroDaEquipe`. O texto `HoraLocal` (`AAAA-MM-DDTHH:MM`) fica na borda com o banco, em `src/data/agenda/bloqueios.ts` | — |
+| `dia.ts` | limites do dia em hora de parede (00:00 a 24:00, sempre 24 h; aritmética com `MomentoLocal` e `Date.UTC`, sem fuso), dia anterior e seguinte, corte do item na borda, `posicaoDoAgora`; **só** `agoraNoFuso(agora, fuso)` (→ `MomentoLocal`) e `hojeNoFuso(agora, fuso)` (→ `DataLocal`) usam `Intl.DateTimeFormat`, com `hourCycle: 'h23'` e `formatToParts`; `agora` em milissegundos UTC, como `Date.now()`, vindo de quem chama (ADR 0006 · D2) | RN-01, RF-01, RF-02, RF-14 (RN-02 não vale para bloqueio) |
 | `horarios.ts` | `PASSO_MINUTOS = 15`; `horariosDoDia(dia)` (**96 horários**, 00:00 a 23:45, mais a borda 24:00 só para o Fim; iguais em todo dia, sem fuso; E74, ADR 0006 · D15); `estaNoPasso(hora)`; `fimSugerido(inicio, fimAtual, dia)` (Início + 1 h em hora de parede, parando às 24:00; RN-10); `inicioPadrao(dia, agoraLocal)`: no dia de hoje, o próximo quarto de hora **depois** de agora, no máximo 23:45; em outro dia, 08:00 (RF-23, E72·1·A; ADR 0006 · D20) | RN-03, RN-09, RN-10, RF-15, RF-23 |
 | `bloqueio.ts` | validar (fim > início, ≥ 5 min, mesmo dia, no passo, motivo ≤ 200) e achar conflito `[início, fim)` na mesma coluna, ignorando Cancelado, Ausência e o próprio item ao alterar | RN-03, RN-04, RN-09 |
 | `grade.ts` | itens sobrepostos lado a lado (no máximo 3, o 3º vira "+N"); filtros (status, bloqueio; Cancelado escondido por padrão); contador; teto; `faixaVisivel` e `rolagemInicial` (§3.2) | RN-05, RN-06, RN-08, RN-11, RF-06 |
 | `acesso.ts` | `ehColuna`, `colunasVisiveis`, `podeGravarNa`, só por alcance e `usuarioId` | RN-07, RF-10, §2.3 a §2.5 |
 
-- "Agora" por parâmetro, já em hora de parede; o fuso só entra em `hojeEAgoraNoFuso` (ADR 0006 · D2).
+- "Agora" por parâmetro (`agora` em milissegundos UTC); o fuso só entra em `agoraNoFuso` e `hojeNoFuso` (ADR 0006 · D2).
 - Testes (CA-01, CA-15): limites do dia sempre de 24 h, também em 29/03/2026 e 25/10/2026 (dias de troca em
-  `Europe/Lisbon`); `hojeEAgoraNoFuso`: o instante `2026-03-29T01:30:00Z` em `Europe/Lisbon` dá 29/03 às 02:30 de parede, e
+  `Europe/Lisbon`); `agoraNoFuso` e `hojeNoFuso`: o instante `2026-03-29T01:30:00Z` em `Europe/Lisbon` dá 29/03 às 02:30 de parede, e
   `2026-11-28T23:30:00Z` em `America/Sao_Paulo` dá 28/11 às 20:30; encostar;
   Cancelado e Ausência; teto; `horariosDoDia` com **96** horários em todo dia, inclusive 29/03/2026 e 25/10/2026, cada
   um uma vez, mais a borda 24:00; `estaNoPasso` recusa :07 e segundos; **janela de datas**: `dia` e Início de 2000-01-01 a 2099-12-31, Fim até 2100-01-01T00:00 (23:45–24:00 de
-  31/12/2099 aceito; Início em 2100-01-01 recusado); `sem-data-local.test.ts` procura em `src/domain/agenda/*.ts` os
-  padrões `new Date(`, `Date.parse(`, `.getHours(`, `.getDate(`, `.getMonth(`, `.getFullYear(`, `.getDay(`,
-  `.getMinutes(`, `.set` com esses nomes e `toLocale`, e falha se achar (ADR 0006 · D2); `fimSugerido` (1 h, acompanha, para às 24:00; 01:15 → 02:15 também em 25/10/2026); `inicioPadrao` (hoje às
+  31/12/2099 aceito; Início em 2100-01-01 recusado); o bloco "sem data lida pelo fuso da máquina" de `src/domain/agenda/dia.test.ts` lê todo `.ts` da pasta e **proíbe** os métodos que usam o fuso da máquina (`getHours`, `getDate`, `getMonth`, `getFullYear`, `getDay`, `getMinutes` e os `set…` deles; o código também pega `Seconds`, `Milliseconds`, `TimezoneOffset` e `Year`), `toLocale…`, `Date.parse` e `new Date` com texto; **permite** `new Date(número)` e `Date.UTC` com `getUTC*` (ADR 0006 · D2); `fimSugerido` (1 h, acompanha, para às 24:00; 01:15 → 02:15 também em 25/10/2026); `inicioPadrao` (hoje às
   10:07 → 10:15; às 10:00:00 → 10:15 e às 10:00:30 → 10:15; hoje às 23:50 → 23:45 com Fim 24:00; outro dia → 08:00);
   `faixaVisivel` (sem item = 08–20; item às 06:30 abre às 06:00; item até 21:15 fecha às 22:00; hoje às 21:40 fecha às
   22:00; outro dia às 21:40 fica 08–20; nunca passa de 00:00–24:00); `acesso.test.ts`: `todos`/`proprios` × própria
@@ -560,7 +558,7 @@ o `plan(...)`) · `120_agenda_bloqueios_isolamento_test.sql` · `130_agenda_bloq
 `modulo.criar`; §5.3).
 
 **Domínio:** `src/domain/agenda/{tipos,dia,horarios,bloqueio,grade,acesso}.ts` e
-`{dia,horarios,bloqueio,grade,acesso,sem-data-local}.test.ts`; apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
+`{dia,horarios,bloqueio,grade,acesso}.test.ts` (a regra contra data no fuso da máquina é um bloco de `dia.test.ts`); apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
 
 **Servidor:** `src/server/agenda/{esquemas,ler-dia,bloqueios}.ts` e `{ler-dia,bloqueios}.test.ts`.
 
@@ -641,7 +639,7 @@ fica como está; vale o ADR 0021).
 ## 12. Riscos e não verificado
 - **Não verificado:** `btree_gist` no banco local (sem ela, a exclusão do §4.3 vira gatilho; Engenheiro de dados na
   T3); desempenho de `app.pode(...)` em cada política (ADR 0020, risco aberto); o plano de consulta da leitura
-  do dia (`explain`, T14); o `Intl` do Node e do Chromium em `hojeEAgoraNoFuso` nos dias de troca (o teste do CA-01
+  do dia (`explain`, T14); o `Intl` do Node e do Chromium em `agoraNoFuso` e `hojeNoFuso` nos dias de troca (o teste do CA-01
   prova); `Temporal` no Cloudflare Workers (por isso não se usa); que `date_trunc('day', timestamp)`, `extract(epoch
   from timestamp)` e `tsrange` sejam aceitos em `check` e `exclude` no Postgres da imagem local (o Engenheiro de dados
   confere na T3 e o pgTAP prova).
