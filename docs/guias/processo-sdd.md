@@ -54,6 +54,8 @@ O QA dá o veredito em todos os tipos.
 - **Tela:** ficha visual · aprovação da spec · pedido de merge com o link da prévia (3 paradas).
 - **Código, banco e integração:** aprovação da spec · pedido de merge (2 paradas).
 - **Texto e regras:** aprovação · pedido de merge (2 paradas).
+- **Troca de conversa:** 1 parada, no molde "Troca de conversa" (`AGENTS.md` §7, E73·3·A); não conta por tarefa e
+  não é etapa da tabela §2.
 - Outra parada só se a construção achar algo que a spec não cobre.
 
 ## 5. O Spec Kit

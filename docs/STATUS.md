@@ -117,13 +117,44 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 ## Como continuar numa conversa nova
 
 **Onde estão as coisas**
-- Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `chore/processo-revisao` (item 4b); depois
-  do merge dele, a `feat/agenda` (Agenda, item 5) traz a `previas` e segue.
+- Repositório `alexandrergomes1/crm-citas`; trabalho em curso na branch `feat/agenda` (Agenda, item 5), pelos
+  passos do item 5 da fila (o item 4b já está na `previas`, E69·A).
 - Respostas do dono: `docs/decisoes/2026-11-27-fundacao.md`.
 - Projeto antigo (`crm-agenda`): **só se lê com autorização do dono, item por item** (`AGENTS.md` §3 regra 4).
 
+**Branch de início: `feat/agenda`**
+
+Regra (`AGENTS.md` §7, "Conversa grande", E73): esta seção guarda sempre o prompt e a branch de início da próxima
+conversa e é reescrita pelo Documentador a cada troca, antes de a mensagem ir ao dono; vale só o que está aqui (o
+anterior fica no histórico do git). O prompt vai num bloco de copiar, com `Branch de início: <branch>` na primeira
+linha, igual letra por letra ao da mensagem. A branch de início existe no GitHub com o commit da revisão e desta
+seção; a `previas` só serve se nenhum registro do fechamento estiver esperando merge.
+
 **Prompt pronto para o dono colar**
 
-```
-Leia AGENTS.md do repositório alexandrergomes1/crm-citas (branch previas, ou chore/processo-revisao se o item 4b ainda não foi juntado). Estado: docs/STATUS.md. Fila: docs/BACKLOG.md. Decisões: docs/decisoes/2026-11-27-fundacao.md. Use os papéis de .claude/agents e as skills de .claude/skills em tudo, declarando papel e norma. Grave as minhas respostas e aprovações nos arquivos no mesmo turno, depois siga a fila (item 4b até o merge, depois a Agenda pela feat/agenda, com os passos do item 5). Nada se copia do projeto antigo sem a minha autorização item por item.
+```text
+Branch de início: feat/agenda
+Repositório: alexandrergomes1/crm-citas
+
+Leia antes de tudo: AGENTS.md, docs/STATUS.md, docs/decisoes/2026-11-27-fundacao.md e docs/BACKLOG.md.
+Use os papéis de .claude/agents e as skills de .claude/skills em tudo; cada entrega diz qual papel fala e qual norma seguiu.
+
+Valem as regras do item 4b (revisão do processo, já na previas):
+- molde docs/moldes/pergunta.md, com o bloco "▶ PRECISA DE VOCÊ" logo depois do título;
+- toda resposta minha e toda proposta futura gravadas no arquivo certo, no mesmo turno;
+- travas E65;
+- cada agente na sua própria pasta de trabalho (ADR 0023), com commit só dos seus arquivos.
+
+Próximo passo: o portão 7b da Agenda (item 5 da fila):
+a) etapa 5 pelo Analista de requisitos;
+b) etapa 5b pelo Gerente de projeto;
+c) revisão dos ADRs 0006 e 0021;
+d) revisão da ficha v4 inteira pelo Revisor de design, incluindo o canto 10 do horário vazio nas imagens;
+e) meu "sim" à ficha v4;
+f) novo portão.
+Depois, a construção da Agenda, com revisões e QA, até o pedido de merge.
+
+O que é meu vai numa mensagem só, no molde.
+Nada se copia do projeto antigo sem a minha autorização item por item.
+Nada se junta, nada se publica, banco só local.
 ```
