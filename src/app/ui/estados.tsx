@@ -57,7 +57,8 @@ export function SemResultado({ titulo, frase, rotuloLimpar, onLimpar }: Readonly
 export interface ErroProps {
   /** "Não foi possível carregar" */
   titulo: string
-  frase: string
+  /** sem frase, só o título e "Tentar de novo": o parágrafo não é desenhado (ADR 0006 · D12) */
+  frase?: string
   /** "Tentar de novo" */
   rotuloTentar: string
   onTentar?: () => void
@@ -70,7 +71,7 @@ export function Erro({ titulo, frase, rotuloTentar, onTentar }: Readonly<ErroPro
         <Icone nome="circle-alert" />
       </span>
       <p className="ds-estado__titulo">{titulo}</p>
-      <p className="ds-estado__frase">{frase}</p>
+      {frase ? <p className="ds-estado__frase">{frase}</p> : null}
       <Botao variante="claro" onClick={onTentar}>
         {rotuloTentar}
       </Botao>

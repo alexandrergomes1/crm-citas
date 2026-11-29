@@ -10,6 +10,7 @@ import type { Textos } from '@/app/i18n/textos'
 import { textosAdicionarDe, type OpcaoAdicionar } from '@/app/paginas/adicionar'
 import { Botao, BotaoIcone } from '@/app/ui/botao'
 import { Aviso, MenuAcoes } from '@/app/ui/camadas'
+import { dataLonga } from '@/app/ui/campos'
 import { Carregando, Erro } from '@/app/ui/estados'
 import { BarraTopo } from '@/app/ui/estrutura'
 import { AvisoTeto } from '@/app/ui/grade-agenda'
@@ -37,15 +38,6 @@ export function podeBloquearEmAlguma(dados: DadosDaAgenda | undefined): boolean 
 }
 
 export type Desenho = 'computador' | 'celular'
-
-/** Data por extenso, sem o ano, para o subtítulo do computador ("Sábado, 28 de novembro"; ficha v4). */
-export function dataLonga(iso: string, idioma: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
-  if (!m) return ''
-  const data = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
-  const texto = new Intl.DateTimeFormat(idioma, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(data)
-  return texto.charAt(0).toLocaleUpperCase(idioma) + texto.slice(1)
-}
 
 /** O desenho escolhido pelo tokens.css (ponto único de troca; E25·3), como em sua-conta.tsx. */
 function desenhoAtual(): Desenho {
@@ -275,7 +267,7 @@ export function Agenda({
     estado =
       situacao === 'erro' ? (
         <div className="agenda__erro">
-          <Erro titulo={t.erroTitulo} frase="" rotuloTentar={textos.comum.tentarDeNovo} onTentar={onTentar} />
+          <Erro titulo={t.erroTitulo} rotuloTentar={textos.comum.tentarDeNovo} onTentar={onTentar} />
         </div>
       ) : (
         <Carregando rotulo={t.carregando} linhas={6} />
@@ -325,6 +317,10 @@ export function Agenda({
       </div>
     )
   }
+
+  // O carregando ocupa a largura do bloco, a partir do alto (as linhas cinza não têm largura própria; DESIGN.md §8)
+  const classeDoEstado =
+    !pronta && situacao !== 'erro' ? 'agenda__vazio-de-grade agenda__vazio-de-grade--carregando' : 'agenda__vazio-de-grade'
 
   const tetos = (
     <>
@@ -414,7 +410,7 @@ export function Agenda({
         <main className="agenda__conteudo">
           <FaixaDaGrade {...controles} />
           {tetos}
-          {estado ? <div className="agenda__vazio-de-grade">{estado}</div> : null}
+          {estado ? <div className={classeDoEstado}>{estado}</div> : null}
           {grade}
         </main>
         {camadas}
@@ -427,7 +423,7 @@ export function Agenda({
     <div className="agenda agenda--computador">
       <BarraTopo
         titulo={t.titulo}
-        subtitulo={diaLido ? dataLonga(dia.data, idioma) : undefined}
+        subtitulo={diaLido ? dataLonga(dia.data, idioma, { semAno: true }) : undefined}
         busca={{ rotulo: nav.buscarNoSistema, atalho: nav.atalhoBusca }}
         opcoes={
           <MenuAcoes nome={t.opcoes} gatilho="botao" alinhar="fim" itens={opcoesDaTela(textos)} notaEmDesenvolvimento={textos.comum.emDesenvolvimento} />
@@ -445,7 +441,7 @@ export function Agenda({
         <div className="ds-bloco agenda__bloco">
           <BarraDaGrade {...controles} />
           {tetos}
-          {estado ? <div className="agenda__vazio-de-grade">{estado}</div> : null}
+          {estado ? <div className={classeDoEstado}>{estado}</div> : null}
           {grade}
         </div>
       </main>

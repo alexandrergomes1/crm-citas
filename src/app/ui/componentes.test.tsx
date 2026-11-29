@@ -3,17 +3,17 @@ import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { Contador } from './contador'
 import { Botao, BotaoIcone } from './botao'
-import { MenuAcoes, MenuAcoesLinha, fecharAbertoDeFora, teclaDoMenu } from './camadas'
+import { Folha, MenuAcoes, MenuAcoesLinha, Painel, fecharAbertoDeFora, teclaDoMenu } from './camadas'
 import { StatusIcone, Status, status } from './etiqueta-status'
 import { Seletor } from './seletor'
-import { EstadoVazio } from './estados'
+import { Erro, EstadoVazio } from './estados'
 import { categoriaDaOrdem } from './bloco-lista'
 import { nomesIcones } from './icone'
-import { CampoSoLeitura, dataPorExtenso } from './campos'
+import { CampoSoLeitura, dataLonga, dataPorExtenso } from './campos'
 import { BotaoAtalho } from './botao'
-import { AvisoTeto, GradeAgenda, tamanhoDoCartao, textoDoCartao, type CartaoAgenda } from './grade-agenda'
+import { AvisoTeto, GradeAgenda, posicaoDoAgora, tamanhoDoCartao, textoDoCartao, type CartaoAgenda } from './grade-agenda'
 import { SeletorData } from './seletor-data'
-import { ListaHorarios } from './lista-horarios'
+import { CampoHorario, ListaHorarios } from './lista-horarios'
 import { BarraBaixo, BotaoAdicionar } from './estrutura'
 import { FolhaAdicionar, OPCOES_ADICIONAR, opcoesVisiveis, textosAdicionarDe } from '@/app/paginas/adicionar'
 import { textosDe } from '@/app/i18n/textos'
@@ -136,15 +136,71 @@ describe('Ícones da Agenda (DESIGN.md §5)', () => {
   })
 })
 
-describe('Campo de data (RC-7)', () => {
-  it('mostra a data por extenso no idioma do estúdio, como na imagem 06', () => {
-    expect(dataPorExtenso('2026-12-04', 'pt')).toBe('sex, 4 dez 2026')
-    expect(dataPorExtenso('2026-12-04', 'es-ES')).toBe('vie, 4 dic 2026')
+describe('Campo de data (RC-7) e datas por extenso (ADR 0006 · D12)', () => {
+  it('mostra a data por extenso no idioma do estúdio, como na imagem 06, começando com maiúscula', () => {
+    expect(dataPorExtenso('2026-12-04', 'pt')).toBe('Sex, 4 dez 2026')
+    expect(dataPorExtenso('2026-12-04', 'es-ES')).toBe('Vie, 4 dic 2026')
+    expect(dataPorExtenso('2026-12-04', 'en')).toBe('Fri, 4 Dec 2026')
+  })
+
+  it('sem o ano, pela opção (sem cortar o texto)', () => {
+    expect(dataPorExtenso('2026-12-04', 'pt', { semAno: true })).toBe('Sex, 4 dez')
+    expect(dataPorExtenso('2031-01-21', 'es-ES', { semAno: true })).toBe('Mar, 21 ene')
+    expect(dataPorExtenso('2026-12-04', 'en', { semAno: true })).toBe('Fri, 4 Dec')
+  })
+
+  it('a data longa, com e sem o ano, começando com maiúscula', () => {
+    expect(dataLonga('2026-11-28', 'pt')).toBe('Sábado, 28 de novembro de 2026')
+    expect(dataLonga('2026-11-28', 'pt', { semAno: true })).toBe('Sábado, 28 de novembro')
+    expect(dataLonga('2026-11-28', 'es-ES', { semAno: true })).toBe('Sábado, 28 de noviembre')
+    expect(dataLonga('2026-11-28', 'en', { semAno: true })).toBe('Saturday, November 28')
   })
 
   it('data inválida ou vazia não mostra nada', () => {
     expect(dataPorExtenso('', 'pt-PT')).toBe('')
     expect(dataPorExtenso('04/12/2026', 'pt-PT')).toBe('')
+    expect(dataPorExtenso('04/12/2026', 'pt', { semAno: true })).toBe('')
+    expect(dataLonga('', 'pt')).toBe('')
+    expect(dataLonga('2026-1-28', 'pt', { semAno: true })).toBe('')
+  })
+})
+
+describe('Erro (RC-17) com a frase opcional (ADR 0006 · D12)', () => {
+  it('com frase, o parágrafo da frase', () => {
+    const html = renderToString(<Erro titulo="Não foi possível carregar" frase="Verifique a conexão." rotuloTentar="Tentar de novo" />)
+    expect(html).toContain('class="ds-estado__frase">Verifique a conexão.<')
+  })
+
+  it('sem frase, só o título e "Tentar de novo", sem parágrafo vazio', () => {
+    const html = renderToString(<Erro titulo="Não foi possível carregar a agenda" rotuloTentar="Tentar de novo" />)
+    expect(html).not.toContain('ds-estado__frase')
+    expect(html).toContain('class="ds-estado__titulo">Não foi possível carregar a agenda<')
+    expect(html).toContain('Tentar de novo')
+  })
+})
+
+describe('Painel e Folha com ações no cabeçalho (ADR 0006 · D12)', () => {
+  it.each([
+    ['painel', Painel],
+    ['folha', Folha],
+  ] as const)('%s: as ações saem depois do título e antes do ✕', (_, Camada) => {
+    const html = renderToString(
+      <Camada aberta={false} onFechar={() => {}} titulo="Bloqueio de horário" nomeFechar="Fechar" acoes={<button type="button">⋮</button>}>
+        corpo
+      </Camada>,
+    )
+    const cabecalho = /<div class="ds-camada__cabecalho">(.*?)<\/div><div class="ds-camada__corpo">/.exec(html)?.[1] ?? ''
+    expect(cabecalho).toMatch(/^<h2[^>]*>Bloqueio de horário<\/h2><div class="ds-camada__acoes"><button type="button">⋮<\/button><\/div><button[^>]*aria-label="Fechar"/)
+  })
+
+  it('sem ações, o cabeçalho é só o título e o ✕', () => {
+    const html = renderToString(
+      <Painel aberta={false} onFechar={() => {}} titulo="Filtros" nomeFechar="Fechar">
+        corpo
+      </Painel>,
+    )
+    expect(html).not.toContain('ds-camada__acoes')
+    expect(html).toMatch(/<div class="ds-camada__cabecalho"><h2[^>]*>Filtros<\/h2><button[^>]*aria-label="Fechar"/)
   })
 })
 
@@ -300,6 +356,16 @@ describe('Agenda · grade do dia (DESIGN.md §7b)', () => {
     expect(html).toContain('<section class="ds-grade" aria-label="g"')
   })
 
+  it.each([
+    [0, 12, 0, 0],
+    [361, 12, 6, 1],
+    [380, 12, 6, 20],
+    [419, 12, 6, 59],
+    [720, 12, 11, 60],
+  ] as const)('pílula do agora: minuto %d em %d horas → hora cheia %d e %d minutos dentro dela', (minuto, horas, hora, dentro) => {
+    expect(posicaoDoAgora(minuto, horas)).toEqual({ '--hora-cheia': hora, '--min-na-hora': dentro })
+  })
+
   it('aviso do teto com circle-alert, anunciado', () => {
     const html = renderToString(<AvisoTeto mensagem="Este dia tem mais de 500 itens e nem todos aparecem." />)
     expect(html).toContain('role="status"')
@@ -310,12 +376,12 @@ describe('Agenda · grade do dia (DESIGN.md §7b)', () => {
 describe('Agenda · data, horários, campo só leitura, atalho e lupa (DESIGN.md §7b)', () => {
   it('a data por extenso, com o nome do leitor começando pela data', () => {
     const html = renderToString(<SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho="pilula" />)
-    expect(html).toContain('aria-label="sex, 4 dez 2026, escolher data"')
+    expect(html).toContain('aria-label="Sex, 4 dez 2026, escolher data"')
     expect(html).toContain('lucide-calendar-days')
     expect(renderToString(<SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho="botao" />)).toContain(
       'lucide-chevron-down',
     )
-    expect(html).toContain('>sex, 4 dez 2026</span>')
+    expect(html).toContain('>Sex, 4 dez 2026</span>')
   })
 
   it('a data sem o ano: à vista sem o ano, o nome no leitor completo e começando pelo texto à vista', () => {
@@ -323,13 +389,13 @@ describe('Agenda · data, horários, campo só leitura, atalho e lupa (DESIGN.md
       const html = renderToString(
         <SeletorData valor="2026-12-04" idioma="pt" rotuloEscolher="escolher data" desenho={desenho} semAno />,
       )
-      expect(html).toContain('>sex, 4 dez</span>')
-      expect(html).not.toContain('>sex, 4 dez 2026</span>')
-      expect(html).toContain('aria-label="sex, 4 dez 2026, escolher data"')
+      expect(html).toContain('>Sex, 4 dez</span>')
+      expect(html).not.toContain('>Sex, 4 dez 2026</span>')
+      expect(html).toContain('aria-label="Sex, 4 dez 2026, escolher data"')
     }
     expect(
       renderToString(<SeletorData valor="2031-01-21" idioma="es-ES" rotuloEscolher="elegir fecha" desenho="pilula" semAno />),
-    ).toContain('>mar, 21 ene</span>')
+    ).toContain('>Mar, 21 ene</span>')
     expect(renderToString(<SeletorData valor="" idioma="pt" rotuloEscolher="escolher data" desenho="botao" semAno />)).toContain(
       'class="ds-seletor-data__texto"></span>',
     )
@@ -343,6 +409,27 @@ describe('Agenda · data, horários, campo só leitura, atalho e lupa (DESIGN.md
     expect(html.match(/aria-selected="true"/g)).toHaveLength(1)
     expect(html).toMatch(/aria-selected="true" tabindex="0" class="ds-horarios__item ds-horarios__item--atual"><span[^>]*>10:00<\/span><svg[^>]*lucide-check/)
     expect(html).not.toContain('<input')
+  })
+
+  it('campo de horário: botão em pílula com ▾ que abre a lista, nome = rótulo + valor, obrigatório e sem digitar', () => {
+    const opcoes = ['09:45', '10:00'].map((r) => ({ valor: r, rotulo: r }))
+    const html = renderToString(<CampoHorario rotulo="Início" obrigatorio opcoes={opcoes} valor="10:00" onEscolher={() => {}} />)
+    const rotulo = /<span id="([^"]+)" class="ds-campo__rotulo">Início<span class="ds-campo__obrigatorio" aria-hidden="true"> \*<\/span><\/span>/.exec(html)?.[1]
+    expect(rotulo).toBeTruthy()
+    expect(html).toContain('class="ds-campo ds-campo-horario"')
+    expect(html).toMatch(/<button type="button" id="([^"]+)" class="ds-campo__controle ds-campo__controle--com-icone ds-campo-horario__botao" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="[^"]+ [^"]+">10:00<\/button>/)
+    const [, idValor] = /<button type="button" id="([^"]+)"/.exec(html) ?? []
+    expect(html).toContain(`aria-labelledby="${rotulo} ${idValor}"`)
+    expect(html).toContain('lucide-chevron-down')
+    // fechado: a lista não está no HTML
+    expect(html).not.toContain('role="listbox"')
+    expect(html).not.toContain('<input')
+  })
+
+  it('campo de horário sem obrigatório: sem a marca *', () => {
+    const html = renderToString(<CampoHorario rotulo="Fim" opcoes={[{ valor: 'a', rotulo: '11:00' }]} valor="a" onEscolher={() => {}} />)
+    expect(html).not.toContain('ds-campo__obrigatorio')
+    expect(html).toContain('>11:00</button>')
   })
 
   it('lista sem o atual: o primeiro recebe o Tab', () => {
@@ -387,9 +474,9 @@ describe('MenuAcoes estendido (plan.md §5.6, D12): gatilho preto e item "em des
     expect(html).toContain('lucide-chevron-down')
   })
 
-  it('o item que ainda não existe: aria-disabled, nome esmaecido e a nota, com espaço no texto', () => {
+  it('o item que ainda não existe: aria-disabled, nome esmaecido e a nota embaixo do nome, com espaço no texto', () => {
     expect(html).toMatch(
-      /role="menuitem" tabindex="-1" aria-disabled="true" class="ds-menu__item ds-menu__item--em-desenvolvimento"><span class="ds-menu__rotulo">Novo agendamento<\/span> <span class="ds-menu__nota">em desenvolvimento<\/span>/,
+      /role="menuitem" tabindex="-1" aria-disabled="true" class="ds-menu__item ds-menu__item--em-desenvolvimento"><span class="ds-menu__textos"><span class="ds-menu__rotulo">Novo agendamento<\/span> <span class="ds-menu__nota">em desenvolvimento<\/span><\/span>/,
     )
     expect(html).toMatch(/role="menuitem" tabindex="-1" class="ds-menu__item">Bloquear horário</)
   })

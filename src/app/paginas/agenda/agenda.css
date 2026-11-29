@@ -115,17 +115,17 @@
   z-index: 3;
 }
 
-/* Erro da Agenda: só o título e "Tentar de novo" (ficha v4); a peça Erro sempre desenha a frase */
-.agenda__erro .ds-estado__frase:empty {
-  display: none;
-}
-
 /* Carregando e erro: no lugar da grade, no meio */
 .agenda__vazio-de-grade {
   display: grid;
   flex: 1;
   place-items: center;
   background: var(--card);
+}
+
+/* Carregando: as linhas cinza na largura do bloco, a partir do alto (ficha agenda-carregando) */
+.agenda__vazio-de-grade--carregando {
+  place-items: start stretch;
 }
 
 /* Aviso depois de uma ação: embaixo, acima da barra de baixo no celular */
@@ -259,34 +259,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-12);
-}
-
-/* O ⋮ no cabeçalho do painel, ao lado do ✕ (§7b·17) */
-.agenda-bloqueio__opcoes {
-  display: inline-flex;
-  margin-left: auto;
-}
-
-/* Início e Fim: botão de seleção em pílula com ▾ que abre a lista de horários (§7b·14) */
-.agenda-horario {
-  position: relative;
-}
-
-.agenda-horario__botao {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-}
-
-.agenda-horario__lista {
-  top: calc(100% + var(--sp-4));
-  left: 0;
-  width: 100%;
-}
-
-.agenda-horario__lista .ds-horarios {
-  /* a lista é a referência do offsetTop: o horário atual abre à vista, no meio (lista-horarios.tsx) */
-  position: relative;
 }
 
 .agenda-bloqueio__atalhos {

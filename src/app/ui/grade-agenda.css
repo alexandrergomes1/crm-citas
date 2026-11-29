@@ -228,10 +228,22 @@
   pointer-events: none;
 }
 
-/* A hora do agora, na coluna das horas: pílula --id com texto branco 11 forte */
+/* A hora do agora, na coluna das horas: pílula --id com texto branco 11 forte, no meio da linha do agora. Nunca cobre
+   o rótulo de uma hora cheia (ADR 0006 · D12; ficha agenda-dia-dona): o rótulo da hora fica na linha dele e a pílula
+   logo abaixo, a --sp-2 dele; perto da hora seguinte, a pílula para --sp-2 acima do rótulo seguinte (fica um pouco
+   acima da linha, que continua no minuto certo). A pílula e o rótulo têm a mesma altura: 11 × --lh-texto. */
 .ds-grade__agora-hora {
+  --altura-rotulo: calc(var(--fs-11) * var(--lh-texto));
+  --folga-rotulo: calc(var(--sp-4) / 2);
   position: absolute;
-  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  top: calc(
+    var(--hora-cheia, 0) * var(--h-hora) +
+      clamp(
+        var(--sp-4) + var(--altura-rotulo) + var(--folga-rotulo),
+        var(--min-na-hora, 0) * var(--h-hora) / 60 - var(--altura-rotulo) / 2,
+        var(--h-hora) + var(--sp-4) - var(--folga-rotulo) - var(--altura-rotulo)
+      )
+  );
   right: var(--sp-4);
   padding: 0 var(--sp-4);
   border-radius: var(--r-pilula);
@@ -241,7 +253,6 @@
   font-weight: var(--fw-forte);
   font-variant-numeric: tabular-nums;
   line-height: var(--lh-texto);
-  transform: translateY(-50%);
 }
 
 /* Linha de aviso do teto, acima da grade, com circle-alert (§7b·8) */

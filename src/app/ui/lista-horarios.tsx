@@ -2,7 +2,8 @@
 // CampoSelecao é um <select> do navegador e não desenha itens de 44 com ícone. Sem digitar: só se escolhe da lista.
 // Padrão "Listbox" do WAI-ARIA APG, com foco itinerante: ↑ e ↓ andam, Home e End vão às pontas, Enter e Espaço
 // escolhem. As opções chegam prontas de quem usa (horariosDoDia do domínio); aqui não há regra de hora.
-import { useEffect, useRef, type KeyboardEvent } from 'react'
+// No mesmo arquivo, o CampoHorario (Início e Fim): o campo em pílula com ▾ que abre esta lista (ADR 0006 · D12; N1).
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Icone } from './icone'
 
 export interface OpcaoHorario {
@@ -80,5 +81,96 @@ export function ListaHorarios({ nome, opcoes, valor, onEscolher }: Readonly<List
         )
       })}
     </ul>
+  )
+}
+
+export interface CampoHorarioProps {
+  /** "Início", "Fim" */
+  rotulo: string
+  /** a marca * cinza ao lado do rótulo (DESIGN.md §8) */
+  obrigatorio?: boolean
+  opcoes: readonly OpcaoHorario[]
+  /** o horário escolhido, à vista no botão */
+  valor: string
+  onEscolher: (valor: string) => void
+}
+
+/**
+ * Campo de horário (Início e Fim; DESIGN.md §7b·14, §8): botão em pílula com ▾, como os outros campos de seleção, que
+ * abre a ListaHorarios flutuante. Abrir põe o foco no horário atual; Esc e escolher fecham e devolvem o foco ao botão;
+ * tocar fora fecha; Tab fecha e segue a ordem. Nome no leitor: rótulo + valor (aria-labelledby). Sem digitar.
+ */
+export function CampoHorario({ rotulo, obrigatorio, opcoes, valor, onEscolher }: Readonly<CampoHorarioProps>) {
+  const id = useId()
+  const [aberto, setAberto] = useState(false)
+  const raiz = useRef<HTMLDivElement>(null)
+  const botao = useRef<HTMLButtonElement>(null)
+  const atual = opcoes.find((o) => o.valor === valor)
+
+  useEffect(() => {
+    if (!aberto) return
+    raiz.current?.querySelector<HTMLElement>('[role="option"][tabindex="0"]')?.focus()
+    function fora(evento: MouseEvent) {
+      if (raiz.current && !raiz.current.contains(evento.target as Node)) setAberto(false)
+    }
+    document.addEventListener('mousedown', fora)
+    return () => document.removeEventListener('mousedown', fora)
+  }, [aberto])
+
+  function fechar() {
+    setAberto(false)
+    botao.current?.focus()
+  }
+
+  return (
+    <div className="ds-campo ds-campo-horario" ref={raiz}>
+      <span id={`${id}-rotulo`} className="ds-campo__rotulo">
+        {rotulo}
+        {obrigatorio ? (
+          <span className="ds-campo__obrigatorio" aria-hidden="true">
+            {' *'}
+          </span>
+        ) : null}
+      </span>
+      <span className="ds-campo__caixa">
+        <button
+          ref={botao}
+          type="button"
+          id={`${id}-valor`}
+          className="ds-campo__controle ds-campo__controle--com-icone ds-campo-horario__botao"
+          aria-haspopup="listbox"
+          aria-expanded={aberto}
+          aria-labelledby={`${id}-rotulo ${id}-valor`}
+          onClick={() => setAberto((a) => !a)}
+        >
+          {atual?.rotulo ?? ''}
+        </button>
+        <Icone nome={aberto ? 'chevron-up' : 'chevron-down'} tamanho="18" className="ds-campo__icone-fim" />
+      </span>
+      {aberto ? (
+        <div
+          className="ds-menu__lista ds-campo-horario__lista"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault()
+              e.stopPropagation()
+              fechar()
+            } else if (e.key === 'Tab') {
+              setAberto(false)
+            }
+          }}
+        >
+          <ListaHorarios
+            nome={rotulo}
+            opcoes={opcoes}
+            valor={valor}
+            onEscolher={(v) => {
+              onEscolher(v)
+              fechar()
+            }}
+          />
+        </div>
+      ) : null}
+    </div>
   )
 }

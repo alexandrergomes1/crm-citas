@@ -32,7 +32,7 @@ import { Bolinha, InicialEstudio, LinhaDoTempo, SuaConta } from '@/app/ui/conteu
 import { FolhaAdicionar } from './adicionar'
 import { AvisoTeto, GradeAgenda } from '@/app/ui/grade-agenda'
 import { SeletorData } from '@/app/ui/seletor-data'
-import { ListaHorarios } from '@/app/ui/lista-horarios'
+import { CampoHorario, ListaHorarios } from '@/app/ui/lista-horarios'
 import {
   acoesLinha,
   atalhosMotivo,
@@ -144,6 +144,7 @@ export function Vitrine() {
   const [adicionarBarra, setAdicionarBarra] = useState(false)
   const [dia, setDia] = useState('2026-12-04')
   const [inicio, setInicio] = useState('10:00')
+  const [inicioCampo, setInicioCampo] = useState('10:00')
   const [motivo, setMotivo] = useState('')
   const [avisoLupa, setAvisoLupa] = useState('')
   const [vazioAberto, setVazioAberto] = useState(false)
@@ -736,6 +737,11 @@ export function Vitrine() {
         <Quadro titulo="Agenda · Lista de horários">
           <ListaHorarios nome="Início" opcoes={horariosAgenda} valor={inicio} onEscolher={setInicio} />
           <Legenda>De 15 em 15 min, sem digitar; itens 44; o atual com fundo claro, forte e o visto</Legenda>
+        </Quadro>
+
+        <Quadro titulo="Agenda · Campo de horário">
+          <CampoHorario rotulo="Início" obrigatorio opcoes={horariosAgenda} valor={inicioCampo} onEscolher={setInicioCampo} />
+          <Legenda>Início e Fim do bloqueio: pílula com ▾ que abre a lista de horários; Esc e escolher fecham, tocar fora fecha</Legenda>
         </Quadro>
 
         <Quadro titulo="Agenda · Bloqueio">
