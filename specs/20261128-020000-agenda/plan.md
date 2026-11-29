@@ -31,6 +31,11 @@
   por `tsrange`; o fuso do estúdio só dá "hoje" e "agora" (ADR 0006 · D2, D3, D15, D17, D19, D20). Saem os dias de 23 h
   e 25 h, a "1ª/2ª passagem" e os casos de `America/Santiago`; a T0c fecha. Revisão pendente das decisões que mudaram
   (Revisor de código e Engenheiro de dados).
+- **Ressalvas da 4ª rodada do Revisor de código e ADR 0007 do Engenheiro de dados (29/11/2026):** `hourCycle: 'h23'` e
+  teste contra data local no domínio (§5.2; D2); conversão do texto do `timestamp` em `src/data/agenda/bloqueios.ts`
+  e bloqueio 23:45–24:00 fora do dia seguinte (§5.4, §5.5; D3); janela para `dia` e Início, Fim até 2100-01-01T00:00
+  (§5.3; D15); banco alinhado ao ADR 0007: teto de 24 h e `bloqueios_mesmo_dia`, leitura `inicio >= dia and inicio <
+  dia + 1`, RN-02 fora do bloqueio (§4.3; D3, D19).
 - **Respostas do dono de 28/11/2026 (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha", E72·1·A,
   E72·2·A):** §3.1 solto; lista de horários com uma entrada por hora local também no dia de 25 h, valendo a 1ª
   passagem (§5.2, §5.3; ADR 0006 · D15); CA-17 em vigor; ADRs 0006 e 0021 "Aceito".
@@ -213,8 +218,7 @@ resposta (acrescentar `orgId`). A página já sai com `no-store` (`semCache`, `s
   O **CA-17** vale e prova os itens 1, 2, 6 e 7 (`e2e/agenda-e72.spec.ts`, T22b).
   10. **E74** (regra de tempo): o que foi marcado às 01:00 fica às 01:00, também nos dias de troca de horário e se a
       dona mudar o fuso; Fim = Início + 1 h em hora de parede, parando às 24:00 (RN-10, D20).
-- **Ainda em espera:** gravação no `DESIGN.md` (Designer) e na spec (Analista) das respostas acima, inclusive a E74
-  (RN-01, RN-09, RN-10 e CA-01 ainda citam 23 h e 25 h), antes da tarefa que as usa. Nada mais espera o dono.
+- **Ainda em espera:** nada do dono.
   O "Agendar" da barra de baixo está resolvido (E60·2, E70·2·A, §5.6).
 
 ### 3.2 Grade da v1 · E59·A respondida (spec §14 e RN-11; ADR 0006 · D17)
@@ -290,7 +294,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 | `id` | `uuid primary key default gen_random_uuid()` |
 | `org_id` | `uuid not null default app.estudio_da_sessao()` (D19·1: o estúdio vem da sessão, nunca do pedido) |
 | `profissional_id` | `uuid not null` |
-| `inicio`, `fim` | **`timestamp without time zone not null`** (data e hora de parede do estúdio, sem fuso; E74, D19·0); `check (fim > inicio)`; `check (fim - inicio >= interval '5 minutes')` (RN-03); **mesmo dia, no banco:** `check (fim <= date_trunc('day', inicio) + interval '1 day')` (D19·5, no lugar do teto de 25 h; dá também o piso da leitura); **passo (RN-09), sempre:** `check (extract(epoch from inicio) % 900 = 0 and extract(epoch from fim) % 900 = 0)` (D19·4; em `timestamp` sem fuso o `epoch` é nominal e não depende do `TimeZone` da conexão). Quebrar dá `23514` → `erro_interno`: é defesa atrás do servidor, que recusa antes com `entrada_invalida` |
+| `inicio`, `fim` | **`timestamp without time zone not null`** (data e hora de parede do estúdio, sem fuso; E74, D19·0); `check (fim > inicio)`; `check (fim - inicio >= interval '5 minutes')` (RN-03); **teto e mesmo dia, no banco (ADR 0007 · D8):** `bloqueios_maximo_24_h` `check (fim - inicio <= interval '24 hours')` e `bloqueios_mesmo_dia` `check (fim <= date_trunc('day', inicio) + interval '1 day')` (D19·5; o mesmo dia dá o piso da leitura); **passo (RN-09), sempre:** `check (extract(epoch from inicio) % 900 = 0 and extract(epoch from fim) % 900 = 0)` (D19·4; em `timestamp` sem fuso o `epoch` é nominal e não depende do `TimeZone` da conexão). Quebrar dá `23514` → `erro_interno`: é defesa atrás do servidor, que recusa antes com `entrada_invalida` |
 | `motivo` | `text null`, `check (char_length(motivo) <= 200)` (RN-03) |
 | `criado_por` | `uuid not null default auth.uid()` |
 | `criado_em` | `timestamptz not null default now()` |
@@ -315,10 +319,11 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
   quebram as listas do `010_`; disponível no banco local: não verificado, §12). `23P01` já vira `conflito` em
   `src/data/erros.ts`. Bloqueio × agendamento: na spec do Agendamento.
 - **Índices:** `(org_id, profissional_id, inicio)` e o da exclusão (o `010_` exige índice que comece por `org_id`).
-- **Leitura do dia (D3):** `inicioDoDia` = `'AAAA-MM-DD 00:00'` e `fimDoDia` = o dia seguinte às 00:00, em hora de
-  parede, sem fuso; por sobreposição, `inicio < fimDoDia and fim > inicioDoDia`, e como nenhum bloqueio cruza a
-  meia-noite (`check` de mesmo dia) o piso é `inicio >= inicioDoDia`; `order by inicio, id`, `limit 501`; o índice
-  `(org_id, profissional_id, inicio)` limita os dois lados.
+- **Leitura do dia (D3; ADR 0007 · D9):** `inicio >= 'AAAA-MM-DD 00:00' and inicio < '<dia seguinte> 00:00'`, em
+  hora de parede, sem fuso, com `profissional_id in (...)`, `order by inicio, id`, `limit 501`. Como
+  `bloqueios_mesmo_dia` impede bloqueio que cruze a meia-noite, todo bloqueio do dia começa nele, e o índice
+  `(org_id, profissional_id, inicio)` limita os dois lados. Um bloqueio 23:45–24:00 (fim = dia seguinte às 00:00) só
+  aparece no dia em que começa. **A RN-02 (cruzar a meia-noite) não vale para bloqueio**; fica para o Agendamento.
 - **Políticas** (`to authenticated`; `S` = `org_id = (select app.estudio_da_sessao())`; `pode(c, a)` =
   `(select app.pode(c, a))`; `eu` = `profissional_id = (select auth.uid())`):
   - ler: `S and (pode('agenda.ver','todos') or (pode('agenda.ver','proprios') and eu))`;
@@ -356,7 +361,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 | Arquivo | O que tem | Regras |
 |---|---|---|
 | `tipos.ts` | `HoraLocal` (data e hora de parede `AAAA-MM-DDTHH:MM`, sem fuso; E74), `Intervalo`, `DiaDoEstudio`, `ItemDaGrade` (`bloqueio`, `agendamento`), `Coluna`, `MembroDaEquipe` | — |
-| `dia.ts` | limites do dia em hora de parede (00:00 a 24:00, sempre 24 h; aritmética de data pura, sem fuso), dia anterior e seguinte, corte do item na borda, `posicaoDoAgora`; **só** `hojeEAgoraNoFuso(fuso, instanteAtual)` usa `Intl.DateTimeFormat` (ADR 0006 · D2) | RN-01, RN-02, RF-01, RF-02, RF-14 |
+| `dia.ts` | limites do dia em hora de parede (00:00 a 24:00, sempre 24 h; aritmética de data pura, sem fuso), dia anterior e seguinte, corte do item na borda, `posicaoDoAgora`; **só** `hojeEAgoraNoFuso(fuso, instanteAtual)` usa `Intl.DateTimeFormat`, com `hourCycle: 'h23'` (meia-noite = 00, nunca 24) e `formatToParts`; o resto do domínio trata data e hora **só por inteiros ou texto**, nunca `new Date('AAAA-MM-DDTHH:MM')`, `Date.parse` nem métodos locais (`getHours`, `getDate`, `setHours`, `toLocale…`) (ADR 0006 · D2) | RN-01, RF-01, RF-02, RF-14 (RN-02 não vale para bloqueio) |
 | `horarios.ts` | `PASSO_MINUTOS = 15`; `horariosDoDia(dia)` (**96 horários**, 00:00 a 23:45, mais a borda 24:00 só para o Fim; iguais em todo dia, sem fuso; E74, ADR 0006 · D15); `estaNoPasso(hora)`; `fimSugerido(inicio, fimAtual, dia)` (Início + 1 h em hora de parede, parando às 24:00; RN-10); `inicioPadrao(dia, agoraLocal)`: no dia de hoje, o próximo quarto de hora **depois** de agora, no máximo 23:45; em outro dia, 08:00 (RF-23, E72·1·A; ADR 0006 · D20) | RN-03, RN-09, RN-10, RF-15, RF-23 |
 | `bloqueio.ts` | validar (fim > início, ≥ 5 min, mesmo dia, no passo, motivo ≤ 200) e achar conflito `[início, fim)` na mesma coluna, ignorando Cancelado, Ausência e o próprio item ao alterar | RN-03, RN-04, RN-09 |
 | `grade.ts` | itens sobrepostos lado a lado (no máximo 3, o 3º vira "+N"); filtros (status, bloqueio; Cancelado escondido por padrão); contador; teto; `faixaVisivel` e `rolagemInicial` (§3.2) | RN-05, RN-06, RN-08, RN-11, RF-06 |
@@ -365,10 +370,12 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 - "Agora" por parâmetro, já em hora de parede; o fuso só entra em `hojeEAgoraNoFuso` (ADR 0006 · D2).
 - Testes (CA-01, CA-15): limites do dia sempre de 24 h, também em 29/03/2026 e 25/10/2026 (dias de troca em
   `Europe/Lisbon`); `hojeEAgoraNoFuso`: o instante `2026-03-29T01:30:00Z` em `Europe/Lisbon` dá 29/03 às 02:30 de parede, e
-  `2026-11-28T23:30:00Z` em `America/Sao_Paulo` dá 28/11 às 20:30; cruzar a meia-noite (RN-02, corte na borda); encostar;
+  `2026-11-28T23:30:00Z` em `America/Sao_Paulo` dá 28/11 às 20:30; encostar;
   Cancelado e Ausência; teto; `horariosDoDia` com **96** horários em todo dia, inclusive 29/03/2026 e 25/10/2026, cada
-  um uma vez, mais a borda 24:00; `estaNoPasso` recusa :07 e segundos; **janela de datas** 2000-01-01 a 2099-12-31 (fora
-  → recusa); `fimSugerido` (1 h, acompanha, para às 24:00; 01:15 → 02:15 também em 25/10/2026); `inicioPadrao` (hoje às
+  um uma vez, mais a borda 24:00; `estaNoPasso` recusa :07 e segundos; **janela de datas**: `dia` e Início de 2000-01-01 a 2099-12-31, Fim até 2100-01-01T00:00 (23:45–24:00 de
+  31/12/2099 aceito; Início em 2100-01-01 recusado); `sem-data-local.test.ts` procura em `src/domain/agenda/*.ts` os
+  padrões `new Date(`, `Date.parse(`, `.getHours(`, `.getDate(`, `.getMonth(`, `.getFullYear(`, `.getDay(`,
+  `.getMinutes(`, `.set` com esses nomes e `toLocale`, e falha se achar (ADR 0006 · D2); `fimSugerido` (1 h, acompanha, para às 24:00; 01:15 → 02:15 também em 25/10/2026); `inicioPadrao` (hoje às
   10:07 → 10:15; às 10:00:00 → 10:15 e às 10:00:30 → 10:15; hoje às 23:50 → 23:45 com Fim 24:00; outro dia → 08:00);
   `faixaVisivel` (sem item = 08–20; item às 06:30 abre às 06:00; item até 21:15 fecha às 22:00; hoje às 21:40 fecha às
   22:00; outro dia às 21:40 fica 08–20; nunca passa de 00:00–24:00); `acesso.test.ts`: `todos`/`proprios` × própria
@@ -382,18 +389,21 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
 ### 5.3 `src/server/agenda/` (Engenheiro de software)
 | Arquivo | O que tem |
 |---|---|
-| `esquemas.ts` | `z.strictObject` de cada ação: dia `{ dia? (AAAA-MM-DD, de 2000-01-01 a 2099-12-31; sem ele, hoje no fuso), escondidas (lista de uuid, no máximo 200, sem repetir) }` (ADR 0006 · D3, D15); bloqueio `{ profissionalId (uuid), inicio, fim (hora de parede `AAAA-MM-DDTHH:MM`, **sem deslocamento nem `Z`**: com fuso → `entrada_invalida`; 24:00 vai como o dia seguinte às 00:00; na mesma janela), motivo? (≤ 200) }`; alterar = o mesmo + `id`; excluir `{ id }`. Sem campo de estúdio: campo a mais → `entrada_invalida` |
+| `esquemas.ts` | `z.strictObject` de cada ação: dia `{ dia? (AAAA-MM-DD, de 2000-01-01 a 2099-12-31; sem ele, hoje no fuso), escondidas (lista de uuid, no máximo 200, sem repetir) }` (ADR 0006 · D3, D15); bloqueio `{ profissionalId (uuid), inicio, fim (hora de parede `AAAA-MM-DDTHH:MM`, **sem deslocamento nem `Z`**: com fuso → `entrada_invalida`; 24:00 vai como o dia seguinte às 00:00; `dia` e Início de 2000-01-01 a 2099-12-31, Fim até 2100-01-01T00:00), motivo? (≤ 200) }`; alterar = o mesmo + `id`; excluir `{ id }`. Sem campo de estúdio: campo a mais → `entrada_invalida` |
 | `ler-dia.ts` | `agenda.dia.ler`: limites do dia (`dia.ts`, em hora de parede; `ctx.fuso` só para "hoje" quando falta `dia`) → colunas que a pessoa pode ver, as M (1 ida; com `proprios`, só a própria; teto de **200**, lidas com `limit 201`, `order by` nome e `id`; passou, `passouDoTetoColunas`) → o servidor monta a **lista permitida** = M menos `escondidas` (`uuid` que não é coluna visível é ignorado; **com M ≤ 1, `escondidas` é ignorada inteira**, R6) → bloqueios **só dessa lista**, com `in.(...)` (`.in('profissional_id', permitidas)` do postgrest-js 2.119.2), **nunca `not.in` com a lista que veio do navegador**, por sobreposição com piso, `order by inicio, id`, `limit 501` (1 ida; §4.3) → `{ dia, colunas: [{ id, nome, pode: { criar, editar, remover } }], escondidas (as que valeram), itens, passouDoTeto, passouDoTetoColunas }`. `pode` por `podeGravarNa(ctx.alcances[chave], ctx.usuarioId, id)`; nada de outra coluna com `proprios`; papel das colegas e `criado_por` nunca na resposta |
 | `bloqueios.ts` | três ações que gravam: `podeGravarNa` **só pelo `ctx.alcance`** (nunca `ctx.alcances`; falhou: `sem_permissao`, sem ir ao banco, nunca troca a pessoa) → **antes do banco**, ao criar e ao alterar: hora de parede sem fuso, `estaNoPasso`, janela e mesmo dia (falhou: `entrada_invalida`; CA-15; ADR 0006 · D15) → 1 leitura (linha antiga, ao alterar e excluir, e os itens da coluna no dia, num pedido só) → `bloqueio.ts` (falhou: `entrada_invalida` ou `conflito`) → 1 gravação |
 | `ler-dia.test.ts`, `bloqueios.test.ts` | `trabalho` com `ctx` falso, cujo `banco` vem de `criarCliente({ ..., fetch })` (`src/data/cliente.ts`, `fetch` falso que responde e **conta os pedidos a `/rest/v1/`**): campo de estúdio em `dados` → `entrada_invalida` (CA-04); profissional não grava em outra coluna nem move bloqueio para outra e de volta → `sem_permissao` (ADR 0006 · D6); com `proprios`, a resposta só tem a coluna da pessoa (CA-13); colunas escondidas não são pedidas ao banco (RN-08); `escondidas` com 201 itens ou `uuid` inválido → `entrada_invalida`; com M ≤ 1, `escondidas` com a própria coluna não a esconde (R6); o pedido de bloqueios usa `in` com a lista permitida e nunca `not.in`; 201 colunas → 200 e `passouDoTetoColunas`; forma exata de cada coluna (`id`, `nome`, `pode`) e de cada item (sem `criado_por`); com `alcances` diferente de `alcance`, a gravação segue `alcance` (R4); hora fora do passo ou fora da janela → `entrada_invalida` (CA-15); hora com deslocamento ou `Z` (`2026-10-25T01:00+01:00`) → `entrada_invalida` sem ir ao banco; `2026-10-25T01:00` (dia de troca em `Europe/Lisbon`) aceito e gravado como `2026-10-25 01:00:00`, e lido de volta igual (E74); motivo nunca em erro (CA-09); ≤ 2 leituras no dia, ≤ 1 leitura + 1 gravação por ação (RNF-02) |
 
-O `molde.test.ts` já percorre todo arquivo com `acao({`: as ações da Agenda entram nele sem mudar o teste.
+O `molde.test.ts` já percorre todo arquivo com `acao({`: as ações da Agenda entram nele sem mudar o teste. **Uma
+linha muda:** o caso "chave fora do catálogo" usa `agenda.remover`, que a T6 torna chave de verdade; passa a usar
+`agenda.exportar`, que não está em `MODULOS.agenda` (só as 4 ações base; `exportar` é sensível e não entra sem o dono,
+ADR 0020 · D2). Os outros casos do teste não mudam.
 
 ### 5.4 `src/data/agenda/` (Engenheiro de software; consultas conferidas pelo Engenheiro de dados)
 | Arquivo | O que tem |
 |---|---|
 | `colunas.ts` | membros ativos que são coluna, com `nome_exibicao`, por `clienteDoBanco(ctx.banco)`; com `proprios`, filtra pelo `usuarioId`; o papel só para `ehColuna`, não sai do servidor |
-| `bloqueios.ts` | bloqueios que cruzam `[inicioDoDia, fimDoDia)` das colunas pedidas, por sobreposição em hora de parede, com o piso `inicioDoDia`, `order by inicio, id` e `limit` (§4.3); envia e lê `inicio`/`fim` como texto `AAAA-MM-DDTHH:MM:SS` sem fuso, sem `Date` nem conversão; linha antiga + itens de uma coluna num pedido; criar (sem enviar `org_id` nem `criado_por`: vêm dos `default`), alterar, apagar por `id`. Nenhum filtro por `org_id` vindo de fora |
+| `bloqueios.ts` | bloqueios que cruzam `[inicioDoDia, fimDoDia)` das colunas pedidas, por sobreposição em hora de parede, com o piso `inicioDoDia`, `order by inicio, id` e `limit` (§4.3); **a conversão de ida e volta mora aqui**: envia `AAAA-MM-DDTHH:MM:00` e lê o texto que o PostgREST devolve com segundos (`"2026-10-25T01:00:00"`), cortado para `AAAA-MM-DDTHH:MM`; texto de volta com deslocamento, `Z` ou segundos diferentes de `00` → `erro_interno`; sem `Date` nem conversão de fuso; linha antiga + itens de uma coluna num pedido; criar (sem enviar `org_id` nem `criado_por`: vêm dos `default`), alterar, apagar por `id`. Nenhum filtro por `org_id` vindo de fora |
 
 Sem teste de unidade próprio; a prova é o pgTAP, `tests/integracao/agenda.test.ts` e o e2e.
 
@@ -402,7 +412,9 @@ Pelas 6 portas reais: sem login e sem papel, nada (CA-03); `estudioDaTela` de ou
 profissional recebe só a própria coluna, sem item de outra (CA-13); recepção grava em qualquer coluna, profissional só
 na própria (CA-03); hora fora do passo recusada (CA-15); **"é coluna" igual nos dois lados** (ADR 0006 · D8): o mesmo
 conjunto de membros (dona, recepção, profissional ativa e inativa) passa por `ehColuna` e pela gravação no banco, e o
-resultado é igual.
+resultado é igual; **ida e volta da hora de parede** (ADR 0006 · D3): `2026-10-25T01:00` gravado volta igual pela leitura
+do dia; um bloqueio 23:45–24:00 aparece no dia em que começa e não no dia seguinte; texto com deslocamento ou `Z` é
+recusado com `entrada_invalida`.
 
 ### 5.6 `src/app/` (Engenheiro de software; fontes: spec e `DESIGN.md`, nunca a ficha)
 - **Rota** `src/app/routes/_app/agenda.tsx` (ADR 0006 · D5): **`ssr: false`**, então `beforeLoad` e `loader` desta rota
@@ -477,7 +489,7 @@ resultado é igual.
 - **Idiomas (RNF-05):** bloco `agenda` em `src/app/i18n/{pt,es,en}.ts` (textos, atalhos de motivo, frases dos códigos
   de erro, "empresa"/"business"); os nomes da barra e da folha "Adicionar", que valem em todo o app (Adicionar, Novo
   agendamento, Bloquear horário, os itens da barra), entram num bloco `navegacao` novo nos três arquivos (o `comum` não
-  muda); `textos.ts`, `formatar.ts` e `i18n.test.ts` intactos.
+  muda); `textos.ts` e `formatar.ts` intactos; em `i18n.test.ts` muda **só a linha da lista de blocos** (`expect(Object.keys(TEXTOS.pt)).toEqual([...])`, que passa a incluir `agenda` e `navegacao`).
 - **Agendamento ainda não construído (RF-08):** "Novo agendamento" (no "+ Adicionar ▾", na folha "Adicionar" e no menu
   do horário vazio) e o toque no cartão ficam "em desenvolvimento"; a grade mostra só bloqueios.
 
@@ -537,10 +549,11 @@ o `plan(...)`) · `120_agenda_bloqueios_isolamento_test.sql` · `130_agenda_bloq
 
 **Contrato (§2.6 e §2.7):** `src/server/portas/tipos.ts` e `executar.ts` (só `alcances`) · `executar.test.ts` ·
 `src/server/sessao/acoes.ts` (só `orgId`) · `acoes.test.ts` · `tests/integracao/entrar.test.ts` (só a forma de
-`sessao.ler`).
+`sessao.ler`) · `src/server/portas/molde.test.ts` (só a chave do caso "chave fora do catálogo": `agenda.remover` →
+`agenda.exportar`).
 
 **Domínio:** `src/domain/agenda/{tipos,dia,horarios,bloqueio,grade,acesso}.ts` e
-`{dia,horarios,bloqueio,grade,acesso}.test.ts`; apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
+`{dia,horarios,bloqueio,grade,acesso,sem-data-local}.test.ts`; apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
 
 **Servidor:** `src/server/agenda/{esquemas,ler-dia,bloqueios}.ts` e `{ler-dia,bloqueios}.test.ts`.
 
@@ -554,7 +567,7 @@ contas, se o teste pedir).
 `src/app/navegacao.ts` · `src/app/paginas/adicionar.tsx` (folha "Adicionar" e o contexto, D18) ·
 `src/app/paginas/agenda/{agenda,barra,adicionar,grade,bloqueio-painel,filtros,equipe}.tsx` ·
 `src/app/paginas/agenda/equipe-guardada.ts` · `agenda.css` · `agenda.test.tsx` · `src/app/i18n/{pt,es,en}.ts` (só os
-blocos `agenda` e `navegacao`) · `src/app/paginas/inicio.tsx` e `inicio.test.tsx` (apagar; hoje só `_app/index.tsx` os usa) ·
+blocos `agenda` e `navegacao`) · `src/app/i18n/i18n.test.ts` (só a linha da lista de blocos) · `src/app/paginas/inicio.tsx` e `inicio.test.tsx` (apagar; hoje só `_app/index.tsx` os usa) ·
 `e2e/inicio.spec.ts`.
 
 **Design system (só peças do `DESIGN.md` §5, §7b e §8b; ADR 0006 · D12):** `src/app/ui/grade-agenda.tsx` e `.css` ·
@@ -588,8 +601,8 @@ e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esma
 (`lista.ts`, `agenda.mes.ler`, resumo da coluna, horário de funcionamento, busca da lupa). Na revisão E59·A/E60 (spec §14): `novo.tsx`
 (virou `agenda/adicionar.tsx`) e a grade de 24 h.
 
-**Intactos:** `src/server/portas/{acao,catalogo,erros}.ts` e `molde.test.ts`, `src/server/http/**`,
-`src/data/{cliente,erros,sessao,ambiente}.ts`, `src/app/i18n/{textos,formatar}.ts` e `i18n.test.ts`,
+**Intactos:** `src/server/portas/{acao,catalogo,erros}.ts`, `src/server/http/**`,
+`src/data/{cliente,erros,sessao,ambiente}.ts`, `src/app/i18n/{textos,formatar}.ts`,
 `src/app/estilos/base.css`, as migrations e os testes do banco já existentes (menos `110_` e `010_` como acima),
 `supabase/moldes/**`, `supabase/matriz/**`, `supabase/config.jsonc`, `supabase/seed.sql`, `scripts/**`,
 `src/*/AGENTS.md`, `src/*/CLAUDE.md`, `package.json`, `pnpm-lock.yaml`, `eslint.config.mjs`, `playwright.config.ts`,
