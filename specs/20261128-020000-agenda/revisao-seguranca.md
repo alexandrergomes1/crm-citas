@@ -122,3 +122,111 @@ Não verificado:
 - Não verifiquei se `extract(epoch …) % 900` funciona com o tipo `numeric` na versão do Postgres local.
 - Não conferi no ambiente que a chave do servidor fecha a API direta (ADR 0018 · D16); só li os documentos.
 - Não rodei nenhum teste de unidade.
+
+## Engenheiro de segurança · T26, 1ª parte (contrato, servidor, dados, banco) · 29/11/2026 · commit `92d5c06`
+
+Papel: Engenheiro de segurança · Norma: OWASP ASVS 4.0.3, RGPD e LGPD
+
+**T26 · construção (etapa 9) · revisão de segurança do commit `92d5c06`**
+
+**Veredito: Libera.** Nenhum bloqueio e nenhuma ressalva que impeça seguir. Há duas observações para as próximas etapas e nada novo para o dono decidir.
+
+Só li o código e rodei `pnpm test`: 25 arquivos e 822 testes, todos verdes.
+
+### Chaves e alcance · Libera
+- O catálogo tem só `agenda.ver`, `.criar`, `.editar` e `.remover`, sem chave de ocupação (`src/domain/acesso/chaves.ts:22-25`).
+- A matriz tem as 8 linhas: recepção `todos` e profissional `proprios`, com a resposta do dono citada em cada uma (`src/domain/acesso/matriz.ts:21-33`).
+- A cópia no banco é igual, e só as três ações que gravam entram em `acoes_que_gravam` (`supabase/migrations/20261128230718_agenda_permissoes.sql:8-30`).
+- Há o caso explícito `profissional × agenda.ver → proprios` e o teste da exportação que o banco copia (`matriz.test.ts`).
+- Cada ação declara a chave do seu módulo (`src/server/agenda/ler-dia.ts:127`, `bloqueios.ts:144,156,168`).
+
+### Só a própria coluna, nas duas camadas (CA-13) · Libera
+- **Servidor:** com "próprios", a consulta já pede só a pessoa (`ler-dia.ts:71`, `src/data/agenda/colunas.ts:41`). Depois `colunasVisiveis` filtra de novo (`ler-dia.ts:75`), e os bloqueios voltam a ser filtrados pela lista permitida, mesmo que o banco mandasse outros (`ler-dia.ts:93-96`). O teste cobre o caso "o banco mandasse outras" (`ler-dia.test.ts:209`).
+- **Banco:** a política `bloqueios_ler` entrega a linha só com `todos`, ou com `proprios` e a linha da própria pessoa (`20261128230721_agenda_bloqueios.sql:112-118`). O pgTAP 140 prova a política sozinha: a profissional pede todas as linhas, recebe só as dela, e não lê as colegas nem pedindo por elas (`140_…_test.sql:100-105`).
+- **Gravar:** com "próprios", gravar em outra coluna é recusado com `sem_permissao` antes de ir ao banco, sem trocar a pessoa calado (`bloqueios.ts:92,109`). Ao alterar, valem a linha antiga e a nova (`bloqueios.ts:120`). No banco, `using` e `with check` conferem as duas, e "é coluna" fica no `with check` (`…_bloqueios.sql:121-156`).
+- **Privilégio mínimo:** tudo é tirado de `public`, `anon`, `authenticated` e também `service_role` (atende a ressalva da 2ª rodada). Ninguém grava `org_id` nem `criado_por` (`…_bloqueios.sql:104-109`).
+- **Exceção aceita, escrita nos ADRs 0006 · D7 e 0021:** a tabela de membros continua legível por todo membro do estúdio no banco; os nomes das colegas são protegidos só pelo servidor.
+
+### `in.(...)` com a lista permitida · Libera
+- A lista enviada ao banco é calculada no servidor (colunas visíveis menos as escondidas); uuid que não é coluna visível é ignorado (`ler-dia.ts:80-91`).
+- A consulta usa `.in('profissional_id', …)` com uuid conferido (`src/data/agenda/bloqueios.ts:272-278`), e o teste prova `in.(...)` e nunca `not.in` (`ler-dia.test.ts:232-236`).
+- O filtro `or` do alterar monta texto só com uuid conferido e hora na forma fixa, então não dá para injetar filtro (`data/agenda/bloqueios.ts:296-302`).
+
+### `alcances` e `orgId` · Libera
+- `alcances` é calculado pela rotina protegida da porta 3; a chave que falha fica ausente, e o objeto é congelado (`src/server/portas/executar.ts:55-72,195-199`). Tudo isso tem teste (`executar.test.ts:292-358`).
+- Quem autoriza é só `ctx.alcance`. `alcances` só vira os booleanos `pode` de cada coluna para a tela (`ler-dia.ts:99-103`); os alcances crus não saem.
+- `orgId` em `SessaoLida`, com `comEstudio` derivado dele e o comentário corrigido (`src/server/sessao/acoes.ts`). O uso na tela não foi revisto (telas depois).
+
+### Nome de exibição, nunca o e-mail · Libera
+- A consulta lê só `user_id, papel, ativo, nome_exibicao`, nunca o e-mail (`colunas.ts:37`).
+- A coluna leva só `{ id, nome, pode }`. O papel das colegas não sai do servidor, e o nome vazio fica `null`, que a tela mostra como "Sem nome" (`ler-dia.ts:24,107`).
+- A regra do nome no banco (sem espaço nas pontas, 1 a 60 caracteres, sem caractere de controle) existe, e não há permissão nova para gravá-lo (`20261128230716_agenda_nome_exibicao.sql`).
+
+### CA-03 (cada papel só o que pode) · Libera, pelos testes lidos
+O pgTAP 140 cobre: dona, recepção e profissional; sem `agenda.ver` não se lê nada, nem o próprio; sem a chave no catálogo, nem a dona lê; o estúdio B não aparece (`140_…_test.sql:52-237`). No servidor, um campo de estúdio no pedido é recusado sem ir ao banco (`ler-dia.test.ts:132`).
+
+### CA-09 e dado pessoal fora do registro de erro e da URL · Libera
+- Não há nenhum `console`, logger ou `.message` em `src/server`, `src/data` e `src/domain`. Só códigos de erro saem (`Recusa`, `ErroDoBanco`), e o teste prova que o motivo não vai junto quando o banco devolve uma mensagem com ele (`src/server/agenda/bloqueios.test.ts:48,104`).
+- O registro grava só o `id`, pelo gatilho que já existia (`…_bloqueios.sql:159-161`); a recusa grava só ação e código.
+- Os pedidos ao banco levam na URL só uuid, data e hora; o motivo vai no corpo.
+- A URL da tela ainda não foi construída (ver abaixo).
+
+### Observações (não bloqueiam)
+1. A ligação sem apagar em cascata trava o "apagar os meus dados" (RGPD art. 17). A pendência já está registrada para as specs da Equipe e da vida do estúdio e precisa virar pergunta ao dono quando chegar lá.
+2. A troca para hora de parede (E74, gravada pelo dono) muda os tipos para `timestamp` sem fuso. Não muda a segurança. O texto do ADR 0006 · D19, que ainda fala de 25 h e de `timestamptz`, fica para o Arquiteto conferir.
+
+Não verificado:
+- Não rodei `pnpm db:test` (pgTAP 120 a 160), porque não estava autorizado; os testes de banco foram só lidos.
+- As telas não foram revistas: `orgId` como `estudioDaTela`, a URL só com `dia`, `escondidas` guardadas no aparelho e o "Sem nome".
+- Não rodei `pnpm typecheck` nem `pnpm lint`, e não vi a CI.
+- Não conferi no ambiente que a chave do servidor fecha a API direta (ADR 0018 · D16).
+- Não conferi `e2e/preparo-global.ts` além de confirmar que o e-mail é usado só para criar contas de teste.
+
+## Engenheiro de segurança · T26, 2ª parte (telas) · 29/11/2026 · commit `d32c115`
+
+Papel: Engenheiro de segurança · Norma: OWASP ASVS 4.0.3, RGPD e LGPD
+
+**T26 · construção, 2ª parte (telas) · revisão de segurança do commit `d32c115`**
+
+**Veredito: Libera.** Os nove pontos pedidos foram conferidos, sem bloqueio. Ficam duas observações que não impedem seguir e nada novo para o dono decidir.
+
+Só li o código e rodei `pnpm test`: 26 arquivos e 888 testes, todos verdes.
+
+### Pontos pedidos
+
+- **`orgId` como `estudioDaTela` · Libera.** A leitura usa `context.sessao.orgId` (`src/app/routes/_app/agenda.tsx:68,89`). As gravações usam o mesmo `orgId` da leitura que desenhou a tela (`agenda.tsx:125-127`). Assim, uma tela aberta antes de a empresa mudar recebe `estudio_trocado` e não grava na empresa nova. Sem `orgId`, a tela vai para "Escolher empresa" e nada é pedido (`agenda.tsx:63-66`).
+- **URL só com `dia` · Libera.** `validateSearch` aceita só `dia` e só se for uma data válida (`agenda.tsx:87`). A navegação entre dias monta só `{ dia }` (`agenda.tsx:129`). O pedido de "abrir bloqueio" fica na memória do layout, não na URL (`src/app/routes/_app.tsx:58,79`). Não há outro `search` nas telas.
+- **`escondidas` no aparelho, sem dado pessoal · Libera.** A chave é `agenda.equipe.escondidas.<orgId>`, e o valor guarda só uuid, sem repetir e no máximo 200. Valor estranho ou erro vira lista vazia (`src/app/paginas/agenda/equipe-guardada.ts:10-48`). Não guarda nome. O servidor continua ignorando o que não for coluna visível.
+- **"Sem nome", nunca o e-mail · Libera.** A tela usa `nome ?? textos.agenda.semNome` (`src/app/paginas/agenda/grade.tsx:33-34`), e as iniciais são calculadas na tela. Nas telas da Agenda nada lê e-mail; a única inicial de e-mail é a da bolinha Sua conta, que já existia (`_app.tsx`).
+- **`pode` só esconde · Libera.** Todos os usos só decidem o que aparece: ⋮, painel, horário vazio, folha "Adicionar" e a lista de pessoas do painel (`agenda.tsx:37,154,176,297,321`; `grade.tsx:192,228,289`). A decisão real continua na porta 3 e no banco, que a 1ª parte desta revisão conferiu. Sem os dados da Agenda, "Bloquear horário" fica escondido (`podeBloquearEmAlguma(undefined)` → `false`, `agenda.tsx:37`), ou seja, a tela também falha fechada.
+- **Trava de sessão fora do `beforeLoad` de `/agenda` · Libera.** A trava continua no `beforeLoad` do `_app`, que roda no servidor (`_app.tsx:20-23`), com o comentário explicando por quê. A rota `/agenda` (`ssr: false`) não tem `beforeLoad`, e o loader trata `sem_login` e `sem_estudio` mandando para Entrar ou Escolher empresa (`agenda.tsx:74-81`).
+- **Textos de erro sem dado pessoal · Libera.** As frases saem só dos códigos de erro (`src/app/i18n/pt.ts:13-22`; `agenda.tsx:107-108,200,203`). Não há nome, motivo nem e-mail nelas. O "Desfazer" guarda os dados do bloqueio excluído só na memória da tela (`agenda.tsx:331`).
+- **`estudio_trocado` sem laço · Libera.**
+  - Uma marca em `sessionStorage` (só a hora) deixa recarregar uma vez; se o erro voltar antes de uma leitura boa, a marca sai e a tela mostra o erro (`agenda.tsx:45-53,73`).
+  - Uma leitura boa limpa a marca (`agenda.tsx:70`).
+  - "Tentar de novo" pode recarregar de novo, mas só quando a pessoa toca, uma vez por toque. Nunca sozinho.
+  - O pré-pedido recusa a gravação antes de ela acontecer, e recarregar não reenvia gravação, porque as ações não são envio de formulário.
+  - Há e2e (`e2e/agenda.spec.ts:329`), que não rodei.
+- **`e2e/preparo-global.ts` · Libera com observação.**
+  - **O limite de entradas do produto não mudou.** A migration continua com 10 por conta e 30 por IP em 15 min (`supabase/migrations/20261128013151_tentativas_entrada.sql:30-32`), e o diff não toca nenhuma migration. O que mudou foi o e2e: ele reaproveita a sessão para não bater no limite, sem afrouxar a regra.
+  - Os cookies ficam em `test-results/.sessoes-agenda/`, com nome tirado de um hash do e-mail e permissão `0600` (só o dono do arquivo lê). A pasta está no `.gitignore`, são só contas fictícias do banco local, e as chaves são geradas a cada rodada.
+  - A CI não publica esses arquivos: sobe só `playwright-report/` (quando falha) e `test-results/**/vitrine-*.png` (`.github/workflows/ci.yml:66-80`). O trace do Playwright está no padrão desligado, porque `playwright.config.ts` não o configura.
+  - Os nomes de exibição dos testes são fictícios ("Ana Prado", "Bia Costa", …) e vão pela chave de serviço só no preparo local.
+  - Observação: se alguém ligar `trace` ou subir `test-results/` inteiro como artefato da CI, os cookies de sessão iriam para um repositório público. Recomendo o DevOps deixar isso escrito num comentário do `ci.yml`.
+
+### Extras conferidos no mesmo diff
+- **Servidor e dados · Libera.** Toda leitura passou a filtrar também por `org_id = ctx.orgId`, o estúdio da sessão, além da trava (`src/data/agenda/bloqueios.ts:121,154,163-169`). Na gravação, o erro de permissão do banco (`42501`) vira `sem_permissao` e o de ligação (`23503`) vira `conflito`, só como código (`bloqueios.ts:76-86`). A resposta passa a levar o `fuso`, que é dado do estúdio e não dado pessoal (`src/server/agenda/ler-dia.ts:49-53`).
+- **pgTAP 140 · Libera.** Ganhou o caso "a dona não apaga membro que tem bloqueio" (`23503`). Isso confirma a pendência do RGPD art. 17, já registrada para as specs da Equipe e da vida do estúdio.
+
+### Observações (não bloqueiam)
+1. Sair não apaga as `escondidas` do aparelho (`sairEVoltar` em `_app.tsx`). São só uuid, mas no aparelho dividido da recepção recomendo apagar ao sair. É decisão técnica de quem constrói; fica como recomendação.
+2. A pendência do RGPD art. 17 (ligação sem cascata) segue para as specs da Equipe e da vida do estúdio, como pergunta ao dono quando chegar lá.
+
+Não verificado:
+- Não rodei `pnpm test:e2e`, então o laço do `estudio_trocado`, o "carregando" com `ssr: false` e a URL no navegador não foram provados por mim.
+- Não rodei `pnpm db:test` (pgTAP 120 a 160).
+- Não rodei `pnpm typecheck` nem `pnpm lint`, e não vi a CI.
+- Não li inteiros `es.ts` e `en.ts`; conferi só `pt.ts`.
+- Não li linha por linha `barra.tsx`, `filtros.tsx`, `equipe.tsx` e `src/app/ui/camadas.tsx`; só procurei neles URL, armazenamento, e-mail e `pode`.
+- Não abri um `playwright-report/` real para confirmar que não leva cookies.
+- Não conferi no ambiente que a chave do servidor fecha a API direta (ADR 0018 · D16).

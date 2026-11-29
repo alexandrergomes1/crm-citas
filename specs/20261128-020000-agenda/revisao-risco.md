@@ -155,3 +155,106 @@ Não verificado:
 - Que a chave do servidor feche mesmo a API direta (ADR 0018 · D16) não foi conferido no ambiente.
 - Não li o `tasks.md` corrigido nem os outros relatórios de revisão citados no commit.
 - Que os revisores de D10 e D11 não tenham construído o Entrar: o histórico do git não mostra o papel de quem fez cada commit.
+
+## Auditor de risco · T25/T26 · 1ª rodada · 29/11/2026 · commit `92d5c06`
+
+Papel: Auditor de risco · Norma: OWASP ASVS e ISO 31000
+
+# T25/T26 · construção
+
+**Veredito: Libera com ressalvas.** Nenhum risco alto. O que falta é rodar as provas do banco: os testes do banco (pgTAP) e a integração existem, mas não rodaram nem aqui nem na CI, porque a CI não tem nenhuma execução da `92d5c06`. Sem isso não há merge (`AGENTS.md` §9).
+
+Probabilidade e impacto seguem a ISO 31000: B = baixo, M = médio, A = alto. Na coluna "Prova", "existe, não rodou" quer dizer que o teste está escrito mas não foi executado.
+
+Rodei aqui, na `92d5c06`: `pnpm test` com 822 testes verdes (378 deles da Agenda, das portas, do acesso e da sessão), `pnpm typecheck` verde e `pnpm lint` verde. A pasta ficou sem mudança.
+
+## Banco: migrations `20261128230716`, `…230718` e `…230721`, e ADR 0007
+| Risco | Prob. | Impacto | Mitigação | Prova |
+|---|---|---|---|---|
+| Um estúdio lê ou grava bloqueio de outro | B | A | `org_id` vem da sessão pelo `default`; ninguém tem `grant` na coluna; as 4 regras de acesso pedem que o bloqueio seja do estúdio da sessão; ligação composta com `membros` | pgTAP 120 (23 casos): existe, não rodou |
+| Gravar o autor ou o estúdio de outra pessoa | B | A | `grant insert/update` só em `profissional_id, inicio, fim, motivo`; `service_role` sem acesso | pgTAP 120 e 140: existe, não rodou |
+| Bloqueio na coluna de quem não é coluna (RN-07) | B | M | O `exists` em `membros` (ativo, dona ou profissional) entra no criar e no alterar | pgTAP 130 e 140: existe, não rodou |
+| Dois bloqueios sobrepostos por corrida entre pedidos | B | M | O banco proíbe sobreposição por regra própria; o código `23P01` vira `conflito` | pgTAP 130 e unidade: o teste do banco não rodou, a unidade rodou |
+| O motivo ir para o registro | B | M | O gatilho do registro grava só o `id` | pgTAP 150 e integração CA-09: existe, não rodou |
+| Hora com fuso gravada calada (E74) | B | M | O esquema recusa fuso; a regra do passo de 15 min usa a hora sem conversão; o banco confere "mesmo dia" e o teto de 24 h | Unidade rodou; pgTAP 130 não rodou |
+
+**F2 (B/B):** o ADR 0007 · D9 diz que a leitura do dia filtra por `org_id`. O `lerBloqueiosDoDia` não filtra e confia na regra do banco. Não vaza nada, porque a regra põe esse filtro sozinha. Mas o texto e o código divergem, e o uso do índice não foi visto.
+
+## Acesso: matriz, `alcances` e só a própria coluna
+| Risco | Prob. | Impacto | Mitigação | Prova |
+|---|---|---|---|---|
+| Matriz do código diferente da cópia no banco | B | A | As 8 linhas são iguais à mão nos dois lados | `matriz.test.ts` rodou; pgTAP 110 e `supabase/matriz` não rodaram |
+| A profissional receber outras colunas (CA-13) | B | A | Duas camadas: o servidor pede só a dela e ainda filtra o que o banco devolver; a regra do banco filtra sozinha | Unidade rodou (`ler-dia.test.ts:209`). pgTAP 140:100 mostra a regra sozinha, mesmo pedindo tudo: não rodou. Integração :140: não rodou |
+| `alcances` usado para autorizar (R4) | B | M | `bloqueios.ts` usa só `ctx.alcance`; `alcances` só vira os sinais `pode` de cada coluna | Rodou (`bloqueios.test.ts:274` e `:353`) |
+| Fonte de permissão que falha numa chave libera essa chave | B | A | `alcancesDoModulo` usa a mesma rotina protegida da porta 3; a chave que falha fica de fora | Rodou (`executar.test.ts`) |
+| Mover bloqueio para a coluna de outra pessoa, ou puxar o dela | B | M | Servidor confere a linha antiga e a nova e recusa com `sem_permissao`, sem ir ao banco; a regra do banco confere de novo | Unidade rodou; pgTAP 140 não rodou |
+| Nomes das colegas legíveis direto no banco (`membros_ler`) | B | B | Risco aceito e escrito no ADR 0021 e na D7; o servidor não envia esses nomes | Não se aplica (decisão registrada) |
+
+## Servidor da Agenda
+Pontos conferidos sem achado:
+- Os quatro esquemas recusam campo a mais.
+- A lista de colunas vai ao banco montada pelo servidor, nunca a lista que vem do navegador.
+- O filtro `.or()` só recebe identificadores conferidos e horas na forma fixa, então não há injeção.
+- A resposta não leva `criado_por` nem o papel das colegas.
+- O erro do banco sai só como código.
+
+**F1 (M/B):** quando a dona ou a recepção criam bloqueio para quem deixou de ser coluna entre a leitura e a gravação, ou para um identificador que não é membro, o banco recusa com `42501` ou `23503`. Isso chega à tela como `erro_interno`, a mensagem genérica, e não como recusa clara. A falha é fechada, nada é gravado, mas a mensagem confunde. **Recomendação:** traduzir para `sem_permissao` ou `conflito` antes do merge, ou registrar como dívida.
+
+## R5 e R6
+- **R6: fechada no servidor.** Com M ≤ 1, `escondidas` é ignorada inteira (`ler-dia.ts`), e a prova rodou (`ler-dia.test.ts:251`). Com M > 1 no mesmo aparelho, quem herda a escolha de outra pessoa vê o botão Equipe e pode desfazer. Basta para a v1.
+- **R5: o servidor fez a parte dele.** A resposta traz as M colunas em `colunas`, e as escondidas em separado. Usar M, e não N, para mostrar o botão é assunto da tela, que fica para a revisão das telas. A linha ao dono no pedido de merge continua valendo: o botão some para quem tem uma coluna só, seja quem for.
+
+## Condições para o merge
+1. Rodar `pnpm db:test` e `pnpm test:integracao` no banco local e ter CI verde na branch, com os pgTAP 110 a 160 e o `tests/integracao/agenda.test.ts`.
+2. Decidir sobre F1: traduzir o código ou registrar como dívida.
+3. Corrigir F2: alinhar o texto do ADR 0007 · D9 ao código, ou o código ao texto.
+
+## Para o dono
+Nada para decidir agora. Só a linha sobre o botão Equipe (R5), que vai no pedido de merge.
+
+Arquivos revistos:
+- /home/user/crm-citas/supabase/migrations/20261128230716_agenda_nome_exibicao.sql
+- /home/user/crm-citas/supabase/migrations/20261128230718_agenda_permissoes.sql
+- /home/user/crm-citas/supabase/migrations/20261128230721_agenda_bloqueios.sql
+- /home/user/crm-citas/supabase/tests/database/140_agenda_bloqueios_permissoes_test.sql
+- /home/user/crm-citas/src/server/agenda/ler-dia.ts
+- /home/user/crm-citas/src/server/agenda/bloqueios.ts
+- /home/user/crm-citas/src/server/agenda/esquemas.ts
+- /home/user/crm-citas/src/data/agenda/bloqueios.ts
+- /home/user/crm-citas/src/data/agenda/colunas.ts
+- /home/user/crm-citas/src/domain/agenda/acesso.ts
+- /home/user/crm-citas/src/server/portas/executar.ts
+- /home/user/crm-citas/docs/adr/0007-agenda-tabelas-do-antigo.md
+
+Não verificado:
+- pgTAP 110 a 160, `supabase/matriz` e `tests/integracao/agenda.test.ts` não rodaram. Não subi o banco local, porque `pnpm db:start` escreve `supabase/signing_keys.json` e eu só leio. A CI não tem execução da `92d5c06`.
+- Que as migrations aplicam limpas, inclusive a extensão `btree_gist` e a exigência de chave única `(org_id, user_id)` em `membros`.
+- O plano de consulta da leitura do dia sem o filtro explícito por `org_id` (F2).
+- Li só a tabela de decisões do ADR 0007, não o texto inteiro; também não li o `tasks.md` nem os pgTAP 120, 130, 150 e 160 linha a linha, só as asserções.
+- As telas: o que mostram para quem tem uma coluna só (R5) e os textos de erro.
+- Se a spec já foi ajustada à E74 (RN-01 ainda fala em dias de 23 e 25 h). Isso é do Analista de requisitos.
+
+## Auditor de risco · T25/T26 · releitura de F1 e F2 · 29/11/2026 · commit `1b28ce8`
+
+Papel: Auditor de risco · Norma: OWASP ASVS e ISO 31000
+
+# T25/T26 · releitura de F1 e F2
+
+**Veredito: Libera com ressalvas.** F1 e F2 estão fechadas. A única ressalva é a condição 1: a CI verde no PR da Agenda continua exigida antes do pedido de merge. Nenhum risco alto.
+
+Conferido no HEAD `1b28ce8`, que junta `a85c84f` e `ad5fee8`. Rodei aqui `pnpm test`, com 855 testes verdes em 26 arquivos, e `pnpm typecheck`, verde. A pasta ficou sem mudança.
+
+| Condição | Situação |
+|---|---|
+| **F1** · recusas do banco viravam erro genérico | **Fechada.** Em `src/data/agenda/bloqueios.ts`, `codigoDaGravacao` traduz só nas gravações de bloqueio: `42501` vira `sem_permissao` e `23503` vira `conflito`. O resto segue a lista comum, que ficou intacta (`src/data/erros.ts`). Há testes de unidade para criar e alterar, que conferem também que o motivo não sai no erro, e o caso D8 da integração espera `sem_permissao` exato. Risco que sobra (B/B): uma falta de privilégio por erro de programação também sairia como `sem_permissao`. Continua fechado, só pior para achar o erro. Aceitável |
+| **F2** · leituras sem filtro por estúdio | **Fechada.** `lerBloqueiosDoDia`, `lerParaAlterar` e `lerBloqueio` filtram `org_id = ctx.orgId`, o estúdio da sessão, nunca um valor do pedido. Os testes conferem o filtro no endereço do pedido. O ADR 0007 · D9 diz o mesmo. A regra do banco continua por trás |
+| **Condição 1** · provas do banco e CI | **Parcial.** O construtor informa a integração com 64 de 64 e o pgTAP com 432, numa instância temporária. Eu não vi essas execuções. Não há execução da CI para esta branch |
+
+## Para o dono
+Nada para decidir.
+
+Não verificado:
+- A integração (64) e o pgTAP (432): só pela palavra do construtor. Não os rodei, porque subir o banco local escreve arquivo, e não vi a saída.
+- A CI do PR da Agenda, que ainda não existe.
+- O plano de consulta com o filtro `org_id` (uso do índice).
+- `pnpm lint` não foi rodado nesta releitura.

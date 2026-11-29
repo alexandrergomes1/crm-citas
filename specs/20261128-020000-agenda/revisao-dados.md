@@ -129,3 +129,94 @@ Não verificado:
 - Não medi o tamanho máximo que o endereço do pedido ao banco aceita com a lista de colunas.
 - Conferi os fusos com o tzdata do sistema (2026–2030), não com o do Postgres da imagem do Supabase.
 - Não comparei o resto do `plan.md` e o `tasks.md` com a D19, linha a linha, além das linhas citadas.
+
+## Engenheiro de dados · ADR 0006 pela E74 (3ª rodada) e T25 (1ª rodada) · 29/11/2026 · commits `b7d69a9` e `92d5c06`
+
+Seguem dois relatórios, nesta ordem: a 3ª rodada (pedida antes) e a T25. Nas duas, nada falhou: a 3ª rodada libera e a T25 libera com ressalvas pequenas.
+
+---
+
+Papel: Engenheiro de dados · Norma: boas práticas oficiais do Postgres e do Supabase
+
+**3ª rodada (E74, commit `b7d69a9`): Libera.** Conferi na documentação do Postgres e provei num Postgres 17.12 e num PostgREST v16.6 meus, temporários (mesmas imagens do projeto). Não toquei no banco de outro agente e apaguei as duas instâncias no fim.
+
+**Quais funções são IMMUTABLE** (lido em `pg_proc.provolatile`)
+- São IMMUTABLE as funções sobre `timestamp` sem fuso:
+  - `extract(text, timestamp)`, `date_trunc(text, timestamp)`, `tsrange(timestamp, timestamp, text)`;
+  - a soma `timestamp + interval`, a subtração `timestamp - timestamp`, a comparação `interval >= interval` e o resto `numeric % numeric`.
+- As versões para `timestamptz` de `extract` e `date_trunc` são só STABLE: dependem do fuso da conexão. Por isso o tipo sem fuso é o certo aqui.
+
+**Regras da D19, uma a uma**
+- **D19·0** (`timestamp without time zone`): Libera. É a forma direta da E74.
+- **D19·4** (passo por `epoch % 900`): Libera. O `epoch` saiu igual com o fuso da conexão em `Europe/Lisbon` e em `Asia/Kolkata`. A regra recusa `:07` e `10:00:00.5`.
+- **D19·5 e ·6** (`check (fim <= date_trunc('day', inicio) + interval '1 day')`): Libera.
+  - Aceita 23:45–24:00. O Postgres lê `24:00` como o dia seguinte às `00:00:00`.
+  - Recusa 23:45–00:15 do dia seguinte com `23514`.
+- **D19·7** (`exclude using gist (..., tsrange(inicio, fim, '[)') with &&)`): Libera. A tabela foi criada sem erro e a sobreposição dá `23P01`. Dois bloqueios encostados (fim de um = início do outro) passam. 01:00–02:00 no dia da troca de horário em Lisboa é gravado como qualquer outro.
+- **Leitura do dia com piso em `inicioDoDia`**: Libera. Com dados de 7 anos, o `explain` mostra `Index Scan` em `(org, prof, inicio)` limitado dos dois lados, com `fim > dia` só como filtro.
+
+**Formato que o PostgREST devolve**
+- O PostgREST v16.6 devolve `"2026-03-29T01:00:00"`: sem fuso, sem `Z`, com segundos. A fração só aparece quando não é zero (`"…T10:00:00.5"`).
+- O 24:00 volta como `"2026-03-30T00:00:00"`. O domínio tem de ler isso como o fim do dia anterior.
+
+**Ressalva** (já tratada no texto, `plan.md:385` e `:396`): no texto de um `timestamp`, o Postgres ignora calado qualquer deslocamento.
+- `'…T10:00:00+05:00'` e `'…Z'` gravam 10:00, e o mesmo vale nos filtros do PostgREST (`inicio=eq.…Z` achou a linha das 01:00).
+- O esquema do servidor tem de recusar texto com deslocamento ou `Z`, como o plano já diz. Isso fica para quem revisar o código da T15 e da T16.
+
+Não verificado:
+- Rodei uma instância temporária com `auth.jwt()` e `auth.uid()` simulados, não o `supabase start`.
+- Não testei o `supabase-js` lendo o texto; só o PostgREST cru.
+- Não vi o plano de consulta com o volume real nem com a RLS ligada em escala.
+
+---
+
+Papel: Engenheiro de dados · Norma: boas práticas oficiais do Postgres e do Supabase
+
+**T25 · construção (`92d5c06`): Libera com ressalvas.** O banco foi feito por outra instância; eu só li e testei.
+
+**Como provei**
+- `vitest` de `supabase/matriz/matriz.test.ts`: 2 de 2 passaram. A matriz do código é igual à linha do `110_`.
+- Apliquei as 14 migrations, em ordem, num Postgres 17.12 meu, temporário, com `auth.jwt()` e `auth.uid()` simulados do jeito do Supabase. Rodei **todos** os 17 arquivos pgTAP: nenhuma falha e nenhum número de testes diferente do plano.
+  - 120: 23 testes · 130: 55 · 140: 39 · 150: 11 · 160: 24 · 110: 29 · `010_` passou sem mudança.
+- Não usei `pnpm db:start`: o banco das telas pode subir a qualquer momento e eu não podia derrubá-lo. A instância temporária já foi apagada.
+
+**Veredito por arquivo**
+- `supabase/migrations/20261128230716_agenda_nome_exibicao.sql`: **Libera**. A regra de forma bate com a D19·10 e não há `grant` novo.
+- `supabase/migrations/20261128230718_agenda_permissoes.sql`: **Libera**. As 4 chaves, as 8 linhas e as 3 ações que gravam batem com `src/domain/acesso/matriz.ts:22-31`.
+- `supabase/migrations/20261128230721_agenda_bloqueios.sql`: **Libera**. Cumpre a D19 item a item:
+  - ·0 `timestamp` sem fuso (`:22-23`);
+  - ·1 valores padrão vindos da sessão (`:20`, `:25`);
+  - ·2 nenhum privilégio para `public`, `anon` e `service_role`, `select` e `delete` para `authenticated`, gravação por coluna (`:59-62`);
+  - ·3 "é coluna" ao criar e ao alterar (`:78-80`, `:95-97`);
+  - ·4 passo de 15 min (`:39-40`);
+  - ·5 e ·6 mesmo dia (`:36`);
+  - ·7 sem sobreposição, com `btree_gist` em `extensions` (`:15`, `:44-45`);
+  - ·9 ligação sem cascata (`:28-29`).
+  - O `bloqueios_maximo_24_h` (`:35`) repete o que o mesmo dia já garante. Não faz mal.
+  - Conferi à parte: o `explain` mostra as funções da trava rodando uma vez por consulta; apagar um membro que tem bloqueio dá `23503` (`bloqueios_profissional_fk`); `+05:00` na entrada é ignorado (o comentário em `:6-7` está certo).
+- `supabase/tests/database/110_matriz_permissoes_test.sql`: **Libera**.
+- `supabase/tests/database/120_agenda_bloqueios_isolamento_test.sql`: **Libera**. Cobre ler, criar, alterar e apagar, sem papel, sem login e `service_role`.
+- `supabase/tests/database/130_agenda_bloqueios_regras_test.sql`: **Libera**. RN-03, RN-04, RN-07 e RN-09 são testadas ao criar e ao alterar, com dois fusos de conexão, e o dia de troca de horário é coberto.
+- `supabase/tests/database/140_agenda_bloqueios_permissoes_test.sql`: **Libera com ressalva**.
+  - Cobre o alcance ao criar, alterar (linha antiga e nova) e apagar, mover e voltar, a política sozinha (CA-13) e a falha fechada.
+  - O comentário em `:222` diz "Apagar a chave leva junto as linhas da matriz". Está errado: a ligação não tem cascata, e o teste apaga as linhas antes (`:223`). Corrigir o comentário.
+- `supabase/tests/database/150_registro_bloqueios_test.sql`: **Libera**. O motivo nunca vai ao registro, e sem `x-acao` ou sem `x-pedido` a gravação é recusada.
+- `supabase/tests/database/160_agenda_nome_exibicao_test.sql`: **Libera**.
+- `docs/adr/0007-agenda-tabelas-do-antigo.md`: **Libera com ressalvas**.
+  - `:10-12`, `:13` e a seção "Conflitos" (`:37-51`) falam da D15 e da D19 "sendo reescritas", mas o `b7d69a9` já reescreveu. Atualizar o texto e o status (a conferência é esta T25).
+  - A Consequência do `23503` (D6, `:31`) não tem pgTAP. Recomendo um caso no 130 ou no 140: a dona apaga um membro que tem bloqueio → `23503`.
+
+**Critérios de aceite e E74**
+- **CA-10**: cumprido. A D1 cobre cada tabela da §7, com saída e motivo, e só a reescrita tem migration.
+- **CA-11**: cumprido, até onde dá para ver. O `ci.yml:60` e o `:99` proíbem `link` e `db push`, e eu não apliquei nada no banco remoto.
+- **CA-14**: cumprido.
+- **E74**: cumprida (hora de parede, 24 h e nenhuma conversão).
+
+As ressalvas voltam ao Engenheiro de dados que construiu.
+
+Não verificado:
+- `pnpm db:test` pelo caminho oficial (`supabase test db`): rodei numa instância minha, com `auth.*` simulado.
+- O histórico da CI (CA-11): li só o `ci.yml`.
+- `[[:cntrl:]]` no banco online.
+- O plano de consulta com o volume real.
+- O custo de `app.pode` com muitas linhas.

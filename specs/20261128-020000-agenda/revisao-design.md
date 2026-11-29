@@ -344,3 +344,364 @@ Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
 - Teste com quem usa.
 
 Arquivos: `/home/user/crm-citas/DESIGN.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha/bloqueio-dia-25h-390.png` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · T27 · 1ª rodada · 29/11/2026 · commit `d32c115`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## T27 · Revisão de design da Agenda construída · etapa 9 · 29/11/2026
+
+**Veredito geral: Bloqueia.** Em cinco pontos o que foi construído é diferente do `DESIGN.md` ou da ficha v4 aprovada:
+1. Carregando e erro sem o cabeçalho e sem a barra.
+2. O estado vazio ficou fora da grade.
+3. A lista de horários fica sempre aberta.
+4. O Motivo é um campo de uma linha só.
+5. O erro tem um texto que não está no `DESIGN.md`.
+
+Pelo pedido do dono de 28/11, isso é Bloqueia. Tudo volta ao **Engenheiro de software**.
+
+Conferi as 15 capturas de `scratchpad/capturas/agenda-*` (390 e 1440), contra o `DESIGN.md` (Em dia com E74), a ficha v4 e as respostas E71·1·B, E71·2·A, E71·3·A, E72·1·A, E72·2·A e E74. No código, só olhei `lista-horarios.tsx`, `bloqueio-painel.tsx` e `i18n/pt.ts`.
+
+### Veredito por tela
+
+| Tela (captura) | Veredito | Achado (a quem volta: Engenheiro de software, salvo indicação) |
+|---|---|---|
+| Dia, dona (`agenda-dona-390/1440`) | **Bloqueia** | (1) O estado vazio ("Ainda não há bloqueios neste dia") virou um bloco acima da grade, que empurra a grade para baixo. Na ficha (`agenda-vazio-v1-*`) ele fica dentro da grade, em faixas de hora inteiras. (2) O ícone do vazio é `lock`; a ficha usa `calendar`. (3) O botão é "+ Bloquear horário", com o "+"; a ficha e o §8 têm só o nome, com contorno. Está certo: Equipe 4 de 4 com `users`, a coluna "Sem nome" com `user` (E71·3·A), "+ Adicionar ▾" como a única peça preta no 1440, a busca geral, a barra da grade na ordem do §8b e as colunas com o nome de exibição. |
+| Dia, profissional (`agenda-profissional-390`) | **Bloqueia** | O mesmo vazio fora da grade. Está certo: sem o botão Equipe (E70·4·A) e com a coluna em toda a largura. |
+| Vazio (`agenda-vazio-390/1440`) | **Bloqueia** | Os mesmos 3 pontos da tela da dona. |
+| Sem resultado (`agenda-sem-resultado-390/1440`) | **Bloqueia** | (1) Fica fora da grade, como o vazio. (2) O ícone é a lupa (`search`); a ficha usa o funil. Lupa é busca, e a Agenda não tem busca nesta versão (Nielsen 4). Está certo: "Limpar filtros" é botão claro `--btn`, e há funil com pílula no 390 e "Filtros 1" no 1440. |
+| Sem profissional (`agenda-sem-profissional-390/1440`) | Libera com ressalva | Sem o Equipe (§6) e com Hoje, Dia, Filtros e funil esmaecidos (E72·1·A). Ressalva: no 390, abaixo do bloco branco, sobra uma área cinza do fundo. A ficha mostra a superfície branca até a barra de baixo. |
+| Carregando (`agenda-carregando-390/1440`) | **Bloqueia** | Sem o cabeçalho do celular (☰, título, data, faixa) e sem a barra do topo e a barra da grade no computador. A ficha (`agenda-carregando-*`) mostra as duas. A pessoa perde onde está e como sair (Nielsen 1 e 3; WCAG 2.4.5). |
+| Erro (`agenda-erro-390/1440`) | **Bloqueia** | (1) Também sem o cabeçalho e sem as barras. (2) A frase "Não foi possível concluir. Tente de novo." (`src/app/i18n/pt.ts:21`, `erro_interno`) não está no §7b nomes. A ficha mostra só o título e "Tentar de novo" (§10 item 8). |
+| Painel do bloqueio (`agenda-bloqueio-aberto-1440`) | **Bloqueia** | (1) As listas de Início e Fim ficam sempre abertas, rolando dentro do painel (`lista-horarios.tsx:62`, `role="listbox"` solto). Na ficha (`bloqueio-criar-*`, `bloqueio-seletor-horario-*`), Início e Fim são botões de seleção que abrem a lista do §7b·14. Os itens aparecem cortados nas pontas ("09:30", "10:30"). (2) O Motivo é `CampoTexto`, de uma linha (`bloqueio-painel.tsx:248`). O §8 manda nota em campo de várias linhas, com canto 16; a ficha mostra várias linhas, e o limite é de 200 caracteres. (3) O ⋮ ficou numa linha própria abaixo do ✕; o §7b·17 e a ficha põem o ⋮ ao lado do ✕, no topo. (4) O painel continua aberto com o aviso "Bloqueio salvo" por cima; a ficha manda Salvar fechar o painel e mostrar o aviso. Confirmar se a captura é de um "alterar" reaberto. Está certo: o painel de 480, os atalhos de motivo, o cartão do bloqueio na grade com canto 10, `lock` e "Bloqueio · Almoço", e o item escolhido da lista com `--btn`, forte e `check`. |
+| Botão do meio (todas as 390) | Libera | Círculo preto, ícone `calendar-plus`, sem nome escrito, centrado na barra (§8b, E60·2). Nenhum "+ Adicionar" no topo da Agenda do celular (E72·2·A). |
+| Data no cabeçalho do 390 (`agenda-sem-resultado-390`) | Libera com ressalva | "qua, 5 mar 20…" é cortada com reticências porque leva o ano; a ficha usa "Sáb, 28 nov". No 1440, o subtítulo da barra do topo aparece abreviado ("qua, 5 mar 2031"), e a ficha tem a data por extenso. Ajuste de formato. |
+
+### Itens 1 a 9 do §10
+
+1. **Uma peça preta, "+ Adicionar" com contorno:** sim. No 1440, "+ Adicionar ▾"; no 390, o botão do meio; Salvar dentro do painel.
+2. **Controle direto sobre o fundo cinza:** não há. No 390 sem profissional, a área cinza sobra vazia.
+3. **Tipos e nomes do §5 e §6:** não. Início e Fim não são botões de seleção, o Motivo não é campo de várias linhas e o ⋮ está fora do lugar.
+4. **Azul, âmbar e contadores:** sim. Azul só no menu e na barra; o "1" está na pílula. A linha do agora não aparece: nenhuma captura é de hoje.
+5. **Busca, filtros, ordenar, categoria:** sim. Sem busca da tela, filtros no botão. Mas o sem resultado usa a lupa como ícone.
+6. **Título:** sim. "Agenda".
+7. **Estados e acessibilidade:** os estados existem, mas carregando e erro estão sem cabeçalho e sem barras. Toque e leitor de tela não verificados.
+8. **Peça, cor ou nome fora do `DESIGN.md`:** sim. A frase do erro, o "+" no botão do vazio, a lista de horários sempre aberta e o campo Motivo de uma linha.
+9. **Igual ao `DESIGN.md` e à ficha aprovada:** não, nos 5 pontos do veredito → **Bloqueia**.
+
+### O que corrigir, em ordem
+1. Carregando e erro dentro da tela, com o cabeçalho e as barras.
+2. O vazio e o sem resultado dentro da grade, em faixas de hora inteiras; ícones `calendar` e funil; botão sem o "+".
+3. Início e Fim como botões de seleção que abrem a lista do §7b·14.
+4. O Motivo em campo de várias linhas (canto 16).
+5. O ⋮ ao lado do ✕; Salvar fecha o painel.
+6. O erro só com o título e "Tentar de novo", ou levar a frase ao §7b com o "sim" do dono (**Designer de produto**).
+7. A data sem o ano no 390 e por extenso no subtítulo do 1440.
+
+**Não verificado:**
+- Horário vazio escolhido, com canto 10 (E71·1·B), e o menu ou a folha "hora · nome": não há captura.
+- Linha do agora: nenhuma captura é de hoje.
+- Folha "Adicionar" do botão do meio e menu "+ Adicionar ▾" abertos: não há captura.
+- Painel do bloqueio no 390 (folha), campo só leitura da profissional, conflito, janelinha de excluir (E71·2·A) e aviso com "Desfazer": não há captura.
+- Filtros, Equipe, Opções, Modo de ver, lupa "em desenvolvimento", teto de 500 e teto de 200, e cartões de vários tamanhos e o "+N": não há captura.
+- Dia de 25 h: parado até a E74, não conferido.
+- A vitrine (`vitrine.tsx`, `e2e/vitrine.spec.ts`): não rodei nem abri as capturas dela.
+- Se o commit d32c115 é o que está na pasta: li os arquivos, sem `git`.
+- Toque de 44/40, ordem do Tab, leitor de tela, axe e contraste medidos.
+- O tempo de 0,3 s antes das linhas cinza do carregando.
+- Teste com quem usa.
+
+Arquivos: `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/` · `/home/user/crm-citas/src/app/ui/lista-horarios.tsx` · `/home/user/crm-citas/src/app/paginas/agenda/bloqueio-painel.tsx` · `/home/user/crm-citas/src/app/i18n/pt.ts` · `/home/user/crm-citas/DESIGN.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · T27 · 2ª rodada · 29/11/2026 · commit `7589ff0`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## T27 · Revisão de design da Agenda construída · 2ª rodada · commit 7589ff0 · 29/11/2026
+
+**Veredito: Bloqueia, por um ponto só.** No dia de hoje, a pílula do agora cobre a hora cheia da grade ("14:00"). Os 7 pontos da 1ª rodada saíram; um deles (o carregando) ficou sem prova. O resto é Libera, com ressalvas de ajuste. Volta ao **Engenheiro de software**. Quando ele corrigir a hora coberta, a próxima rodada é curta.
+
+Conferi as 41 capturas `agenda-*` novas (390 e 1440) contra o `DESIGN.md` (Em dia com E74) e a ficha v4. No código, só olhei o `agenda.css`, para o ponto (d).
+
+### Os 7 pontos da 1ª rodada
+
+| # | Ponto | Agora | Veredito |
+|---|---|---|---|
+| 1 | Carregando e erro sem o cabeçalho e as barras | `agenda-erro-390/1440` e `agenda-carregando-390/1440` têm o cabeçalho, a faixa e a barra da grade. **Ressalva no carregando:** as duas capturas mostram a área da grade em branco, sem as linhas cinza que a ficha mostra (`agenda-carregando-*`). Pode ser captura tirada antes dos 0,3 s (§8). Falta uma captura depois dos 0,3 s. | saiu (carregando sem prova) |
+| 2 | O vazio e o sem resultado fora da grade | Agora estão dentro da grade, em faixas de hora inteiras (09:00 a 13:00), com os ícones `calendar` e funil e o botão "Bloquear horário" com contorno, sem o "+" (`agenda-vazio-*`, `agenda-sem-resultado-*`). Igual à ficha. | saiu |
+| 3 | Lista de horários sempre aberta | Início e Fim agora são botões de seleção com ▾ (`agenda-painel-*`, `agenda-conflito-390`). | saiu (ver o ponto c) |
+| 4 | Motivo de uma linha | Agora é um campo de várias linhas (`agenda-painel-*`). | saiu |
+| 5 | ⋮ fora do lugar; Salvar não fechava | O ⋮ está ao lado do ✕, no topo, só ao editar (`agenda-excluir-1440`). Na criação não aparece. | saiu |
+| 6 | Frase do erro fora do `DESIGN.md` | O erro mostra só o título e "Tentar de novo" (`agenda-erro-*`). | saiu (ver o ponto d) |
+| 7 | Data com o ano no 390; subtítulo abreviado no 1440 | "ter, 21 jan" no botão de data e "Terça-feira, 21 de janeiro" no subtítulo do 1440. | saiu (ver o ponto a) |
+
+### O ponto que Bloqueia
+
+**A pílula do agora cobre a hora cheia.**
+- Onde: em `agenda-hoje-agora-390/1440`, `agenda-painel-1440`, `agenda-horario-vazio-*`, `agenda-adicionar-*`, `agenda-equipe-1440` e `agenda-teto-1440`.
+- O que acontece: a pílula "14:20" fica por cima do "14:00", que aparece cortado.
+- O que diz a ficha: em `agenda-dia-dona-*` a hora cheia fica na linha dela e a pílula do agora logo abaixo, sem tocar. O §7b·12 põe a hora do agora na coluna das horas, sem esconder a grade.
+- Por que importa: é texto da grade que deixa de ser lido (WCAG 1.4.10; Nielsen 1).
+- Correção: o rótulo da hora cheia não pode ficar embaixo da pílula. Pode subir para acima da linha, como na ficha, ou sumir só quando o agora estiver a menos de uma altura de texto dele.
+
+### Os pontos deixados para o meu julgamento
+
+| | Ponto | Veredito |
+|---|---|---|
+| (a) | Data com minúscula ("ter, 21 jan") | **Ressalva; corrigir.** A ficha só usa minúscula no meio de uma frase (o texto B da janelinha, que o dono não escolheu, E71·2·A). Em todo rótulo de controle ela começa com maiúscula: "Sáb, 28 nov" no botão de data, na barra da grade e no campo Data. O começo do rótulo fica com maiúscula; a frase dentro de texto pode seguir o idioma. |
+| (b) | ⋮ antes do ✕ | **Libera.** É a ordem da ficha (`bloqueio-editar-*`: ⋮ e depois ✕). Se a peça Painel/Folha não aceita ações no cabeçalho, isso é dívida do design system, para o **Revisor de código** (ADR 0006 · D12). |
+| (c) | Botões de Início e Fim montados na tela, não numa peça | **Desenho: Libera.** Na imagem, o botão fechado segue a ficha. Pela D12 do ADR 0006 ("`src/app/paginas/agenda/` só compõe"), o lugar é `src/app/ui/`; volta ao **Revisor de código**. A lista **aberta** não tem captura: não verificado. |
+| (d) | A frase do erro escondida por CSS | **Ressalva.** `agenda.css:119-121` esconde só o parágrafo vazio (`.ds-estado__frase:empty`). Não há texto escondido nem lido pelo leitor de tela, então vale. O certo é a peça Erro aceitar ficar sem frase, sem regra de página. **Engenheiro de software**, sem nova rodada. |
+| (e) | Toque entre 09:00 e 13:00 cai no texto do vazio | **Ressalva; vai à spec.** A ficha pôs o bloco nessas faixas e deixou registrado que onde ele fica é comportamento da spec (`ficha-visual.md:95`). Hoje, com o dia vazio, não dá para tocar num horário entre 09:00 e 13:00 (RF-13). Proposta para o **Analista de requisitos e o Designer de produto**: o toque passa pelo bloco, menos no botão e no texto. Até lá, o teclado e o "+ Adicionar" continuam criando. Não bloqueia a construção. |
+
+### Por tela
+
+| Tela | Veredito | Achado |
+|---|---|---|
+| Hoje com o agora, dona | **Bloqueia** | A pílula cobre a hora cheia (acima). O resto está certo: linha `--id` na largura das colunas e pílula na coluna das horas. |
+| Horário vazio (`agenda-horario-vazio-*`) | Libera com ressalva | Canto 10, `--btn`, "15:00 · Ana Prado" no topo (E71·1·B, §7b·13). Ressalva: no menu do 1440, "Novo agendamento" e "em desenvolvimento" ficam lado a lado e quebram em duas colunas apertadas; na ficha, a nota fica embaixo do nome. O mesmo acontece em `agenda-adicionar-1440`. |
+| Adicionar (`agenda-adicionar-*`) | Libera com ressalva | No 390, a folha "Adicionar" tem as duas opções (E60·5). No 1440, a mesma quebra do menu. |
+| Painel e conflito | Libera | Painel de 480; atalhos de motivo; erro de conflito com ícone, acima de Salvar, sem contorno vermelho (§8). |
+| Profissional só leitura | Libera | Campo com fundo `--page`, sem contorno, com "Você bloqueia só a sua agenda." (§7b·9); sem o botão Equipe (E70·4·A). |
+| Excluir | Libera | A janelinha só tem o título (E71·2·A), com Excluir em vermelho. |
+| Filtros, Equipe, Modo de ver, teto | Libera | "6 de 7" na linha (§7b·10); interruptor preto; "Mostrar 1 item" preto na folha; caixinhas no Equipe com "Sem nome"; Lista de espera dentro do ☰; as duas linhas de teto com `circle-alert` e o texto aprovado. |
+| Vazio, sem resultado, erro, sem profissional | Libera | Os 7 pontos acima. |
+| Botão do meio | Libera | O mesmo da 1ª rodada; nenhum "+ Adicionar" no topo da Agenda do celular (E72·2·A). |
+
+### Itens 1 a 9 do §10
+
+1. **Uma peça preta:** sim.
+2. **Controle direto sobre o fundo cinza:** não há.
+3. **Tipos e nomes do §5 e §6:** sim.
+4. **Azul, âmbar e contadores:** sim.
+5. **Busca, filtros, ordenar, categoria:** sim.
+6. **Título:** sim.
+7. **Estados e acessibilidade:** os estados existem. A hora coberta pela pílula falha neste item; o carregando ficou sem prova.
+8. **Peça, cor ou nome fora do `DESIGN.md`:** não há.
+9. **Igual ao `DESIGN.md` e à ficha:** não, na hora coberta pela pílula → **Bloqueia**. Os pontos (a) e (e) são ressalvas.
+
+**Não verificado:**
+- Linhas cinza do carregando depois dos 0,3 s, e o "Carregando a agenda" para o leitor.
+- Lista de horários aberta (itens de 44, `check`, rolada até o atual): não há captura.
+- 390 de: lupa, Opções, Equipe, teto, desfazer, excluir e profissional só leitura. Abri só as capturas citadas acima.
+- `agenda-desfazer-*`, `agenda-opcoes-*`, `agenda-lupa-390`, `agenda-dona-*` e `agenda-sem-profissional-*` desta rodada: não abertas.
+- Dia de 25 h: parado até a E74.
+- Vitrine (`vitrine.tsx`): não rodei.
+- Se o commit 7589ff0 é o que está na pasta: li os arquivos, sem `git`.
+- Toque de 44/40, ordem do Tab, foco devolvido pelo Esc, leitor de tela, axe e contraste medidos.
+- Teste com quem usa.
+
+Arquivos: `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/` · `/home/user/crm-citas/src/app/paginas/agenda/agenda.css` · `/home/user/crm-citas/DESIGN.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/ficha-visual.md` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · T27 · 3ª rodada · 29/11/2026 · commit `cbbf2ee`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## T27 · Revisão de design da Agenda construída · 3ª rodada · commit cbbf2ee · 29/11/2026
+
+**Veredito: Libera com ressalvas.** O Bloqueia da 2ª rodada (a pílula do agora cobrindo a hora cheia) saiu, e as ressalvas das telas também. Sobra uma ressalva de texto nas duas linhas novas do `DESIGN.md` §8; ela não bloqueia a construção e volta ao **Designer de produto**.
+
+Abri as capturas regeradas de hoje com o agora, carregando, lista de horários e "+ Adicionar ▾" (390 e 1440), e li o `DESIGN.md` nas linhas 192 a 197.
+
+### Os pontos desta rodada
+
+| # | Ponto | O que vi | Veredito |
+|---|---|---|---|
+| 1 | Pílula do agora × hora cheia | Em `agenda-hoje-agora-390/1440` (14:20), o "14:00" fica inteiro na linha dele e a pílula logo abaixo; nada se cobre. A linha `--id` continua no minuto certo. **Segue a ficha?** Sim, no que importa. Na ficha a pílula vai centrada na linha (`agenda-dia-dona-*`, `agenda-grade-alarga-agora-390`), e o construído também centra quando há espaço. Ele só desloca a pílula, no máximo uns 15 px, quando ela bateria no rótulo da hora. A ficha não desenha esse caso, e o §7b·12 não manda centrar. A hora exata está escrita na própria pílula, então o deslocamento não engana (Nielsen 1). | **saiu o Bloqueia** |
+| 2 | Data com maiúscula em controles | "Ter, 21 jan" e "Seg, 3 mar" no botão de data (390 e 1440), "Ter, 21 jan 2031" no campo Data e "Terça-feira, 21 de janeiro" no subtítulo. É o que a ficha mostra. | Libera |
+| 3 | Nota "em desenvolvimento" embaixo do nome | Em `agenda-adicionar-1440`, "Novo agendamento" e, embaixo, "em desenvolvimento", como na ficha. A quebra em duas colunas saiu. | Libera |
+| 4 | Erro sem a frase | A peça já não desenha o parágrafo, e a regra `:empty` saiu. Pela imagem (`agenda-erro-*` da 2ª rodada), nada mudou; li só o relato, não o código. | Libera |
+| 5a | Carregando com as linhas cinza | `agenda-carregando-390/1440`: cabeçalho e barra da grade completos, linhas cinza na superfície branca, como na ficha. | Libera |
+| 5b | Lista de horários aberta | `agenda-lista-horarios-390/1440`: abre a partir do botão Início, flutua com sombra e rola até o atual. Itens de cerca de 44 px; o atual com `--btn`, forte e `check` (§7b·14). As pontas cortadas (14:15, 15:45) são rolagem, aceitável. | Libera |
+| 6 | Texto novo no `DESIGN.md` §8 (linhas 195–197; prova de "Texto") | Ressalvas abaixo. | Libera com ressalvas |
+
+### Revisão do texto do `DESIGN.md` §8 (prova de Texto, `AGENTS.md` §9)
+
+- **`DESIGN.md:195-196` (data com maiúscula):** a regra está clara e o exemplo está certo. Duas ressalvas:
+  - **(i)** A lista põe "subtítulo" entre os controles, mas subtítulo não é controle. Sugiro: "Data escrita num controle (botão de data, pílula da barra, campo Data) ou no subtítulo da tela começa com maiúscula…".
+  - **(ii)** A ficha v4 só mostra a Agenda, e a regra vale para o app todo, porque está em §8 "Campos". Estender a regra a todo o app é decisão do Designer. A citação deve dizer isso: "(decisão do Designer, a partir da ficha v4 da Agenda, 'sim à ficha', E71)". Pelo §10 item 9, essa marca é a que torna a regra válida.
+- **`DESIGN.md:197` (nota no item de menu):** também vale para o app todo, e precisa da mesma marca "(decisão do Designer, a partir da ficha v4…)". "embaixo do nome, na linha de baixo" diz a mesma coisa duas vezes; basta "embaixo do nome, alinhada a ele".
+
+Volta ao **Designer de produto**. Não pede nova rodada de tela: eu confiro o texto quando o Documentador gravar.
+
+### Itens 1 a 9 do §10
+
+1. **Uma peça preta:** sim.
+2. **Controle direto sobre o fundo cinza:** não há.
+3. **Tipos e nomes do §5 e §6:** sim. A lista de horários abre a partir de um botão, como no §7b·14.
+4. **Azul, âmbar e contadores:** sim. Azul só na linha e na pílula do agora, no menu e na barra.
+5. **Busca, filtros, ordenar, categoria:** sim.
+6. **Título:** sim.
+7. **Estados e acessibilidade:** os estados existem, inclusive o carregando com as linhas. A hora cheia não fica mais coberta. Nada do que se vê em imagem falha; o que não dá para conferir em imagem está em "Não verificado".
+8. **Peça, cor ou nome fora do `DESIGN.md`:** não há. A maiúscula e a nota no menu já estão gravadas no §8.
+9. **Igual ao `DESIGN.md` e à ficha:** sim. Falta só a marca "decisão do Designer" nas duas linhas novas do §8.
+
+### Herdado da 2ª rodada (continua valendo)
+- **(c)** Os botões de Início e Fim montados na tela, não numa peça de `src/app/ui/`: para o **Revisor de código** (ADR 0006 · D12).
+- **(e)** No dia vazio, o toque entre 09:00 e 13:00 cai no texto do estado: para o **Analista de requisitos e o Designer de produto**. Não bloqueia.
+
+**Não verificado:**
+- A pílula nos minutos 0, 1, 7, 30, 42, 50, 59 e 60: vi só o minuto 20 nas capturas; os outros dependem do e2e da vitrine, que não rodei.
+- Que as linhas cinza só aparecem depois de 0,3 s, e o "Carregando a agenda" para o leitor.
+- O código da peça Erro sem a frase: li o relato, não o código.
+- As capturas regeradas que não abri nesta rodada: vazio, sem resultado, sem profissional, painel, conflito, excluir, desfazer, filtros, Equipe, Opções, Modo de ver, lupa, teto e dona.
+- A lista de horários por teclado (↑ e ↓, Enter, Esc devolvendo o foco) e o leitor de tela.
+- O dia de 25 h: parado até a E74.
+- Se o commit cbbf2ee e o 5fecc7e são o que está na pasta: li os arquivos, sem `git`.
+- Toque de 44/40 e contraste medidos; o axe.
+- Teste com quem usa.
+
+Arquivos: `/home/user/crm-citas/DESIGN.md` (linhas 195–197) · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-hoje-agora-1440.png` · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-lista-horarios-1440.png` · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-carregando-1440.png` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · T27 · conferência final · 29/11/2026 · commit `da9b042`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## T27 · Conferência final · commit da9b042 · 29/11/2026
+
+**Veredito final da T27: Libera.** As duas linhas do `DESIGN.md` §8 já dizem o que pedi, e as capturas regeradas estão iguais às da 3ª rodada. Não há Bloqueia nem ressalva de tela em aberto.
+
+### (1) Texto do `DESIGN.md` §8 (commit 5248afe; prova de "Texto", `AGENTS.md` §9)
+
+| Linha | O que pedi | Agora | Veredito |
+|---|---|---|---|
+| `DESIGN.md:195-197` (maiúscula na data) | Tirar "subtítulo" da lista de controles; marcar "decisão do Designer" | "Data escrita num controle (botão de data, pílula da barra, campo Data) ou no subtítulo da tela começa com maiúscula ('Sáb, 28 nov', 'Sábado, 28 de novembro'); no meio de uma frase, segue o idioma (decisão do Designer, a partir da ficha v4 da Agenda, 'sim à ficha', E71)." | Libera |
+| `DESIGN.md:198` (nota no item de menu) | Tirar a repetição; marcar "decisão do Designer" | "num item de menu, a nota fica embaixo do nome, alinhada a ele (decisão do Designer, a partir da ficha v4 da Agenda, 'sim à ficha', E71)." | Libera |
+
+As duas linhas citam o código e trazem a marca do §10 item 9, sem nada além do que a ficha mostra.
+
+### (2) Vazio e sem resultado desenhados pela `GradeAgenda` (G1)
+
+| Captura | Igual à 3ª rodada? | O que vi |
+|---|---|---|
+| `agenda-vazio-390/1440` | sim | O bloco ocupa as faixas das 09:00 às 13:00, na largura das colunas, e as linhas da grade continuam acima e abaixo. Ícone `calendar`, "Ainda não há bloqueios neste dia", a frase e "Bloquear horário" com contorno, sem "+". Data "Ter, 4 mar" e subtítulo "Terça-feira, 4 de março". |
+| `agenda-sem-resultado-390/1440` | sim | Mesmas faixas. Ícone de funil, "Nenhum item com os filtros ligados", "Limpar filtros" em botão claro `--btn`. Funil com a pílula "1" no 390 e "Filtros 1" no 1440. |
+| `agenda-hoje-agora-390/1440` | sim | "14:00" inteiro na linha dele, a pílula "14:20" logo abaixo, sem cobrir. Linha `--id` no minuto certo e na largura das colunas. O vazio dentro da grade não toca a linha do agora. |
+
+### Itens 1 a 9 do §10 (T27, estado final)
+
+1. **Uma peça preta:** sim.
+2. **Controle direto sobre o fundo cinza:** não há.
+3. **Tipos e nomes do §5 e §6:** sim.
+4. **Azul, âmbar e contadores:** sim.
+5. **Busca, filtros, ordenar, categoria:** sim.
+6. **Título:** sim.
+7. **Estados e acessibilidade:** os estados existem e nada do que se vê em imagem falha. O resto está em "Não verificado".
+8. **Peça, cor ou nome fora do `DESIGN.md`:** não há.
+9. **Igual ao `DESIGN.md` e à ficha:** sim.
+
+### Abertos fora da T27 (não bloqueiam este Libera)
+
+- **(c)** Os botões de Início e Fim estão montados na página, não numa peça de `src/app/ui/` (ADR 0006 · D12). Fica com o **Revisor de código**.
+- **(e)** No dia vazio, o toque entre 09:00 e 13:00 cai no texto do estado (RF-13). Vai à spec, com o **Analista de requisitos e o Designer de produto**.
+- **Dia de 25 h:** a lista de horários e a grade continuam paradas até a resposta do dono à E74.
+
+**Não verificado:**
+- O código da mudança G1: só vi as capturas.
+- Que nada mudou nas telas que não foram regeradas: só abri as 6 capturas citadas.
+- A pílula do agora nos outros minutos (0, 1, 7, 30, 42, 50, 59 e 60): vi só o minuto 20.
+- Leitor de tela no vazio e no sem resultado dentro da grade, e a ordem do Tab.
+- Toque de 44/40 e contraste medidos; o axe.
+- Se o commit da9b042 e o 5248afe são o que está na pasta: li os arquivos, sem `git`.
+- Teste com quem usa.
+
+Arquivos: `/home/user/crm-citas/DESIGN.md` (linhas 195–198) · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-vazio-1440.png` · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-sem-resultado-1440.png` · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-hoje-agora-1440.png` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · T27 · R8 (sem o pendingComponent) · 29/11/2026 · commit `e3c3add`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## T27 · Conferência curta · commit e3c3add (R8, sem o `pendingComponent`) · 29/11/2026
+
+**Veredito: Libera com ressalvas.** O branco curto segue o `DESIGN.md` §8, desde que dure pouco. Ainda não há prova de quanto dura num celular lento.
+
+**Por que é aceitável:**
+- O §8 manda mostrar as linhas cinza do carregando "só depois de 0,3 s". Antes disso, a área fica sem nada de propósito, para não piscar (Nielsen 8).
+- O menu e a barra continuam à vista, então a pessoa sabe onde está (Nielsen 1 e 3).
+- O ADR 0006 já aceitou essa espera: a rota `/agenda` sai sem SSR (renderização no servidor), e a primeira pintura da grade espera o `loader` no navegador.
+- As capturas regeradas (`agenda-carregando-390/1440`) estão iguais à 3ª rodada e à ficha: cabeçalho, faixa e barra da grade inteiros, linhas cinza dentro da superfície branca.
+
+**Ressalvas** (para o **Engenheiro de software**, com o **QA**):
+1. **Quanto dura o branco não foi medido.** Se, ao abrir ou recarregar, a área passa de cerca de 1 s em branco num celular lento, a pessoa não tem sinal de que algo está carregando (Nielsen 1). Também não ouve "Carregando a agenda" no leitor de tela (WCAG 4.1.3). Pedido: medir no e2e, com a rede e a CPU mais lentas, o tempo da abertura até a página ficar interativa. Se passar de 1 s, a área deve mostrar o mesmo carregando já na primeira pintura, sem depender da página ficar interativa.
+2. **O branco não foi capturado.** Confirmar que nesse intervalo aparece a superfície branca do bloco, e não o fundo cinza `--page` sem nada. Um vão sem superfície seria o salto visual que o §2 evita.
+
+**Não verificado:**
+- O tempo real do branco ao abrir e recarregar, em celular ou com a rede lenta.
+- O que se vê durante o branco: nenhuma captura mostra esse instante.
+- O anúncio ao leitor de tela durante o branco e depois dele.
+- Se o commit e3c3add é o que está na pasta: li os arquivos, sem `git`.
+
+Arquivos: `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-carregando-390.png` · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas/agenda-carregando-1440.png` · `/home/user/crm-citas/DESIGN.md` (§8) · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · T27 · R8 medida · 29/11/2026 · commit `4441c84`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## T27 · Conferência curta · R8 medida · commit 4441c84 · 29/11/2026
+
+**Veredito: Libera com ressalvas.** O vão cinza de até 0,54 s não bloqueia. Concordo em não mudar o produto agora.
+
+**Por que é aceitável:**
+- **Tempo (Nielsen, tempos de resposta):** abaixo de 1 s a pessoa não perde o fio do que está fazendo, e não é preciso indicador. As 7 rodadas, em produção, com Slow 4G e CPU 4× mais lenta, deram de 0,32 a 0,54 s, abaixo do limite de 1 s que pus na rodada anterior. A medida do modo de desenvolvimento não conta, como o construtor explicou.
+- **§2 (camadas):** a regra proíbe controle direto sobre o fundo. No vão não há controle nenhum, só o fundo `--page` vazio e o menu ou a barra de baixo, cada um na própria superfície. As capturas de produção (`capturas-prod/agenda-primeira-pintura-390/1440`) mostram isso.
+- **§8 (carregando):** as linhas cinza aparecem "só depois de 0,3 s". De 0,3 a no máximo 0,54 s não aparecem: são até 0,24 s sem as linhas, abaixo do que se percebe como espera.
+
+**Ressalvas** (para o **Engenheiro de software** e o **Arquiteto de software**, sem nova rodada de tela):
+1. **No vão faltam também o título e as ações, não só o bloco.** Nas capturas de produção, além da superfície branca, faltam a barra do topo do 1440 (título, busca, "+ Adicionar ▾") e o cabeçalho do 390 (☰, título, data). O relato dizia que "o menu e a barra continuam à vista"; isso vale só para o menu lateral e a barra de baixo. Por 0,54 s é aceitável, mas precisa ficar escrito assim.
+2. **Registrar o limite.** Gravar no plano, ou como consequência no ADR 0006, que a primeira pintura da Agenda tem até cerca de 0,5 s de vão, medido nessas condições. A saída, se o tempo subir, é o servidor desenhar a moldura com as linhas cinza. Pedido: manter uma medida no e2e de produção que falhe acima de 1 s, para o vão não crescer sem ninguém ver.
+
+**Não verificado:**
+- A medida em celular real: foram 7 rodadas simuladas, e não refiz.
+- As capturas do modo de desenvolvimento (`capturas/agenda-primeira-pintura-*`): não abri, porque não contam.
+- O anúncio "Carregando a agenda" ao leitor de tela depois do vão.
+- Se o commit 4441c84 é o que está na pasta: li os arquivos, sem `git`.
+
+Arquivos: `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas-prod/agenda-primeira-pintura-390.png` · `/tmp/claude-0/-home-user-crm-citas/aab45377-02bc-55b6-b11d-b3f738501b27/scratchpad/capturas-prod/agenda-primeira-pintura-1440.png` · `/home/user/crm-citas/DESIGN.md` (§2 e §8) · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
+
+## Revisor de design · R2 do Revisor de código (9 tokens) · 29/11/2026 · commit `915c3bd`
+
+Papel: Revisor de design · Norma: WCAG 2.2 e heurísticas de Nielsen
+
+## R2 do Revisor de código · os 9 tokens novos de `tokens.css` · commit 915c3bd · 29/11/2026
+
+**Veredito (parte de design): Libera.** Os 9 valores estão escritos no `DESIGN.md`, e os nomes não precisam ser gravados lá. O que falta é registro técnico, não de design: os nomes não estão previstos no plano da Agenda. Isso fica com o **Arquiteto de software**.
+
+O arquivo é `src/app/estilos/tokens.css`, não `src/app/ui/tokens.css`.
+
+### Os 9 tokens × o `DESIGN.md`
+
+| Token (`tokens.css`) | Valor | Onde o `DESIGN.md` diz | Confere? |
+|---|---|---|---|
+| `--w-horas` (`:133`, e `:169` no computador) | 44 / 56 | §7b·1 "coluna das horas 56 (computador) e 44 (celular)" | sim |
+| `--h-hora` (`:134`) | 64 | §7b·1 "64 px por hora" | sim |
+| `--w-coluna-agenda` (`:135`) | 160 | §7b·6 "duas colunas de 160 à vista" | sim |
+| `--h-cab-coluna` (`:136`) | 44 | §7b·3 "Cabeçalho da coluna: 44" | sim |
+| `--d-bolinha-coluna` (`:137`) | 24 | §7b·3 "bolinha 24" | sim |
+| `--w-linha-agora` (`:138`) | 2 | §7b·12 "2 px `--id`" | sim |
+| `--h-atalho` (`:139`) | 36 | §7b·15 "pílula de 36 (toque 44)" | sim |
+| `--h-item-horario` (`:140`) | 44 | §7b·14 "itens 44" | sim |
+| `--r-cartao` (`:84`) | 10 | §4 "cartão da Agenda 10 (E70·1·A); horário vazio escolhido 10 (E71·1·B)" | sim |
+
+### É preciso gravar os nomes no `DESIGN.md`?
+
+**Não.**
+- O `DESIGN.md` só dá nome às cores (§3, mais `--selRing`). Medida, raio e altura ele diz pelo valor, com a peça e o código da resposta do dono.
+- As medidas que já existem (`--h-barra-baixo`, `--w-painel`, `--r-bloco` e as outras) também não têm o nome no `DESIGN.md`. Os nomes delas estão no plano da spec do design system, e o `tokens.test.ts` cuida deles.
+- O §10 item 9 pede que todo token da **ficha** esteja no `DESIGN.md`. Esses 9 são nomes técnicos de valores que já estão lá: nenhum cria cor, medida ou peça nova.
+
+### O que falta (registro técnico, não de design)
+
+1. **O plano da Agenda não prevê os 9 nomes.** O `plan.md:671-672` diz que `tokens.css` e `tokens.test.ts` só mudam "se o `DESIGN.md` ganhar token novo". O `DESIGN.md` não ganhou token novo, mas o arquivo ganhou 9 nomes.
+   - O comentário de `tokens.css:173-175` ainda fala em "Só estes 5" fora da lista do plano.
+   - Falta escrever no plano que os 9 nomes entram para dar nome às medidas do §7b e ao canto do §4, com a linha da regra de cada um.
+   - Falta também conferir que o `tokens.test.ts` os aceita pela lista do plano, e não por exceção solta.
+
+   **Quem corrige:** o **Arquiteto de software** (plano e, se ele julgar preciso, uma linha no ADR 0004 ou no ADR 0006 · D12). O **Engenheiro de software** atualiza o comentário de `tokens.css:173-180`. Quem fecha a R2 é o **Revisor de código**.
+2. **Sugestão, sem bloquear:** `--r-cartao` serve também ao horário vazio escolhido (E71·1·B), e o comentário em `tokens.css:83` já diz isso. Se o horário vazio usar o token por outro nome, vale o mesmo valor: nada a mudar no `DESIGN.md`.
+
+**Não verificado:**
+- O `tokens.test.ts`: não li como ele aceita os 9 nomes.
+- Que cada peça usa o token, e não o número escrito à mão: não li os arquivos `.css` das peças.
+- Se o commit 915c3bd é o que está na pasta: li o arquivo atual, sem `git`.
+
+Arquivos: `/home/user/crm-citas/src/app/estilos/tokens.css` · `/home/user/crm-citas/DESIGN.md` (§4 e §7b) · `/home/user/crm-citas/specs/20261128-020000-agenda/plan.md` (linhas 671–672) · destino do relatório: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-design.md`
