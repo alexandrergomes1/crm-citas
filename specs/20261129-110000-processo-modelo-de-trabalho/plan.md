@@ -34,7 +34,7 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 | 8 | `.claude/agents/designer-produto.md`, `arquiteto-software.md` | lista de peças; fatias (`cc494fe`) | RF-17, RF-19 | Arquiteto | Gerente |
 | 9 | `docs/STATUS.md` | uma linha (§3.6). Já mudou pelo cherry-pick `017b829` e `4818e6e` (registro, ADR 0027) | spec §6 item 8 | Documentador | Gerente |
 | 10 | `CHANGELOG.md` | entrada "Em revisão" (§3.7) | spec §6 item 8; `AGENTS.md` §9 | Documentador | Gerente |
-| 11 | `docs/BACKLOG.md` | só a situação de 3 linhas da seção sem ordem (§3.8); nada nos itens 5·0 e 5a (CA-10). Já mudou pelo cherry-pick `5d6832a` e `2a90a02` | `AGENTS.md` §9 (controle no mesmo PR) | Documentador | Gerente |
+| 11 | `docs/BACKLOG.md` | seção sem ordem: 8 linhas tiradas (§3.8), as outras com gatilho, papel e destino, mais os itens 1 e 7 do `SECURITY.md` §7, pela auditoria de 29/11 (`919b070`, `f63a0e9`); nada nos itens 5·0 e 5a (CA-10). Já mudou pelo cherry-pick `5d6832a` e `2a90a02` | `AGENTS.md` §9 (controle no mesmo PR) | Documentador | Gerente |
 | 12 | `docs/decisoes/2026-11-27-fundacao.md`, `docs/auditorias/conversas/2026-11-29-sessao-7dZ.md` | nada além do cherry-pick (`3edb058`, `2a90a02`, `7bfc0f6`, `4818e6e`); resposta nova do dono neste PR, em linha nova | spec §6 item 9 | Documentador | Gerente |
 | 13 | `specs/20261129-110000-processo-modelo-de-trabalho/spec.md` | §8 com o fato do ADR 0027 (Contexto 5); "Aprovação do merge" na etapa 13 | spec §8 | Analista (merge: Engenheiro de DevOps) | Gerente |
 | 14 | `specs/20261129-110000-processo-modelo-de-trabalho/plan.md`, `tasks.md` | estes arquivos | — | Arquiteto | Gerente (5b) |
@@ -105,8 +105,8 @@ ainda por fazer (Analista de requisitos escreve a spec).` por:
   em revisão; vale depois do merge.
 ~~~
 
-O resto do ponto ("O **Sprint 0 de base** …") fica. Nada mais muda no `docs/STATUS.md` neste PR: o ponto fica fora
-dos trechos que a `fix/agenda-vazio-sem-bloquear` mudou (ADR 0027, Decisão 7); a frase "E77·A, E79 e E80 viram regra
+O resto do ponto ("O **Sprint 0 de base** …") fica. O conflito com a `fix/agenda-vazio-sem-bloquear` no
+`docs/STATUS.md` é esperado (ADR 0027, Decisão 7); a frase "E77·A, E79 e E80 viram regra
 só pelo PR de processo, ainda por fazer" de "Esperando o dono" fica, porque está no trecho que a `fix/` mudou; quem
 a atualiza é o Documentador daquela branch, quando trouxer a `previas` depois deste merge.
 
@@ -128,10 +128,18 @@ código ou banco.
 ~~~
 
 ### 3.8 `docs/BACKLOG.md` (Documentador)
-Na seção sem ordem, as linhas "Plano da conversa…", "Avaliar o formato de trabalho…" e "Avaliar o modelo de trabalho
-inteiro…": o Documentador confere cada parte contra a spec (RF-01 a RF-24) e põe na situação "respondida (E77·A,
-E79, E80); regra por este PR, `chore/processo-modelo-de-trabalho`", ou deixa a parte que a spec não cobre. Não tira
-linha (a fila só perde linha depois do merge, como no PR #9) e não muda os itens 5·0 e 5a (CA-10).
+**Feito** (T-11 em `919b070` e faxina em `f63a0e9`). O Documentador tirou da seção sem ordem 8 linhas, pela
+auditoria do Gerente de projeto (`docs/auditorias/2026-11-29-pendencias.md`, parte (c), "Já feitas ou já decididas:
+saem da seção"):
+- as 3 linhas "Plano da conversa…", "Avaliar o formato de trabalho…" e "Avaliar o modelo de trabalho inteiro…":
+  respondidas pela E77·A, E79 e E80 e escritas como regra por este PR;
+- "Prévia na Cloudflare" (decidida, E23·2·A e E80·3·A; vai para o Sprint 0, parte 2), "Travas do Claude" (repete o
+  item 2 da fila), "Autonomia do Designer" (já está em `designer-produto.md`), "Acertar o CHANGELOG do 4b" (já feito)
+  e "`documentador.md` cita a troca de conversa" (já cita).
+
+Motivo: a seção sem ordem guarda só o que falta decidir ou fazer (`AGENTS.md` §5); linha cumprida ou repetida ali
+engana quem lê a fila. Isto troca a regra de antes ("não tira linha antes do merge", que vinha do PR #9): as linhas
+saem no mesmo PR que as cumpre, e o histórico fica no git e na auditoria. Os itens 5·0 e 5a não mudaram (CA-10).
 
 ## 4. Fase de cada etapa e o que se juntou (RF-21)
 | Etapa de hoje | Fase | O que muda | Motivo e norma |
@@ -179,7 +187,7 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 |---|---|
 | Revisor com Write edita o que revisa | linha "Ferramentas" de cada papel; na revisão do PR, o diff de cada revisor só tem o próprio `revisao-*.md` |
 | Texto escrito antes da 5 e da 5b | o texto revisado é o dos commits citados; achado muda o arquivo; nada se junta sem 5b e 7b (ADR 0027, Decisão 8) |
-| Conflito com a `fix/agenda-vazio-sem-bloquear` | previsto só no `docs/STATUS.md`, e a linha nova fica fora dos trechos da `fix/`; regra do ADR 0026 se houver (ADR 0027, Decisão 7) |
+| Conflito com a `fix/agenda-vazio-sem-bloquear` | conflito **esperado** no `docs/STATUS.md` (4 trechos) e no `docs/BACKLOG.md` (1 trecho), pelo `git merge-tree` desta branch (`4b5a7d3`) com a `fix/` (`c9522f6`); o Documentador da `fix/` resolve ao trazer a `previas`, como no caso A do ADR 0026 (ADR 0027, Decisão 7) |
 | `docs/STATUS.md` fica com "viram regra só pelo PR de processo, ainda por fazer" em "Esperando o dono" | de propósito (§3.6); o Documentador da `fix/` atualiza ao trazer a `previas` |
 | A IA não vê o primeiro resumo automático | vale só o PR da última fatia (RF-11) |
 | O Painel não pode ser criado por um subagente | a conversa principal cria e atualiza; o Gerente monta o conteúdo (ADR 0027, Decisão 5) |
@@ -200,7 +208,7 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 ## 10. Não verificado
 - Se um subagente consegue criar ou atualizar o Painel (artefato do Claude).
 - Se a IA vê, sem gancho, o primeiro resumo automático (ADR 0026).
-- O resultado real do merge com a `fix/agenda-vazio-sem-bloquear` (previsto pelo `git diff` entre as duas branches).
+- A resolução real do conflito com a `fix/agenda-vazio-sem-bloquear` (o `git merge-tree` mostra onde; a resolução é na `fix/`, depois deste merge).
 - Se os agentes carregados numa pasta de trabalho são os da branch ou os da pasta principal (§5).
 - CA-12 (primeiro sprint depois do merge).
 
@@ -212,3 +220,4 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 | Data | O que mudou | Motivo |
 |---|---|---|
 | 29/11/2026 | plano criado | spec `dfa887d` |
+| 29/11/2026 | §3.8 diz o que o Documentador fez na fila (8 linhas tiradas); §3.6, §8 e §10 com o conflito esperado no merge com a `fix/` | fila em `919b070` e `f63a0e9`; `git merge-tree` no `4b5a7d3` |
