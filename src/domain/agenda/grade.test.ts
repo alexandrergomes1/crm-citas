@@ -13,6 +13,9 @@ import {
   faixaVisivel,
   horasDaFaixa,
   minutosNaFaixa,
+  primeiroLivre,
+  proximoLivre,
+  quartoLivre,
   rolagemInicial,
 } from './grade'
 import { STATUS_DO_AGENDAMENTO, type ItemDaGrade, type StatusDoAgendamento } from './tipos'
@@ -227,5 +230,58 @@ describe('tetos (RN-08; ADR 0006 · D3)', () => {
     expect(aplicarTeto(lista.slice(0, 500), TETO_ITENS)).toEqual({ itens: lista.slice(0, 500), passou: false })
     expect(aplicarTeto(lista, TETO_ITENS)).toEqual({ itens: lista.slice(0, 500), passou: true })
     expect(aplicarTeto(Array.from({ length: 201 }, (_, i) => i), TETO_COLUNAS).passou).toBe(true)
+  })
+})
+
+describe('horário livre na coluna (RF-13; RN-04: Cancelado e Ausência não ocupam)', () => {
+  const faixa = faixaVisivel(dia, [], null) // 08:00–20:00
+  const ag = (id: string, inicio: string, fim: string, status: StatusDoAgendamento): ItemDaGrade => ({
+    tipo: 'agendamento',
+    id,
+    profissionalId: 'ana',
+    status,
+    ...intervalo(inicio, fim),
+  })
+
+  it('quarto [m, m + 15) livre: nada o cruza; encostar não ocupa', () => {
+    const itens = [bloqueio('b', '10:00', '11:00')]
+    expect(quartoLivre(itens, h('09:45'))).toBe(true)
+    expect(quartoLivre(itens, h('10:00'))).toBe(false)
+    expect(quartoLivre(itens, h('10:45'))).toBe(false)
+    expect(quartoLivre(itens, h('11:00'))).toBe(true)
+    expect(quartoLivre([], h('10:00'))).toBe(true)
+  })
+
+  it('Cancelado e Ausência não ocupam; os outros status e o bloqueio ocupam', () => {
+    expect(quartoLivre([ag('c', '10:00', '11:00', 'cancelado')], h('10:00'))).toBe(true)
+    expect(quartoLivre([ag('a', '10:00', '11:00', 'ausencia')], h('10:00'))).toBe(true)
+    for (const status of ['reservado', 'confirmado', 'chegou', 'iniciado', 'concluido'] as const) {
+      expect(quartoLivre([ag('x', '10:00', '11:00', status)], h('10:00'))).toBe(false)
+    }
+  })
+
+  it('próximo livre para baixo e para cima, pulando os ocupados', () => {
+    const itens = [bloqueio('b', '10:15', '11:00')]
+    expect(proximoLivre(faixa, itens, h('10:00'), 1)).toBe(h('11:00'))
+    expect(proximoLivre(faixa, itens, h('11:00'), -1)).toBe(h('10:00'))
+    expect(proximoLivre(faixa, [ag('c', '10:15', '11:00', 'cancelado')], h('10:00'), 1)).toBe(h('10:15'))
+  })
+
+  it('próximo livre fica dentro da faixa: depois do último quarto ou antes do primeiro → null', () => {
+    expect(proximoLivre(faixa, [], h('19:45'), 1)).toBeNull()
+    expect(proximoLivre(faixa, [], h('08:00'), -1)).toBeNull()
+    expect(proximoLivre(faixa, [bloqueio('b', '18:00', '20:00')], h('17:45'), 1)).toBeNull()
+  })
+
+  it('primeiro livre: 08:00, ou o próximo depois dele, ou, sem nenhum, o de antes', () => {
+    expect(primeiroLivre(faixa, [])).toBe(h('08:00'))
+    expect(primeiroLivre(faixa, [bloqueio('b', '08:00', '09:30')])).toBe(h('09:30'))
+    expect(primeiroLivre(faixa, [ag('c', '08:00', '09:30', 'cancelado')])).toBe(h('08:00'))
+    const larga = faixaVisivel(dia, [intervalo('06:00', '07:00')], null) // 06:00–20:00
+    expect(primeiroLivre(larga, [bloqueio('b', '07:00', '20:00')])).toBe(h('06:45'))
+  })
+
+  it('coluna toda ocupada: null', () => {
+    expect(primeiroLivre(faixa, [bloqueio('b', '08:00', '20:00')])).toBeNull()
   })
 })

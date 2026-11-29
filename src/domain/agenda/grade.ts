@@ -1,7 +1,9 @@
 // Grade do dia: faixa de horas, rolagem, lado a lado, filtros e tetos (RN-05, RN-06, RN-08, RN-11, RF-06;
 // plan.md §3.2 e §5.2; ADR 0006 · D3, D17). Hora de parede do estúdio, todo dia com 24 h (E74). TypeScript puro
 // (ARCHITECTURE.md §3): a tela só desenha o que sai daqui.
+import { ocupaOHorario } from './bloqueio'
 import { cortarNoDia, rotuloNoDia } from './dia'
+import { PASSO_MINUTOS } from './horarios'
 import {
   STATUS_DO_AGENDAMENTO,
   type DiaDoEstudio,
@@ -13,6 +15,7 @@ import {
 
 const MINUTO = 60_000
 const HORA = 60 * MINUTO
+const PASSO = PASSO_MINUTOS * MINUTO
 
 /** Faixa fixa da v1 (E59·A): 08:00 a 20:00. */
 const FAIXA_INICIO_HORAS = 8
@@ -83,6 +86,40 @@ export function rolagemInicial(faixa: FaixaDaGrade, agora: MomentoLocal | null, 
   const posicao = minutosNaFaixa(faixa, agora)
   if (posicao >= oito && posicao < oito + alturaVisivel) return prender(oito)
   return prender(posicao - alturaVisivel / 3)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Horário livre na coluna (RF-13: ↑ e ↓ andam pelos quartos de hora livres; RN-04: só conta o que ocupa o horário).
+
+const cruza = (a: Intervalo, b: Intervalo) => a.inicio < b.fim && b.inicio < a.fim
+
+/**
+ * O quarto de hora `[momento, momento + 15 min)` está livre na coluna: nenhum item que ocupa o horário o cruza
+ * (`ocupaOHorario`: Cancelado e Ausência não ocupam). Passe todos os itens da coluna, mesmo os escondidos pelo filtro.
+ */
+export function quartoLivre(itens: readonly ItemDaGrade[], momento: MomentoLocal): boolean {
+  const quarto = { inicio: momento, fim: momento + PASSO }
+  return !itens.some((item) => ocupaOHorario(item) && cruza(item, quarto))
+}
+
+/** Próximo quarto livre da coluna, andando `passo` (+1 desce, −1 sobe) a partir de `de`, dentro da faixa; nenhum → null. */
+export function proximoLivre(
+  faixa: Intervalo,
+  itens: readonly ItemDaGrade[],
+  de: MomentoLocal,
+  passo: 1 | -1,
+): MomentoLocal | null {
+  for (let m = de + passo * PASSO; m >= faixa.inicio && m + PASSO <= faixa.fim; m += passo * PASSO) {
+    if (quartoLivre(itens, m)) return m
+  }
+  return null
+}
+
+/** Primeiro quarto livre a partir da abertura (08:00) e, sem nenhum depois dela, o mais perto antes; nenhum → null. */
+export function primeiroLivre(faixa: FaixaDaGrade, itens: readonly ItemDaGrade[]): MomentoLocal | null {
+  const inicio = Math.max(faixa.inicio, faixa.abertura)
+  if (inicio + PASSO <= faixa.fim && quartoLivre(itens, inicio)) return inicio
+  return proximoLivre(faixa, itens, inicio, 1) ?? proximoLivre(faixa, itens, inicio, -1)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
