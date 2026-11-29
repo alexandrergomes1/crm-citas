@@ -171,10 +171,20 @@
 }
 
 /*
- * Tokens fora da lista do plan.md §4 (registro no plano e no ADR 0004 pedido ao Arquiteto; revisão de código do item 4).
- * Só estes 5; o tokens.test.ts reprova qualquer outro não previsto.
+ * Tokens fora da lista do plan.md §4 do design system. São 14, em dois grupos; o tokens.test.ts confere o valor de cada
+ * um e reprova qualquer outro não previsto.
+ * Os 5 da base (registro no plano e no ADR 0004 pedido ao Arquiteto; revisão de código do item 4):
  * - --fs-texto: texto corrido, 15 no celular e 14 no computador (DESIGN.md §4).
  * - --mostra-celular / --mostra-computador: trocam o desenho (RC-18 × RC-19) sem escrever a largura fora daqui.
  * - --w-busca-tela-atual: busca da tela cheia no celular e 280 no computador (DESIGN.md §8b).
  * - --dur-interruptor: duração do movimento do interruptor; só vale sem "movimento reduzido" (RA-6).
+ * Os 9 da Agenda (DESIGN.md §7b e §4; specs/20261128-020000-agenda):
+ * - --w-horas: coluna das horas, 44 no celular e 56 no computador (§7b·1).
+ * - --h-hora: 64 por hora na grade (§7b·1).
+ * - --w-coluna-agenda: coluna de cada pessoa, 160 (§7b·6).
+ * - --h-cab-coluna e --d-bolinha-coluna: cabeçalho da coluna 44, com a bolinha 24 (§7b·3).
+ * - --w-linha-agora: linha do agora, 2 (§7b·12).
+ * - --h-atalho: atalho de motivo em pílula de 36 (§7b·15).
+ * - --h-item-horario: item da lista de horários, 44 (§7b·14).
+ * - --r-cartao: canto 10 do cartão e do horário vazio escolhido (§4; E70·1·A, E71·1·B).
  */
