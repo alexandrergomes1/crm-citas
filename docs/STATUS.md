@@ -51,8 +51,8 @@
   sem 1ª/2ª passagem; cada hora uma vez na lista e na grade; Fim = Início + 1 h (RN-10), D20 continua; "agora" = hora
   de parede atual no fuso do estúdio. Direção técnica (Arquiteto formaliza no ADR 0006 · D15): data e hora local
   sem fuso, sem conversão para UTC na regra da agenda. Spec, tarefas e `DESIGN.md` já estão em E74 (a marca "a
-  confirmar, E74" saiu); faltam o plano, que ainda diz "Em dia com: E72" (Arquiteto, no item 5·0), e o cabeçalho do
-  ADR 0006, que ainda marca a revisão como pendente (Arquiteto). **Construção: feita (29/11, ponto da Agenda acima).** A lista a–f foi leitura do Documentador e o Gerente a
+  confirmar, E74" saiu); falta o plano, que ainda diz "Em dia com: E72" (Arquiteto, no item 5·0); o ADR 0006 já
+  está "Aceito". **Construção: feita (29/11, ponto da Agenda acima).** A lista a–f foi leitura do Documentador e o Gerente a
   confirmou no passo (f). (a) etapa 5 **passou na 3ª rodada** (`2850aa3`,
   [`revisao-5.md`](https://github.com/alexandrergomes1/crm-citas/blob/previas/specs/20261128-020000-agenda/revisao-5.md));
   (b) etapa 5b **Libera com ressalvas, corrigidas** (`revisao-5b.md`; R1/R3 `cf6ce8a`, R4/R6 `c05580e`, R5/R7
@@ -79,8 +79,8 @@
   o **PR #8 (revisão do processo, item 4b), juntado** no commit `bb0d07a` (squash;
   E69·A, "E69 juntar"), e o **PR #7 (Entrar e camada de serviço, item 4a), juntado** no commit `2dad348`
   (E49·A, "E49a juntar"). Os PRs #5 (trava por estúdio no banco) e #6 (design system no código) entraram dentro
-  do #7 e **seguem abertos sem uso**; a "Aprovação do merge" dos itens 3 e 4 está gravada nas specs (`5cf0e08` na
-  `feat/agenda`; na `previas`, pelo squash do PR #8, `bb0d07a`). A branch `chore/base-fundacao` **já foi apagada**: não
+  do #7 e **seguem abertos sem uso**; a "Aprovação do merge" dos itens 3 e 4 está gravada nas specs (na `previas`,
+  pelo squash do PR #8, `bb0d07a`). A branch `chore/base-fundacao` **já foi apagada**: não
   aparece no GitHub (conferido pelo Documentador com `git ls-remote`, 28/11).
 - **Revisão do processo (item 4b): feita** (PR #8, `bb0d07a`, E69·A): travas E65·1 a E65·8 (menos a T7, parada
   própria na Agenda, e a trava do `git stash` em `.claude/settings.json`, no PR do item 2), molde com o bloco
@@ -125,7 +125,7 @@ Seguem abertos, de antes:
 2. **Ligar os alertas de vulnerabilidade e as atualizações de segurança do Dependabot**, hoje desligados no GitHub
    (acesso; o Gerente de projeto pede com link e cliques; fila, seção sem ordem). A antiga D2 estava errada: não há
    PR do Dependabot, e a parte da branch foi resolvida pela E35 (`previas` como branch padrão)
-   ([auditoria de segurança de 29/11](https://github.com/alexandrergomes1/crm-citas/blob/chore/processo-modelo-de-trabalho/docs/auditorias/2026-11-29-seguranca-p7.md)).
+   ([auditoria de segurança de 29/11](https://github.com/alexandrergomes1/crm-citas/blob/previas/docs/auditorias/2026-11-29-seguranca-p7.md)).
 3. Fechar ou não os PRs #5 e #6 (abertos sem uso). (`chore/base-fundacao`: já apagada.)
 
 A E38·A1 (travas em `.claude/`) já foi respondida e é o item 2 da fila, ainda não feito; quando entra está a decidir
