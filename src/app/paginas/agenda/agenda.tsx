@@ -4,7 +4,8 @@
 // Celular: cabeçalho, faixa e grade; quem cria é o botão do meio da barra de baixo, sem "+ Adicionar" no topo (RF-25).
 // Estados (DESIGN.md §8): vazio com o nome do item do menu, "Bloquear horário" (E70·1·A); sem resultado; sem
 // profissional (RF-24); avisos do teto (RN-08); sucesso no aviso, com "Desfazer" no excluir (ADR 0006 · D4).
-// O carregando e o erro são da rota (pendingComponent e errorComponent).
+// O carregando e o erro da leitura do dia são desta mesma árvore (useLeituraDoDia): a moldura, com Sua conta, não é
+// montada de novo quando a leitura chega (R8 da revisão de código).
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Textos } from '@/app/i18n/textos'
 import { textosAdicionarDe, type OpcaoAdicionar } from '@/app/paginas/adicionar'
@@ -31,6 +32,49 @@ import { GradeDaAgenda, nomeDaColuna } from './grade'
 
 /** O que o loader da rota /agenda entrega (e o layout lê para a folha "Adicionar"; ADR 0006 · D18). */
 export type DadosDaAgenda = { readonly lido: DiaDaAgenda; readonly orgId: string }
+
+/**
+ * O que o loader da rota /agenda entrega: o dia pedido (null = hoje) e a leitura em andamento. O loader não espera a
+ * leitura: a tela fica montada e mostra o carregando dentro dela, sem trocar de árvore quando os dados chegam.
+ */
+export type LeituraDaAgenda = { readonly dia: string | null; readonly dados: Promise<DadosDaAgenda> }
+
+export type SituacaoDaLeitura =
+  | { readonly situacao: 'carregando'; readonly dados: null }
+  | { readonly situacao: 'erro'; readonly dados: null }
+  | { readonly situacao: 'pronta'; readonly dados: DadosDaAgenda }
+
+type Lida = { fonte: Promise<DadosDaAgenda>; dia: string | null; dados: DadosDaAgenda | null }
+
+/**
+ * Situação da leitura do dia: carregando até a leitura chegar, pronta com os dados ou erro. Relida no mesmo dia (depois
+ * de gravar, do Equipe ou do "Tentar de novo" com dados à vista), fica a anterior até a nova chegar; em outro dia,
+ * carregando.
+ */
+export function useLeituraDoDia(leitura: LeituraDaAgenda | undefined): SituacaoDaLeitura {
+  const [lida, setLida] = useState<Lida | null>(null)
+  const fonte = leitura?.dados
+  const dia = leitura?.dia ?? null
+  useEffect(() => {
+    if (!fonte) return
+    let viva = true
+    fonte.then(
+      (dados) => {
+        if (viva) setLida({ fonte, dia, dados })
+      },
+      () => {
+        if (viva) setLida({ fonte, dia, dados: null })
+      },
+    )
+    return () => {
+      viva = false
+    }
+  }, [fonte, dia])
+  if (!fonte || !lida) return { situacao: 'carregando', dados: null }
+  if (lida.fonte === fonte) return lida.dados ? { situacao: 'pronta', dados: lida.dados } : { situacao: 'erro', dados: null }
+  if (lida.dia === dia && lida.dados) return { situacao: 'pronta', dados: lida.dados }
+  return { situacao: 'carregando', dados: null }
+}
 
 /** "Bloquear horário" à vista: alguma coluna com pode.criar na última leitura do dia (RF-11; D11). */
 export function podeBloquearEmAlguma(dados: DadosDaAgenda | undefined): boolean {
@@ -59,23 +103,29 @@ function useDesenho(forcado?: Desenho): Desenho {
 /** "Agora" na hora de parede do estúdio, relido a cada minuto (ADR 0006 · D17); sem fuso conhecido, nenhum. */
 function useAgora(fuso: string | null): MomentoLocal | null {
   const valido = fuso !== null && ehFuso(fuso) ? fuso : null
-  const [agora, setAgora] = useState<MomentoLocal | null>(() => (valido ? agoraNoFuso(Date.now(), valido) : null))
+  const [lido, setLido] = useState<{ fuso: string | null; agora: MomentoLocal | null }>(() => ({
+    fuso: valido,
+    agora: valido ? agoraNoFuso(Date.now(), valido) : null,
+  }))
   useEffect(() => {
     if (!valido) {
-      setAgora(null)
+      setLido({ fuso: null, agora: null })
       return
     }
     // Só o relógio da tela, na virada de cada minuto: nenhum pedido ao servidor (ADR 0018 · D5 segue valendo)
     let espera = 0
     const ler = () => {
       const agoraReal = Date.now()
-      setAgora(agoraNoFuso(agoraReal, valido))
+      setLido({ fuso: valido, agora: agoraNoFuso(agoraReal, valido) })
       espera = window.setTimeout(ler, 60_000 - (agoraReal % 60_000))
     }
     ler()
     return () => window.clearTimeout(espera)
   }, [valido])
-  return agora
+  // O fuso chegou agora (a leitura do dia chegou com a tela já montada): o "agora" já vale neste desenho, para a grade
+  // abrir rolada até ele (DESIGN.md §7b·2), sem esperar o efeito
+  if (lido.fuso !== valido) return valido ? agoraNoFuso(Date.now(), valido) : null
+  return lido.agora
 }
 
 export interface ChamadasDaAgenda {
