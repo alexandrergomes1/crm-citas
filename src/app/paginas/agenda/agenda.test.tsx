@@ -98,9 +98,10 @@ describe('Agenda · peças e nomes (DESIGN.md §1, §5, §6; spec RF-08, RF-25)'
   it('celular: nenhuma peça preta nem "+ Adicionar" no topo (quem cria é o botão do meio, RF-25)', () => {
     const html = desenhar(dados([coluna(ANA, 'Ana Prado'), coluna(BIA, 'Bia Costa')]), 'celular')
     expect(semCamadas(html)).not.toContain('ds-botao--principal')
-    // o único contorno é o "Bloquear horário" do vazio, dentro da grade (o estado da peça GradeAgenda)
-    expect(semCamadas(html).match(/ds-botao--contorno/g)).toHaveLength(1)
-    expect(html).toMatch(/class="ds-grade__estado"[\s\S]*ds-botao--contorno"><span class="ds-botao__texto">Bloquear horário</)
+    // dia vazio só com a grade (E83·C, spec §4): nenhum bloco de estado, nenhum texto e nenhum botão na grade
+    expect(semCamadas(html)).not.toContain('ds-botao--contorno')
+    expect(html).not.toContain('ds-grade__estado')
+    expect(html).not.toContain('ds-estado')
     const cabecalho = /<header[\s\S]*?<\/header>/.exec(html)![0]
     expect(cabecalho).not.toContain('Adicionar')
     // Lupa esmaecida e tocável "em desenvolvimento" (§7b·16, CA-16)

@@ -2,8 +2,8 @@
 // D5, D11, D17, D18). Só compõe: as regras vêm do domínio e as ações do servidor; nenhum texto fixo (arquivo de idioma).
 // Computador: barra do topo com Opções e "+ Adicionar ▾" (a única peça preta), bloco com a barra da grade e a grade.
 // Celular: cabeçalho, faixa e grade; quem cria é o botão do meio da barra de baixo, sem "+ Adicionar" no topo (RF-25).
-// Estados (DESIGN.md §8): vazio com o nome do item do menu, "Bloquear horário" (E70·1·A); sem resultado; sem
-// profissional (RF-24); avisos do teto (RN-08); sucesso no aviso, com "Desfazer" no excluir (ADR 0006 · D4).
+// Estados (DESIGN.md §8): o dia vazio é só a grade com as linhas, sem bloco de estado, texto ou botão (E83·C); sem
+// resultado; sem profissional (RF-24); avisos do teto (RN-08); sucesso no aviso, com "Desfazer" no excluir (ADR 0006 · D4).
 // O carregando e o erro da leitura do dia são desta mesma árvore (useLeituraDoDia): a moldura, com Sua conta, não é
 // montada de novo quando a leitura chega (R8 da revisão de código).
 import { useEffect, useState, type ReactNode } from 'react'
@@ -323,8 +323,8 @@ export function Agenda({
     },
   }
 
-  // Estados (DESIGN.md §8): carregando e erro dentro da tela, com a moldura; sem profissional no lugar da grade; vazio
-  // e sem resultado dentro da grade, nas faixas de 09:00 a 13:00 (grade.tsx)
+  // Estados (DESIGN.md §8): carregando e erro dentro da tela, com a moldura; sem profissional no lugar da grade; sem
+  // resultado dentro da grade, nas faixas de 09:00 a 13:00 (grade.tsx); o dia vazio fica só com a grade (E83·C)
   let estado: ReactNode = null
   let estadoNaGrade: ReactNode = null
   if (!pronta) {
@@ -350,24 +350,8 @@ export function Agenda({
         </Botao>
       </div>
     )
-  } else if (todos.length === 0) {
-    // Vazio (E70·1·A): ícone calendar, frase e "Bloquear horário" com contorno, só o nome (o nome do item do menu)
-    estadoNaGrade = (
-      <div className="ds-estado">
-        <span className="ds-estado__icone">
-          <Icone nome="calendar" />
-        </span>
-        <p className="ds-estado__titulo">{t.vazioBloqueiosTitulo}</p>
-        <p className="ds-estado__frase">{t.vazioBloqueiosFrase}</p>
-        {podeBloquear ? (
-          <Botao variante="contorno" onClick={abrirNovo}>
-            {textos.navegacao.bloquearHorario}
-          </Botao>
-        ) : null}
-      </div>
-    )
-  } else if (itens.length === 0) {
-    // Sem resultado: o funil (o que esconde é o filtro) e "Limpar filtros" em botão claro
+  } else if (todos.length > 0 && itens.length === 0) {
+    // Sem resultado (só quando o filtro esconde todos os itens): o funil e "Limpar filtros" em botão claro
     estadoNaGrade = (
       <div className="ds-estado">
         <span className="ds-estado__icone">
