@@ -373,7 +373,7 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
   `2026-11-28T23:30:00Z` em `America/Sao_Paulo` dá 28/11 às 20:30; encostar;
   Cancelado e Ausência; teto; `horariosDoDia` com **96** horários em todo dia, inclusive 29/03/2026 e 25/10/2026, cada
   um uma vez, mais a borda 24:00; `estaNoPasso` recusa :07 e segundos; **janela de datas**: `dia` e Início de 2000-01-01 a 2099-12-31, Fim até 2100-01-01T00:00 (23:45–24:00 de
-  31/12/2099 aceito; Início em 2100-01-01 recusado); o bloco "sem data lida pelo fuso da máquina" de `src/domain/agenda/dia.test.ts` lê todo `.ts` da pasta e **proíbe** os métodos que usam o fuso da máquina (`getHours`, `getDate`, `getMonth`, `getFullYear`, `getDay`, `getMinutes` e os `set…` deles; o código também pega `Seconds`, `Milliseconds`, `TimezoneOffset` e `Year`), `toLocale…`, `Date.parse` e `new Date` com texto; **permite** `new Date(número)` e `Date.UTC` com `getUTC*` (ADR 0006 · D2); `fimSugerido` (1 h, acompanha, para às 24:00; 01:15 → 02:15 também em 25/10/2026); `inicioPadrao` (hoje às
+  31/12/2099 aceito; Início em 2100-01-01 recusado); o arquivo próprio **`src/domain/agenda/sem-data-local.test.ts`** lê os `.ts` da pasta (menos os de teste) e **proíbe** os métodos que usam o fuso da máquina — `getHours`, `getDate`, `getMonth`, `getFullYear`, `getDay`, `getMinutes`, `getSeconds`, `getMilliseconds`, `getTimezoneOffset`, `getYear` e os `set…` deles —, `toLocale…`, `Date.parse` e `new Date` com texto; **permite** `new Date(número)` e `Date.UTC` com `getUTC*` (ADR 0006 · D2); `fimSugerido` (1 h, acompanha, para às 24:00; 01:15 → 02:15 também em 25/10/2026); `inicioPadrao` (hoje às
   10:07 → 10:15; às 10:00:00 → 10:15 e às 10:00:30 → 10:15; hoje às 23:50 → 23:45 com Fim 24:00; outro dia → 08:00);
   `faixaVisivel` (sem item = 08–20; item às 06:30 abre às 06:00; item até 21:15 fecha às 22:00; hoje às 21:40 fecha às
   22:00; outro dia às 21:40 fica 08–20; nunca passa de 00:00–24:00); `acesso.test.ts`: `todos`/`proprios` × própria
@@ -558,7 +558,7 @@ o `plan(...)`) · `120_agenda_bloqueios_isolamento_test.sql` · `130_agenda_bloq
 `modulo.criar`; §5.3).
 
 **Domínio:** `src/domain/agenda/{tipos,dia,horarios,bloqueio,grade,acesso}.ts` e
-`{dia,horarios,bloqueio,grade,acesso}.test.ts` (a regra contra data no fuso da máquina é um bloco de `dia.test.ts`); apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
+`{dia,horarios,bloqueio,grade,acesso,sem-data-local}.test.ts`; apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
 
 **Servidor:** `src/server/agenda/{esquemas,ler-dia,bloqueios}.ts` e `{ler-dia,bloqueios}.test.ts`.
 
