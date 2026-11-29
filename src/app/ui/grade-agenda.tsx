@@ -4,7 +4,7 @@
 // mostra cada hora uma vez, como vier.
 // Posição: minutos e lados vão para variáveis CSS pela referência do elemento (como o --desloca-menu de
 // camadas.tsx); a medida em si fica no tokens.css (--h-hora, RT-9).
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react'
 import { Icone } from './icone'
 import { Status, StatusIcone, type TipoStatus } from './etiqueta-status'
 
@@ -87,6 +87,29 @@ export interface AgoraDaGrade {
   nomeLeitor: string
 }
 
+/** Vazio ou sem resultado dentro da grade, sobre as linhas, num trecho da faixa (ficha v4; DESIGN.md §8). */
+export interface EstadoDaGrade {
+  /** o estado já pronto (EstadoVazio, SemResultado ou o da tela) */
+  conteudo: ReactNode
+  /** minutos desde o começo da faixa (na Agenda, 09:00) */
+  inicioMin: number
+  /** na Agenda, das 09:00 às 13:00: 240 */
+  duracaoMin: number
+}
+
+/** Rolagem da grade ao abrir um dia (DESIGN.md §7b·2; ADR 0006 · D17). A peça mede a altura à vista e rola sozinha. */
+export interface RolagemDaGrade {
+  /** muda quando a grade abre outro dia: rola de novo */
+  chave: string
+  /** o minuto da faixa que fica no alto, dado quantos minutos cabem à vista (rolagemInicial do domínio) */
+  minutoInicial: (minutosVisiveis: number) => number
+  /**
+   * o começo da faixa, em minutos de um ponto fixo do dia (ex.: desde 00:00): se muda sem mudar a `chave` (a faixa
+   * alargou pelo "agora"), a mesma hora fica no alto, sem salto
+   */
+  inicioDaFaixa: number
+}
+
 export interface GradeAgendaProps {
   /** nome da região: "Agenda de sex, 4 dez 2026" */
   nome: string
@@ -97,7 +120,11 @@ export interface GradeAgendaProps {
   /** toque num lugar vazio da coluna: o minuto do quarto de hora tocado, desde o começo da faixa (§7b·13) */
   onTocarVazio?: (colunaId: string, minuto: number) => void
   onAbrirCartao?: (colunaId: string, cartaoId: string) => void
-  /** a caixa que rola (para a rolagem inicial da página) */
+  /** a rolagem ao abrir o dia; sem ela, a grade abre no alto */
+  rolagem?: RolagemDaGrade
+  /** vazio ou sem resultado, desenhado pela peça na área das colunas, no meio da parte à vista */
+  estado?: EstadoDaGrade
+  /** a caixa que rola */
   refRolagem?: Ref<HTMLDivElement>
 }
 
@@ -108,7 +135,7 @@ const PASSO = 15
  * A hora cheia do agora (0 = a primeira da faixa) e os minutos dentro dela, para a pílula da hora (grade-agenda.css):
  * o agora no fim exato da faixa fica na última hora, com 60 minutos.
  */
-export function posicaoDoAgora(minuto: number, horas: number): { '--hora-cheia': number; '--min-na-hora': number } {
+export function estiloDaPilulaDoAgora(minuto: number, horas: number): { '--hora-cheia': number; '--min-na-hora': number } {
   const hora = Math.max(0, Math.min(Math.floor(minuto / MINUTOS_POR_HORA), horas - 1))
   return { '--hora-cheia': hora, '--min-na-hora': minuto - hora * MINUTOS_POR_HORA }
 }
@@ -251,10 +278,73 @@ function Coluna({
   )
 }
 
-export function GradeAgenda({ nome, horas, colunas, agora, onTocarVazio, onAbrirCartao, refRolagem }: Readonly<GradeAgendaProps>) {
+/**
+ * Onde a caixa rola ao abrir o dia, em px: os minutos à vista são a altura da caixa menos o cabeçalho das colunas;
+ * `minutoInicial` diz o minuto do alto. Sem medida (px 0), fica em 0.
+ */
+export function rolagemAoAbrir(
+  alturaDaCaixa: number,
+  alturaDoTopo: number,
+  pxPorMinuto: number,
+  minutoInicial: (minutosVisiveis: number) => number,
+): number {
+  if (pxPorMinuto <= 0) return 0
+  return minutoInicial(Math.max(0, (alturaDaCaixa - alturaDoTopo) / pxPorMinuto)) * pxPorMinuto
+}
+
+/** Quanto somar à rolagem quando a faixa começa mais cedo (ou mais tarde) no mesmo dia: a mesma hora fica no alto. */
+export const ajusteSemSalto = (inicioAntes: number, inicioAgora: number, pxPorMinuto: number): number =>
+  (inicioAntes - inicioAgora) * pxPorMinuto
+
+/** px por minuto, do token --h-hora (fonte única: tokens.css); sem ele, 0. */
+function pxPorMinuto(el: HTMLElement): number {
+  const h = Number.parseFloat(getComputedStyle(el).getPropertyValue('--h-hora'))
+  return Number.isFinite(h) && h > 0 ? h / MINUTOS_POR_HORA : 0
+}
+
+export function GradeAgenda({
+  nome,
+  horas,
+  colunas,
+  agora,
+  onTocarVazio,
+  onAbrirCartao,
+  rolagem: pedidoDeRolagem,
+  estado,
+  refRolagem,
+}: Readonly<GradeAgendaProps>) {
   const rolagem = useRef<HTMLDivElement | null>(null)
+  const topo = useRef<HTMLDivElement | null>(null)
   const [rolaParaOLado, setRolaParaOLado] = useState(false)
   const minutosDaFaixa = horas.length * MINUTOS_POR_HORA
+  // o pedido mais novo, para os efeitos não dependerem de cada render (a função muda a cada render de quem usa)
+  const pedidoAgora = useRef(pedidoDeRolagem)
+  useLayoutEffect(() => {
+    pedidoAgora.current = pedidoDeRolagem
+  })
+
+  // Rolagem inicial: ao abrir o dia (chave nova), o minuto pedido fica no alto, abaixo do cabeçalho das colunas
+  const chave = pedidoDeRolagem?.chave
+  useLayoutEffect(() => {
+    const el = rolagem.current
+    const pedido = pedidoAgora.current
+    if (!el || !pedido) return
+    const px = pxPorMinuto(el)
+    if (px === 0) return
+    el.scrollTop = rolagemAoAbrir(el.clientHeight, topo.current?.getBoundingClientRect().height ?? 0, px, pedido.minutoInicial)
+  }, [chave])
+
+  // A faixa alargada pelo "agora" depois de montar, no mesmo dia: a mesma hora fica no alto, sem salto (D17)
+  const inicioDaFaixa = pedidoDeRolagem?.inicioDaFaixa
+  const antes = useRef({ chave, inicioDaFaixa })
+  useLayoutEffect(() => {
+    const el = rolagem.current
+    const anterior = antes.current
+    if (el && inicioDaFaixa !== undefined && anterior.inicioDaFaixa !== undefined && anterior.chave === chave && inicioDaFaixa !== anterior.inicioDaFaixa) {
+      el.scrollTop += ajusteSemSalto(anterior.inicioDaFaixa, inicioDaFaixa, pxPorMinuto(el))
+    }
+    antes.current = { chave, inicioDaFaixa }
+  }, [chave, inicioDaFaixa])
 
   // Esmaecido na ponta só enquanto há colunas escondidas à direita (DESIGN.md §7b·6)
   useEffect(() => {
@@ -278,7 +368,7 @@ export function GradeAgenda({ nome, horas, colunas, agora, onTocarVazio, onAbrir
         className={rolaParaOLado ? 'ds-grade__rolagem ds-grade__rolagem--rola' : 'ds-grade__rolagem'}
       >
         <div className="ds-grade__tabela" ref={variaveis({ '--horas': horas.length })}>
-          <div className="ds-grade__topo">
+          <div className="ds-grade__topo" ref={topo}>
             <div className="ds-grade__canto" />
             {colunas.map((c) => (
               <div key={c.id} className="ds-grade__cabecalho">
@@ -301,13 +391,19 @@ export function GradeAgenda({ nome, horas, colunas, agora, onTocarVazio, onAbrir
                 // cobrir nenhum (ADR 0006 · D12; grade-agenda.css)
                 <span
                   className="ds-grade__agora-hora"
-                  ref={variaveis(posicaoDoAgora(agora.minuto, horas.length))}
+                  ref={variaveis(estiloDaPilulaDoAgora(agora.minuto, horas.length))}
                 >
                   {agora.rotulo}
                 </span>
               ) : null}
             </div>
             <div className="ds-grade__colunas">
+              {estado ? (
+                // no trecho pedido, sobre as linhas; o conteúdo no meio da parte à vista (grade-agenda.css)
+                <div className="ds-grade__estado" ref={variaveis({ '--ini': estado.inicioMin, '--dur': estado.duracaoMin })}>
+                  <div className="ds-grade__estado-conteudo">{estado.conteudo}</div>
+                </div>
+              ) : null}
               {agora ? <span className="ds-grade__agora" ref={variaveis({ '--ini': agora.minuto })} aria-hidden="true" /> : null}
               {colunas.map((c) => (
                 <Coluna key={c.id} coluna={c} minutosDaFaixa={minutosDaFaixa} onTocarVazio={onTocarVazio} onAbrirCartao={onAbrirCartao} />

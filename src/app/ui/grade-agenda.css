@@ -107,6 +107,11 @@
   text-align: right;
 }
 
+/* A largura à vista da caixa que rola (100cqw), para o estado ficar no meio dela mesmo com colunas para o lado */
+.ds-grade__rolagem {
+  container-type: inline-size;
+}
+
 /* Linhas --line a cada hora sobre --card (§7b·1) */
 .ds-grade__colunas {
   position: relative;
@@ -210,10 +215,37 @@
   background: transparent;
 }
 
+/* com o foco ou escolhido, por cima dos cartões e do estado da grade (WCAG 2.4.11) */
 .ds-grade__vazio--escolhido,
 .ds-grade__vazio:focus-visible {
+  z-index: 3;
   background: var(--btn);
   box-shadow: var(--sombra-escolhido);
+}
+
+/* Vazio e sem resultado dentro da grade, no trecho pedido (na Agenda, 09:00 às 13:00), sobre as linhas (ficha v4;
+   DESIGN.md §8). Não tira o toque das colunas nem esconde o horário vazio com o foco (WCAG 2.4.11): só o conteúdo
+   recebe o toque. O conteúdo fica no meio da parte à vista das colunas, mesmo rolando para o lado (celular). */
+.ds-grade__estado {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--ini, 0) * var(--h-hora) / 60);
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: calc(var(--dur, 0) * var(--h-hora) / 60);
+  border-top: var(--borda) solid var(--line);
+  border-bottom: var(--borda) solid var(--line);
+  background: var(--card);
+  pointer-events: none;
+}
+
+.ds-grade__estado-conteudo {
+  position: sticky;
+  left: var(--w-horas);
+  width: calc(100cqw - var(--w-horas));
+  pointer-events: auto;
 }
 
 /* Linha do agora: 2 px --id na largura das colunas, atrás dos cartões, sem toque (§7b·12; E60·3·A) */
