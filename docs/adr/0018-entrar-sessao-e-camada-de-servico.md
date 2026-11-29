@@ -1,10 +1,13 @@
 # ADR 0018 · Entrar, sessão e camada única de serviço (as 6 portas)
 
-- **Status:** Proposto · decisões técnicas (`AGENTS.md` §5) · 28/11/2026. Vale quando a spec
-  `specs/20261128-030000-entrar-servico/spec.md` for aprovada pelo dono.
+- **Status:** Aceito · a spec `specs/20261128-030000-entrar-servico/spec.md` foi aprovada pelo dono (28/11/2026, "Aprovo as specs: …",
+  conversa `session_018cV8b8F1poNHjA4eEd3VyN`) e juntada na `previas` pelo PR #7 (commit pedido `f47837e`, squash `2dad348`, E49·A; "Aprovação do merge"
+  na spec) · decisões técnicas (`AGENTS.md` §5) · escrito em 28/11/2026.
 - **Autor:** Arquiteto de software · **Norma:** modelo C4 e ADR; OWASP ASVS 4.0.3 (V2, V3, V4, V5, V7, V8, nível 2);
   Clean Architecture; Twelve-Factor (III, config no ambiente); RGPD art. 5(1)(c) e (e)
-- **Conferência (E16·1):** pendente · Engenheiro de segurança e Auditor de risco (D2 a D10, D16 a D18; D5 e D18 mudados
+- **Conferência (E16·1):** sem relatório gravado (tarefas R1 a R4 do `tasks.md`): o corpo do PR #7 (lido em 29/11/2026) diz "Revisores (código, design, segurança, auditor de risco,
+  dados): 'Libera com ressalvas', nenhum 'Bloqueia'. QA: 'Libera com ressalvas'"; os relatórios não estão gravados
+  no repositório, e não há prova de que este ADR foi conferido item por item; a reconferência dos bloqueios 1 e 2 (E16·2) também não tem relatório. Lista de quem conferia: Engenheiro de segurança e Auditor de risco (D2 a D10, D16 a D18; D5 e D18 mudados
   em 28/11 depois das ressalvas do Revisor de código e do Engenheiro de segurança; bloqueios 1 e 2 de 28/11 corrigidos, reconferência pendente, E16·2); Revisor de código (D1, D11 a
   D15); Engenheiro de dados que não escreveu (D3, D5 a D8). Decisões de banco (tabelas, funções, testes): **ADR 0019**, do
   Engenheiro de dados, escrito na construção.

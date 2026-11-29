@@ -7,8 +7,11 @@
   risco: nenhum risco alto; R5 e R6 corrigidos) e `revisao-design.md` Parte 2 (Revisor de design: D12, D17 e D18
   Libera). A D20 e a D15 nova (E71·4·B) entraram depois dessas rodadas e já foram conferidas pelo Revisor de código na
   3ª rodada (`revisao-codigo.md`, "ADR 0006 · D15 e D20 · 3ª rodada": Libera com ressalvas, corrigidas em `dc9e505`);
-  **pela E74 (28/11/2026), D2, D3, D15, D17, D19·4 a ·7 e D20 mudaram: revisão pendente do Revisor de código e do
-  Engenheiro de dados**; as outras decisões seguem aceitas · decisões técnicas (`AGENTS.md` §5) · 28/11/2026, com a spec
+  pela E74 (28/11/2026), D2, D3, D15, D17, D19·0 e ·4 a ·7 e D20 mudaram e **foram revistas no commit `b7d69a9`**:
+  Revisor de código, 4ª rodada (`revisao-codigo.md`, "ADR 0006 pela E74 · 4ª rodada": nenhum Bloqueia; D17, D19 e
+  D20 Libera; D2, D3 e D15 Libera com ressalvas, aplicadas no `973ecf6`, ponto "Ressalvas da 4ª rodada" abaixo) e
+  Engenheiro de dados, 3ª rodada (`revisao-dados.md`, "ADR 0006 pela E74 (3ª rodada)": D19·0, ·4 a ·7 Libera); todas
+  as decisões seguem aceitas · decisões técnicas (`AGENTS.md` §5) · 28/11/2026, com a spec
   `specs/20261128-020000-agenda/spec.md` aprovada (commit `4e5b364`). Revisto em 28/11/2026 (tarefa MP1 de
   `specs/20261128-030000-entrar-servico/tasks.md`): D6 substituída; D7 a D13 novas. **Revisto de novo em 28/11/2026**
   (spec §14, commits `217a715` e `a0159f6`): D3 e D7 substituídas, D8 e D12 ajustadas, D14 a D16 novas.

@@ -1,8 +1,11 @@
 # ADR 0004 · Design system no código: CSS próprio, acessibilidade sem biblioteca, ícones, fonte e testes
 
-- **Status:** Proposto · decisões técnicas (`AGENTS.md` §5) · 28/11/2026. Vale quando a spec
-  `specs/20261128-010500-design-system-codigo/spec.md` for aprovada pelo dono.
-- **Autor:** Arquiteto de software · **Revisão:** pendente (Revisor de código)
+- **Status:** Aceito · a spec `specs/20261128-010500-design-system-codigo/spec.md` foi aprovada pelo dono (28/11/2026, "Aprovo as specs: …",
+  conversa `session_018cV8b8F1poNHjA4eEd3VyN`) e juntada na `previas` dentro do PR #7 (squash `2dad348`, E49·A; o PR #6 segue aberto sem uso; "Aprovação do merge"
+  na spec) · decisões técnicas (`AGENTS.md` §5) · escrito em 28/11/2026.
+- **Autor:** Arquiteto de software · **Revisão:** sem relatório gravado (Revisor de código, passo 16 do `tasks.md`): o corpo do PR #7 (lido em 29/11/2026) diz "Revisores (código, design, segurança, auditor de risco,
+  dados): 'Libera com ressalvas', nenhum 'Bloqueia'. QA: 'Libera com ressalvas'"; os relatórios não estão gravados
+  no repositório, e não há prova de que este ADR foi conferido item por item
 - **Aviso ao dono:** em uma linha, junto do pedido de aprovação da spec (`AGENTS.md` §3 item 3).
 - **Detalhe e fontes:** `specs/20261128-010500-design-system-codigo/plan.md` §2 a §8. Base: ADR 0002 (versões do item 2).
 
