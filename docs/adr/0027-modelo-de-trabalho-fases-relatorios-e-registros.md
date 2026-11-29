@@ -51,7 +51,9 @@
    `revisao-fechamento.md`), com papel, rodada, data e commit revisado, e faz commit só dele. Para isso, os agentes
    `revisor-codigo`, `revisor-design`, `engenheiro-seguranca`, `auditor-risco`, `analista-qa` e `gerente-projeto`
    ganham Write e Edit (e Bash, os que não tinham), com a linha "Ferramentas" restrita: edita só o próprio
-   relatório, nunca o que revisa, nunca envia. O `engenheiro-dados` já tinha as ferramentas. Norma: ISO 31000 e
+   relatório, nunca o que revisa, nunca envia. Como a regra é só texto até a trava do E38·A existir, o QA confere em
+   cada fatia, com `git diff --stat`, que os commits dos revisores mexem só em `revisao-*.md` (R1 do Auditor de
+   risco). O `engenheiro-dados` já tinha as ferramentas. Norma: ISO 31000 e
    guia de revisão do Google (o revisor não muda o que revisa); `AGENTS.md` §6 (cada agente faz commit do que é seu).
 4. **Retrospectiva (Assumption 4):** o Gerente grava as 3 linhas em `specs/<pasta do sprint>/revisao-fechamento.md`,
    no mesmo relatório da conferência do fechamento. Motivo: é texto do próprio Gerente (não cabe no `docs/STATUS.md`,
@@ -63,8 +65,12 @@
 6. **Gatilho da troca de conversa (RF-11):** o texto diz "o PR da última fatia foi juntado ou o primeiro resumo
    automático; se a IA não vê o resumo, vale só o PR". Não se cria gancho neste PR (a proposta do gancho
    `SessionStart` com origem `compact` segue no ADR 0026, para o PR das travas, E38·A1).
-7. **Este PR não espera o PR do item 5·0.** Os registros do Contexto 5 já estão aqui, com o mesmo texto da
-   `fix/agenda-vazio-sem-bloquear`. A outra conversa segue naquela branch e, depois deste merge, traz a `previas`.
+7. **A ordem é do dono; os registros vêm por cherry-pick.** Este PR é a parte (4) do item 5a (Sprint 0 de base,
+   E80·3·A, "as regras novas (E77, E79, E80)"), feito agora, em paralelo ao item 5·0, por ordem do dono de
+   29/11/2026: "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa … e depois
+   começa pela ordem adequada". Este ADR não decide a ordem: só registra como o PR fica independente do PR do 5·0
+   (a fala vai para `docs/decisoes/` pelo Documentador). Os registros do Contexto 5 já estão aqui, com o mesmo texto
+   da `fix/agenda-vazio-sem-bloquear`. A outra conversa segue naquela branch e, depois deste merge, traz a `previas`.
    **O conflito é esperado.** O `git merge-tree` desta branch (`4b5a7d3`) com a `fix/` (`c9522f6`) mostra conflito
    no `docs/STATUS.md` (4 trechos: as duas branches reescreveram o estado) e no `docs/BACKLOG.md` (1 trecho: a
    faxina da fila desta branch). `docs/decisoes/` e a revisão da conversa 7dZ juntam sem conflito. Quem resolve: o
@@ -99,6 +105,7 @@
 ## Mudanças
 | Data | O que mudou | Motivo |
 |---|---|---|
+| 29/11/2026 | Decisão 7: a ordem deste PR é a do dono (fala de 29/11), e o ADR não a decide; Decisão 3: conferência do QA nos commits dos revisores | revisão 5b do Gerente (B1) e Auditor de risco (R1), no `bf8228e` |
 | 29/11/2026 | Decisão 7: o merge com a `fix/agenda-vazio-sem-bloquear` tem conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md`, resolvido pelo Documentador da `fix/` como no caso A do ADR 0026 (antes dizia que juntava sem conflito) | `git merge-tree` no `4b5a7d3`, depois da faxina da fila (`f63a0e9`) e do estado (`11d7e4a`) |
 
 ## Não verificado

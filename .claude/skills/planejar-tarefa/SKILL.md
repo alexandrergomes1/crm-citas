@@ -2,7 +2,7 @@
 name: planejar-tarefa
 description: "Planejar um sprint do crm-citas, nas fases 1 a 3 do docs/guias/processo-sdd.md (planejar, desenhar, revisar o plano): pegar o sprint (M1), abrir a branch, spec, plano em fatias, lista de peças e ficha visual (só tela), análise e revisão conjunta do plano, e parada na aprovação do dono (M2). Use quando a tarefa ainda não tem spec aprovada."
 ---
-> Aprovado pelo dono em 27/11/2026 (E16); mudanças aprovadas em 29/11/2026 (E79 e E80). Escrito por: Arquiteto de software · Revisado por: Gerente de projeto
+> Aprovado pelo dono em 27/11/2026 (E16); mudanças aprovadas em 29/11/2026 (E79 e E80). Escrito por: Arquiteto de software · Revisado por: Gerente de projeto (texto de 27/11); mudanças de 29/11: Analista de requisitos (revisão pendente, T-90)
 
 Receita: só aponta. A regra vale onde está escrita: `AGENTS.md` §3 a §5 e §7, `docs/guias/processo-sdd.md` §2 a §4.
 
@@ -18,7 +18,8 @@ Receita: só aponta. A regra vale onde está escrita: `AGENTS.md` §3 a §5 e §
 **Fase 3 · Revisar o plano**
 5. **Conferir os três:** chame `analista-requisitos` para a análise do Spec Kit, sem problema crítico (`processo-sdd.md` §2, etapa 5).
 5b. **Revisão conjunta do plano:** chame `gerente-projeto` (fluxo e escopo; ADR 0001, E17) e os revisores do tipo (`processo-sdd.md` §3: `revisor-design`, `revisor-codigo`, `engenheiro-dados` que não fez, `engenheiro-seguranca`, `auditor-risco`), cada um com o próprio relatório; pode usar `/speckit-analyze`. Com "Bloqueia", volta a quem escreveu.
-7. **Aprovação (M2):** `analista-requisitos` monta a mensagem "Aprovação da spec" (`docs/moldes/pergunta.md`), com o link do Painel; em tela, a ficha vai junto, pelo Designer de produto (molde "Ficha visual"). **Pare aqui** e avise no celular (`AGENTS.md` §7).
+7. **Aprovação (M2):** `analista-requisitos` monta a mensagem "Aprovação da spec" (`docs/moldes/pergunta.md`), com o link do Painel; em tela, as decisões da ficha vão dentro dessa mesma mensagem, escritas pelo Designer de produto (molde "Ficha visual"). **Pare aqui** e avise no celular (`AGENTS.md` §7).
+7b. **Portão:** depois do "sim", chame `gerente-projeto` para o portão (`processo-sdd.md` §2, etapa 7b). Falhou: não se constrói. Passou: siga pela receita `construir-tarefa`.
 
 - Aprovada = "Status: Approved" e a linha "Aprovação do dono" (fala literal, data, link) (`AGENTS.md` §3 item 1).
 - Depois de cada resposta do dono, `documentador` registra na hora em `docs/decisoes/`, com o texto das opções (`.claude/agents/documentador.md`). A linha "Aprovação do dono" na spec, o `analista-requisitos` grava (E16·3).

@@ -55,8 +55,9 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
   com meta, entregas e fatias escritas antes de começar. Item grande demais vira fatias ou mais de um sprint. Cada
   sprint tem 4 momentos do dono: **M1** aprovar a meta, as entregas e as fatias; **M2** aprovar a spec e, em tela, as
   telas em imagem com opções; **M3** ver as telas prontas na prévia; **M4** autorizar o merge, uma vez por fatia.
-  Fora deles, só se pergunta o que a norma não decide e é tema do dono (§5) ou o que a spec não cobre; a troca de
-  conversa (§7) e a publicação (§8) seguem como paradas próprias.
+  Fora deles, só se pergunta o que a norma não decide e é tema do dono (§5) ou o que a spec não cobre; acesso, dado
+  de cliente ou de saúde, dinheiro e produção vão sempre ao dono. A troca de conversa (§7) e a publicação (§8) seguem
+  como paradas próprias.
 - Até 3 dúvidas por spec, juntas, cada uma com recomendação. O resto o papel decide pela norma e lista em
   "Assumptions", à vista na aprovação. Acesso, dado de cliente ou de saúde, dinheiro e produção nunca vão para
   "Assumptions"; passou de 3 dúvidas desse tipo, a tarefa se divide ou para.
@@ -75,11 +76,12 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
   ordem da fila.
 - Resposta registrada não volta como pergunta; só o dono reabre.
 - **Resposta do dono** é gravada na hora em `docs/decisoes/`, com o texto das opções (e na spec, pelo Analista).
-- **Proposta para o futuro**, dita pelo dono ou recomendada por um papel, fica registrada no mesmo turno: a do dono
-  em `docs/decisoes/`; a do papel no arquivo da área dele (ex.: o plano). Nunca fica só na conversa. A ordem da fila
-  continua do dono.
-- **Documentador em lote (E80):** fila (com as propostas, seção sem ordem), `docs/STATUS.md` e `CHANGELOG.md` numa
-  passada só, no fim de cada fatia, no PR dela; se a conversa fecha antes, no fechamento, antes do prompt.
+- **Proposta para o futuro**, dita pelo dono ou recomendada por um papel, fica registrada no mesmo turno: na fila
+  (`docs/BACKLOG.md`, seção sem ordem) ou no arquivo da área. Nunca fica só na conversa. A ordem da fila continua do
+  dono.
+- **Documentador em lote (E80):** o resto da fila (com as propostas que ficaram no arquivo da área), `docs/STATUS.md`
+  e `CHANGELOG.md` numa passada só, no fim de cada fatia, no PR dela; se a conversa fecha antes, no fechamento, antes
+  do prompt.
 
 ## 6. Travas contra erro
 - **Proibido adivinhar:** biblioteca, API, esquema do banco, comando ou ferramenta só depois de lido no código ou na
@@ -117,10 +119,11 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
   conversa; se a IA não vê o resumo, vale só o PR. O Gerente de projeto confere a cada parada e a cada entrega. Com o
   sinal, a IA termina só o passo atual, com commit, e o Gerente avisa o dono e propõe conversa nova. Antes do prompt,
   o Documentador revê a conversa contra os arquivos e o que faltar é gravado; depois, o Gerente confere esse
-  fechamento uma vez, e só confere de novo se der "Bloqueia"; com "Bloqueia" o prompt não sai. O prompt e a branch de início ficam gravados antes em `docs/STATUS.md`
-  §Como continuar e vão numa mensagem só, no molde "Troca de conversa": bloco de copiar, com
-  `Branch de início: <branch>` na primeira linha. Se o dono pede a troca, vale o mesmo, sem o aviso. Só o dono
-  troca e abre a conversa nova.
+  fechamento uma vez, e só confere de novo se der "Bloqueia"; com "Bloqueia" o prompt não sai. O prompt e a branch
+  de início ficam gravados antes em `docs/STATUS.md` §Como continuar e vão numa mensagem só, no molde "Troca de
+  conversa": bloco de copiar, com `Branch de início: <branch>` na primeira linha. Se o dono pede a troca, vale o
+  mesmo, sem o aviso. Só o dono troca e abre a conversa nova. Se a conversa fecha antes do fim do sprint, o sprint
+  segue na conversa nova, com o mesmo Painel.
 - Pedido para o dono fazer algo: link, cliques e nomes exatos.
 
 ## 8. Branches e merge
@@ -134,9 +137,10 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 ## 9. Pronto quando
 Spec cumprida · só arquivos permitidos · prova do tipo de trabalho · revisores sem bloqueio · documentos de
 controle atualizados no mesmo PR · merge autorizado pelo dono e gravado na spec. Sem prova: "não verificado".
-**Fatia (E80·2·A):** até 10 tarefas do `tasks.md`; funciona e se testa sozinha, é revisada numa rodada e tem PR e
-pedido de merge próprios. O sprint fecha com uma retrospectiva de 3 linhas do Gerente de projeto (o que funcionou,
-o que atrapalhou, o que muda no próximo sprint).
+**Fatia (E80·2·A):** até 10 tarefas do `tasks.md`; funciona e se testa sozinha, é revisada numa rodada (mais as
+conferências depois de "Bloqueia") e tem branch, PR e pedido de merge próprios. A branch da fatia sai da `previas`, e o
+PR dela vai à `previas`, com os 5 checks da CI. Cada fechamento de conversa traz uma retrospectiva de 3 linhas do
+Gerente de projeto (o que funcionou, o que atrapalhou, o que muda no próximo sprint).
 
 | Tipo | Prova |
 |---|---|

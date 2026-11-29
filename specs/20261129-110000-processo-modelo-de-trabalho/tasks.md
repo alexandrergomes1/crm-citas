@@ -7,7 +7,7 @@
   arquivos antes de devolver; proibido `git stash`, `git reset --hard` e `git checkout -- <arquivo>`. **[P]** = pode
   rodar junto (os arquivos não se cruzam).
 - **Fatia:** este PR é uma fatia só, de texto. O limite de 10 tarefas por fatia (E80·2·A) vale depois do merge; aqui
-  são 16 (7 já feitas e 9 abertas), porque as etapas 5, 5b e 7b ainda correm pelas regras da `previas`.
+  são 16 (7 já feitas e 9 abertas, duas delas com a 1ª rodada feita: T-01 e T-03), porque as etapas 5, 5b e 7b ainda correm pelas regras da `previas`.
 - **Texto:** o texto exato é o dos arquivos nos commits do plano §2 (ADR 0027, Decisão 8). Achado de revisão muda o
   arquivo e ganha linha em "Mudanças" do plano.
 
@@ -22,13 +22,15 @@
   a trava `decisao-com-prova.mjs origin/previas` sai 0 · prova: `5d6aafa`.
 - [ ] **T-01 · Analista de requisitos (5):** análise do Spec Kit de spec, plano, tarefas, ADR 0027 e dos arquivos
   da T-10, sem problema crítico, em `revisao-5.md`; e a spec §8 com o fato do ADR 0027 (Contexto 5: E77·A a E80·3·A
-  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". **1ª rodada feita** no commit filho de
-  `bf8228e` (o que grava `revisao-5.md`): a §8 da spec está em dia; a análise deu **Não passa** pelo C1 (plano §2
+  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". **1ª rodada feita** no `2c83326`: a §8 da spec está em dia; a análise deu **Não passa** pelo C1 (plano §2
   sem 10 arquivos que o PR muda). Fica aberta até a 2ª rodada, depois da correção do C1 pelo Arquiteto.
 - [ ] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
   confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
 - [ ] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano; com a
-  5b sem "Bloqueia", ADR 0027 passa a "Aceito".
+  5b sem "Bloqueia", ADR 0027 passa a "Aceito". **1ª rodada aplicada** (plano §3.9): C1/B2, B1, B3·5, T1 a T11, I1,
+  I2, L1 a L6 e R1 a R5 do Auditor de risco, em `414c187`, `da5d492`, `17b3c9a`, `7432328`, `5451d5d` e no commit
+  do plano. Fica aberta até a 5b sem "Bloqueia" (o B3 itens 1 a 4 e o R4 do Gerente são do Analista; o B1 pede a
+  fala do dono gravada pelo Documentador).
 - [ ] **T-04 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
   sem "Bloqueia", em `revisao-7b.md`. Falhou: nada mais entra.
 
