@@ -858,3 +858,14 @@ Com isso a T24, 2ª parte, fica Libera com uma ressalva só, a R5 (ao alterar um
 Não verificado:
 - Não rodei a suíte inteira de testes nem a CI nesse commit.
 - A aparência dos tokens na tela é do Revisor de design.
+
+## T38 · Item 5·0 (E83·C) · commits 7ff9de8 e 18ca5c1 · 29/11/2026
+Papel: Revisor de código · Norma: guia de revisão de código do Google · Veredito: **Libera com ressalvas**
+- Escopo: só arquivos do plan.md §13 (agenda.tsx, pt/es/en.ts, agenda.test.tsx, e2e/agenda-estados.spec.ts, e2e/agenda-acessibilidade.spec.ts). OK.
+- src/app/paginas/agenda/agenda.tsx:353 — `todos.length > 0 && itens.length === 0` equivale ao ramo antigo para o "sem resultado" e impede o estado no dia vazio; ramo do vazio saiu sem código morto (Icone, podeBloquear, abrirNovo seguem usados). OK.
+- i18n: as 4 chaves vazio* saíram de pt, es e en; nenhuma sobra em src/ e e2e/ (src/app/ui/componentes.test.tsx:375 é só o exemplo da peça GradeAgenda). OK.
+- Testes: agenda.test.tsx:101–104 (celular, sem ds-estado nem contorno); e2e agenda-estados.spec.ts:92–118 (vazio, linha 102 prova a trava do "sem resultado", toque às 10:00 abre o menu RF-13); sem resultado e acessibilidade pelo "+ Adicionar ▾"/botão do meio (RF-08). RF-08, RF-13, RF-23 intactos.
+- R1 (não bloqueia; vai para o Engenheiro de software, numa tarefa futura): o caminho "Bloquear horário" sem hora está escrito 3 vezes (e2e/agenda.spec.ts, e2e/agenda-estados.spec.ts:26, e2e/agenda-acessibilidade.spec.ts:31–38). Juntar em e2e/preparo-global.ts quando o plano permitir.
+- R2 (não bloqueia; vai para o Engenheiro de software): e2e/agenda-estados.spec.ts:111 repete à mão a conta de 64 px por hora de e2e/agenda.spec.ts:40. Usar a mesma função junto com a R1.
+- Provas: pnpm typecheck e pnpm lint limpos; pnpm test 931/931 (29/11/2026).
+- Não verificado: pnpm test:e2e (56/56 relatado pelo Engenheiro, não repetido); CI; conferência do dono na prévia.

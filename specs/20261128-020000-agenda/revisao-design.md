@@ -718,3 +718,14 @@ Revisor de design · WCAG 2.2 e heurísticas de Nielsen · item 5·0 (observaç�
 7. DESIGN.md:3 ainda diz "Em dia com: E74". Atualizar para E81 (volta ao Designer de produto). Ressalva.
 §10: 1 sim · 2 sim · 3 sim · 4 sim · 5 sim · 6 sim · 7 sim (contraste e toque não medidos) · 8 sim, nada fora · 9 sim, com a condição do achado 6.
 Não verificado: o diff do commit 4b3795e (conferi o DESIGN.md como está na branch); o texto da ficha da E83 e o rótulo da C; o leitor de tela e o foco nas opções (imagens feitas com page.evaluate, sem código construído).
+
+## T39 · Dia vazio da Agenda (E83·C) e R5 do portão 7b · Revisor de design · WCAG 2.2, Nielsen · 29/11/2026
+Veredito: Libera.
+1. R5 fechada. DESIGN.md:104, :105, :183, :198 (§8; o pedido citava :199), :248 e :264 (0a5822b) batem com docs/decisoes/2026-11-27-fundacao.md:208 e com spec.md:134, :222 e :287: o vazio é só a grade, sem texto e sem botão. "Novo agendamento" e "Bloquear horário" seguem no "+ Adicionar ▾" (:68, :146), na folha do botão do meio (:105, :208) e no menu do horário vazio (:169).
+2. agenda-vazio-390.png = e83-c-390.png: só a grade com as linhas, preto só no botão do meio, sem "+ Adicionar" no topo (certo, §5 :69). Nenhum controle sobre o fundo.
+3. agenda-vazio-1440.png = e83-c-1440.png: só a grade, uma peça preta ("+ Adicionar ▾"), "Sem nome" com `user`, Lista de espera "em desenvolvimento", data com maiúscula (§8 :194).
+4. §10, itens 1 a 9: tudo sim. O item 7 vale com a exceção do dono (E83·C, :264). Itens 8 e 9: nenhuma peça, nome, ícone ou token fora do DESIGN.md.
+5. Pendente (não bloqueia): confirmar com o dono no pedido de merge que o vazio sem texto e sem botão vale também depois do Agendamento (:105, :198, :248). Volta ao Gerente de projeto.
+6. Risco aceito pelo dono (decisoes:208): quem abre pode não saber se a tela carregou. Nada a corrigir.
+Não verificado: o que o leitor de tela anuncia no dia vazio; menu do horário vazio, folha do botão do meio e "+ Adicionar ▾" abertos (as capturas são só da tela parada); carregando com as linhas cinza depois de 0,3 s; contraste medido com ferramenta.
+Nota do revisor (fora do bloco): as capturas da tela construída são iguais pixel a pixel às da ficha C. Nota da conversa principal: era esperado, porque a ficha C foi montada tirando o bloco da página real, que é o que o código agora faz.
