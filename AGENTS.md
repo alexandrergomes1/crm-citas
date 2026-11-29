@@ -1,6 +1,6 @@
 # AGENTS.md · regras de trabalho do crm-citas
 
-> **Aprovado pelo dono em 27/11/2026 (E7); mudanças aprovadas em 28/11/2026 (E66 e E73).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
+> **Aprovado pelo dono em 27/11/2026 (E7); mudanças aprovadas em 28/11/2026 (E66 e E73) e em 29/11/2026 (E77·A, E79 e E80).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
 > Este arquivo não guarda estado nem histórico. Mudança só com aprovação do dono, registrada em `docs/decisoes/`.
 
 ## 1. O projeto
@@ -51,6 +51,12 @@ Um papel não faz o trabalho do outro.
 ## 4. Fluxo (Spec-Driven Development com o Spec Kit)
 Pedido do dono → spec, plano e tarefas (`specs/`) → aprovação do dono → construção → revisão → pedido de merge →
 autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
+- **Sprint (E79·1·A, E80·2·A).** O trabalho anda por sprint: um item da fila ou uma fatia dele, na ordem do dono,
+  com meta, entregas e fatias escritas antes de começar. Item grande demais vira fatias ou mais de um sprint. Cada
+  sprint tem 4 momentos do dono: **M1** aprovar a meta, as entregas e as fatias; **M2** aprovar a spec e, em tela, as
+  telas em imagem com opções; **M3** ver as telas prontas na prévia; **M4** autorizar o merge, uma vez por fatia.
+  Fora deles, só se pergunta o que a norma não decide e é tema do dono (§5) ou o que a spec não cobre; a troca de
+  conversa (§7) e a publicação (§8) seguem como paradas próprias.
 - Até 3 dúvidas por spec, juntas, cada uma com recomendação. O resto o papel decide pela norma e lista em
   "Assumptions", à vista na aprovação. Acesso, dado de cliente ou de saúde, dinheiro e produção nunca vão para
   "Assumptions"; passou de 3 dúvidas desse tipo, a tarefa se divide ou para.
@@ -68,9 +74,12 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - **Pergunta ao dono** só sobre: o que aparece na tela, dinheiro, dado de cliente ou de saúde, acesso, produção e a
   ordem da fila.
 - Resposta registrada não volta como pergunta; só o dono reabre.
-- **Proposta para o futuro**, dita pelo dono ou recomendada por um papel, fica registrada no mesmo turno: na fila
-  (`docs/BACKLOG.md`, seção sem ordem) ou no arquivo da área. Nunca fica só na conversa. A ordem da fila continua do
-  dono.
+- **Resposta do dono** é gravada na hora em `docs/decisoes/`, com o texto das opções (e na spec, pelo Analista).
+- **Proposta para o futuro**, dita pelo dono ou recomendada por um papel, fica registrada no mesmo turno: a do dono
+  em `docs/decisoes/`; a do papel no arquivo da área dele (ex.: o plano). Nunca fica só na conversa. A ordem da fila
+  continua do dono.
+- **Documentador em lote (E80):** fila (com as propostas, seção sem ordem), `docs/STATUS.md` e `CHANGELOG.md` numa
+  passada só, no fim de cada fatia, no PR dela; se a conversa fecha antes, no fechamento, antes do prompt.
 
 ## 6. Travas contra erro
 - **Proibido adivinhar:** biblioteca, API, esquema do banco, comando ou ferramenta só depois de lido no código ou na
@@ -98,12 +107,17 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - **Nunca mandar lista ou documento longo para o dono ler.** O detalhe fica no arquivo; a mensagem resume.
 - Toda vez que parar esperando o dono, avisa no celular em uma linha, sem dado pessoal, pelo meio de aviso da
   ferramenta em uso; sem ele, diz ao dono em uma linha que não pôde avisar.
-- **Conversa grande (E73).** A conversa conta como grande no que vier primeiro: a ferramenta resumiu a conversa ou
-  avisou que a memória está perto do limite, ou um PR foi juntado nesta conversa; se a IA não vê o aviso da
-  ferramenta, vale só o PR juntado. O Gerente de projeto confere a cada parada e a cada entrega. Com o sinal, a IA
-  termina só o passo atual, com commit, e o Gerente avisa o dono e propõe conversa nova. Antes do prompt, o
-  Documentador revê a conversa contra os arquivos e o que faltar é gravado; depois, o Gerente revê esse fechamento,
-  e com "Bloqueia" o prompt não sai. O prompt e a branch de início ficam gravados antes em `docs/STATUS.md`
+- **Painel do dono (E77·A, E79·1·A).** Cada sprint tem um Painel do dono, uma página do Claude que ele abre pelo
+  link, no molde "Painel do dono". É a única coisa que o dono precisa ler; nenhuma parada pede que ele leia um
+  arquivo do repositório para decidir. A mensagem no chat segue o molde e aponta para o Painel. O Painel não é
+  registro: opções e respostas ficam no repositório no mesmo turno. Nele, nada de segredo nem dado pessoal ou de
+  saúde.
+- **Conversa grande: uma conversa por sprint (E73, E79·2·A).** Cada sprint é feito numa conversa. Ela fecha no que
+  vier primeiro: o PR da última fatia do sprint foi juntado, ou a ferramenta fez o primeiro resumo automático da
+  conversa; se a IA não vê o resumo, vale só o PR. O Gerente de projeto confere a cada parada e a cada entrega. Com o
+  sinal, a IA termina só o passo atual, com commit, e o Gerente avisa o dono e propõe conversa nova. Antes do prompt,
+  o Documentador revê a conversa contra os arquivos e o que faltar é gravado; depois, o Gerente confere esse
+  fechamento uma vez, e só confere de novo se der "Bloqueia"; com "Bloqueia" o prompt não sai. O prompt e a branch de início ficam gravados antes em `docs/STATUS.md`
   §Como continuar e vão numa mensagem só, no molde "Troca de conversa": bloco de copiar, com
   `Branch de início: <branch>` na primeira linha. Se o dono pede a troca, vale o mesmo, sem o aviso. Só o dono
   troca e abre a conversa nova.
@@ -120,6 +134,9 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 ## 9. Pronto quando
 Spec cumprida · só arquivos permitidos · prova do tipo de trabalho · revisores sem bloqueio · documentos de
 controle atualizados no mesmo PR · merge autorizado pelo dono e gravado na spec. Sem prova: "não verificado".
+**Fatia (E80·2·A):** até 10 tarefas do `tasks.md`; funciona e se testa sozinha, é revisada numa rodada e tem PR e
+pedido de merge próprios. O sprint fecha com uma retrospectiva de 3 linhas do Gerente de projeto (o que funcionou,
+o que atrapalhou, o que muda no próximo sprint).
 
 | Tipo | Prova |
 |---|---|
