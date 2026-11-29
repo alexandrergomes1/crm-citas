@@ -7,7 +7,8 @@
 //      duração e motivo (domínio) → entrada_invalida;
 //   3. 1 leitura (a linha antiga, ao alterar e excluir, e os bloqueios da coluna no dia, num pedido só);
 //   4. linha antiga de outra pessoa ou que a trava não entrega → sem_permissao; conflito (RN-04) → conflito;
-//   5. 1 gravação (o banco confere tudo de novo; `23P01` → conflito).
+//   5. 1 gravação (o banco confere tudo de novo; `23P01` → conflito; `42501`, a pessoa deixou de ser coluna →
+//      sem_permissao; `23503`, o vínculo sumiu → conflito; src/data/agenda/bloqueios.ts).
 // O motivo nunca vai a erro nem a registro (CA-09, RF-09): só códigos saem daqui.
 import {
   alterarBloqueio,
@@ -92,6 +93,7 @@ export async function trabalhoDeCriarBloqueio(
   if (!podeGravarNa(ctx.alcance, ctx.usuarioId, dados.profissionalId)) throw new Recusa('sem_permissao')
   const conferido = conferirHoras(dados)
   const itens = await lerBloqueiosDoDia(ctx.banco, {
+    orgId: ctx.orgId,
     profissionais: [dados.profissionalId],
     inicioDoDia: horaDoMomento(conferido.dia.inicio),
     fimDoDia: horaDoMomento(conferido.dia.fim),
@@ -109,6 +111,7 @@ export async function trabalhoDeAlterarBloqueio(
   if (!podeGravarNa(ctx.alcance, ctx.usuarioId, dados.profissionalId)) throw new Recusa('sem_permissao')
   const conferido = conferirHoras(dados)
   const { antigo, itens } = await lerParaAlterar(ctx.banco, {
+    orgId: ctx.orgId,
     id: dados.id,
     profissionalId: dados.profissionalId,
     inicioDoDia: horaDoMomento(conferido.dia.inicio),
@@ -130,7 +133,7 @@ export async function trabalhoDeExcluirBloqueio(
   ctx: ContextoEstudio,
   { id }: z.output<typeof entradaDeExcluirBloqueio>,
 ): Promise<null> {
-  const antigo = await lerBloqueio(ctx.banco, id)
+  const antigo = await lerBloqueio(ctx.banco, ctx.orgId, id)
   if (!antigo || !podeGravarNa(ctx.alcance, ctx.usuarioId, antigo.profissionalId)) throw new Recusa('sem_permissao')
   if (!(await apagarBloqueio(ctx.banco, id))) throw new Recusa('sem_permissao')
   return null

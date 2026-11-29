@@ -84,6 +84,7 @@ export async function trabalhoDeLerDia(
 
   // Ida 2: bloqueios só da lista permitida, no dia (hora de parede), até 500 (limit 501).
   const lidos = await lerBloqueiosDoDia(ctx.banco, {
+    orgId: ctx.orgId,
     profissionais: permitidas,
     inicioDoDia: horaDoMomento(dia.inicio),
     fimDoDia: horaDoMomento(dia.fim),
