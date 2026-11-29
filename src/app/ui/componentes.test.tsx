@@ -11,7 +11,7 @@ import { categoriaDaOrdem } from './bloco-lista'
 import { nomesIcones } from './icone'
 import { CampoSoLeitura, dataPorExtenso } from './campos'
 import { BotaoAtalho } from './botao'
-import { AvisoTeto, GradeAgenda, tamanhoDoCartao, type CartaoAgenda } from './grade-agenda'
+import { AvisoTeto, GradeAgenda, tamanhoDoCartao, textoDoCartao, type CartaoAgenda } from './grade-agenda'
 import { SeletorData } from './seletor-data'
 import { ListaHorarios } from './lista-horarios'
 import { BarraBaixo, BotaoAdicionar } from './estrutura'
@@ -230,6 +230,25 @@ describe('Agenda · grade do dia (DESIGN.md §7b)', () => {
 
   it('três conteúdos pela duração: 1 h ou mais, 45 min, menos (§7b·4)', () => {
     expect([90, 60, 59, 45, 44, 15].map(tamanhoDoCartao)).toEqual(['grande', 'grande', 'medio', 'medio', 'curto', 'curto'])
+  })
+
+  it.each([
+    ['grande', 60, 'Nina Seixas 09:00–10:00 · Design Confirmado'],
+    ['medio', 45, 'Nina Seixas 09:00 · Design'],
+    ['curto', 30, '09:00 Nina Seixas'],
+  ] as const)('WCAG 2.5.3 · cartão %s: o texto à vista tem espaço entre as partes e é o textoDoCartao', (_t, duracaoMin, esperado) => {
+    const c = cartao({ duracaoMin })
+    const html = grade([c])
+    const corpo = /<button[^>]*ds-grade__cartao[^>]*>(.*?)<\/button>/.exec(html)?.[1] ?? ''
+    // texto à vista: só os nós de texto (o nome do ícone de status não se vê)
+    const visivel = corpo
+      .replace(/<svg.*?<\/svg>/g, '')
+      .replace(/<!-- -->/g, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+    expect(visivel).toBe(esperado)
+    expect(textoDoCartao(c)).toBe(esperado)
   })
 
   it('1 h: nome, "início–fim · serviço" e o status com ícone e palavra', () => {
