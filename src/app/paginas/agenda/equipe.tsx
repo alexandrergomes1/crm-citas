@@ -36,7 +36,14 @@ export function Equipe({ textos, pessoas, escondidas, desenho, onMudar }: Readon
   const idPainel = useId()
   const raiz = useRef<HTMLDivElement>(null)
   const botao = useRef<HTMLButtonElement>(null)
-  const fora = new Set(escondidas)
+  // A caixinha muda na hora; a leitura do dia vem depois e confirma (as que valeram no servidor)
+  const [marcadas, setMarcadas] = useState<readonly string[]>(escondidas)
+  const [vindas, setVindas] = useState(escondidas)
+  if (vindas !== escondidas) {
+    setVindas(escondidas)
+    setMarcadas(escondidas)
+  }
+  const fora = new Set(marcadas)
   const m = pessoas.length
   const n = pessoas.filter((p) => !fora.has(p.id)).length
   const t = textos.agenda
@@ -57,7 +64,9 @@ export function Equipe({ textos, pessoas, escondidas, desenho, onMudar }: Readon
     const novo = new Set(fora)
     if (mostrar) novo.delete(id)
     else novo.add(id)
-    onMudar(pessoas.map((p) => p.id).filter((x) => novo.has(x)))
+    const lista = pessoas.map((p) => p.id).filter((x) => novo.has(x))
+    setMarcadas(lista)
+    onMudar(lista)
   }
 
   const caixinhas = (

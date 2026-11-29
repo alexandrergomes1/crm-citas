@@ -11,7 +11,7 @@ import { preencher } from '@/app/i18n/formatar'
 import { OPCOES_ADICIONAR, opcoesVisiveis, type OpcaoAdicionar } from '@/app/paginas/adicionar'
 import { dataPorExtenso } from '@/app/ui/campos'
 import { Folha } from '@/app/ui/camadas'
-import { GradeAgenda, type CartaoAgenda, type ColunaAgenda } from '@/app/ui/grade-agenda'
+import { GradeAgenda, tamanhoDoCartao, type CartaoAgenda, type ColunaAgenda } from '@/app/ui/grade-agenda'
 import { posicaoDoAgora, rotuloNoDia } from '@/domain/agenda/dia'
 import { arrumarLadoALado, faixaVisivel, horasDaFaixa, minutosNaFaixa, rolagemInicial, type FaixaDaGrade } from '@/domain/agenda/grade'
 import type { BloqueioDaGrade, DiaDoEstudio, Intervalo, ItemDaGrade, MomentoLocal } from '@/domain/agenda/tipos'
@@ -330,6 +330,7 @@ function cartaoDe(textos: Textos, dia: DiaDoEstudio, faixa: FaixaDaGrade, item: 
     titulo,
     hora: inicio,
     intervalo,
-    nome: `${titulo}, ${intervalo}`,
+    // O nome no leitor começa pelo texto à vista, na mesma ordem (WCAG 2.5.3): curto "hora título", os outros "título início"
+    nome: tamanhoDoCartao((item.fim - item.inicio) / MINUTO) === 'curto' ? `${inicio} ${titulo}, ${intervalo}` : `${titulo} ${intervalo}`,
   }
 }

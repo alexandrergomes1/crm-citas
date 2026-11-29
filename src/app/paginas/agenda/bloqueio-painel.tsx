@@ -171,89 +171,92 @@ export function BloqueioPainel({
   const opcoesProfissional = [{ valor: '', rotulo: '' }, ...pessoas.map((p) => ({ valor: p.id, rotulo: p.nome }))]
 
   return (
-    <Camada
-      aberta={aberto}
-      onFechar={onFechar}
-      titulo={t.bloqueioDeHorario}
-      nomeFechar={textos.comum.fechar}
-      rodape={
-        <>
-          <Botao variante="claro" onClick={onFechar}>
-            {t.cancelar}
-          </Botao>
-          <Botao variante="principal" type="submit" form={idFormulario} aria-disabled={enviando ? true : undefined}>
-            {t.salvar}
-          </Botao>
-        </>
-      }
-    >
-      <form id={idFormulario} className="agenda-bloqueio" onSubmit={(e) => void salvar(e)}>
-        {abertura.tipo === 'alterar' && podeExcluir ? (
-          <div className="agenda-bloqueio__opcoes">
-            <MenuAcoes
-              nome={t.opcoes}
-              gatilho="icone"
-              alinhar="fim"
-              itens={[{ id: 'excluir', rotulo: t.excluir, perigo: true, onSelecionar: () => setConfirmarExclusao(true) }]}
+    <>
+      <Camada
+        aberta={aberto}
+        onFechar={onFechar}
+        titulo={t.bloqueioDeHorario}
+        nomeFechar={textos.comum.fechar}
+        rodape={
+          <>
+            <Botao variante="claro" onClick={onFechar}>
+              {t.cancelar}
+            </Botao>
+            <Botao variante="principal" type="submit" form={idFormulario} aria-disabled={enviando ? true : undefined}>
+              {t.salvar}
+            </Botao>
+          </>
+        }
+      >
+        <form id={idFormulario} className="agenda-bloqueio" onSubmit={(e) => void salvar(e)}>
+          {abertura.tipo === 'alterar' && podeExcluir ? (
+            <div className="agenda-bloqueio__opcoes">
+              <MenuAcoes
+                nome={t.opcoes}
+                gatilho="icone"
+                alinhar="fim"
+                itens={[{ id: 'excluir', rotulo: t.excluir, perigo: true, onSelecionar: () => setConfirmarExclusao(true) }]}
+              />
+            </div>
+          ) : null}
+          {unica ? (
+            <CampoSoLeitura rotulo={t.profissional} obrigatorio valor={unica.nome} motivo={t.soASuaAgenda} />
+          ) : (
+            <CampoSelecao
+              rotulo={t.profissional}
+              obrigatorio
+              opcoes={opcoesProfissional}
+              value={profissionalId}
+              onChange={(e) => setProfissionalId(e.target.value)}
             />
-          </div>
-        ) : null}
-        {unica ? (
-          <CampoSoLeitura rotulo={t.profissional} obrigatorio valor={unica.nome} motivo={t.soASuaAgenda} />
-        ) : (
-          <CampoSelecao
-            rotulo={t.profissional}
+          )}
+          <CampoData
+            rotulo={t.data}
             obrigatorio
-            opcoes={opcoesProfissional}
-            value={profissionalId}
-            onChange={(e) => setProfissionalId(e.target.value)}
+            idioma={idioma}
+            valorInicial={data}
+            onMudar={(iso) => {
+              if (diaDoEstudio(iso)) setData(iso)
+            }}
           />
-        )}
-        <CampoData
-          rotulo={t.data}
-          obrigatorio
-          idioma={idioma}
-          valorInicial={data}
-          onMudar={(iso) => {
-            if (diaDoEstudio(iso)) setData(iso)
-          }}
-        />
-        <div className="agenda-bloqueio__horas">
-          <div className="agenda-bloqueio__hora">
-            <span className="ds-campo__rotulo" aria-hidden="true">
-              {t.inicio}
-              <span className="ds-campo__obrigatorio">{' *'}</span>
-            </span>
-            <ListaHorarios nome={t.inicio} opcoes={inicios} valor={String(inicioMin)} onEscolher={escolherInicio} />
+          <div className="agenda-bloqueio__horas">
+            <div className="agenda-bloqueio__hora">
+              <span className="ds-campo__rotulo" aria-hidden="true">
+                {t.inicio}
+                <span className="ds-campo__obrigatorio">{' *'}</span>
+              </span>
+              <ListaHorarios nome={t.inicio} opcoes={inicios} valor={String(inicioMin)} onEscolher={escolherInicio} />
+            </div>
+            <div className="agenda-bloqueio__hora">
+              <span className="ds-campo__rotulo" aria-hidden="true">
+                {t.fim}
+                <span className="ds-campo__obrigatorio">{' *'}</span>
+              </span>
+              <ListaHorarios nome={t.fim} opcoes={fins} valor={String(fimMin)} onEscolher={(v) => setFimMin(Number(v))} />
+            </div>
           </div>
-          <div className="agenda-bloqueio__hora">
-            <span className="ds-campo__rotulo" aria-hidden="true">
-              {t.fim}
-              <span className="ds-campo__obrigatorio">{' *'}</span>
-            </span>
-            <ListaHorarios nome={t.fim} opcoes={fins} valor={String(fimMin)} onEscolher={(v) => setFimMin(Number(v))} />
+          <p className="ds-so-leitor" aria-live="polite">
+            {anuncio}
+          </p>
+          <div className="agenda-bloqueio__atalhos" role="group" aria-label={t.preencherMotivo}>
+            {ATALHOS.map((a) => (
+              <BotaoAtalho key={a} onClick={() => setMotivo(t.atalhos[a])}>
+                {t.atalhos[a]}
+              </BotaoAtalho>
+            ))}
           </div>
-        </div>
-        <p className="ds-so-leitor" aria-live="polite">
-          {anuncio}
-        </p>
-        <div className="agenda-bloqueio__atalhos" role="group" aria-label={t.preencherMotivo}>
-          {ATALHOS.map((a) => (
-            <BotaoAtalho key={a} onClick={() => setMotivo(t.atalhos[a])}>
-              {t.atalhos[a]}
-            </BotaoAtalho>
-          ))}
-        </div>
-        <CampoTexto
-          rotulo={t.motivo}
-          placeholder={t.exemploMotivo}
-          value={motivo}
-          maxLength={MOTIVO_MAXIMO}
-          autoComplete="off"
-          onChange={(e) => setMotivo(e.target.value)}
-        />
-        <ErroFormulario mensagem={erro} />
-      </form>
+          <CampoTexto
+            rotulo={t.motivo}
+            placeholder={t.exemploMotivo}
+            value={motivo}
+            maxLength={MOTIVO_MAXIMO}
+            autoComplete="off"
+            onChange={(e) => setMotivo(e.target.value)}
+          />
+          <ErroFormulario mensagem={erro} />
+        </form>
+      </Camada>
+      {/* Fora do painel: o "close" de um <dialog> dentro do outro chegaria ao onClose do painel e o fecharia */}
       <Janelinha
         aberta={confirmarExclusao}
         onFechar={() => setConfirmarExclusao(false)}
@@ -263,7 +266,7 @@ export function BloqueioPainel({
         rotuloConfirmar={t.excluir}
         onConfirmar={() => void confirmarExcluir()}
       />
-    </Camada>
+    </>
   )
 }
 

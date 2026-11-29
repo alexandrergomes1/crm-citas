@@ -12,13 +12,14 @@ import {
 import type { entradaDeAlterarBloqueio, entradaDeCriarBloqueio, entradaDeExcluirBloqueio, entradaDeLerDia } from '@/server/agenda/esquemas'
 import { lerDia } from '@/server/agenda/ler-dia'
 import type { ChamadaDaTela } from '@/server/portas/acao'
-import type { CodigoDeErro } from '@/server/portas/erros'
+import type { CodigoDeErro, Resultado } from '@/server/portas/erros'
 
 // Rota da Agenda (spec RF-01, RF-02, RNF-04; plan.md §5.6; ADR 0006 · D3, D5, D10). `ssr: false`: o beforeLoad e o
 // loader rodam só no navegador, para a escolha do Equipe (armazenamento local) ir já na primeira leitura. A trava de
 // sessão fica no beforeLoad do _app, nunca aqui. A URL leva só `dia` (RNF-04); sem `dia`, o servidor usa hoje no fuso.
-// `estudio_trocado` (a empresa mudou em outro aparelho): a tela recarrega UMA vez; se voltar logo de novo, mostra o
-// erro, sem laço (RF-15 do Entrar; plan.md §2.7).
+// `estudio_trocado` (a empresa mudou em outra aba ou aparelho): a tela recarrega UMA vez; se voltar logo de novo, mostra
+// o erro, sem laço (RF-15 do Entrar; plan.md §2.7). Na navegação entre dias o _app relê a sessão (root beforeLoad), e a
+// leitura já vai com a empresa nova; quem recebe `estudio_trocado` é sobretudo a gravação de uma tela aberta antes.
 
 const chamarLerDia: ChamadaDaTela<typeof lerDia, typeof entradaDeLerDia> = lerDia
 const chamarCriar: ChamadaDaTela<typeof criarBloqueioDaAgenda, typeof entradaDeCriarBloqueio> = criarBloqueioDaAgenda
@@ -37,6 +38,27 @@ class ErroDaLeitura extends Error {
 /** Para sempre pendente: a página vai recarregar ou trocar de endereço. */
 const esperarSaida = () => new Promise<never>(() => undefined)
 
+/**
+ * `estudio_trocado` (a empresa mudou em outra aba ou aparelho): recarrega a página UMA vez e devolve true. Já
+ * recarregou por isso e voltou a acontecer antes de uma leitura boa: não recarrega de novo (sem laço) e devolve false.
+ */
+function recarregarUmaVez(): boolean {
+  if (sessionStorage.getItem(RECARREGOU) !== null) {
+    sessionStorage.removeItem(RECARREGOU)
+    return false
+  }
+  sessionStorage.setItem(RECARREGOU, String(Date.now()))
+  window.location.reload()
+  return true
+}
+
+/** Ação de gravar da tela: com `estudio_trocado`, a página recarrega uma vez (a frase fica até lá). */
+async function comTroca<S>(pedido: Promise<Resultado<S>>): Promise<Resultado<S>> {
+  const r = await pedido
+  if (!r.ok && r.codigo === 'estudio_trocado') recarregarUmaVez()
+  return r
+}
+
 async function carregarDia(orgId: string | null, dia: string | undefined): Promise<DadosDaAgenda> {
   if (!orgId) {
     window.location.replace('/escolher-estudio')
@@ -48,14 +70,7 @@ async function carregarDia(orgId: string | null, dia: string | undefined): Promi
     sessionStorage.removeItem(RECARREGOU)
     return { lido: r.valor, orgId }
   }
-  if (r.codigo === 'estudio_trocado') {
-    if (sessionStorage.getItem(RECARREGOU) === null) {
-      sessionStorage.setItem(RECARREGOU, String(Date.now()))
-      window.location.reload()
-      return esperarSaida()
-    }
-    sessionStorage.removeItem(RECARREGOU)
-  }
+  if (r.codigo === 'estudio_trocado' && recarregarUmaVez()) return esperarSaida()
   if (r.codigo === 'sem_login') {
     window.location.replace('/entrar')
     return esperarSaida()
@@ -108,9 +123,9 @@ function PaginaAgenda() {
       // serve (E74). Sem ele, a tela não sabe a hora de agora na empresa.
       fuso={null}
       chamadas={{
-        criar: (d) => chamarCriar({ data: { estudioDaTela: dados.orgId, dados: d } }),
-        alterar: (d) => chamarAlterar({ data: { estudioDaTela: dados.orgId, dados: d } }),
-        excluir: (id) => chamarExcluir({ data: { estudioDaTela: dados.orgId, dados: { id } } }),
+        criar: (d) => comTroca(chamarCriar({ data: { estudioDaTela: dados.orgId, dados: d } })),
+        alterar: (d) => comTroca(chamarAlterar({ data: { estudioDaTela: dados.orgId, dados: d } })),
+        excluir: (id) => comTroca(chamarExcluir({ data: { estudioDaTela: dados.orgId, dados: { id } } })),
       }}
       irParaDia={(dia) => void navegar({ search: dia ? { dia } : {} })}
       mudarEscondidas={(escondidas) => {

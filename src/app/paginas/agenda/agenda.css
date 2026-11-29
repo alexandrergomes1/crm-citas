@@ -283,6 +283,8 @@
 }
 
 .agenda-bloqueio__hora .ds-horarios {
+  /* a lista é a referência do offsetTop: o horário atual abre à vista, no meio (lista-horarios.tsx) */
+  position: relative;
   max-height: calc(var(--h-item-horario) * 4);
   border-radius: var(--r-campo-multi);
   box-shadow: inset 0 0 0 var(--borda) var(--line);

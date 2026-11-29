@@ -127,7 +127,7 @@ describe('Agenda · colunas e nomes (RF-21; E71·3·A)', () => {
 
   it('bloqueio na grade com o cadeado e "Bloqueio · <motivo>", e o nome no leitor', () => {
     const html = desenhar(dados([coluna(ANA, 'Ana Prado')], { itens: [bloqueio] }), 'computador')
-    expect(html).toContain('aria-label="Bloqueio · Almoço, 10:00–11:00"')
+    expect(html).toContain('aria-label="Bloqueio · Almoço 10:00–11:00"')
     expect(html).toContain('lucide-lock')
   })
 })
