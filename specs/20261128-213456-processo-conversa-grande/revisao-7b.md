@@ -38,3 +38,40 @@ Não verificado:
 - O texto das linhas da E75·A na `feat/agenda` (só vi que elas existem, na cópia local, sem abrir a l. 188-189 inteira).
 - Se a trava `decisao-com-prova.mjs` passa com uma 8ª linha copiada (ressalva 4).
 - O conteúdo do `revisao-5.md` além do veredito e das linhas L3 e L5.
+
+## 2ª rodada · 28/11/2026
+
+Papel: Gerente de projeto · Norma: Scrum Guide e Kanban
+
+**Portão 7b (T-03), 2ª rodada · regra de conversa grande (pasta `wt-processo`, `1b57874`)**
+Tipo: texto, sem ficha. Só li os arquivos.
+
+| Item | Resultado | Onde |
+|---|---|---|
+| "Em dia com" igual na spec, no plano e nas tarefas | ok (E75·A) | spec.md:7; plan.md:3; tasks.md:3 |
+| Spec "Approved", com "Aprovação do dono" e as linhas de mudança | ok | spec.md:8-9; "Mudanças" l. 218-221 |
+| Revisão 5 sem "pendente" nem "Bloqueia" | ok | revisao-5.md:58, "Passa" |
+| Revisão 5b sem "pendente" nem "Bloqueia" | ok | revisao-5b.md:79-111 (3ª rodada gravada, "Libera com ressalvas"). O "Bloqueia" da 1ª rodada (l. 35) foi resolvido na 2ª (l. 52-53) |
+| ADR 0026 "Aceito", sem "pendente" | ok | ADR 0026:3-10 |
+
+**Achados da 1ª rodada do portão**
+
+1. **Resolvido.** A 3ª rodada da 5b está gravada (revisao-5b.md:79-111), e o desvio de fluxo está registrado nela.
+2. **Resolvido.** A E75·A está no "Em dia com" dos três. A T-93 já não leva a ordem como recomendação (tasks.md:52-53), e o Caso B diz que só vale com nova decisão do dono (tasks.md:55).
+3. **Resolvido.** A T-00 a T-02a estão marcadas (tasks.md:13-19).
+4. **Resolvido no plano e nas tarefas** (plan.md:26, 209-233; tasks.md:24-26): agora são 8 linhas, contando a E75·A. Ficou faltando o ADR, que é o achado novo 5.
+
+**Ressalvas novas (não fazem o portão falhar)**
+
+5. **ADR 0026:35, 42, 71 e 73, ao Arquiteto, antes da T-10.** O ADR ainda diz "7 linhas"; o plano e as tarefas dizem 8. O ADR está "Aceito", então a correção entra como nota de mudança no próprio ADR, sem mudar a decisão. O portão não confere o ADR por "Em dia com", mas quem constrói não pode achar duas contas diferentes. Eu confiro na T-90.
+6. **plan.md:38 (linha 13 do §2), ao Arquiteto.** O `revisao-7b.md` não está na lista fechada (CA-10). Acrescentar.
+7. **spec.md:221, ao Analista.** A linha nova de "Mudanças" está sem o commit ("SHA no commit seguinte, se pedido"). O `AGENTS.md` §4 pede o commit; vale `7f55ee5`. Na mesma passada, a spec.md:212 (§9) ainda diz que a 5b liberou "na 2ª rodada"; a 3ª também já saiu.
+8. **spec.md, RF-16 e CA-09, ao Analista, na T-41.** O plano copia a E75·A como 8ª linha (plan.md:349), mas a spec ainda fala em 4 linhas "Ordem" mais a resposta do dono. A cópia extra é decisão técnica e não muda o que o dono aprovou. Mesmo assim, o CA-09 precisa citá-la, para a etapa 10 (T-92) não ver como fora de escopo.
+
+**Veredito: Passa.** A construção pode começar pela T-10. As ressalvas 5 e 6 vão ao Arquiteto (a 5 antes da T-10); a 7 e a 8 ao Analista, na T-41. Eu confiro todas na T-90.
+
+Não verificado:
+- Que `774e072`, `7f55ee5` e `1b57874` são os commits lidos (li a pasta de trabalho, sem git).
+- Que a 3ª rodada gravada em revisao-5b.md é igual, letra por letra, ao texto que entreguei (conferi o título, os pontos-chave e o veredito, não cada linha).
+- O texto da linha E75·A na `feat/agenda` `ba799aa` e a simulação da trava com 8 linhas (plan.md:346).
+- O conteúdo do `revisao-7b.md` além das linhas que a busca mostrou.
