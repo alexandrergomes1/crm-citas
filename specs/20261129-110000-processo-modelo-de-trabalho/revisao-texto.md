@@ -218,3 +218,27 @@ Depois da correção, eu confiro de novo só K1 a K8 (E16·2).
   desta branch ou da pasta principal (plano §10).
 - O texto do Painel do dono (artefato): não abri.
 - O molde e os papéis como texto: a revisão é do Gerente (e do Documentador, no `gerente-projeto.md`).
+
+## Analista de requisitos · skills · rodada 2
+
+Papel: Analista de requisitos · Norma: IEEE 29148 e BABOK · rodada 2 · 29/11/2026 · commit revisado `b3fe990`
+(correção em `6555988`). Confiro só K1 a K8 (E16·2).
+
+**Veredito: Libera.** Os 8 achados estão corrigidos, sem regra nova fora da spec e sem contradição com `AGENTS.md`,
+o guia e o molde.
+
+| # | Resultado | Onde (no `b3fe990`) |
+|---|---|---|
+| K1 | corrigido: passo "2 (etapa 2, cada fatia)"; a 1ª fatia usa a branch do `planejar-tarefa`, da 2ª em diante sai da `previas` depois do merge da anterior; o passo 13 volta ao 2 | `construir-tarefa` l. 13 e 24 |
+| K2 | corrigido: "só os revisores do tipo de trabalho … conforme o tipo; com lista de peças, o `revisor-codigo` entra sempre" (Assumption 13) | `planejar-tarefa` passo 5b |
+| K3 | corrigido: M1 = "Pergunta ou aprovação de arquivo" com o Painel; M2 = "Aprovação da spec"; M3 e M4 = "Pedido de merge" (todos existem no molde) | `falar-com-o-dono` passo 3 |
+| K4 | corrigido: o resumo pode vir em qualquer passo; lote no fechamento, antes do prompt (`AGENTS.md` §5); sprint segue com o mesmo Painel (`AGENTS.md` §7) | `construir-tarefa`, Fase 6 |
+| K5 | corrigido: "O resto da fila … ou no fechamento, se a conversa fecha antes" | `falar-com-o-dono` passo 9 |
+| K6 | corrigido: "O número de cada passo é o da etapa no guia; a ordem é a das fases" | `planejar-tarefa`, topo |
+| K7 | corrigido: "`AGENTS.md` §3 a §9" | `construir-tarefa` l. 8 |
+| K8 | corrigido: cabeçalhos apontam para esta seção, com o veredito da rodada 1 | as 3 skills, l. 5-6 |
+
+Os 3 pontos "fora do escopo" da rodada 1 seguem como estavam na `previas`; não bloqueiam.
+
+### Não verificado
+- Os mesmos da rodada 1 (skill carregada na pasta de trabalho; texto do Painel).
