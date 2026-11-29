@@ -17,7 +17,7 @@
 - [x] **T-02 · Arquiteto:** com a 5b sem "Bloqueia", ADR 0026 passa a "Aceito".
 - [x] **T-02a · Analista de requisitos (antes da T-03):** spec com "Em dia com: E73·3·A" (achado I1), RF-16 e CA-09
   com o caso B (I2), RF-03 num CA (C2) e §9 em dia (L5), com linha em "Mudanças".
-- [ ] **T-03 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
+- [x] **T-03 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
   sem "Bloqueia". Falhou: não se constrói.
 
 ## Commit 1 · Decisões (plano §3.8)
@@ -42,12 +42,12 @@
 - [x] **T-41 · Analista de requisitos [P com T-40]:** spec §6 igual à lista do plano §2 (o "Em dia com" já foi na T-02a).
 
 ## Revisão e merge (etapas 9 a 13)
-- [ ] **T-90 · Revisores (plano §2, coluna "Revisa"):** Gerente (`AGENTS.md`, molde, guia, `documentador.md`,
+- [x] **T-90 · Revisores (plano §2, coluna "Revisa"):** Gerente (`AGENTS.md`, molde, guia, `documentador.md`,
   decisões, `docs/STATUS.md`, `CHANGELOG.md`, spec), Analista (`SKILL.md`), Documentador (`gerente-projeto.md`). Cada
   um confere o texto contra o plano §3. O Documentador grava os relatórios literais em `revisao-texto.md` (o dele,
   ele mesmo grava). Nenhum "Bloqueia".
-- [ ] **T-91 · QA:** veredito com a CI verde e a trava de aprovações com saída 0.
-- [ ] **T-92 · Analista de requisitos (10), numa instância que não fez a T-20 nem a T-41 (plano §6, D1):** RF-01 a
+- [x] **T-91 · QA:** veredito com a CI verde e a trava de aprovações com saída 0.
+- [x] **T-92 · Analista de requisitos (10), numa instância que não fez a T-20 nem a T-41 (plano §6, D1):** RF-01 a
   RF-16 e CA-01 a CA-10, com o RF-03 conferido pela frase do `AGENTS.md` §7; CA-11 "não verificado" se não houve troca.
 - [ ] **T-93 · Gerente de projeto (12):** pedido de merge no molde, com o commit e o aviso de uma linha do ADR 0026.
   A ordem dos merges já foi decidida pelo dono (E75·A, caso A): não vai como recomendação.
