@@ -244,8 +244,8 @@ agenda" · "Este dia tem mais de 500 itens e nem todos aparecem. Escolha menos p
 largura, centrado; no celular, largura toda, margem 16, no alto; título 20 forte com o nome da tela; sem barra, sem nome
 do sistema, sem logotipo; a ação é a peça preta (Entrar) ou a lista (Escolher empresa); "Sair" claro no fim do bloco.
 
-**Tela inicial** (até a Agenda existir; E47·3·A): só a barra do topo com Sua conta, sobre o fundo `--page`; sem texto
-solto e sem o nome do sistema na tela.
+**Tela inicial:** entrar no sistema (endereço `/`) abre a Agenda (E55·2·A, RF-12 da spec da Agenda); não há tela
+inicial própria.
 
 **Textos de estado vazio:** "Ainda não há <itens>" + uma frase do que fazer + "Adicionar <item>" (ex.: "Ainda não há notas" · "Adicionar nota"); na Agenda, "Novo agendamento" ou, na v1, "Bloquear horário" (E70·1·A).
 
