@@ -354,7 +354,8 @@ sugestão, e a decisão por tabela e a forma das migrations são do Engenheiro d
   `{ ok: true, valor } | { ok: false, codigo }`.
 - `trabalho(ctx, dados)`: `ctx` = `ContextoEstudio` (com `alcances`, §2.6). `src/domain` recebe só valores.
 - Recusa do módulo: `throw new Recusa('entrada_invalida' | 'conflito' | 'sem_permissao')`; erro do banco por
-  `codigoDoErro`.
+  `codigoDoErro`, **com uma exceção nas gravações de bloqueio** (§5.4; ADR 0006 · D19·11): `codigoDaGravacao` traduz
+  `42501` → `sem_permissao` e `23503` → `conflito`; os outros erros seguem `codigoDoPostgrest`.
 - No máximo **uma** gravação por ação (`src/data/cliente.ts` conta). Registro (porta 6): gatilho na M3.
 
 ### 5.2 `src/domain/agenda/` (TypeScript puro, com teste; Engenheiro de software)
@@ -407,7 +408,7 @@ caso (o teste deixaria de ver um arquivo de `src/`).
 | Arquivo | O que tem |
 |---|---|
 | `colunas.ts` | membros ativos que são coluna, com `nome_exibicao`, por `clienteDoBanco(ctx.banco)`; com `proprios`, filtra pelo `usuarioId`; o papel só para `ehColuna`, não sai do servidor |
-| `bloqueios.ts` | bloqueios que cruzam `[inicioDoDia, fimDoDia)` das colunas pedidas, por sobreposição em hora de parede, com o piso `inicioDoDia`, `order by inicio, id` e `limit` (§4.3); **a conversão de ida e volta mora aqui**: envia `AAAA-MM-DDTHH:MM:00` e lê o texto que o PostgREST devolve com segundos (`"2026-10-25T01:00:00"`), cortado para `AAAA-MM-DDTHH:MM`; texto de volta com deslocamento, `Z` ou segundos diferentes de `00` → `erro_interno`; sem `Date` nem conversão de fuso; linha antiga + itens de uma coluna num pedido; criar (sem enviar `org_id` nem `criado_por`: vêm dos `default`), alterar, apagar por `id`. Nenhum filtro por `org_id` vindo de fora |
+| `bloqueios.ts` | bloqueios que cruzam `[inicioDoDia, fimDoDia)` das colunas pedidas, por sobreposição em hora de parede, com o piso `inicioDoDia`, `order by inicio, id` e `limit` (§4.3); **a conversão de ida e volta mora aqui**: envia `AAAA-MM-DDTHH:MM:00` e lê o texto que o PostgREST devolve com segundos (`"2026-10-25T01:00:00"`), cortado para `AAAA-MM-DDTHH:MM`; texto de volta com deslocamento, `Z` ou segundos diferentes de `00` → `erro_interno`; sem `Date` nem conversão de fuso; linha antiga + itens de uma coluna num pedido; criar (sem enviar `org_id` nem `criado_por`: vêm dos `default`), alterar, apagar por `id`. Nenhum filtro por `org_id` vindo de fora; **erro das gravações por `codigoDaGravacao`** (achado F1 do Auditor de risco, `a85c84f`): `42501` (a política recusou: a pessoa deixou de ser coluna ou a chave não deixa) → `sem_permissao`; `23503` (o vínculo com `membros` sumiu entre a conferência e a gravação) → `conflito`; os outros erros seguem `codigoDoPostgrest` (`23P01` → `conflito`, `23514` → `erro_interno`) |
 
 Sem teste de unidade próprio; a prova é o pgTAP, `tests/integracao/agenda.test.ts` e o e2e.
 
