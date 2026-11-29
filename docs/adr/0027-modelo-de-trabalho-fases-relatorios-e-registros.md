@@ -1,10 +1,14 @@
 # ADR 0027 · Modelo de trabalho: fases sobre as etapas de hoje, relatório de cada revisor, Painel e registros trazidos da outra branch
 
-- **Status:** Proposto (spec `specs/20261129-110000-processo-modelo-de-trabalho/` aprovada pelo dono, E77·A, E79·1·A a
-  E79·3·A e E80·1·A a E80·3·A, 29/11/2026). Passa a "Aceito" depois da etapa 5b sem "Bloqueia"
+- **Status:** Aceito (29/11/2026), com a etapa 5b sem "Bloqueia" na 2ª rodada (spec
+  `specs/20261129-110000-processo-modelo-de-trabalho/` aprovada pelo dono, E77·A, E79·1·A a E79·3·A e E80·1·A a
+  E80·3·A, 29/11/2026)
 - **Autor:** Arquiteto de software · **Norma:** ADR (Nygard), modelo C4 (nível de documentação), Scrum Guide (sprint,
   retrospectiva), Kanban (fluxo), trunk-based development (integração)
-- **Revisão:** pendente · etapa 5 (Analista de requisitos) e 5b (Gerente de projeto)
+- **Revisão:** etapa 5b, Gerente de projeto (`specs/20261129-110000-processo-modelo-de-trabalho/revisao-5b.md`):
+  1ª rodada Bloqueia (B1, B2), **2ª rodada Libera com ressalvas** (commit revisado `358282b`) · Auditor de risco
+  (`revisao-risco.md`): 1ª rodada e **2ª rodada Libera com ressalvas** (`358282b`) · etapa 5, Analista de requisitos
+  (`revisao-5.md`): 1ª rodada Não passa (C1, corrigido no plano §2); 2ª rodada em andamento
 - **Aviso ao dono:** uma linha no pedido de merge (`AGENTS.md` §3 item 3)
 - **Complementa:** ADR 0001 (etapa 5b), ADR 0022 (registros entre branches), ADR 0026 (conversa grande e sinal da
   ferramenta)
@@ -69,7 +73,7 @@
    E80·3·A, "as regras novas (E77, E79, E80)"), feito agora, em paralelo ao item 5·0, por ordem do dono de
    29/11/2026: "Então arrume isso de uma vê kct. … organize já vc aqui sem interferir na outra conversa … e depois
    começa pela ordem adequada". Este ADR não decide a ordem: só registra como o PR fica independente do PR do 5·0
-   (a fala vai para `docs/decisoes/` pelo Documentador). Os registros do Contexto 5 já estão aqui, com o mesmo texto
+   (a fala está em `docs/decisoes/2026-11-27-fundacao.md`, linha "Ordem do dono (organizar o processo agora)", `a919485`). Os registros do Contexto 5 já estão aqui, com o mesmo texto
    da `fix/agenda-vazio-sem-bloquear`. A outra conversa segue naquela branch e, depois deste merge, traz a `previas`.
    **O conflito é esperado.** O `git merge-tree` desta branch (`4b5a7d3`) com a `fix/` (`c9522f6`) mostra conflito
    no `docs/STATUS.md` (4 trechos: as duas branches reescreveram o estado) e no `docs/BACKLOG.md` (1 trecho: a
@@ -105,6 +109,7 @@
 ## Mudanças
 | Data | O que mudou | Motivo |
 |---|---|---|
+| 29/11/2026 | Status "Aceito", com a 5b sem "Bloqueia" na 2ª rodada; Decisão 7 aponta a linha da fala em `docs/decisoes/` | `revisao-5b.md` e `revisao-risco.md`, 2ª rodada no `358282b`; `a919485` |
 | 29/11/2026 | Decisão 7: a ordem deste PR é a do dono (fala de 29/11), e o ADR não a decide; Decisão 3: conferência do QA nos commits dos revisores | revisão 5b do Gerente (B1) e Auditor de risco (R1), no `bf8228e` |
 | 29/11/2026 | Decisão 7: o merge com a `fix/agenda-vazio-sem-bloquear` tem conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md`, resolvido pelo Documentador da `fix/` como no caso A do ADR 0026 (antes dizia que juntava sem conflito) | `git merge-tree` no `4b5a7d3`, depois da faxina da fila (`f63a0e9`) e do estado (`11d7e4a`) |
 
