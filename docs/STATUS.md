@@ -6,7 +6,7 @@
 - **Item 5·0 (dia vazio sem "Bloquear horário"): em andamento** (conversa de 29/11, item 5·0), branch
   `fix/agenda-vazio-sem-bloquear`: spec (`305f539`, `268a766`), plano (`0d359fd`, `14a7322`), `DESIGN.md`
   (`4b3795e`); etapa 5b **Libera na 2ª rodada** (`revisao-5b.md`); revisão de design **Libera com ressalvas**
-  (`revisao-design.md`). **Parado esperando a E83 do dono** (vazio da v1: A recomendada, B, C) no Painel do dono.
+  (`revisao-design.md`). **E83·C respondida** (dia vazio só com a grade); segue para a conferência 7b e a construção.
 - **Onde o dono lê:** o [Painel do dono](https://claude.ai/artifact/M5qKdSNN2hFhP1CYQmgqu9), com o que lhe cabe e as
   opções de cada pergunta (E79·1·A, E79·3·A).
 - **Agenda, primeira versão (item 5): juntada** à `previas` (PR #10, commit pedido `d6f60cb`, squash `a2c723a`,
@@ -114,7 +114,7 @@
 ## Esperando o dono
 Tudo chega numa mensagem só, no molde, com o bloco "▶ PRECISA DE VOCÊ".
 
-Desta conversa: **E83** (dia vazio da Agenda, item 5·0). Respondidas nesta conversa: **E77·A** (plano da conversa), **E78** ("continuar aqui"),
+Desta conversa: nada. Respondidas nesta conversa: **E83·C** (dia vazio da Agenda só com a grade, item 5·0), **E77·A** (plano da conversa), **E78** ("continuar aqui"),
 **E79·1·A a E79·3·A** (formato de trabalho), **E80·1·A a E80·3·A** (modelo de trabalho; Sprint 0, item 5a) e
 **E81·1·A a E81·3·A** (merge da Agenda, vão de 0,54 s aceito, regras do `DESIGN.md` §8 para o app todo), mais a
 observação da E81 (item 5·0). E77·A, E79 e E80 viram regra só pelo PR de processo, ainda por fazer.
@@ -191,6 +191,7 @@ E29·3 (troca), E64·A (Agendamento: a profissional vê e abre só os dela; spec
 | E79·1·A a E79·3·A | sprint por entrega com 4 momentos do dono; um sprint por conversa; quatro cortes no processo (regra por PR de processo, a fazer) |
 | E80·1·A a E80·3·A | peças de tela na fase de desenho e revisão conjunta do plano antes do código; PRs em fatias de até 10 tarefas; Sprint 0 de base logo depois da Agenda, antes do item 6 (item 5a da fila) (regra por PR de processo, a fazer) |
 | E81·1·A a E81·3·A | merge do PR #10 (Agenda, primeira versão) na `previas`, commit `d6f60cb`, squash `a2c723a`; vão de até 0,54 s na primeira pintura aceito nesta versão (correção na fila); as duas regras do `DESIGN.md` §8 valem para o app todo; observação: Agenda vazia sem "Bloquear horário" (item 5·0) |
+| E83·C | Agenda, dia vazio sem mensagem nem botão, só a grade; cria-se pelo toque no horário, pelo "+ Adicionar ▾" e pelo botão do meio; muda o `DESIGN.md` §8 só para a Agenda; o carregando continua; leitura a confirmar: vale também depois do Agendamento (substitui o "Novo agendamento" da E70·1·A) |
 
 E61 a E63 não têm linha própria nas decisões (a E63 foi respondida pela E70·3·A).
 
