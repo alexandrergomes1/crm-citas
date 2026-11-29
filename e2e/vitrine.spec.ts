@@ -26,6 +26,7 @@ const quadros = [
   'RC-21 · Linha do tempo',
   'RC-22 · Resumo de valores',
   'Agenda · + Adicionar ▾',
+  'Agenda · Menu aberto de fora',
   'Agenda · Grade do dia',
   'Agenda · Data',
   'Agenda · Lista de horários',
@@ -213,6 +214,36 @@ test('Agenda · + Adicionar ▾: gatilho preto e "Novo agendamento" em desenvolv
   await expect(menu).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(gatilho).toBeFocused()
+})
+
+test('Agenda · menu aberto de fora: perto da âncora, teclado e Esc devolvendo o foco (D12)', async ({ page }) => {
+  const ancora = quadro(page, 'Agenda · Menu aberto de fora').getByRole('button', { name: 'Horário 10:00' })
+  await ancora.click()
+  const menu = page.getByRole('menu', { name: '10:00 · Lia Moura' })
+  await expect(menu).toBeVisible()
+  await expect(ancora).toHaveAttribute('aria-expanded', 'true')
+  const a = await caixa(ancora)
+  const m = await caixa(menu)
+  expect(Math.abs(m.x - a.x)).toBeLessThanOrEqual(24)
+  expect(m.y).toBeGreaterThanOrEqual(a.y + a.height)
+  await expect(menu.getByRole('menuitem').first()).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(menu.getByRole('menuitem', { name: 'Bloquear horário' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
+  await expect(ancora).toBeFocused()
+  await expect(ancora).toHaveAttribute('aria-expanded', 'false')
+  // Enter no item fecha e devolve o foco; tocar fora fecha
+  await ancora.press('Enter')
+  await expect(menu).toBeVisible()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(menu).toBeHidden()
+  await expect(ancora).toBeFocused()
+  await ancora.click()
+  await expect(menu).toBeVisible()
+  await page.mouse.click(1, 1)
+  await expect(menu).toBeHidden()
 })
 
 test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ page }) => {

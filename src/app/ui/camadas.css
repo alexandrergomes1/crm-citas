@@ -28,6 +28,27 @@
   right: 0;
 }
 
+/* Aberto de fora (ADR 0006 · D12): preso à âncora, na tela, pela posição que a peça calcula */
+.ds-menu__lista--ancorado {
+  position: fixed;
+  top: var(--ancora-y, 0);
+  left: var(--ancora-x, 0);
+  translate: none;
+}
+
+/* Topo do menu aberto de fora: "10:00 · Lia Moura" (DESIGN.md §7b·13) */
+.ds-menu__topo {
+  padding: var(--sp-4) var(--sp-12) var(--sp-8);
+  color: var(--ink2);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-forte);
+}
+
+.ds-menu__itens {
+  display: flex;
+  flex-direction: column;
+}
+
 .ds-menu__lista[hidden] {
   display: none;
 }
