@@ -398,6 +398,12 @@ O `molde.test.ts` já percorre todo arquivo com `acao({`: as ações da Agenda e
 linha muda:** o caso "chave fora do catálogo" usa `agenda.remover`, que a T6 torna chave de verdade; passa a usar
 `agenda.exportar`, que não está em `MODULOS.agenda` (só as 4 ações base; `exportar` é sensível e não entra sem o dono,
 ADR 0020 · D2). Os outros casos do teste não mudam.
+**Comentário de exemplo do `acao.ts` (decisão técnica, opção A):** o caso "nome de ação não se repete entre arquivos"
+lê todo `src/`, inclusive o comentário do molde em `src/server/portas/acao.ts:7`, que usa o nome real
+`agenda.bloqueio.criar` e passaria a colidir com a ação de verdade. Só essa linha do comentário muda: `nome:
+'modulo.recurso.criar'` e `permissao: 'modulo.criar'` (a chave tem de ser do módulo do nome, ADR 0020 · D1). Motivo:
+uma linha, sem mudar código, e o teste continua protegendo os nomes. Alternativa descartada: excluir o `acao.ts` desse
+caso (o teste deixaria de ver um arquivo de `src/`).
 
 ### 5.4 `src/data/agenda/` (Engenheiro de software; consultas conferidas pelo Engenheiro de dados)
 | Arquivo | O que tem |
@@ -550,7 +556,8 @@ o `plan(...)`) · `120_agenda_bloqueios_isolamento_test.sql` · `130_agenda_bloq
 **Contrato (§2.6 e §2.7):** `src/server/portas/tipos.ts` e `executar.ts` (só `alcances`) · `executar.test.ts` ·
 `src/server/sessao/acoes.ts` (só `orgId`) · `acoes.test.ts` · `tests/integracao/entrar.test.ts` (só a forma de
 `sessao.ler`) · `src/server/portas/molde.test.ts` (só a chave do caso "chave fora do catálogo": `agenda.remover` →
-`agenda.exportar`).
+`agenda.exportar`) · `src/server/portas/acao.ts` (só a linha 7 do comentário de exemplo: `modulo.recurso.criar` e
+`modulo.criar`; §5.3).
 
 **Domínio:** `src/domain/agenda/{tipos,dia,horarios,bloqueio,grade,acesso}.ts` e
 `{dia,horarios,bloqueio,grade,acesso,sem-data-local}.test.ts`; apagar `src/domain/exemplo.ts` e `exemplo.test.ts`.
@@ -601,7 +608,8 @@ e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esma
 (`lista.ts`, `agenda.mes.ler`, resumo da coluna, horário de funcionamento, busca da lupa). Na revisão E59·A/E60 (spec §14): `novo.tsx`
 (virou `agenda/adicionar.tsx`) e a grade de 24 h.
 
-**Intactos:** `src/server/portas/{acao,catalogo,erros}.ts`, `src/server/http/**`,
+**Intactos:** `src/server/portas/{catalogo,erros}.ts`, `src/server/portas/acao.ts` (menos a linha 7 do comentário,
+acima), `src/server/http/**`,
 `src/data/{cliente,erros,sessao,ambiente}.ts`, `src/app/i18n/{textos,formatar}.ts`,
 `src/app/estilos/base.css`, as migrations e os testes do banco já existentes (menos `110_` e `010_` como acima),
 `supabase/moldes/**`, `supabase/matriz/**`, `supabase/config.jsonc`, `supabase/seed.sql`, `scripts/**`,
