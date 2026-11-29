@@ -2,8 +2,6 @@
 // RF-15, RF-23, RF-24), E72·2·A (RF-25), E71·3·A (RF-21 "Sem nome"), E71·4·B e E74 (96 horários, cada hora uma vez,
 // o bloqueio das 01:00 continua às 01:00 num dia de troca de horário: 25/10/2026 também é de troca em Europe/Madrid,
 // o fuso da empresa fictícia).
-// PENDENTE (fuso do estúdio fora da resposta de agenda.dia.ler; agenda.tsx · AgendaProps.fuso): o Início padrão da
-// RF-23 no dia de hoje (próximo quarto de hora) fica `fixme`; o caso de outro dia (08:00) é provado.
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 import { conta, ehCelular, entrarNaAgenda, esperarPagina } from './preparo-global'
 
@@ -84,8 +82,26 @@ test('RF-23 · "Bloquear horário" sem hora tocada em outro dia: Data à vista, 
   expect(gravacoes).toBe(0)
 })
 
-test.fixme('RF-23 · no dia de hoje, o Início é o próximo quarto de hora depois de agora (D20)', async () => {
-  // Depende do fuso do estúdio na tela (PENDENTE). Quando vier: page.clock.setFixedTime às 10:07 do estúdio → 10:15.
+test('RF-23 · no dia de hoje, o Início é o próximo quarto de hora depois de agora; depois das 23:45, 23:45–24:00 (D20)', async ({ page }, info) => {
+  await entrarNaAgenda(page, info, 'agRecepcao')
+  // 10:07 em Madrid (UTC+1 em fevereiro)
+  await page.clock.setFixedTime(new Date('2031-02-11T09:07:00Z'))
+  await page.goto('/agenda?dia=2031-02-11')
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  let p = await bloquearSemHora(page, info)
+  await expect(opcao(p, 'Início', '10:15')).toHaveAttribute('aria-selected', 'true')
+  await expect(opcao(p, 'Fim', '11:15')).toHaveAttribute('aria-selected', 'true')
+  await p.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(p).toBeHidden()
+
+  // 23:50: Início 23:45 e Fim 24:00, na mesma Data
+  await page.clock.setFixedTime(new Date('2031-02-11T22:50:00Z'))
+  await page.reload()
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  p = await bloquearSemHora(page, info)
+  await expect(opcao(p, 'Início', '23:45')).toHaveAttribute('aria-selected', 'true')
+  await expect(opcao(p, 'Fim', '24:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(p.getByLabel('Data')).toHaveValue('ter, 11 fev 2031')
 })
 
 test('RF-15 · a lista do Fim só tem horários depois do Início, e o Fim acompanha o Início', async ({ page }, info) => {

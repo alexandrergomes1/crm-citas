@@ -89,9 +89,8 @@ export interface AgendaProps {
   idioma: Idioma
   dados: DadosDaAgenda
   /**
-   * Fuso do estúdio, só para "hoje" e "agora" (RN-01; E74). PENDENTE: a resposta de `agenda.dia.ler` não o traz e a
-   * sessão também não; sem ele, a tela não desenha a linha do agora nem alarga a faixa pela hora atual, e o Início
-   * padrão de "Bloquear horário" é 08:00 (o caso de "outro dia" da RF-23).
+   * Fuso do estúdio (`agenda.dia.ler` · `fuso`), só para "hoje" e "agora" (RN-01; E74; plan.md §5.3): linha do agora,
+   * faixa até a hora atual e Início padrão de hoje. Fuso que o Intl não conhece → como outro dia (falha fechada).
    */
   fuso: string | null
   chamadas: ChamadasDaAgenda

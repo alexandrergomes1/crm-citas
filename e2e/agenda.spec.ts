@@ -1,8 +1,7 @@
 // Agenda no navegador (specs/20261128-020000-agenda, plan.md §7; tarefa T22): CA-05, CA-09, CA-13, CA-15 e CA-16, em
 // 390 e 1440. Contas fictícias do preparo global (estúdio Alfa: Ana Prado (dona), recepção, Bia Costa, Caio Dias e uma
 // profissional sem nome). Cada teste usa o próprio dia, para os bloqueios de um não caírem no outro.
-// PENDENTE (fuso do estúdio fora da resposta de agenda.dia.ler; agenda.tsx · AgendaProps.fuso): os casos da hora
-// atual (faixa alargada pelo "agora", linha do agora em --id e rolagem sem salto) ficam marcados `fixme`.
+// A hora atual vem do relógio do navegador (page.clock.setFixedTime) levado ao fuso da empresa (Europe/Madrid).
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 import { capturar, conta, ehCelular, entrar, entrarNaAgenda, esperarPagina, type Conta } from './preparo-global'
 
@@ -180,9 +179,43 @@ test('grade de 08:00 a 20:00, alargada por item antes e depois (CA-05, RN-11)', 
   await expect(page.getByRole('button', { name: '06:30 Bloqueio, 06:30–07:00' })).toBeVisible()
 })
 
-test.fixme('hora atual: faixa alargada pelo "agora", linha do agora em --id e rolagem sem salto (CA-05, RF-14, D17)', async () => {
-  // Depende do fuso do estúdio na tela (PENDENTE, ver o topo deste arquivo). Quando vier: page.clock.setFixedTime às
-  // 21:40 do estúdio, faixa até 22:00, linha com a cor de --id e a hora no alto mantida ao alargar.
+test('hora atual: linha do agora em --id, faixa alargada pelo "agora" e rolagem sem salto (CA-05, RF-14, RN-11, D17)', async ({ page }, info) => {
+  await entrarNaAgenda(page, info, 'agDona')
+  // 19:59:58 em Madrid (UTC+1 em janeiro) no dia à vista: a faixa vai até 20:00
+  await page.clock.setFixedTime(new Date('2031-01-16T18:59:58Z'))
+  await page.goto('/agenda?dia=2031-01-16')
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  await expect(horasDaGrade(page)).toHaveCount(12)
+  const linha = page.locator('.ds-grade__agora')
+  await expect(linha).toBeAttached()
+  await expect(page.locator('.ds-grade__agora-hora')).toHaveText('19:59')
+  await expect(page.getByText('Agora, 19:59')).toBeAttached()
+  const cor = await page.evaluate(() => {
+    const el = document.createElement('span')
+    el.style.color = getComputedStyle(document.documentElement).getPropertyValue('--id').trim()
+    document.body.append(el)
+    const valor = getComputedStyle(el).color
+    el.remove()
+    return valor
+  })
+  expect(await linha.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(cor)
+  const rolagem = page.locator('.ds-grade__rolagem')
+  // A hora atual não cabe na primeira tela: a grade abre rolada
+  const antes = await rolagem.evaluate((el) => el.scrollTop)
+  expect(antes).toBeGreaterThan(0)
+
+  // Passa das 20:00: a faixa se alarga até 21:00 e a rolagem fica onde estava (sem salto)
+  await page.clock.setFixedTime(new Date('2031-01-16T19:00:30Z'))
+  await expect(horasDaGrade(page)).toHaveCount(13)
+  await expect(horasDaGrade(page).last()).toHaveText('20:00')
+  await expect(page.locator('.ds-grade__agora-hora')).toHaveText('20:00')
+  expect(await rolagem.evaluate((el) => el.scrollTop)).toBe(antes)
+
+  // Em outro dia, a hora atual não conta
+  await page.goto('/agenda?dia=2031-01-17')
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  await expect(horasDaGrade(page)).toHaveCount(12)
+  await expect(page.locator('.ds-grade__agora')).toHaveCount(0)
 })
 
 test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusado e excluir com "Desfazer" (CA-05, CA-09, CA-15)', async ({ page }, info) => {

@@ -23,7 +23,7 @@ const coluna = (id: string, nome: string | null, pode = tudo): ColunaDoDia => ({
 function dados(colunas: ColunaDoDia[], extra: Partial<DiaDaAgenda> = {}): DadosDaAgenda {
   return {
     orgId: ORG,
-    lido: { dia: '2030-01-07', colunas, escondidas: [], itens: [], passouDoTeto: false, passouDoTetoColunas: false, ...extra },
+    lido: { dia: '2030-01-07', fuso: 'Europe/Madrid', colunas, escondidas: [], itens: [], passouDoTeto: false, passouDoTetoColunas: false, ...extra },
   }
 }
 
@@ -35,7 +35,7 @@ function desenhar(d: DadosDaAgenda, desenho: Desenho, idioma: 'pt' | 'es' | 'en'
     textos: textosDe(idioma),
     idioma,
     dados: d,
-    fuso: null,
+    fuso: d.lido.fuso,
     chamadas: { criar: resposta, alterar: resposta, excluir: async () => ({ ok: true as const, valor: null }) },
     irParaDia: nada,
     mudarEscondidas: nada,

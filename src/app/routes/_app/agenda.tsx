@@ -119,9 +119,8 @@ function PaginaAgenda() {
       textos={textosDe(sessao.idioma)}
       idioma={sessao.idioma}
       dados={dados}
-      // PENDENTE (plan.md §3.2): nem `agenda.dia.ler` nem `sessao.ler` trazem o fuso do estúdio; o do navegador não
-      // serve (E74). Sem ele, a tela não sabe a hora de agora na empresa.
-      fuso={null}
+      // Fuso do estúdio, só para "hoje" e "agora" (plan.md §3.2 e §5.3; nunca o do navegador, E74)
+      fuso={dados.lido.fuso}
       chamadas={{
         criar: (d) => comTroca(chamarCriar({ data: { estudioDaTela: dados.orgId, dados: d } })),
         alterar: (d) => comTroca(chamarAlterar({ data: { estudioDaTela: dados.orgId, dados: d } })),
