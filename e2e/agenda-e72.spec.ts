@@ -1,0 +1,190 @@
+// CA-17 da Agenda (specs/20261128-020000-agenda; plan.md §7; tarefa T22b), em 390 e 1440: E72·1·A (RF-13 teclado,
+// RF-15, RF-23, RF-24), E72·2·A (RF-25), E71·3·A (RF-21 "Sem nome"), E71·4·B e E74 (96 horários, cada hora uma vez,
+// o bloqueio das 01:00 continua às 01:00 num dia de troca de horário: 25/10/2026 também é de troca em Europe/Madrid,
+// o fuso da empresa fictícia).
+// PENDENTE (fuso do estúdio fora da resposta de agenda.dia.ler; agenda.tsx · AgendaProps.fuso): o Início padrão da
+// RF-23 no dia de hoje (próximo quarto de hora) fica `fixme`; o caso de outro dia (08:00) é provado.
+import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
+import { conta, ehCelular, entrarNaAgenda, esperarPagina } from './preparo-global'
+
+async function abrir(page: Page, info: TestInfo, tipo: Parameters<typeof conta>[1], dia: string) {
+  await entrarNaAgenda(page, info, tipo)
+  await page.goto(`/agenda?dia=${dia}`)
+  await expect(page.locator('.ds-grade')).toBeVisible()
+  await esperarPagina(page)
+}
+
+const painel = (page: Page) => page.getByRole('dialog', { name: 'Bloqueio de horário' })
+const opcoes = (p: Locator, lista: 'Início' | 'Fim') => p.getByRole('listbox', { name: lista }).getByRole('option')
+const opcao = (p: Locator, lista: 'Início' | 'Fim', hora: string) =>
+  p.getByRole('listbox', { name: lista }).getByRole('option', { name: hora, exact: true })
+
+async function bloquearSemHora(page: Page, info: TestInfo): Promise<Locator> {
+  if (ehCelular(info)) {
+    await page.getByRole('navigation').getByRole('button', { name: 'Adicionar' }).click()
+    await page.getByRole('dialog', { name: 'Adicionar' }).getByRole('button', { name: 'Bloquear horário' }).click()
+  } else {
+    await page.getByRole('button', { name: 'Adicionar', exact: true }).click()
+    await page.getByRole('menu', { name: 'Adicionar' }).getByRole('menuitem', { name: 'Bloquear horário' }).click()
+  }
+  await expect(painel(page)).toBeVisible()
+  return painel(page)
+}
+
+test('RF-13 · horário vazio por teclado: ↑ e ↓ de 15 em 15 min pelos livres, Enter abre, Esc devolve o foco', async ({ page }, info) => {
+  await abrir(page, info, 'agDona', '2031-02-03')
+  // Um bloqueio da Ana de 08:30 a 09:00, para o ↓ pular o ocupado
+  const p = await bloquearSemHora(page, info)
+  await p.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
+  await opcao(p, 'Início', '08:30').click()
+  await opcao(p, 'Fim', '09:00').click()
+  await p.getByRole('button', { name: 'Salvar' }).click()
+  await expect(page.getByRole('button', { name: '08:30 Bloqueio, 08:30–09:00' })).toBeVisible()
+
+  // Um ponto de Tab por coluna (sem tabindex negativo)
+  const vazio = page.getByRole('button', { name: '08:00 · Ana Prado' })
+  await expect(vazio).not.toHaveAttribute('tabindex', '-1')
+  await vazio.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('button', { name: '08:15 · Ana Prado' })).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('button', { name: '09:00 · Ana Prado' })).toBeFocused()
+  await page.keyboard.press('ArrowUp')
+  await expect(page.getByRole('button', { name: '08:15 · Ana Prado' })).toBeFocused()
+  // Cada coluna tem o seu ponto "horário vazio"
+  await expect(page.locator('.ds-grade__vazio')).toHaveCount(4)
+  const atual = page.getByRole('button', { name: '08:15 · Ana Prado' })
+  await page.keyboard.press('Enter')
+  const caixa = ehCelular(info) ? page.getByRole('dialog', { name: '08:15 · Ana Prado' }) : page.getByRole('menu', { name: '08:15 · Ana Prado' })
+  await expect(caixa).toBeVisible()
+  await expect(caixa.getByRole(ehCelular(info) ? 'button' : 'menuitem', { name: 'Bloquear horário' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(caixa).toBeHidden()
+  await expect(atual).toBeFocused()
+})
+
+test('RF-23 · "Bloquear horário" sem hora tocada em outro dia: Data à vista, 08:00–09:00, Profissional vazio e obrigatório', async ({ page }, info) => {
+  await abrir(page, info, 'agRecepcao', '2031-02-04')
+  const p = await bloquearSemHora(page, info)
+  await expect(p.getByLabel('Data')).toHaveValue('ter, 4 fev 2031')
+  await expect(opcao(p, 'Início', '08:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(opcao(p, 'Fim', '09:00')).toHaveAttribute('aria-selected', 'true')
+  const profissional = p.getByLabel('Profissional')
+  await expect(profissional).toHaveValue('')
+  await expect(profissional).toHaveAttribute('required', '')
+
+  // Salvar com Profissional vazio é recusado na tela: nada vai ao servidor
+  let gravacoes = 0
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/_serverFn/') && (r.postData() ?? '').includes('profissionalId')) gravacoes += 1
+  })
+  await p.getByRole('button', { name: 'Salvar' }).click()
+  await expect(p).toBeVisible()
+  expect(await profissional.evaluate((el: HTMLSelectElement) => el.validity.valueMissing)).toBe(true)
+  expect(gravacoes).toBe(0)
+})
+
+test.fixme('RF-23 · no dia de hoje, o Início é o próximo quarto de hora depois de agora (D20)', async () => {
+  // Depende do fuso do estúdio na tela (PENDENTE). Quando vier: page.clock.setFixedTime às 10:07 do estúdio → 10:15.
+})
+
+test('RF-15 · a lista do Fim só tem horários depois do Início, e o Fim acompanha o Início', async ({ page }, info) => {
+  await abrir(page, info, 'agDona', '2031-02-05')
+  const p = await bloquearSemHora(page, info)
+  await opcao(p, 'Início', '10:00').click()
+  await expect(opcao(p, 'Fim', '11:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(p.locator('[aria-live="polite"]')).toHaveText('Fim mudou para 11:00')
+  await expect(opcoes(p, 'Fim').first()).toHaveText('10:15')
+  await expect(opcoes(p, 'Fim').last()).toHaveText('24:00')
+  await expect(opcao(p, 'Fim', '10:00')).toHaveCount(0)
+  await expect(opcao(p, 'Fim', '09:45')).toHaveCount(0)
+  // Depois das 23:45: 23:45–24:00
+  await opcao(p, 'Início', '23:45').click()
+  await expect(opcao(p, 'Fim', '24:00')).toHaveAttribute('aria-selected', 'true')
+  await expect(opcoes(p, 'Fim')).toHaveCount(1)
+})
+
+test('RF-24 · sem profissional: Hoje, Dia ▾ e Filtros (ou o funil) esmaecidos, sem o botão Equipe', async ({ page }, info) => {
+  await abrir(page, info, 'agSemProfissional', '2031-02-06')
+  await expect(page.getByRole('button', { name: 'Hoje', exact: true })).toBeDisabled()
+  if (ehCelular(info)) {
+    await expect(page.getByRole('banner').getByRole('button', { name: 'Filtros' })).toBeDisabled()
+  } else {
+    await expect(page.getByRole('button', { name: 'Dia', exact: true })).toBeDisabled()
+    await expect(page.getByRole('button', { name: /^Filtros/ })).toBeDisabled()
+  }
+  await expect(page.getByRole('button', { name: /^Equipe \d+ de \d+$/ })).toHaveCount(0)
+  // esmaecido 60 % (DESIGN.md §8)
+  expect(await page.getByRole('button', { name: 'Hoje', exact: true }).evaluate((el) => getComputedStyle(el).opacity)).toBe('0.6')
+})
+
+test('RF-25 · a Agenda do celular não tem "+ Adicionar" no topo; quem cria é o botão do meio', async ({ page }, info) => {
+  await abrir(page, info, 'agDona', '2031-02-07')
+  if (ehCelular(info)) {
+    await expect(page.getByRole('banner').getByRole('button', { name: /Adicionar/ })).toHaveCount(0)
+    await expect(page.locator('.agenda-faixa').getByRole('button', { name: /Adicionar/ })).toHaveCount(0)
+    await expect(page.getByRole('navigation').getByRole('button', { name: 'Adicionar' })).toBeVisible()
+  } else {
+    await expect(page.getByRole('button', { name: 'Adicionar', exact: true })).toBeVisible()
+    await expect(page.getByRole('navigation').getByRole('button', { name: 'Adicionar' })).toHaveCount(0)
+  }
+})
+
+test('RF-21 · "Sem nome" com o ícone user nos 5 lugares, nenhum e-mail na tela nem no leitor (E71·3·A)', async ({ page }, info) => {
+  // A dona sem nome que é a única coluna (conta "um"): topo da coluna, topo do menu do horário vazio, campo
+  // Profissional e o leitor
+  const c = conta(info, 'um')
+  await abrir(page, info, 'um', '2031-02-10')
+  await expect(page.locator('.ds-grade__nome')).toHaveText(['Sem nome'])
+  await expect(page.locator('.ds-grade__cabecalho .ds-grade__bolinha .lucide-user')).toHaveCount(1)
+  const vazio = page.getByRole('button', { name: '08:00 · Sem nome' })
+  await vazio.focus()
+  await page.keyboard.press('Enter')
+  const caixa = ehCelular(info) ? page.getByRole('dialog', { name: '08:00 · Sem nome' }) : page.getByRole('menu', { name: '08:00 · Sem nome' })
+  await expect(caixa).toBeVisible()
+  if (!ehCelular(info)) await expect(page.locator('.agenda-vazio__topo')).toHaveText('08:00 · Sem nome')
+  await caixa.getByRole(ehCelular(info) ? 'button' : 'menuitem', { name: 'Bloquear horário' }).click()
+  const p = painel(page)
+  await expect(p.getByLabel('Profissional')).toHaveValue('Sem nome')
+  await expect(p.getByText('Você bloqueia só a sua agenda.')).toBeVisible()
+  const parteDoEmail = c.email.split('@')[0]!
+  const textos = await page.evaluate(() =>
+    [document.body.innerText, ...[...document.querySelectorAll('[aria-label]')].map((el) => el.getAttribute('aria-label') ?? '')].join('\n'),
+  )
+  expect(textos).not.toContain('@')
+  expect(textos).not.toContain(parteDoEmail)
+  await p.getByRole('button', { name: 'Cancelar' }).click()
+
+  // A lista do Equipe e o campo Profissional de quem vê todas as colunas
+  await abrir(page, info, 'agRecepcao', '2031-02-10')
+  await page.getByRole('button', { name: /^Equipe \d+ de \d+$/ }).click()
+  const lista = ehCelular(info) ? page.getByRole('dialog', { name: 'Equipe' }) : page.getByRole('list', { name: 'Equipe' })
+  await expect(lista.getByLabel('Sem nome')).toBeChecked()
+  if (ehCelular(info)) await lista.getByRole('button', { name: 'Fechar' }).click()
+  else await page.keyboard.press('Escape')
+  const q = await bloquearSemHora(page, info)
+  await expect(q.getByLabel('Profissional').locator('option')).toHaveText(['', 'Ana Prado', 'Bia Costa', 'Caio Dias', 'Sem nome'])
+})
+
+test('E74 · dia de troca de horário (25/10/2026, Europe/Madrid): 96 horários, cada hora uma vez, e 01:00 continua 01:00', async ({ page }, info) => {
+  await page.clock.setFixedTime(new Date('2026-10-25T10:00:00Z'))
+  await abrir(page, info, 'agDona', '2026-10-25')
+  const p = await bloquearSemHora(page, info)
+  await p.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
+  await expect(opcoes(p, 'Início')).toHaveCount(96)
+  const inicios = await opcoes(p, 'Início').allTextContents()
+  expect(new Set(inicios).size).toBe(96)
+  expect(inicios.filter((h) => h === '01:00')).toHaveLength(1)
+  await opcao(p, 'Início', '01:00').click()
+  // O Início voltou para antes do Fim (09:00): o Fim fica (RN-10); escolhe-se 02:00
+  await opcao(p, 'Fim', '02:00').click()
+  await expect(opcao(p, 'Fim', '02:00')).toHaveAttribute('aria-selected', 'true')
+  await p.getByRole('button', { name: 'Salvar' }).click()
+  await expect(p).toBeHidden()
+
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Bloqueio 01:00–02:00' })).toBeVisible()
+  const horas = await page.locator('.ds-grade__hora').allTextContents()
+  expect(horas[0]).toBe('01:00')
+  expect(new Set(horas).size).toBe(horas.length)
+})
