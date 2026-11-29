@@ -49,6 +49,9 @@
   `dataPorExtenso`, as duas com `semAno` e começando com maiúscula (R4, ressalva a); nota "em desenvolvimento" do
   `MenuAcoes` embaixo do nome; a pílula do agora não cobre a hora cheia (`grade-agenda`, já no §10) (§5.6, §6, §10; ADR
   0006 · D12).
+- **R8 da revisão de código (29/11/2026; decisão técnica de escopo):** `e2e/entrar.spec.ts` entra no §10 só na
+  `abrirSuaConta` (esperar o fim do carregando da Agenda, que passou a ser o destino de `/` pela RF-12);
+  `e2e/preparo-global.ts` não abre para isso (§10, §12).
 - **Respostas do dono de 28/11/2026 (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha", E72·1·A,
   E72·2·A):** §3.1 solto; lista de horários com uma entrada por hora local também no dia de 25 h, valendo a 1ª
   passagem (§5.2, §5.3; ADR 0006 · D15); CA-17 em vigor; ADRs 0006 e 0021 "Aceito".
@@ -660,7 +663,11 @@ fora; e a propriedade `acoes` de `Painel` e `Folha`, desenhada antes do ✕; D12
 
 **Testes de tela:** `e2e/preparo-global.ts` (só as contas da Agenda e o nome de exibição) · `e2e/agenda.spec.ts` ·
 `e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (CA-17) ·
-`e2e/escolher-estudio.spec.ts` (só o endereço esperado depois de escolher a empresa: `/` passa a `/agenda`, RF-12).
+`e2e/escolher-estudio.spec.ts` (só o endereço esperado depois de escolher a empresa: `/` passa a `/agenda`, RF-12) ·
+`e2e/entrar.spec.ts` (**só a função `abrirSuaConta`**: antes de tocar em "Sua conta", espera o carregando da Agenda
+acabar, por um sinal da própria tela, como o anúncio "Carregando a agenda" que some ou a grade à vista; R8 da revisão
+de código; os casos e as asserções do teste não mudam). `e2e/preparo-global.ts` **não** abre para isso: `esperarPagina`
+(`networkidle`) serve a todas as suítes, e trocá-lo é decisão de infraestrutura de teste fora desta spec (§12).
 
 **Ficha visual (Designer de produto; não é fonte para construir):** `specs/20261128-020000-agenda/ficha-visual.md` e
 `ficha/*.png`.
@@ -734,5 +741,10 @@ fica como está; vale o ADR 0021).
   menu, a nota fica na linha de baixo, a construção segue uma ressalva e não o `DESIGN.md`. O mesmo vale para a data
   que começa com maiúscula nos controles: não achei a regra escrita no `DESIGN.md`. Não verificado: como o `Intl` do
   Node e do Chromium escreve `weekday: 'short'` em es-ES e en (ponto final, maiúscula), que os testes da peça provam.
+- **`esperarPagina` com `networkidle`** (`e2e/preparo-global.ts`): a documentação do Playwright desaconselha
+  `waitForLoadState('networkidle')` para teste ("DISCOURAGED"; espera por um sinal na tela, como `expect(...).toBeVisible()`).
+  Não muda nesta spec: o ajuste vale para todas as suítes, não só a Agenda. **Proposta para o futuro** (Arquiteto, R8):
+  trocar `esperarPagina` por esperas de sinal na tela numa tarefa própria; o Documentador a leva à seção sem ordem de
+  `docs/BACKLOG.md`.
 - Numeração: ADR 0007 e os pgTAP `120_` a `160_` podem colidir com specs do núcleo em branches paralelas; o
   Documentador confere no PR.
