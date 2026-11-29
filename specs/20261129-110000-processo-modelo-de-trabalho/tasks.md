@@ -25,13 +25,13 @@
   já na `previas`; o resto, por cherry-pick), com linha em "Mudanças" · prova: 1ª rodada `2c83326` (Não passa, C1);
   2ª rodada no commit filho de `358282b` que grava a "2ª rodada" em `revisao-5.md` (**Passa**; as Assumptions 9 a 18
   vão à vista do dono antes do pedido de merge).
-- [ ] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
-  confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
+- [x] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
+  confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`. · prova: 1ª rodada Bloqueia (B1, B2), gravada em `5a7fe4e`; 2ª rodada **Libera com ressalvas** sobre `358282b`, gravada em `dac7561`.
 - [x] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano
   (plano §3.9: `414c187`, `da5d492`, `17b3c9a`, `7432328`, `5451d5d`, `8be9963`); com a 5b sem "Bloqueia" na 2ª
   rodada (`revisao-5b.md`, Libera com ressalvas, `358282b`), ADR 0027 em "Aceito" · prova: `fcfde6e`. A parte da spec (B3, itens 1 a 4, e R4 do Gerente) foi feita pelo Analista de requisitos em `9336dca`; a etapa 5 passou na 2ª rodada (`1ab3d7e`).
-- [ ] **T-04 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
-  sem "Bloqueia", em `revisao-7b.md`. Falhou: nada mais entra.
+- [x] **T-04 · Gerente de projeto (7b):** spec, plano e tarefas com o mesmo "Em dia com"; 5 e 5b sem "pendente" e
+  sem "Bloqueia", em `revisao-7b.md`. Falhou: nada mais entra. · prova: 3ª rodada **Passa** sobre `f41f712`, gravada em `95edede` (1ª e 2ª rodadas Bloqueia, `5a7fe4e` e `dac7561`).
 
 ## Controle (plano §3.6 a §3.8)
 - [x] **T-11 · Documentador** · prova: `919b070`: `docs/STATUS.md` (§3.6), `CHANGELOG.md` (§3.7) e `docs/BACKLOG.md`
