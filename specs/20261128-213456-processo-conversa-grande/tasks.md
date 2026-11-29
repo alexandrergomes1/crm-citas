@@ -21,13 +21,13 @@
   sem "Bloqueia". Falhou: não se constrói.
 
 ## Commit 1 · Decisões (plano §3.8)
-- [ ] **T-10 · Documentador:** roda o comando do plano §3.8, que acha as 8 linhas na `feat/agenda` (as 7 da spec e a E75·A) pelo código (nunca
+- [x] **T-10 · Documentador:** roda o comando do plano §3.8, que acha as 8 linhas na `feat/agenda` (as 7 da spec e a E75·A) pelo código (nunca
   pelo número) e para se um código não aparece 1 vez. Confere pelos 4 passos do plano §3.8: os 8 códigos no fim, em
   ordem; cada linha igual na `feat/agenda` (`grep -Fx`, oito vezes "1"); diff só com acréscimos; trava
   `decisao-com-prova.mjs origin/previas` com saída 0.
 
 ## Commit 2 · Regra, molde e guia (plano §3.1 a §3.3)
-- [ ] **T-20 · Analista de requisitos (depois da T-10):** `AGENTS.md` topo e §7; `docs/moldes/pergunta.md` topo,
+- [x] **T-20 · Analista de requisitos (depois da T-10):** `AGENTS.md` topo e §7; `docs/moldes/pergunta.md` topo,
   seção "Troca de conversa" e "Proibido"; `docs/guias/processo-sdd.md` §4.
 
 ## Commit 3 · `.claude/` (plano §3.4 a §3.6 e §5; E38·A: permissão do dono na hora)
@@ -39,7 +39,7 @@
 - [ ] **T-40 · Documentador [P com T-20 e T-C]:** `docs/STATUS.md` §Como continuar (parte variável copiada da
   `feat/agenda`, parágrafo da regra do plano); `CHANGELOG.md`. Confere: na seção, o `diff` contra a `feat/agenda`
   mostra só o parágrafo da regra.
-- [ ] **T-41 · Analista de requisitos [P com T-40]:** spec §6 igual à lista do plano §2 (o "Em dia com" já foi na T-02a).
+- [x] **T-41 · Analista de requisitos [P com T-40]:** spec §6 igual à lista do plano §2 (o "Em dia com" já foi na T-02a).
 
 ## Revisão e merge (etapas 9 a 13)
 - [ ] **T-90 · Revisores (plano §2, coluna "Revisa"):** Gerente (`AGENTS.md`, molde, guia, `documentador.md`,

@@ -180,11 +180,20 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 7. Revisão do texto (etapa 9): o Gerente de projeto revê o que o Documentador escrever, e o Documentador revê o que
    o Gerente escrever (quem escreve não revisa, `AGENTS.md` §3 item 2).
 
-## 6. Arquivos que mudam (lista provável; a final é do plano)
-`AGENTS.md` (§7 e o topo) · `.claude/skills/falar-com-o-dono/SKILL.md` · `.claude/agents/gerente-projeto.md` ·
-`.claude/agents/documentador.md` · `docs/moldes/pergunta.md` · `docs/STATUS.md` (§Como continuar, só a regra) ·
-`docs/decisoes/2026-11-27-fundacao.md` (RF-16) · esta pasta (`spec.md`, `plan.md`,
-`tasks.md`). Talvez `docs/guias/processo-sdd.md` (Assumption 6).
+## 6. Arquivos que mudam (igual à lista fechada do `plan.md` §2)
+1. `docs/decisoes/2026-11-27-fundacao.md`: 8 linhas no fim, cópia letra por letra (RF-16).
+2. `AGENTS.md`: topo e um item no §7.
+3. `docs/moldes/pergunta.md`: topo, seção "Troca de conversa" e uma linha em "Proibido".
+4. `docs/guias/processo-sdd.md`: §4, uma linha (Assumption 6; achado 7).
+5. `.claude/skills/falar-com-o-dono/SKILL.md`: descrição e passo 3.
+6. `.claude/agents/gerente-projeto.md`: descrição, "Quando" e "Faz".
+7. `.claude/agents/documentador.md`: "Quando" e "Faz".
+8. `docs/STATUS.md`: só §Como continuar numa conversa nova.
+9. `CHANGELOG.md`: uma entrada em "Ainda não lançado" (documento de controle do fecho, `AGENTS.md` §9).
+10. Esta pasta: `spec.md`, `plan.md`, `tasks.md` e os relatórios `revisao-5.md`, `revisao-5b.md`, `revisao-7b.md`
+    e `revisao-texto.md`.
+11. `docs/adr/0026-conversa-grande-registros-em-duas-branches.md` (novo).
+12. `docs/BACKLOG.md`: só no caso B (RF-16); com a E75·A (caso A), não muda neste PR.
 
 ## 7. O que não muda
 - Nenhuma tela, nenhum dado, acesso, dinheiro ou produção.
@@ -218,4 +227,5 @@ Verificáveis por leitura e busca de texto (prova do tipo "texto": revisão de o
 | 28/11/2026 | E73·1·A, E73·2·A, E73·3·A | "E73·1·A, E73·2·A, E73·3·A" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Status: Approved" e linha "Aprovação do dono"; RF-01 com o sinal da ferramenta ou um PR juntado, o que vier primeiro; RF-04 termina só o passo atual, com commit; RF-14 uma parada só; CA-01 e CA-07; §4 com as respostas no lugar das dúvidas; §8 sem a saída da E73·1·B | `94ab491` |
 | 28/11/2026 | revisão 5 (I1, I2) | — (acerto da análise do Spec Kit, `revisao-5.md`, `d8bc827`; sem fala nova do dono) | "Em dia com" igual ao do plano e das tarefas (E73·3·A); RF-16 e CA-09 com os casos A e B do `plan.md` §4.3 para a linha da fila, a escolha fica com o dono na E75 | `ebba2c4` |
 | 28/11/2026 | E75·A; T-02a (revisão 5: C2, I2, L5; ressalva 3 da 5b) | "E75a" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | RF-16 e CA-09: vale o caso A (este PR entra primeiro na `previas`; o Documentador junta as linhas na `feat/agenda` e o Gerente confere); o caso B fica só se a ordem mudar por nova decisão do dono; RF-03 entra no CA-07; §9 com o estado das etapas 5 e 5b; SHAs das duas linhas acima | `e5b972e` |
-| 28/11/2026 | E75·A (portão 7b) | "E75a" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Em dia com" passa de E73·3·A a E75·A, igual ao plano e às tarefas | (SHA no commit seguinte, se pedido) |
+| 28/11/2026 | E75·A (portão 7b) | "E75a" (https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68) | "Em dia com" passa de E73·3·A a E75·A, igual ao plano e às tarefas | `7f55ee5` |
+| 29/11/2026 | T-41 (e trava de aprovações) | — (tarefa do `tasks.md`; sem fala nova do dono) | "Aprovação do merge" como "(pendente; …)" (`cec5122`); §6 igual à lista fechada do `plan.md` §2 | (este commit) |
