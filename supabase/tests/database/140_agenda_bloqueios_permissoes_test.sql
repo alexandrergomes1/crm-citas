@@ -5,7 +5,7 @@
 -- Molde oficial: https://supabase.com/docs/guides/local-development/testing/overview
 -- Login simulado: set_config('request.jwt.claims') + set local role authenticated (é o que auth.uid() lê).
 begin;
-select plan(39);
+select plan(41);
 
 -- Preparo (como postgres): pessoas e estúdios fictícios, escritos do zero (RG-07).
 -- A = ...0a · B = ...0b · a1 dona A · a2 recepção A · a3 profissional A
@@ -219,13 +219,26 @@ select lives_ok(
   'profissional sem agenda.ver ainda cria na própria coluna (cada chave vale sozinha)');
 select is_empty('select 1 from public.bloqueios', 'profissional sem agenda.ver não lê nem o próprio');
 reset role;
--- Chave fora do catálogo: nem a dona (ADR 0020 · D2). Apagar a chave leva junto as linhas da matriz.
+-- Chave fora do catálogo: nem a dona (ADR 0020 · D2). Sem cascata da matriz para o catálogo: as linhas da
+-- matriz com a chave saem antes, senão apagar a chave daria 23503.
 delete from app.matriz_permissoes where chave = 'agenda.ver';
 delete from app.chaves_permissao where chave = 'agenda.ver';
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', true);
 set local role authenticated;
 select is_empty('select 1 from public.bloqueios', 'sem agenda.ver no catálogo, nem a dona lê');
 reset role;
+
+-- Ligação sem cascata (ADR 0007 · D6; ADR 0006 · D19·9): a dona apaga um membro que tem bloqueio → 23503
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', true);
+set local role authenticated;
+select throws_ok(
+  $$delete from public.membros
+     where org_id = '00000000-0000-0000-0000-00000000000a' and user_id = '00000000-0000-0000-0000-0000000000f1'$$,
+  '23503', null, 'a dona não apaga membro que tem bloqueio (sem cascata; vira erro_interno no servidor)');
+reset role;
+select is((select count(*)::int from public.membros
+            where org_id = '00000000-0000-0000-0000-00000000000a' and user_id = '00000000-0000-0000-0000-0000000000f1'),
+  1, 'o membro continua lá');
 
 -- Conferência: o servidor não precisa estar certo para a política valer (as linhas continuam lá)
 select is((select count(*)::int from public.bloqueios where org_id = '00000000-0000-0000-0000-00000000000a'),
