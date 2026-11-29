@@ -9,7 +9,7 @@ select plan(29);
 -- supabase/matriz/matriz.test.ts (roda no `pnpm db:test`, antes do pgTAP) fica vermelho se esta linha não for
 -- exatamente a exportação atual do código, e mostra a linha certa para colar aqui.
 -- matriz-do-codigo:inicio
-select set_config('teste.matriz', $json${"chaves":[],"linhas":[]}$json$, true);
+select set_config('teste.matriz', $json${"chaves":["agenda.criar","agenda.editar","agenda.remover","agenda.ver"],"linhas":[{"papel":"profissional","chave":"agenda.criar","alcance":"proprios"},{"papel":"profissional","chave":"agenda.editar","alcance":"proprios"},{"papel":"profissional","chave":"agenda.remover","alcance":"proprios"},{"papel":"profissional","chave":"agenda.ver","alcance":"proprios"},{"papel":"recepcao","chave":"agenda.criar","alcance":"todos"},{"papel":"recepcao","chave":"agenda.editar","alcance":"todos"},{"papel":"recepcao","chave":"agenda.remover","alcance":"todos"},{"papel":"recepcao","chave":"agenda.ver","alcance":"todos"}]}$json$, true);
 -- matriz-do-codigo:fim
 
 -- Estrutura (ADR 0019 · D1 e D21)
