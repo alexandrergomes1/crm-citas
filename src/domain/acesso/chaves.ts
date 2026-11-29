@@ -17,9 +17,12 @@ export type Catalogo = Readonly<Record<string, readonly AcaoDaChave[]>>
 
 /**
  * Módulos e as ações de cada um. Cada spec de módulo acrescenta o seu, com a resposta do dono citada ao lado.
- * Nesta spec (Entrar) nenhum módulo tem ação do modo `estudio`: o catálogo nasce vazio (ADR 0020, "Custo").
+ * O catálogo nasceu vazio na spec Entrar (ADR 0020, "Custo").
  */
-export const MODULOS = {} as const satisfies Catalogo
+export const MODULOS = {
+  // Agenda (specs/20261128-020000-agenda, §3; plan.md §2.1): só as ações base; nenhuma chave de ocupação (E58·A).
+  agenda: ['ver', 'criar', 'editar', 'remover'],
+} as const satisfies Catalogo
 
 /** Chaves de um catálogo, como tipo: `${modulo}.${acao}`. */
 export type ChaveDe<C extends Catalogo> = {
