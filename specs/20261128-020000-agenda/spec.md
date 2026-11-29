@@ -4,7 +4,7 @@
 - **Status:** Approved
 - **Aprovação do dono:** "Aprovo as specs: Entrar e camada de serviço, Trava por estúdio no banco, Design system no código, Agenda, Agendamento, Clientes, Formulários, Catálogo, Checkout, Caixa." com as respostas "E26·1·B", "E26·2·A" e "E26·3·A" · 28/11/2026 · https://claude.ai/code/session_018cV8b8F1poNHjA4eEd3VyN (`docs/decisoes/2026-11-27-fundacao.md`, linha "Aprovação das specs") · gravado pelo Analista de requisitos (E16·3)
 - **Aprovações seguintes:** ver §14 "Mudanças"; cada mudança de tela, acesso, dado, dinheiro ou produção tem ali a sua linha com fala literal, data, link e commit (`AGENTS.md` §4). A linha "Aprovação do dono" acima é única e fica como a primeira aprovação, porque a trava `decisao-com-prova` lê só a primeira linha do campo.
-- **Aprovação do merge:** (pendente)
+- **Aprovação do merge:** "E81·1·A, E81·2·A, E81·3·A / Observação: Na tela da agenda notei que no corpo qdo nada agendado fica induzindo a bloquear horário mas a agenda o foco é novo agendamento que vais desenvolver então não vejo motivos pra esse insentivo de bloqueio. Não precisa disso. Só um ajuste. E continue." (a barra marca a quebra de linha da fala; E81·1·A: juntar o PR #10 no commit pedido) · 29/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · commit `d6f60cb` (PR #10) · E81·2·A, E81·3·A e o ajuste da observação vão no PR seguinte · gravado pelo Engenheiro de DevOps.
 - **Pasta:** `specs/20261128-020000-agenda/` · **Branch:** `feat/agenda`, a partir da `previas`, que já tem a trava por
   estúdio, o design system e o Entrar (PR #7, com os PRs #5 e #6); construção em PR de rascunho, nada é juntado sem o
   dono (E22·B)
