@@ -151,7 +151,7 @@ test('"+ Adicionar ▾" e a folha "Adicionar" com as duas opções; nenhum "Novo
     await expect(adicionar).toHaveClass(/ds-botao--principal/)
     await expect(page.locator('.ds-botao--principal:visible')).toHaveCount(1)
     await adicionar.click()
-    await expect(page.getByRole('menu', { name: 'Adicionar' }).getByRole('menuitem')).toHaveText(['Novo agendamentoem desenvolvimento', 'Bloquear horário'])
+    await expect(page.getByRole('menu', { name: 'Adicionar' }).getByRole('menuitem')).toHaveText(['Novo agendamento em desenvolvimento', 'Bloquear horário'])
     await page.keyboard.press('Escape')
   }
 })

@@ -70,7 +70,7 @@ describe('Agenda · peças e nomes (DESIGN.md §1, §5, §6; spec RF-08, RF-25)'
     const nomes = nomesDosBotoes(html)
     expect(nomes).not.toContain('Novo')
     expect(html).not.toContain('Agendar')
-    expect(nomes).toContain('Novo agendamentoem desenvolvimento')
+    expect(nomes).toContain('Novo agendamento em desenvolvimento')
     expect(nomes).toContain('Bloquear horário')
   })
 
@@ -89,7 +89,7 @@ describe('Agenda · peças e nomes (DESIGN.md §1, §5, §6; spec RF-08, RF-25)'
   it('"Dia ▾": só Dia; 3 dias, Semana e Mês "em desenvolvimento" (CA-16)', () => {
     const html = desenhar(dados([coluna(ANA, 'Ana Prado')]), 'computador')
     const nomes = nomesDosBotoes(html)
-    for (const formato of ['3 dias', 'Semana', 'Mês']) expect(nomes).toContain(`${formato}em desenvolvimento`)
+    for (const formato of ['3 dias', 'Semana', 'Mês']) expect(nomes).toContain(`${formato} em desenvolvimento`)
   })
 })
 

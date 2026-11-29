@@ -258,16 +258,19 @@ export function GradeDaAgenda({ textos, idioma, desenho, dia, colunas, todos, it
       aria-disabled={opcao.emDesenvolvimento ? true : undefined}
       className={
         papel
-          ? `ds-menu__item agenda-menu__item${opcao.emDesenvolvimento ? ' agenda-menu__item--em-desenvolvimento' : ''}`
+          ? `ds-menu__item${opcao.emDesenvolvimento ? ' ds-menu__item--em-desenvolvimento' : ''}`
           : `ds-folha-opcoes__botao${opcao.emDesenvolvimento ? ' ds-folha-opcoes__botao--em-desenvolvimento' : ''}`
       }
       onClick={() => {
         if (!opcao.emDesenvolvimento) escolher(opcao.id)
       }}
     >
-      <span className={papel ? 'agenda-menu__rotulo' : 'ds-folha-opcoes__nome'}>{textos.navegacao[opcao.id]}</span>
+      <span className={papel ? 'ds-menu__rotulo' : 'ds-folha-opcoes__nome'}>{textos.navegacao[opcao.id]}</span>
       {opcao.emDesenvolvimento ? (
-        <span className={papel ? 'agenda-menu__nota' : 'ds-folha-opcoes__nota'}>{textos.comum.emDesenvolvimento}</span>
+        <>
+          {' '}
+          <span className={papel ? 'ds-menu__nota' : 'ds-folha-opcoes__nota'}>{textos.comum.emDesenvolvimento}</span>
+        </>
       ) : null}
     </button>
   )

@@ -167,33 +167,6 @@
   margin-left: auto;
 }
 
-/* Menu com a opção "em desenvolvimento" (DESIGN.md §8): nome esmaecido 60 %, a nota legível */
-.agenda-menu__item {
-  justify-content: space-between;
-  gap: var(--sp-12);
-}
-
-.agenda-menu__rotulo {
-  flex: 1;
-}
-
-.agenda-menu__nota {
-  font-size: var(--fs-13);
-  color: var(--ink2);
-}
-
-.agenda-menu__item--em-desenvolvimento {
-  cursor: not-allowed;
-}
-
-.agenda-menu__item--em-desenvolvimento .agenda-menu__rotulo {
-  opacity: var(--opac-desativado);
-}
-
-.agenda-menu__item--em-desenvolvimento:hover {
-  background: transparent;
-}
-
 /* Botão "em desenvolvimento" (Lista de espera, Ver equipe): esmaecido, com a nota ao lado */
 .agenda .ds-botao[aria-disabled='true'],
 .agenda__conteudo .ds-botao[aria-disabled='true'] {

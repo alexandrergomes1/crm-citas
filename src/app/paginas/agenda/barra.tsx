@@ -6,14 +6,13 @@
 import { useState, type ReactNode } from 'react'
 import type { Textos } from '@/app/i18n/textos'
 import { Botao, BotaoIcone } from '@/app/ui/botao'
-import { Folha } from '@/app/ui/camadas'
+import { Folha, MenuAcoes, type ItemMenu } from '@/app/ui/camadas'
 import { SeletorData } from '@/app/ui/seletor-data'
 import { Icone } from '@/app/ui/icone'
 import type { Idioma } from '@/domain/idioma'
-import { MenuComNota, type ItemDoMenu } from './adicionar'
 
 /** Formatos do "Dia ▾": só Dia nesta versão; os outros "em desenvolvimento" (E57·B, CA-16). */
-function formatos(textos: Textos): ItemDoMenu[] {
+function formatos(textos: Textos): ItemMenu[] {
   const t = textos.agenda
   return [
     { id: 'dia', rotulo: t.dia, atual: true },
@@ -24,7 +23,7 @@ function formatos(textos: Textos): ItemDoMenu[] {
 }
 
 /** Opções da tela: Exportar e Imprimir, os dois "em desenvolvimento" (DESIGN.md §7b; spec §4). */
-export function opcoesDaTela(textos: Textos): ItemDoMenu[] {
+export function opcoesDaTela(textos: Textos): ItemMenu[] {
   return [
     { id: 'exportar', rotulo: textos.agenda.exportar, emDesenvolvimento: true },
     { id: 'imprimir', rotulo: textos.agenda.imprimir, emDesenvolvimento: true },
@@ -60,9 +59,9 @@ export function BarraDaGrade(p: Readonly<ControlesDoDia>) {
       <BotaoIcone nome={t.diaAnterior} icone="chevron-left" onClick={p.onAnterior} />
       <BotaoIcone nome={t.diaSeguinte} icone="chevron-right" onClick={p.onSeguinte} />
       <SeletorData valor={p.dia} idioma={p.idioma} rotuloEscolher={t.escolherData} desenho="pilula" onMudar={p.onData} />
-      <MenuComNota
+      <MenuAcoes
         nome={t.dia}
-        gatilho="claro"
+        gatilho="botao"
         icone="calendar-range"
         itens={formatos(p.textos)}
         notaEmDesenvolvimento={p.textos.comum.emDesenvolvimento}
@@ -167,7 +166,7 @@ export function FaixaDaGrade(p: Readonly<ControlesDoDia>) {
       </div>
       {p.equipe}
       <span className="agenda-faixa__fim">
-        <MenuComNota
+        <MenuAcoes
           nome={t.opcoes}
           gatilho="icone"
           alinhar="fim"

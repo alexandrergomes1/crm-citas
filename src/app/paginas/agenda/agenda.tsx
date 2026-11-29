@@ -9,7 +9,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Textos } from '@/app/i18n/textos'
 import { textosAdicionarDe, type OpcaoAdicionar } from '@/app/paginas/adicionar'
 import { Botao, BotaoIcone } from '@/app/ui/botao'
-import { Aviso } from '@/app/ui/camadas'
+import { Aviso, MenuAcoes } from '@/app/ui/camadas'
 import { dataPorExtenso } from '@/app/ui/campos'
 import { Carregando, EstadoVazio, Erro, SemResultado } from '@/app/ui/estados'
 import { BarraTopo } from '@/app/ui/estrutura'
@@ -22,7 +22,7 @@ import type { BloqueioDaGrade, DiaDoEstudio, MomentoLocal } from '@/domain/agend
 import type { Idioma } from '@/domain/idioma'
 import type { DiaDaAgenda } from '@/server/agenda/ler-dia'
 import type { Resultado } from '@/server/portas/erros'
-import { AdicionarDaAgenda, MenuComNota } from './adicionar'
+import { AdicionarDaAgenda } from './adicionar'
 import { BarraDaGrade, CabecalhoDaAgenda, FaixaDaGrade, opcoesDaTela, type ControlesDoDia } from './barra'
 import { BloqueioPainel, fraseDoErro, momentoDaHora, type AberturaDoPainel, type DadosDoBloqueio } from './bloqueio-painel'
 import { Equipe, ICONE_EQUIPE } from './equipe'
@@ -367,7 +367,7 @@ export function Agenda({
         subtitulo={dataPorExtenso(dia.data, idioma)}
         busca={{ rotulo: nav.buscarNoSistema, atalho: nav.atalhoBusca }}
         opcoes={
-          <MenuComNota nome={t.opcoes} gatilho="claro" alinhar="fim" itens={opcoesDaTela(textos)} notaEmDesenvolvimento={textos.comum.emDesenvolvimento} />
+          <MenuAcoes nome={t.opcoes} gatilho="botao" alinhar="fim" itens={opcoesDaTela(textos)} notaEmDesenvolvimento={textos.comum.emDesenvolvimento} />
         }
         acao={<AdicionarDaAgenda textos={textosAdicionarDe(textos)} podeBloquear={podeBloquear} onEscolher={escolherAdicionar} />}
         topo={
