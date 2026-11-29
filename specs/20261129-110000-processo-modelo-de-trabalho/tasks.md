@@ -22,8 +22,9 @@
   a trava `decisao-com-prova.mjs origin/previas` sai 0 · prova: `5d6aafa`.
 - [ ] **T-01 · Analista de requisitos (5):** análise do Spec Kit de spec, plano, tarefas, ADR 0027 e dos arquivos
   da T-10, sem problema crítico, em `revisao-5.md`; e a spec §8 com o fato do ADR 0027 (Contexto 5: E77·A a E80·3·A
-  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". Aberta: o `5d6aafa` só mudou a linha da
-  aprovação; `revisao-5.md` não existe e a §8 da spec não mudou (conferido no `4b5a7d3`).
+  já na `previas`; o resto, por cherry-pick), com linha em "Mudanças". **1ª rodada feita** no commit filho de
+  `bf8228e` (o que grava `revisao-5.md`): a §8 da spec está em dia; a análise deu **Não passa** pelo C1 (plano §2
+  sem 10 arquivos que o PR muda). Fica aberta até a 2ª rodada, depois da correção do C1 pelo Arquiteto.
 - [ ] **T-02 · Gerente de projeto (5b):** fluxo e escopo de spec, plano, tarefas, ADR 0027 e arquivos da T-10;
   confere a fase de cada etapa (plano §4) e que nenhuma conferência sumiu (RF-21); relatório em `revisao-5b.md`.
 - [ ] **T-03 · Arquiteto:** achados da T-01 e da T-02 aplicados nos arquivos, com linha em "Mudanças" do plano; com a
