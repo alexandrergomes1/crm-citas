@@ -73,3 +73,13 @@ Não verificado:
 - Se a Agenda continua sendo o primeiro item livre de `docs/BACKLOG.md`.
 
 Arquivos: `/home/user/crm-citas/specs/20261128-020000-agenda/tasks.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/spec.md` · `/home/user/crm-citas/specs/20261128-020000-agenda/plan.md` · `/home/user/crm-citas/docs/adr/0006-agenda-tempo-idiomas-e-tetos.md` · destino: `/home/user/crm-citas/specs/20261128-020000-agenda/revisao-7b.md`
+
+## Item 5·0 · 29/11/2026 · Gerente de projeto · Scrum Guide e Kanban
+Veredito: Não passa (só B1; com B1 corrigido, Passa com ressalvas R1 a R5). Spec com "Aprovação do dono" da E83·C (fala, 29/11/2026, link …6MGJ…) em spec.md:344, sem "(a aprovar, E83)"; spec §4 (:133-137), CA-06 (:222) e DESIGN.md:104-105, :183, :248, :264 dizem o mesmo; arquivos de plan.md:816-828 fechados e suficientes para a C; relatório de design (38bce33) antes da E83; nada pendente do dono antes de construir.
+B1 (Bloqueia) · "Em dia com" diferente: spec.md:3 e DESIGN.md:3 E83; plan.md:3 e tasks.md:3 E81; ficha-visual.md:3 E74 → Arquiteto (plano, tarefas) e Designer (ficha). Igualar em E83.
+R1 · plan.md:806-809 → Arquiteto: o §13 ainda "serve às três opções"; registrar que vale a C (E83·C) e o que sai: ramo do vazio, `vazioBloqueios*` e `vazioAgendamentos*` dos 3 idiomas.
+R2 · plan.md:820 → Arquiteto: "a spec do Agendamento as cria de novo quando precisar" contradiz a leitura gravada (spec.md:135-137, sem vazio também depois do Agendamento). Trocar por "a leitura se confirma no pedido de merge".
+R3 · plan.md:824 → Arquiteto: ainda manda marcar o DESIGN.md "(a aprovar, E83)"; passar ao que vale (exceção E83·C no §8).
+R4 · tasks.md:285-293 → Documentador: T32 a T34 feitas e sem marca [x]. ficha-visual.md:120-129 → Designer: a tabela "Sim do dono" não tem a linha da E83·C (a fala está só em :473).
+R5 · DESIGN.md:104-105, :183, :248, :264 (0a5822b) → Revisor de design: o texto novo da E83·C não foi conferido por ele; conferir na T39, junto com as capturas. src/app/AGENTS.md ("toda tela tem vazio") vale com a exceção do dono, que tem precedência.
+Não verificado: a CI (não há código); o diff de cada commit (li o estado dos arquivos e .git/logs/HEAD); as imagens e83-*.png; a 5b é minha (só confirmei que não tem Bloqueia); não há revisão da etapa 5 do Analista para o item 5·0.
