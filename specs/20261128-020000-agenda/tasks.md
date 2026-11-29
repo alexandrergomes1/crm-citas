@@ -122,7 +122,9 @@
   escondidas }` com no máximo 200 `uuid`, ignorada com M ≤ 1 (R6); teto de 200 colunas; janela de `dia`; CA-04; CA-13: só a própria coluna com `proprios`; colunas
   escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; ≤ 2 leituras contadas pelo
   `fetch` falso de `criarCliente`).
-- [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; só `ctx.alcance` autoriza, com caso de `alcances`
+- [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (antes, em `src/server/portas/acao.ts`, só a linha 7 do comentário
+  de exemplo troca `agenda.bloqueio.criar`/`agenda.criar` por `modulo.recurso.criar`/`modulo.criar`, para o caso "nome de
+  ação não se repete entre arquivos" do `molde.test.ts` não confundir o exemplo com a ação real; `plan.md` §5.3, §10; três ações; só `ctx.alcance` autoriza, com caso de `alcances`
   divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora com deslocamento
   ou `Z`, fora do passo, Início fora de 2000–2099, Fim depois de 2100-01-01T00:00 ou de outro dia → `entrada_invalida` sem ir ao banco, ao criar e ao alterar
   (CA-15; ADR 0006 · D15); `2026-10-25T01:00` gravado e lido igual (E74); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
