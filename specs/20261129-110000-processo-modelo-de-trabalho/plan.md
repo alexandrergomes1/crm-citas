@@ -26,7 +26,7 @@ Um papel por arquivo. "Revisa" é a etapa 9 (texto: outro papel que não escreve
 
 | # | Arquivo | O que muda | Requisito | Escreve | Revisa |
 |---|---|---|---|---|---|
-| 1 | `AGENTS.md` | topo, §4, §5, §7, §9 (`436aa9f`) | RF-01 a RF-04, RF-06, RF-08, RF-09, RF-11, RF-13, RF-19, RF-22, RF-23; Assumptions 11, 12, 15 a 17; CA-01 a CA-03, CA-06, CA-08 | Arquiteto | Gerente |
+| 1 | `AGENTS.md` | topo, §4, §5, §7, §8 ("Uma tarefa (ou fatia), uma branch", `fcfde6e`), §9 (`436aa9f`) | RF-01 a RF-04, RF-06, RF-08, RF-09, RF-11, RF-13, RF-19, RF-22, RF-23; Assumptions 11, 12, 15 a 17; CA-01 a CA-03, CA-06, CA-08 | Arquiteto | Gerente |
 | 2 | `docs/guias/processo-sdd.md` | topo, §1 palavras, §2 fases e etapas, §3 relatórios, §4 M1 a M4, §5 comando (`16e5148`) | RF-12, RF-14, RF-15, RF-17 a RF-21, RF-24; CA-05 a CA-07 | Arquiteto | Gerente |
 | 3 | `docs/moldes/pergunta.md` | topo, seção "Painel do dono", "Ficha visual", "Aprovação da spec", "Pedido de merge", "Troca de conversa", "Proibido" (`8920822`) | RF-05 a RF-12; CA-02, CA-03 | Arquiteto | Gerente |
 | 4 | `.claude/skills/falar-com-o-dono/SKILL.md`, `planejar-tarefa/SKILL.md`, `construir-tarefa/SKILL.md` | passos com as fases, o Painel e o gatilho novo (`d243986`) | RF-05, RF-11, RF-20; CA-09 | Arquiteto | Analista de requisitos |
@@ -72,6 +72,7 @@ muda o arquivo, com uma linha em "Mudanças" deste plano.
   item "Conversa grande" com o título "uma conversa por sprint", o gatilho novo e "o Gerente confere uma vez; de
   novo só com Bloqueia". O resto do fechamento fica como estava (CA-03). O nome "Conversa grande" fica no título,
   porque o molde, o `docs/STATUS.md` e os papéis citam `AGENTS.md` §7, "Conversa grande".
+- §8: "Uma tarefa (ou fatia), uma branch" (2ª rodada do Auditor de risco; só a palavra, a regra não muda).
 - §9: parágrafo "Fatia" e a retrospectiva de 3 linhas.
 
 ### 3.2 `docs/guias/processo-sdd.md`
@@ -191,7 +192,7 @@ Fontes: revisão do Gerente de projeto (5b, 7b e texto, no `bf8228e`), do Audito
 | 4 Planejar | 1 | tarefas em fatias de até 10 | E80·2·A |
 | 6 Ficha visual | 2 | ganha a lista de peças (Designer + Arquiteto); deixa de ser parada própria: vai no M2; a conferência do Revisor de design passa para a 5b | E80·1·A, E79·1·A; Kanban (menos paradas, mesmo controle) |
 | 5 Conferir os três | 3 | depois da 6 | a análise lê a lista de peças e a ficha (E80·1·A) |
-| 5b Revisar spec e plano | 3 | **juntada** com a revisão conjunta: Gerente (fluxo e escopo) e os revisores do tipo, cada um com o próprio relatório | E80·1·A; ADR 0001 segue valendo para a parte do Gerente |
+| 5b Revisar spec e plano | 3 | **juntada** com a revisão conjunta: Gerente (fluxo e escopo) e os revisores do tipo, cada um com o próprio relatório | E80·1·A; ADR 0001 segue valendo para a parte do Gerente. Norma: Kanban (o mesmo controle num passo só, sem fila de espera entre revisores) e guia de revisão de código do Google (revisar antes de escrever o código barateia o ajuste) |
 | 7 Aprovação | 3 | é o M2: spec e telas juntas, no Painel | E79·1·A |
 | 7b Portão | 3 | fica; confere todos os relatórios da 5b | RF-18 ("só se constrói sem Bloqueia"); E65·4 |
 | 8 Construir | 4 | por fatia, ordem: peças, servidor e banco, tela | RF-20, E80·2·A |
@@ -246,6 +247,7 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 7. Registros da `fix/` trazidos por cherry-pick: este PR não espera o PR do 5·0.
 8. Texto escrito direto nos arquivos; o plano aponta os commits.
 9. `docs/STATUS.md`, `CHANGELOG.md` e fila pelo Documentador, com o texto do §3.6 a §3.8.
+10. Skills do mercado: nenhuma nova; o Spec Kit fica e o `speckit-analyze` entra na 5b; skill nova só por ADR, quando um papel mostrar a falta.
 
 ## 10. Não verificado
 - Se um subagente consegue criar ou atualizar o Painel (artefato do Claude).
@@ -262,6 +264,7 @@ Documentador grava o relatório literal, como hoje, e diz isso no arquivo (ADR 0
 | Data | O que mudou | Motivo |
 |---|---|---|
 | 29/11/2026 | plano criado | spec `dfa887d` |
+| 29/11/2026 | §2 linha 1 e §3.1 com o `AGENTS.md` §8; norma na linha da 5b do §4; §9 item 10 (skills do mercado) | etapa 10 (`revisao-10.md`, P2 e P4) |
 | 29/11/2026 | §2: linha 13 com os commits `9336dca` e `1ab3d7e` da spec; linhas 1 e 6 com as Assumptions no lugar do RF-24 | etapa 5, 2ª rodada (`revisao-5.md`, L8) |
 | 29/11/2026 | §1.4 com a linha da fala do dono em `docs/decisoes/` (`a919485`) | a fala foi gravada pelo Documentador |
 | 29/11/2026 | §1.4 com a ordem do dono (B1); §2 com as linhas 17 a 20 (C1, B2) e a linha 13 ampliada (L6); §3.1 com a proposta de volta à fila (B3·5) | revisão 5b do Gerente e etapa 5 (`revisao-5.md`) no `bf8228e` |

@@ -88,6 +88,15 @@
    plano. Nada se junta sem a 5b sem "Bloqueia" e o portão 7b.
 9. **`docs/STATUS.md` e `CHANGELOG.md` são do Documentador** (spec §6 item 8; `AGENTS.md` §2): o plano traz o texto
    exato (plano §3.6 e §3.7) e o Documentador grava.
+10. **Skills do mercado: nenhuma nova neste PR.** A ordem do dono de 29/11 (`docs/decisoes/2026-11-27-fundacao.md`,
+    linha "Ordem do dono (organizar o processo agora)") pede "Se precisar skill do mercado avalie". A avaliação foi
+    feita pela conversa principal, em 29/11/2026, e a conclusão é esta:
+    - o projeto já tem o Spec Kit 1.4.5, que é solução de mercado (`processo-sdd.md` §5; ADR 0002 · D9);
+    - a skill `speckit-analyze` entra na revisão conjunta do plano (etapa 5b), além da etapa 5;
+    - as skills disponíveis na sessão (`superpowers`, `ui-design-review`, `design-skills`) não foram instaladas no
+      repositório, porque o que faltava era regra escrita e ordem, não ferramenta;
+    - skill nova só entra por decisão técnica com ADR, quando um papel mostrar a falta.
+    Norma: `AGENTS.md` §3 item 6 (reusar antes de criar) e §3 item 3 (decisão técnica escrita).
 
 ## Motivo e norma
 - C4/Diátaxis: a regra mora num lugar (`AGENTS.md` §4, §5, §7, §9), o guia diz o passo a passo, molde e papéis só
@@ -109,11 +118,14 @@
 ## Mudanças
 | Data | O que mudou | Motivo |
 |---|---|---|
+| 29/11/2026 | Decisão 10 nova: avaliação das skills do mercado, pedida pelo dono | etapa 10 (`revisao-10.md`, P2) |
 | 29/11/2026 | Status "Aceito", com a 5b sem "Bloqueia" na 2ª rodada; Decisão 7 aponta a linha da fala em `docs/decisoes/` | `revisao-5b.md` e `revisao-risco.md`, 2ª rodada no `358282b`; `a919485` |
 | 29/11/2026 | Decisão 7: a ordem deste PR é a do dono (fala de 29/11), e o ADR não a decide; Decisão 3: conferência do QA nos commits dos revisores | revisão 5b do Gerente (B1) e Auditor de risco (R1), no `bf8228e` |
 | 29/11/2026 | Decisão 7: o merge com a `fix/agenda-vazio-sem-bloquear` tem conflito esperado no `docs/STATUS.md` e no `docs/BACKLOG.md`, resolvido pelo Documentador da `fix/` como no caso A do ADR 0026 (antes dizia que juntava sem conflito) | `git merge-tree` no `4b5a7d3`, depois da faxina da fila (`f63a0e9`) e do estado (`11d7e4a`) |
 
 ## Não verificado
+- A avaliação das skills da sessão (Decisão 10): foi feita pela conversa principal; o Arquiteto registrou a conclusão
+  e não a refez.
 - Se um subagente tem a ferramenta de artefato do Claude para criar ou atualizar o Painel (Decisão 5).
 - Se a IA vê, sem gancho, o primeiro resumo automático (Decisão 6; ADR 0026).
 - A resolução do conflito com a `fix/agenda-vazio-sem-bloquear` (Decisão 7): o `git merge-tree` mostra onde está;
