@@ -242,10 +242,14 @@ Sai a grade de 24 h. Vale a faixa de **08:00 a 20:00 que se alarga**:
   "agora" não conta (RN-11).
 - **Rolagem inicial** (`DESIGN.md` §7b·2; ADR 0006 · D17): abre em 08:00 se a hora atual cabe na primeira tela; senão,
   rolada com a hora atual a um terço do alto, sem passar do fim da grade. Cálculo puro em `grade.ts`
-  (`rolagemInicial(faixa, agora, alturaVisivel)`), a tela só aplica.
+  (`rolagemInicial(faixa, agora, alturaVisivel)`). **Quem aplica é a peça `GradeAgenda`** (`src/app/ui/grade-agenda.tsx`),
+  pela propriedade `rolagem?: RolagemDaGrade` = `{ chave, minutoInicial, inicioDaFaixa }`: a tela passa em
+  `minutoInicial` o `rolagemInicial` do domínio; a peça mede o próprio cabeçalho por `ref` e rola sozinha, com as
+  funções puras `rolagemAoAbrir` (ao abrir e quando a `chave`, o dia, muda) e `ajusteSemSalto` (quando `inicioDaFaixa`
+  muda sem mudar a `chave`). A página não mede nem rola a grade.
 - **Tela:** o "agora" da faixa e da linha vem do relógio do navegador, levado à hora de parede do fuso do estúdio
   por `agoraNoFuso` com o `fuso` que vem na resposta de `agenda.dia.ler` (§5.3; nunca o fuso do navegador; E74), relido a cada minuto (a faixa do
-  servidor sai sem o "agora" e a tela a alarga depois de montar, mantendo a mesma hora no alto, sem salto; prova no
+  servidor sai sem o "agora" e a tela a alarga depois de montar; a `GradeAgenda` mantém a mesma hora no alto, sem salto, pelo `inicioDaFaixa`; prova no
   e2e, §7); `grade.tsx` desenha só a faixa; o menu do horário vazio (RF-13) só existe dentro dela; a linha do "agora" em
   `--id` aparece sempre que o dia é hoje (D17).
 - **Seletor de horários:** não muda; continua o dia inteiro (RN-09), para poder bloquear fora da faixa (aí a faixa se
@@ -471,7 +475,11 @@ recusado com `entrada_invalida`.
   shouldThrow: false })`. Na v1 só a Agenda vive dentro do `_app`.
 - **Peças novas do `DESIGN.md` §7b em `src/app/ui/`** (ADR 0006 · D12), com `componentes.test.tsx`, `@import` em `app.css`
   e a vitrine:
-  - `grade-agenda.tsx` e `.css`: grade com a faixa, coluna das horas 56/44 (§7b·1, ·2); cabeçalho de coluna 44 com
+  - `grade-agenda.tsx` e `.css`: grade com a faixa, coluna das horas 56/44 (§7b·1, ·2), com a **rolagem feita pela
+    peça** (`rolagem?: RolagemDaGrade` = `{ chave, minutoInicial, inicioDaFaixa }`; mede o próprio cabeçalho por `ref`
+    e rola por `rolagemAoAbrir` e `ajusteSemSalto`, funções puras exportadas da peça; §3.2) e o **estado desenhado pela
+    peça** (`estado?: EstadoDaGrade` = `{ conteudo, inicioMin, duracaoMin }`: o vazio ou o sem resultado já pronto, posto
+    na área das colunas, no trecho da faixa dado por `inicioMin` e `duracaoMin`, no meio da parte à vista); cabeçalho de coluna 44 com
     bolinha 24 e nome de exibição (·3); cartões do agendamento e do bloqueio em `--btn` canto 10 com os três conteúdos
     por duração (·4); altura mínima 44/40, no máximo 3 lado a lado e o cartão "+N" (·5); linha de aviso do teto com
     `circle-alert` (·8); linha do "agora" em `--id` (·12); horário vazio escolhido com 1 h em `--btn` e o anel do
