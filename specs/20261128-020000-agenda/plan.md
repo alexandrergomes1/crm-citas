@@ -56,6 +56,8 @@
 - **R8 da revisão de código (29/11/2026; decisão técnica de escopo):** `e2e/entrar.spec.ts` entra no §10 só na
   `abrirSuaConta` (esperar o fim do carregando da Agenda, que passou a ser o destino de `/` pela RF-12);
   `e2e/preparo-global.ts` não abre para isso (§10, §12).
+- **R2 da revisão de código (29/11/2026):** os 9 nomes de medida da Agenda no `tokens.css` e no `tokens.test.ts`, com a
+  regra do `DESIGN.md` de cada um (§10; ADR 0006 · D12).
 - **Respostas do dono de 28/11/2026 (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha", E72·1·A,
   E72·2·A):** §3.1 solto; lista de horários com uma entrada por hora local também no dia de 25 h, valendo a 1ª
   passagem (§5.2, §5.3; ADR 0006 · D15); CA-17 em vigor; ADRs 0006 e 0021 "Aceito".
@@ -669,8 +671,32 @@ e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esma
 variantes do `MenuAcoes`: gatilho preto, item "em desenvolvimento" com a nota embaixo do nome e abrir por gatilho de
 fora; e a propriedade `acoes` de `Painel` e `Folha`, desenhada antes do ✕; D12) · `src/app/ui/estados.tsx` (só a
 `frase` opcional do `Erro`) · (se o §7b pedir) `estados.css` · `src/app/estilos/tokens.css` e
-`src/app/ui/tokens.test.ts` (só se o `DESIGN.md` ganhar token novo; `--id` e `--d-agendar` já existem e não mudam) ·
+`src/app/ui/tokens.test.ts` (só os **9 nomes** abaixo, que dão nome às medidas do `DESIGN.md` §7b e ao canto do §4;
+nenhum valor novo; `--id` e `--d-agendar` já existem e não mudam) ·
 `src/app/paginas/sua-conta.tsx` e `sua-conta.css` (se o `DESIGN.md` mudar o lugar de Sua conta).
+
+**Os 9 nomes de medida da Agenda** (R2 da revisão de código, conferida pelo Revisor de design; cada valor já está no
+`DESIGN.md`, o nome só evita medida solta, que o `tokens.test.ts` proíbe fora do `tokens.css`, RT-9):
+
+| Nome | Valor | Regra do `DESIGN.md` |
+|---|---|---|
+| `--w-horas` | 44 (celular), 56 (computador, no `@media`) | §7b·1: coluna das horas 56 (computador) e 44 (celular) |
+| `--h-hora` | 64 | §7b·1: 64 px por hora |
+| `--w-coluna-agenda` | 160 | §7b·6: duas colunas de 160 à vista no celular |
+| `--h-cab-coluna` | 44 | §7b·3: cabeçalho da coluna 44 |
+| `--d-bolinha-coluna` | 24 | §7b·3: bolinha 24 |
+| `--w-linha-agora` | 2 | §7b·12: linha do agora de 2 px `--id` |
+| `--h-atalho` | 36 | §7b·15: atalhos de motivo em pílula de 36 (toque 44) |
+| `--h-item-horario` | 44 | §7b·14: lista de horários, itens 44 |
+| `--r-cartao` | 10 | §4 (Formas): cartão da Agenda 10 (E70·1·A) e horário vazio escolhido 10 (E71·1·B); §7b·4 e ·13 |
+
+**Como o `tokens.test.ts` os aceita:** os oito de medida estão no mapa `esperadoRaiz` (comentário "DESIGN.md §7b
+(Agenda)"), e `--r-cartao` no mesmo mapa (comentário "DESIGN.md §4"), cada um com o valor exato, conferido pelo caso
+"RT-2 a RT-8"; `--w-horas: 56px` também está em `esperadoComputador` (caso "computador", lido do bloco `@media
+(min-width: 840px)`). Por estarem nesses mapas, passam no caso "nenhum token não previsto" sem entrar em
+`aceitosForaDoPlano`. No `tokens.css`, os oito ficam no bloco `RT-7b · Agenda (DESIGN.md §7b)` e `--r-cartao` entre os
+raios. Diferente das cores (lidas do `DESIGN.md` §3, ADR 0004 · D7), as medidas são uma lista escrita no teste: se o
+`DESIGN.md` mudar uma delas, o teste não acusa sozinho (§12).
 
 **Testes de tela:** `e2e/preparo-global.ts` (só as contas da Agenda e o nome de exibição) · `e2e/agenda.spec.ts` ·
 `e2e/agenda-estados.spec.ts` · `e2e/agenda-acessibilidade.spec.ts` · `e2e/agenda-e72.spec.ts` (CA-17) ·
@@ -769,5 +795,8 @@ fica como está; vale o ADR 0021).
   Não muda nesta spec: o ajuste vale para todas as suítes, não só a Agenda. **Proposta para o futuro** (Arquiteto, R8):
   trocar `esperarPagina` por esperas de sinal na tela numa tarefa própria; o Documentador a leva à seção sem ordem de
   `docs/BACKLOG.md`.
+- **Medidas do §7b no `tokens.test.ts`:** o teste compara os 9 nomes com valores escritos nele, não lidos do
+  `DESIGN.md` (só as cores do §3 são lidas, ADR 0004 · D7). Mudança de medida no `DESIGN.md` precisa da mesma linha
+  no teste; quem revisa a tela confere.
 - Numeração: ADR 0007 e os pgTAP `120_` a `160_` podem colidir com specs do núcleo em branches paralelas; o
   Documentador confere no PR.
