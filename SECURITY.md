@@ -113,7 +113,7 @@ Cada item entra por spec própria (`ARCHITECTURE.md`). Marcado [x]: feito, com a
      do DevOps), com ADR e aviso ao dono em uma linha.
   3. "Varredura de segredos com o gitleaks como trava na CI." **Feito** (E14·3; prova na lista acima).
   4. "Política de atualização do Dependabot." **Em parte**: as atualizações de versão têm regra (semanal, para a
-     `previas`, espera de 3 dias, versão maior em PR separado; ADR 0002 · D8 e D4). Falta: os alertas de vulnerabilidade
+     `previas`, espera de 3 dias, no npm, versão maior em PR separado; ADR 0002 · D8 e D4). Falta: os alertas de vulnerabilidade
      e as atualizações de segurança do Dependabot estão desligados no GitHub (ligar é configuração do repositório,
      feita pelo dono, com link e cliques); o prazo para juntar uma correção de segurança; e quando trocar a imagem do
      gitleaks, que o Dependabot não vê (troca à mão, por PR, ADR 0002). A regra: decisão técnica do Engenheiro de
