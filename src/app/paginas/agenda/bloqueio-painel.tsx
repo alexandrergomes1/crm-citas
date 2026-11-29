@@ -1,11 +1,11 @@
 // Bloqueio de horário: criar e alterar (spec RF-07, RF-15, RF-21, RF-22, RF-23, RN-03, RN-09, RN-10; DESIGN.md §7b·9,
 // ·14, ·15, ·17, nomes; E54·3, E54·4, E54·5 trocada, E71·2·A, E71·3·A, E72·1·A, E74; plan.md §5.6).
 // Painel 480 (computador) e folha (celular), título "Bloqueio de horário". Início e Fim só pela lista de horários de
-// 15 em 15 min, nunca digitados; o Fim só depois do Início e acompanha o Início (fimSugerido). Hora de parede do estúdio,
-// todo dia com 96 horários (E74). Ao editar, ⋮ com Excluir, com a janelinha só com o título (E71·2·A).
+// 15 em 15 min (a peça CampoHorario), nunca digitados; o Fim só depois do Início e acompanha o Início (fimSugerido).
+// Hora de parede do estúdio, todo dia com 96 horários (E74). Ao editar, ⋮ com Excluir no cabeçalho (as ações da
+// peça Painel/Folha), com a janelinha só com o título (E71·2·A).
 // As regras são do domínio (horarios.ts); quem decide de fato é o servidor (CA-15) e o banco.
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
-import { createPortal } from 'react-dom'
+import { useId, useState, type FormEvent } from 'react'
 import type { Textos } from '@/app/i18n/textos'
 import { preencher } from '@/app/i18n/formatar'
 import type { Idioma } from '@/domain/idioma'
@@ -17,8 +17,7 @@ import type { CodigoDeErro, Resultado } from '@/server/portas/erros'
 import { Botao, BotaoAtalho } from '@/app/ui/botao'
 import { Folha, Janelinha, MenuAcoes, Painel } from '@/app/ui/camadas'
 import { CampoData, CampoMultilinha, CampoSelecao, CampoSoLeitura, ErroFormulario } from '@/app/ui/campos'
-import { Icone } from '@/app/ui/icone'
-import { ListaHorarios, type OpcaoHorario } from '@/app/ui/lista-horarios'
+import { CampoHorario } from '@/app/ui/lista-horarios'
 
 const MINUTO = 60_000
 /** Motivo até 200 caracteres (RN-03; o servidor e o banco conferem de novo). */
@@ -105,21 +104,6 @@ export function BloqueioPainel({
   const [anuncio, setAnuncio] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [confirmarExclusao, setConfirmarExclusao] = useState(false)
-  // O ⋮ fica no topo do painel, ao lado do ✕ (DESIGN.md §7b·17): a peça Painel/Folha não recebe ações no cabeçalho,
-  // então ele vai num lugar posto antes do ✕, no cabeçalho da camada
-  const formulario = useRef<HTMLFormElement>(null)
-  const [topo, setTopo] = useState<HTMLElement | null>(null)
-  useLayoutEffect(() => {
-    const cabecalho = formulario.current?.closest('dialog')?.querySelector('.ds-camada__cabecalho')
-    const fechar = cabecalho?.querySelector(':scope > .ds-botao-icone')
-    if (!cabecalho || !fechar) return
-    const lugar = document.createElement('span')
-    lugar.className = 'agenda-bloqueio__opcoes'
-    cabecalho.insertBefore(lugar, fechar)
-    setTopo(lugar)
-    return () => lugar.remove()
-  }, [])
-
   const dia = diaDoEstudio(data) ?? diaInicial
   const inicio = dia.inicio + inicioMin * MINUTO
   const fim = dia.inicio + fimMin * MINUTO
@@ -199,6 +183,17 @@ export function BloqueioPainel({
         onFechar={onFechar}
         titulo={t.bloqueioDeHorario}
         nomeFechar={textos.comum.fechar}
+        // O ⋮ com Excluir no topo, antes do ✕ (DESIGN.md §7b·17), pelas ações da peça (ADR 0006 · D12)
+        acoes={
+          abertura.tipo === 'alterar' && podeExcluir ? (
+            <MenuAcoes
+              nome={t.opcoes}
+              gatilho="icone"
+              alinhar="fim"
+              itens={[{ id: 'excluir', rotulo: t.excluir, perigo: true, onSelecionar: () => setConfirmarExclusao(true) }]}
+            />
+          ) : undefined
+        }
         rodape={
           <>
             <Botao variante="claro" onClick={onFechar}>
@@ -210,18 +205,7 @@ export function BloqueioPainel({
           </>
         }
       >
-        <form ref={formulario} id={idFormulario} className="agenda-bloqueio" onSubmit={(e) => void salvar(e)}>
-          {abertura.tipo === 'alterar' && podeExcluir && topo
-            ? createPortal(
-                <MenuAcoes
-                  nome={t.opcoes}
-                  gatilho="icone"
-                  alinhar="fim"
-                  itens={[{ id: 'excluir', rotulo: t.excluir, perigo: true, onSelecionar: () => setConfirmarExclusao(true) }]}
-                />,
-                topo,
-              )
-            : null}
+        <form id={idFormulario} className="agenda-bloqueio" onSubmit={(e) => void salvar(e)}>
           {unica ? (
             <CampoSoLeitura rotulo={t.profissional} obrigatorio valor={unica.nome} motivo={t.soASuaAgenda} />
           ) : (
@@ -243,8 +227,8 @@ export function BloqueioPainel({
             }}
           />
           <div className="agenda-bloqueio__horas">
-            <CampoHorario rotulo={t.inicio} opcoes={inicios} valor={String(inicioMin)} onEscolher={escolherInicio} />
-            <CampoHorario rotulo={t.fim} opcoes={fins} valor={String(fimMin)} onEscolher={(v) => setFimMin(Number(v))} />
+            <CampoHorario rotulo={t.inicio} obrigatorio opcoes={inicios} valor={String(inicioMin)} onEscolher={escolherInicio} />
+            <CampoHorario rotulo={t.fim} obrigatorio opcoes={fins} valor={String(fimMin)} onEscolher={(v) => setFimMin(Number(v))} />
           </div>
           <p className="ds-so-leitor" aria-live="polite">
             {anuncio}
@@ -294,87 +278,4 @@ export function dadosDaAbertura(abertura: AberturaDoPainel): DadosDoBloqueio | n
     fim: horaDoMomento(abertura.fim),
     motivo: abertura.motivo,
   }
-}
-
-/**
- * Início e Fim: um botão de seleção, como os outros campos em pílula com ▾ (DESIGN.md §8), que abre a lista de
- * horários do §7b·14 (a peça lista-horarios). Esc ou tocar fora fecha e devolve o foco; escolher fecha.
- * PONTO A MUDAR: é composição desta tela; o lugar certo é uma peça "campo de horário" em src/app/ui/.
- */
-function CampoHorario({
-  rotulo,
-  opcoes,
-  valor,
-  onEscolher,
-}: Readonly<{ rotulo: string; opcoes: readonly OpcaoHorario[]; valor: string; onEscolher: (valor: string) => void }>) {
-  const id = useId()
-  const [aberto, setAberto] = useState(false)
-  const raiz = useRef<HTMLDivElement>(null)
-  const botao = useRef<HTMLButtonElement>(null)
-  const atual = opcoes.find((o) => o.valor === valor)
-
-  useEffect(() => {
-    if (!aberto) return
-    raiz.current?.querySelector<HTMLElement>('[role="option"][tabindex="0"]')?.focus()
-    function fora(evento: MouseEvent) {
-      if (raiz.current && !raiz.current.contains(evento.target as Node)) setAberto(false)
-    }
-    document.addEventListener('mousedown', fora)
-    return () => document.removeEventListener('mousedown', fora)
-  }, [aberto])
-
-  function fechar() {
-    setAberto(false)
-    botao.current?.focus()
-  }
-
-  return (
-    <div className="ds-campo agenda-horario" ref={raiz}>
-      <span id={`${id}-rotulo`} className="ds-campo__rotulo">
-        {rotulo}
-        <span className="ds-campo__obrigatorio" aria-hidden="true">
-          {' *'}
-        </span>
-      </span>
-      <span className="ds-campo__caixa">
-        <button
-          ref={botao}
-          type="button"
-          id={`${id}-valor`}
-          className="ds-campo__controle ds-campo__controle--com-icone agenda-horario__botao"
-          aria-haspopup="listbox"
-          aria-expanded={aberto}
-          aria-labelledby={`${id}-rotulo ${id}-valor`}
-          onClick={() => setAberto((a) => !a)}
-        >
-          {atual?.rotulo ?? ''}
-        </button>
-        <Icone nome={aberto ? 'chevron-up' : 'chevron-down'} tamanho="18" className="ds-campo__icone-fim" />
-      </span>
-      {aberto ? (
-        <div
-          className="ds-menu__lista agenda-horario__lista"
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') {
-              e.preventDefault()
-              e.stopPropagation()
-              fechar()
-            } else if (e.key === 'Tab') {
-              setAberto(false)
-            }
-          }}
-        >
-          <ListaHorarios
-            nome={rotulo}
-            opcoes={opcoes}
-            valor={valor}
-            onEscolher={(v) => {
-              onEscolher(v)
-              fechar()
-            }}
-          />
-        </div>
-      ) : null}
-    </div>
-  )
 }
