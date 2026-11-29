@@ -219,7 +219,9 @@ Depois da correção, eu confiro de novo só K1 a K8 (E16·2).
 - O texto do Painel do dono (artefato): não abri.
 - O molde e os papéis como texto: a revisão é do Gerente (e do Documentador, no `gerente-projeto.md`).
 
-### Documentador · gerente-projeto.md · rodada 2
+---
+
+## Documentador · gerente-projeto.md · rodada 2
 
 Papel: Documentador · Norma: Diátaxis · rodada 2 · 29/11/2026 · commit revisado `b3fe990` (último commit do arquivo:
 `412cf0e`). Conferi de novo D1 a D4 com `git diff c9b062c b3fe990 -- .claude/agents/gerente-projeto.md`.
