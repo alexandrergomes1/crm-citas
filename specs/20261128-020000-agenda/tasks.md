@@ -41,6 +41,9 @@
   contra data no fuso da máquina; T8 e T15 com a janela de `dia` e Início e o Fim até 2100-01-01T00:00; T14 com a conversão do
   texto do `timestamp` e a leitura `inicio >= dia and inicio < dia + 1`; T17 com a ida e volta e o 23:45–24:00; T18 com
   a linha da lista de blocos do `i18n.test.ts`.
+- **Revisões da construção (29/11/2026; código T24 2ª parte e design T27 2ª rodada):** T19 com `CampoHorario` em
+  `lista-horarios`, `acoes` em `Painel`/`Folha`, `Erro` sem frase, `dataLonga`/`dataPorExtenso` com `semAno` e
+  maiúscula, nota embaixo do nome e pílula do agora; T21 com a tela que só compõe essas peças.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -154,7 +157,14 @@
   **`lista-horarios`** (peça nova, §7b·14), ajustes em `campos` (campo só leitura) e `botao` (atalho de 36, lupa
   esmaecida), **`MenuAcoes` estendido em `camadas.tsx`/`.css`** (gatilho preto para "+ Adicionar ▾", item com a nota
   "em desenvolvimento" e abertura por um gatilho de fora, com `aberto`, `onFechar` e a âncora; ADR 0006 · D12) e **`icone.tsx` com `menu`, `list-ordered`, `calendar-range` e `check`**
-  (`DESIGN.md` §5); com `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`.
+  (`DESIGN.md` §5); com `componentes.test.tsx`, `app.css`, vitrine e `e2e/vitrine.spec.ts`. **Das revisões de 29/11
+  (`plan.md` §5.6; D12):** **`CampoHorario`** em `lista-horarios.tsx`/`.css` (trazido de `bloqueio-painel.tsx`; estilo
+  `.ds-campo-horario*`; teste dos atributos e e2e da vitrine: abre, Esc fecha com o foco de volta, tocar fora fecha,
+  escolher fecha; quadro na vitrine); **`acoes?` em `Painel` e `Folha`** (`camadas.tsx`/`.css`, antes do ✕; teste da
+  ordem); **`Erro` com `frase` opcional** (`estados.tsx`; teste sem `ds-estado__frase`); **`dataLonga`** em
+  `campos.tsx` ao lado de `dataPorExtenso`, as duas com `{ semAno }` e a primeira letra em maiúscula, e o `SeletorData`
+  sem `semOAno` (testes em pt, es-ES e en); nota "em desenvolvimento" **embaixo do nome** no `MenuAcoes`; na
+  `grade-agenda`, a pílula do agora **não cobre** o rótulo da hora cheia (o rótulo na linha dele, a pílula logo abaixo).
 - [ ] **T19a** · **Botão do meio em todo o app (E60·2; `plan.md` §5.6; ADR 0006 · D18):** em `src/app/ui/estrutura.tsx`
   e `estrutura.css`, trocar o `Agendar` pelo `BotaoAdicionar`: círculo 52 `--ink`, só o ícone `calendar-plus`, sem nome
   escrito, `aria-label="Adicionar"` (texto do bloco `navegacao`), `aria-haspopup="dialog"`, `aria-expanded`; `BarraBaixo`
@@ -189,7 +199,11 @@
   "Dia ▾" e lupa "em desenvolvimento" (CA-16); ⋮ e entradas de bloqueio pelos booleanos `pode` de cada coluna (RF-11).
   Nenhum botão "Novo" sozinho nem "Agendar". RF-13 teclado, RF-15, RF-23 e RF-24 (E72·1·A); "Sem nome" com `user` (E71·3·A); horário vazio com canto
   10 (E71·1·B); janelinha só com o título (E71·2·A); aviso do teto de colunas; cada um depois de gravado na spec e no
-  `DESIGN.md`.
+  `DESIGN.md`. **A tela só compõe (29/11; D12):** Início e Fim pelo `CampoHorario`; o ⋮ do bloqueio por `acoes` do
+  `Painel`/`Folha` (saem `querySelector`, `insertBefore`, `createPortal` e `useLayoutEffect` do cabeçalho); erro só com
+  o título e "Tentar de novo" (`Erro` sem `frase`); subtítulo por `dataLonga(..., { semAno: true })` de `campos.tsx`
+  (sai a `dataLonga` de `agenda.tsx`); saem de `agenda.css` `.agenda-horario*`, `.agenda-bloqueio__opcoes` e
+  `.agenda__erro .ds-estado__frase:empty`.
 - [ ] **T22** · `e2e/preparo-global.ts` (contas com nome fictício), `e2e/agenda.spec.ts` (CA-05 inteiro como no
   `plan.md` §7, **inclusive o botão Equipe ausente para a profissional e para a dona que é a única coluna** (L2), M =
   colunas que a pessoa pode ver (R5), a profissional que escondeu a própria coluna continua vendo-a (R6), a escolha do

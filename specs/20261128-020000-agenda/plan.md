@@ -42,6 +42,13 @@
 - **Lacunas achadas na construção das telas (29/11/2026; decisões técnicas):** `agenda.dia.ler` devolve o `fuso` da
   empresa, lido do `ctx.fuso` (§5.3; ADR 0006 · D2); `e2e/escolher-estudio.spec.ts` no §10 só para o endereço `/agenda`;
   `MenuAcoes` estendido com gatilho preto e item "em desenvolvimento", e a cópia `MenuComNota` sai (§5.6, §10; D12).
+- **Revisões da construção, código T24 2ª parte e design T27, 2ª rodada (29/11/2026; decisões técnicas):** a peça
+  **`CampoHorario`** sai de `bloqueio-painel.tsx` para `src/app/ui/lista-horarios.tsx`/`.css` (N1); **`Painel` e `Folha`
+  ganham `acoes`** no cabeçalho, antes do ✕, e sai o ⋮ posto no DOM (N2); **`Erro` com `frase` opcional**, e a regra
+  `.ds-estado__frase:empty` sai de `agenda.css` (ressalva d, R3); **`dataLonga`** vai para `campos.tsx`, ao lado de
+  `dataPorExtenso`, as duas com `semAno` e começando com maiúscula (R4, ressalva a); nota "em desenvolvimento" do
+  `MenuAcoes` embaixo do nome; a pílula do agora não cobre a hora cheia (`grade-agenda`, já no §10) (§5.6, §6, §10; ADR
+  0006 · D12).
 - **Respostas do dono de 28/11/2026 (E71·1·B, E71·2·A, E71·3·A, E71·4·B com ajuste, "sim à ficha", E72·1·A,
   E72·2·A):** §3.1 solto; lista de horários com uma entrada por hora local também no dia de 25 h, valendo a 1ª
   passagem (§5.2, §5.3; ADR 0006 · D15); CA-17 em vigor; ADRs 0006 e 0021 "Aceito".
@@ -468,12 +475,24 @@ recusado com `entrada_invalida`.
     bolinha 24 e nome de exibição (·3); cartões do agendamento e do bloqueio em `--btn` canto 10 com os três conteúdos
     por duração (·4); altura mínima 44/40, no máximo 3 lado a lado e o cartão "+N" (·5); linha de aviso do teto com
     `circle-alert` (·8); linha do "agora" em `--id` (·12); horário vazio escolhido com 1 h em `--btn` e o anel do
-    escolhido (·13; canto: depende do dono, §3.1).
-  - `seletor-data.tsx` e `.css`: data como botão ▾ (celular) e em pílula com calendário (§7b·6).
+    escolhido (·13; canto 10, E71·1·B). **A pílula da hora do agora nunca cobre o rótulo da hora cheia:** o rótulo
+    fica na linha dele e a pílula logo abaixo (achado Bloqueia da T27, 2ª rodada; é desta peça, não da página).
+  - `seletor-data.tsx` e `.css`: data como botão ▾ (celular) e em pílula com calendário (§7b·6). O texto sem o ano
+    vem de `dataPorExtenso(..., { semAno: true })` (`campos.tsx`); sai o `semOAno`, que cortava o texto no último
+    espaço.
   - `lista-horarios.tsx` e `.css`: lista de horários de 15 em 15 min, itens 44, o atual com fundo `--btn`, forte e
-    `check` (§7b·14). Peça nova porque `CampoSelecao` é `<select>` nativo.
+    `check` (§7b·14). Peça nova porque `CampoSelecao` é `<select>` nativo. **No mesmo arquivo, a peça `CampoHorario`**
+    (o campo Início/Fim, N1 da T24): rótulo com a marca de obrigatório, botão em pílula com ▾ (`aria-haspopup="listbox"`,
+    `aria-expanded`, nome = rótulo + valor por `aria-labelledby`) que abre a `ListaHorarios` flutuante; abrir põe o foco
+    no horário atual; Esc e escolher fecham e devolvem o foco ao botão; tocar fora fecha; Tab fecha e segue a ordem.
+    Propriedades: `rotulo`, `obrigatorio`, `opcoes`, `valor`, `onEscolher`. Reusa as classes `ds-campo*` de
+    `campos.css` e `ds-menu__lista` de `camadas.css`; o estilo `.agenda-horario*` de `agenda.css` vira
+    `.ds-campo-horario*` em `lista-horarios.css`. Prova: `componentes.test.tsx` (atributos, obrigatório, valor à vista) e
+    `e2e/vitrine.spec.ts` (abre, Esc fecha com o foco de volta, tocar fora fecha, escolher fecha), com um quadro na
+    vitrine ao lado da `ListaHorarios`. Fica em `lista-horarios.tsx`, e não em `campos.tsx`, porque o campo e a lista
+    mudam juntos e `campos.tsx` não tem camada flutuante.
 - **Ajustes em peça existente** (só o que o §7b pede): `campos.tsx`/`.css` (campo só leitura, fundo `--page`, sem
-  contorno, com a frase de motivo, §7b·9); `botao.tsx`/`.css` (atalho de motivo em pílula de 36, toque 44, texto 13,
+  contorno, com a frase de motivo, §7b·9; **datas por extenso**, abaixo); `botao.tsx`/`.css` (atalho de motivo em pílula de 36, toque 44, texto 13,
   §7b·15; botão de ícone esmaecido e tocável para a lupa "em desenvolvimento", §7b·16); `estrutura.tsx`/`.css`
   (`BotaoAdicionar`); `icone.tsx` (**`menu`, `list-ordered`, `calendar-range` e `check`** no mapa `nomeados`, os
   ícones da Agenda do `DESIGN.md` §5, mais o comentário do botão do meio). **`MenuAcoes` estendido** em `camadas.tsx`/`.css`
@@ -481,24 +500,52 @@ recusado com `entrada_invalida`.
   abriu, para a posição e para devolver o foco; sem essas propriedades, a peça segue como hoje), usado pelo menu do
   horário vazio da grade no computador, cuja cópia em `paginas/agenda/grade.tsx` sai; e as duas já decididas: gatilho **preto** (a ação principal "+ Adicionar ▾", `DESIGN.md` §5 nível 1) e item com a nota
   **"em desenvolvimento"** ("Novo agendamento", RF-08; `DESIGN.md` §8); serve a "+ Adicionar ▾", Opções e ao menu do
-  horário vazio no computador; a cópia `MenuComNota` de `paginas/agenda/adicionar.tsx` sai. **Reuso sem mudança:** `Folha` (folha "Adicionar", Filtros, menu do horário
-  vazio no celular, ☰ com Modo de ver e Lista de espera, §7b·11), `Painel`/`Folha` (bloqueio, §7b·17), `LinhaQueAbre`
+  horário vazio no computador; a cópia `MenuComNota` de `paginas/agenda/adicionar.tsx` sai. **No item "em
+  desenvolvimento", a nota fica embaixo do nome**, na linha de baixo, alinhada ao nome (nunca ao lado, que quebra em
+  duas colunas apertadas no menu do horário vazio e no "+ Adicionar ▾"; ressalva da T27, 2ª rodada), em todo menu
+  que usa a peça; muda o item em `camadas.tsx` e `.ds-menu__nota` em `camadas.css`.
+  **`Painel` e `Folha` com ações no cabeçalho** (N2 da T24): `FolhaPainelProps` ganha `acoes?: ReactNode`, que a
+  `Camada` desenha dentro de `.ds-camada__cabecalho`, depois do título e **antes do ✕** (ordem do §7b·17: ⋮ e depois
+  ✕), num `.ds-camada__acoes` de `camadas.css`; sem `acoes`, nada muda; a `Janelinha` não recebe. A tela passa o ⋮
+  (`MenuAcoes` com Excluir) por `acoes`; saem de `bloqueio-painel.tsx` o `querySelector('.ds-camada__cabecalho')`, o
+  `insertBefore`, o `createPortal` e o `useLayoutEffect` que montavam o lugar, e de `agenda.css` a
+  `.agenda-bloqueio__opcoes`. Motivo: a tela mexia na estrutura interna de uma peça do design system, que pode mudar
+  sem aviso (ADR 0004; dívida D24 do ADR 0018). Prova: `componentes.test.tsx` (as ações saem antes do ✕ no cabeçalho;
+  sem `acoes`, o cabeçalho igual ao de hoje).
+  **`Erro` com `frase` opcional** (ressalva d da T27 e R3 da T24): `ErroProps.frase?: string`; sem frase, o `<p
+  class="ds-estado__frase">` não é desenhado; com frase, igual a hoje. A Agenda passa só o título ("Não foi possível
+  carregar a agenda") e "Tentar de novo", sem `frase=""`, e sai de `agenda.css` a regra `.agenda__erro
+  .ds-estado__frase:empty`. Motivo: o `DESIGN.md` §8 pede no erro "o que houve e 'Tentar de novo'", e o título já diz o
+  que houve; parágrafo vazio no HTML é ruído para o leitor de tela e a regra na página esconderia por fora uma parte da
+  peça (ADR 0004). A decisão de mostrar só o título é do Revisor de design, pelo `DESIGN.md`. Prova:
+  `componentes.test.tsx` (sem frase, nenhum `ds-estado__frase`).
+  **Datas por extenso, um lugar só** (R4 da T24 e ressalva a da T27): em `campos.tsx`, ao lado de `dataPorExtenso`
+  (curta: "Sáb, 28 nov 2026"), entra **`dataLonga`** (longa: "Sábado, 28 de novembro de 2026"), trazida de
+  `paginas/agenda/agenda.tsx`; as duas recebem `(iso, idioma, opcoes?: { semAno?: boolean })`, contam em UTC pelo
+  `Intl.DateTimeFormat` e **devolvem a primeira letra em maiúscula** (`toLocaleUpperCase(idioma)`): é o começo do
+  rótulo de um controle. Assim o botão ▾ e a pílula da barra (`SeletorData`, `semAno`), o campo Data do bloqueio
+  (`CampoData`) e o subtítulo do computador (`dataLonga(..., { semAno: true })`) começam com maiúscula ("Sáb, 28 nov")
+  sem regra na página. Sem `semAno`, o ano fica, como hoje. A página não formata data com `Intl` (ADR 0006 · D12: a
+  página só compõe). Prova: `componentes.test.tsx` (pt, es-ES e en, com e sem ano; texto inválido → vazio); os
+  `expect` de hoje com "sex, 4 dez 2026" passam a "Sex, 4 dez 2026".
+  **Reuso sem mudança:** `Folha` (folha "Adicionar", Filtros, menu do horário
+  vazio no celular, ☰ com Modo de ver e Lista de espera, §7b·11), `LinhaQueAbre`
   com `valor` ("6 de 7", §7b·10), `Janelinha`, `Aviso`, `Caixinha` (Equipe, §7b·7), `Carregando`, `EstadoVazio`,
-  `SemResultado`, `Erro`.
+  `SemResultado`.
 - **Ícone do botão Equipe (E60·4; E70·3·A responde a E63):** em `src/app/paginas/agenda/barra.tsx` (e no estado "sem
   profissional"), o ícone vem de uma constante única `ICONE_EQUIPE = 'users'`. `user-group` não entra.
 - **Tela** em `src/app/paginas/agenda/`:
 
 | Arquivo | O que tem |
 |---|---|
-| `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; **sem "+ Adicionar" no topo do celular na Agenda**, RF-25, E72·2·A), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`) |
+| `agenda.tsx` | composição: barra do topo com **+ Adicionar ▾** (1440) ou cabeçalho e barra de baixo com o botão do meio (390; **sem "+ Adicionar" no topo do celular na Agenda**, RF-25, E72·2·A), barra da grade, grade, estados; lê e limpa o pedido "abrir bloqueio" do layout (não entrega opções à folha); estado "sem profissional" com "Ver equipe" em botão claro `--btn` (`Botao variante="claro"`, `DESIGN.md` §8); "Limpar filtros" e "Tentar de novo" já são claros em `SemResultado` e `Erro`; "Bloquear horário" do vazio segue com contorno (`EstadoVazio`); erro só com o título e "Tentar de novo" (`Erro` sem `frase`); subtítulo do computador por `dataLonga(..., { semAno: true })` de `campos.tsx` (nenhuma formatação de data com `Intl` na página) |
 | `barra.tsx` | Hoje, setas, data, Dia ▾ (só Dia; os outros "em desenvolvimento", CA-16), **Equipe N de M com `ICONE_EQUIPE` e o nome, só quando a pessoa vê mais de uma coluna** (E70·4·A, pergunta da ficha T7, spec §12; `DESIGN.md` §6), Filtros ▾ com contador, Lista de espera e Opções (Exportar e Imprimir "em desenvolvimento"); no celular, a lupa esmaecida tocável "em desenvolvimento" |
 | `adicionar.tsx` | **+ Adicionar ▾** do computador pelo `MenuAcoes` com gatilho preto e o item "em desenvolvimento" (`aria-haspopup="menu"`; sem cópia local da peça), com a mesma constante de opções da folha "Adicionar" (`src/app/paginas/adicionar.tsx`): "Novo agendamento" ("em desenvolvimento" até o Agendamento) e "Bloquear horário" (escondido sem coluna com `pode.criar`). Nenhum botão com o nome "Novo" (E60·5) |
 | `grade.tsx` | grade pela peça `grade-agenda` na **faixa 08:00–20:00 que se alarga** (`faixaVisivel`) e com a `rolagemInicial` (§3.2); linha do "agora" em `--id` na coluna de hoje (RF-14, D17); horário vazio com menu por toque, Enter e Espaço (RF-13), "HH:MM · nome" no topo, escondido onde a coluna não tem `pode.criar`; ⋮ escondido pelo `pode.editar`/`pode.remover` da coluna; teclas a mais (↑/↓, Esc) só quando estiverem na spec (§3.1); o menu do horário vazio no computador é o `MenuAcoes` aberto de fora (sem cópia local); `quartoLivre`/`proximoLivre`/`primeiroLivre` vêm de `src/domain/agenda/grade.ts` |
-| `bloqueio-painel.tsx` | criar e alterar: `Painel` (1440) ou `Folha` (390); início e fim pela peça `lista-horarios` com as opções de `horariosDoDia`, sem campo de digitar; nasce com 1 h e o fim acompanha (`fimSugerido`); atalhos Almoço · Folga · Reunião · Curso · Pessoal preenchem o motivo; com `proprios`, profissional só a própria pessoa (campo só leitura); Excluir no ⋮ com `Janelinha` e `Aviso` com "Desfazer"; o campo Profissional segue `criarSoNaPropria` da resposta (verdadeiro: preso à coluna com `pode.criar`; falso: vazio e obrigatório, também numa empresa com uma coluna só), nunca a quantidade de colunas (RF-23) |
+| `bloqueio-painel.tsx` | criar e alterar: `Painel` (1440) ou `Folha` (390); início e fim pela peça **`CampoHorario`** de `lista-horarios.tsx` com as opções de `horariosDoDia`, sem campo de digitar e sem cópia local do campo; nasce com 1 h e o fim acompanha (`fimSugerido`); atalhos Almoço · Folga · Reunião · Curso · Pessoal preenchem o motivo; com `proprios`, profissional só a própria pessoa (campo só leitura); Excluir no ⋮, passado ao `Painel`/`Folha` por `acoes` (nenhum `querySelector`, `insertBefore` nem `createPortal` no cabeçalho da camada), com `Janelinha` e `Aviso` com "Desfazer"; o campo Profissional segue `criarSoNaPropria` da resposta (verdadeiro: preso à coluna com `pode.criar`; falso: vazio e obrigatório, também numa empresa com uma coluna só), nunca a quantidade de colunas (RF-23) |
 | `filtros.tsx` | `Painel`/`Folha`: status e bloqueio, contador de filtros ligados, "Limpar filtros" (RF-06) |
 | `equipe.tsx`, `equipe-guardada.ts` | escolha de colunas (**M = colunas que a pessoa pode ver**, R5) com `Caixinha`; `equipe-guardada.ts` lê e grava no armazenamento local só os identificadores escondidos, por estúdio (o servidor ignora a lista com M ≤ 1, R6), e é lido pelo `loader` (D3, D5); mudou a escolha → guarda e `router.invalidate()` |
-| `agenda.css` | só `var(--...)` |
+| `agenda.css` | só `var(--...)` e só a disposição da tela; nenhuma regra que mude por dentro uma peça do design system (saem `.agenda-horario*`, `.agenda-bloqueio__opcoes` e `.agenda__erro .ds-estado__frase:empty`) |
 | `agenda.test.tsx` | `renderToString`: uma só ação preta ("+ Adicionar ▾" ou o botão do meio); nenhum botão com o nome "Novo" sozinho nem "Agendar"; "Equipe" ausente com uma coluna só; status com nome acessível; nenhum campo de digitar hora; nenhum texto fixo fora do arquivo de idioma; nome de exibição no topo da coluna, nunca o e-mail; Profissional vazio e obrigatório com `criarSoNaPropria` falso e uma coluna só, e preso à própria com `criarSoNaPropria` verdadeiro |
 
 - **Idiomas (RNF-05):** bloco `agenda` em `src/app/i18n/{pt,es,en}.ts` (textos, atalhos de motivo, frases dos códigos
@@ -516,7 +563,7 @@ recusado com `entrada_invalida`.
   tela avisa (RN-08) e "Escolha menos pessoas em Equipe" reduz de fato a leitura.
 - **Teto de idas ao banco no trabalho (D3):** leitura do dia ≤ 2 (colunas, bloqueios); gravação 1 leitura + 1 gravação;
   contadas no teste pelo `fetch` falso (§5.3).
-- **Erro:** "Tentar de novo" refaz o `loader`. **Carregando:** `Carregando` de `src/app/ui/estados.tsx` (0,3 s).
+- **Erro:** só o título e "Tentar de novo" (`Erro` sem `frase`, §5.6); "Tentar de novo" refaz o `loader`. **Carregando:** `Carregando` de `src/app/ui/estados.tsx` (0,3 s).
 
 ## 7. Testes de tela (Playwright, projetos `celular` 390 e `computador` 1440)
 Dados fictícios no banco **local**. Contas (dona, recepção, duas profissionais, estúdios A e B, com nome de exibição
@@ -586,17 +633,20 @@ contas, se o teste pedir).
 blocos `agenda` e `navegacao`) · `src/app/i18n/i18n.test.ts` (só a linha da lista de blocos) · `src/app/paginas/inicio.tsx` e `inicio.test.tsx` (apagar; hoje só `_app/index.tsx` os usa) ·
 `e2e/inicio.spec.ts`.
 
-**Design system (só peças do `DESIGN.md` §5, §7b e §8b; ADR 0006 · D12):** `src/app/ui/grade-agenda.tsx` e `.css` ·
-`src/app/ui/seletor-data.tsx` e `.css` · `src/app/ui/lista-horarios.tsx` e `.css` (§7b·14) ·
+**Design system (só peças do `DESIGN.md` §5, §7b e §8b; ADR 0006 · D12):** `src/app/ui/grade-agenda.tsx` e `.css`
+(inclusive a pílula do agora que não cobre a hora cheia) · `src/app/ui/seletor-data.tsx` e `.css` (inclusive o texto
+sem o ano por `dataPorExtenso`) · `src/app/ui/lista-horarios.tsx` e `.css` (§7b·14, **com a peça `CampoHorario`**) ·
 `src/app/ui/componentes.test.tsx` · `src/app/estilos/app.css` (só os `@import`) · **botão do meio em todo o app (E60·2,
 E70·2·A, D18):** `src/app/ui/estrutura.tsx` e `estrutura.css` (`Agendar` sai, `BotaoAdicionar` entra, `BarraBaixo` com
 `adicionar`) · `src/app/ui/icone.tsx` (**os ícones da Agenda do `DESIGN.md` §5: `menu`, `list-ordered`,
 `calendar-range` e `check`**, e o comentário do botão do meio) · `src/app/paginas/vitrine.tsx` (quadro RC-5, barra de
 exemplo e as peças novas) · `vitrine-dados.ts` · `vitrine.css` (se a vitrine pedir) · `e2e/vitrine.spec.ts` (linhas do
-RC-5 e das peças novas) · `src/app/ui/campos.tsx` e `campos.css` (só o campo só leitura, §7b·9) · `src/app/ui/botao.tsx`
+RC-5, das peças novas e do `CampoHorario`) · `src/app/ui/campos.tsx` e `campos.css` (só o campo só leitura, §7b·9, e as
+datas por extenso: `dataPorExtenso` e `dataLonga` com `semAno` e maiúscula no começo) · `src/app/ui/botao.tsx`
 e `botao.css` (só o atalho de motivo de 36, §7b·15, e o botão de ícone esmaecido da lupa, §7b·16) · `src/app/ui/camadas.tsx` e `camadas.css` (só as três
-variantes do `MenuAcoes`: gatilho preto, item "em desenvolvimento" e abrir por gatilho de fora; D12) · (se o §7b pedir) `src/app/ui/estados.tsx` e
-`estados.css` · `src/app/estilos/tokens.css` e
+variantes do `MenuAcoes`: gatilho preto, item "em desenvolvimento" com a nota embaixo do nome e abrir por gatilho de
+fora; e a propriedade `acoes` de `Painel` e `Folha`, desenhada antes do ✕; D12) · `src/app/ui/estados.tsx` (só a
+`frase` opcional do `Erro`) · (se o §7b pedir) `estados.css` · `src/app/estilos/tokens.css` e
 `src/app/ui/tokens.test.ts` (só se o `DESIGN.md` ganhar token novo; `--id` e `--d-agendar` já existem e não mudam) ·
 `src/app/paginas/sua-conta.tsx` e `sua-conta.css` (se o `DESIGN.md` mudar o lugar de Sua conta).
 
@@ -670,5 +720,11 @@ fica como está; vale o ADR 0021).
 - `membros_ler` deixa todo membro ler o nome de exibição das colegas direto no banco; hoje a API direta está barrada
   pela chave do servidor (ADR 0018 · D16) e o servidor não manda as outras colunas com `proprios`. Se o item 6a ou a
   Equipe abrirem acesso direto, rever.
+- **Revisões da construção de 29/11 (§5.6):** o `DESIGN.md` §8 diz que, na função que não existe, "o texto ao lado diz
+  'em desenvolvimento'", e o `camadas.css` de hoje lê "ao lado" como na mesma linha; a nota embaixo do nome vem da
+  ficha aprovada ("sim à ficha") e da ressalva do Revisor de design. Se o Designer de produto não gravar no §8 que, no
+  menu, a nota fica na linha de baixo, a construção segue uma ressalva e não o `DESIGN.md`. O mesmo vale para a data
+  que começa com maiúscula nos controles: não achei a regra escrita no `DESIGN.md`. Não verificado: como o `Intl` do
+  Node e do Chromium escreve `weekday: 'short'` em es-ES e en (ponto final, maiúscula), que os testes da peça provam.
 - Numeração: ADR 0007 e os pgTAP `120_` a `160_` podem colidir com specs do núcleo em branches paralelas; o
   Documentador confere no PR.
