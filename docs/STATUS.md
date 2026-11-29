@@ -22,7 +22,8 @@
   `feat/agenda` (as 8 linhas copiadas, uma vez só) e o parágrafo "Regra" de §Como continuar da `previas`.
 - **Revisão desta conversa:** [`docs/auditorias/conversas/2026-11-29-sessao-7dZ.md`](https://github.com/alexandrergomes1/crm-citas/blob/feat/agenda/docs/auditorias/conversas/2026-11-29-sessao-7dZ.md)
   (8 falas conferidas, 2 faltavam e foram gravadas, 2 pendências do dono). Revisão do fechamento pelo Gerente de
-  projeto: pendente.
+  projeto: 1ª conferência **Bloqueia** pelo item d (a linha "Regra de conversa grande" sai da fila, ADR 0026 caso A,
+  E75·A; tirada em `b174861`), com as ressalvas a e c; **2ª conferência pendente**. O prompt não sai antes dela.
 - **E74 e E75·A respondidas** (28/11): E74 substitui a leitura da 1ª passagem registrada na E71·4·B (hora de parede
   fixa, todo dia com 24 h; ponto da Agenda abaixo); E75·A: o PR da regra de conversa grande entra antes da Agenda
   (ponto dessa regra abaixo). Falas em
