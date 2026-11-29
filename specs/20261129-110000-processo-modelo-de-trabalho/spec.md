@@ -6,10 +6,9 @@
   **Norma:** IEEE 29148 e BABOK
 - **Em dia com:** E81·3·A (29/11/2026)
 - **Status:** Approved
-- **Aprovação do dono:** "E77a: o que quero é que façamos como uma empresa física…" · "E79·1·A, E79·2·A, E79·3·A" ·
-  "E80·1·A, E80·2·A, E80·3·A" · 29/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · gravado pelo
-  Analista de requisitos (E16·3). O conteúdo desta spec é o das opções que o dono escolheu; nada além delas vira
-  requisito sem nova fala do dono.
+- **Aprovação do dono:** "E77a: o que quero é que façamos como uma empresa física…" · "E79·1·A, E79·2·A, E79·3·A" · "E80·1·A, E80·2·A, E80·3·A" · 29/11/2026 · https://claude.ai/code/session_018cV8b7dZ8LuQJTZX4sMo68 · gravado pelo Analista de requisitos (E16·3)
+- **Escopo da aprovação:** o conteúdo desta spec é o das opções que o dono escolheu; nada além delas vira requisito
+  sem nova fala do dono.
 - **Aprovação do merge:** (pendente — com o dono)
 - **Fontes (só leitura):** na `origin/fix/agenda-vazio-sem-bloquear`: `docs/decisoes/2026-11-27-fundacao.md`, linhas
   "Pergunta do dono (telas antes de construir? sprint?)" (l. 193), E77·A (l. 194), E78 (l. 195), E79·1·A a E79·3·A
