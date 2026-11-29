@@ -1,4 +1,6 @@
 // Dia do estúdio na hora de parede (RN-01, RN-02, RF-01, RF-02, RF-14; E74; ADR 0006 · D2, D15; CA-01).
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   JANELA_PRIMEIRO_DIA,
@@ -22,7 +24,13 @@ import type { DiaDoEstudio } from './tipos'
 
 /** Momento local a partir do texto sem fuso. */
 const m = (texto: string) => lerMomento(texto)!
-const z = (iso: string) => Date.parse(iso)
+/** Instante UTC real (ms) de `AAAA-MM-DDTHH:MM:SS[.mmm]Z`, só com Date.UTC (sem ler texto de data pelo motor). */
+function z(iso: string): number {
+  const p = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{3}))?Z$/.exec(iso)
+  if (!p) throw new Error(`instante fora da forma: ${iso}`)
+  const n = p.slice(1).map((v) => Number(v ?? 0))
+  return Date.UTC(n[0]!, n[1]! - 1, n[2]!, n[3]!, n[4]!, n[5]!, n[6]!)
+}
 const HORA = 3_600_000
 
 function dia(data: string): DiaDoEstudio {
@@ -183,5 +191,32 @@ describe('texto do momento, sem fuso (E74)', () => {
     const d = dia('2026-06-01')
     expect(rotuloNoDia(m('2026-06-01T09:45:00'), d)).toBe('09:45')
     expect(rotuloNoDia(d.fim, d)).toBe('24:00')
+  })
+})
+
+describe('sem data lida pelo fuso da máquina (ressalva do Revisor de código, E74)', () => {
+  // Proibido em src/domain/agenda: construir data a partir de texto, ler texto de data pelo motor e os métodos que usam
+  // o fuso da máquina. Só inteiros, texto, Date.UTC e getUTC*.
+  const PROIBIDOS: [RegExp, string][] = [
+    [/new Date\(\s*['"`]/, 'Date construída de texto'],
+    [/\bDate\.parse\(/, 'leitura de texto de data pelo motor'],
+    [/\.(get|set)(FullYear|Month|Date|Day|Hours|Minutes|Seconds|Milliseconds|TimezoneOffset|Year)\(/, 'método no fuso da máquina'],
+    [/\.toLocale(String|DateString|TimeString)\(/, 'texto no fuso da máquina'],
+  ]
+  const pasta = import.meta.dirname
+  const arquivos = readdirSync(pasta).filter((nome) => nome.endsWith('.ts'))
+
+  it('a pasta tem os arquivos da Agenda', () => {
+    expect(arquivos).toEqual(expect.arrayContaining(['dia.ts', 'horarios.ts', 'bloqueio.ts', 'grade.ts', 'acesso.ts', 'tipos.ts']))
+  })
+
+  it.each(arquivos)('%s não usa data no fuso da máquina', (nome) => {
+    const achados: string[] = []
+    readFileSync(join(pasta, nome), 'utf8')
+      .split('\n')
+      .forEach((linha, i) => {
+        for (const [padrao, motivo] of PROIBIDOS) if (padrao.test(linha)) achados.push(`${nome}:${i + 1} ${motivo}`)
+      })
+    expect(achados).toEqual([])
   })
 })
