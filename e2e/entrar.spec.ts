@@ -16,9 +16,17 @@ function observar(page: Page) {
   return { pedidos, respostas }
 }
 
-/** Abre Sua conta: folha no celular, menu no computador (DESIGN.md §8b). */
+/**
+ * Abre Sua conta: folha no celular, menu no computador (DESIGN.md §8b). Na Agenda, espera antes o carregando da tela
+ * acabar (a tela montada e o anúncio "Carregando a agenda" fora; R8): o toque não cai antes de a tela estar pronta.
+ */
 async function abrirSuaConta(page: Page, celular: boolean) {
   await esperarPagina(page)
+  // "/" leva à Agenda (RF-12 da Agenda): pode ainda estar a caminho
+  if (['/', '/agenda'].includes(new URL(page.url()).pathname)) {
+    await expect(page.locator('.agenda__conteudo')).toBeVisible()
+    await expect(page.locator('.ds-carregando')).toHaveCount(0)
+  }
   await page.getByRole('button', { name: 'Sua conta' }).click()
   const caixa = celular ? page.getByRole('dialog', { name: 'Sua conta' }) : page.getByRole('menu', { name: 'Sua conta' })
   await expect(caixa).toBeVisible()

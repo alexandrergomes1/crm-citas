@@ -44,7 +44,24 @@ export type SituacaoDaLeitura =
   | { readonly situacao: 'erro'; readonly dados: null }
   | { readonly situacao: 'pronta'; readonly dados: DadosDaAgenda }
 
-type Lida = { fonte: Promise<DadosDaAgenda>; dia: string | null; dados: DadosDaAgenda | null }
+/** A última leitura que chegou: de qual promessa, de qual dia e os dados (null = deu erro). */
+export type LeituraChegada = { fonte: Promise<DadosDaAgenda>; dia: string | null; dados: DadosDaAgenda | null }
+
+/**
+ * Situação da tela pela última leitura que chegou e pela pedida agora (`fonte`, `dia`): a pedida chegou → pronta ou
+ * erro; ainda não chegou, no mesmo dia e com dados anteriores → os anteriores (relida depois de gravar, do Equipe ou
+ * do "Tentar de novo" com dados à vista); senão (outro dia, nada ainda, ou erro antes) → carregando.
+ */
+export function situacaoDaLeitura(
+  lida: LeituraChegada | null,
+  fonte: Promise<DadosDaAgenda> | undefined,
+  dia: string | null,
+): SituacaoDaLeitura {
+  if (!fonte || !lida) return { situacao: 'carregando', dados: null }
+  if (lida.fonte === fonte) return lida.dados ? { situacao: 'pronta', dados: lida.dados } : { situacao: 'erro', dados: null }
+  if (lida.dia === dia && lida.dados) return { situacao: 'pronta', dados: lida.dados }
+  return { situacao: 'carregando', dados: null }
+}
 
 /**
  * Situação da leitura do dia: carregando até a leitura chegar, pronta com os dados ou erro. Relida no mesmo dia (depois
@@ -52,7 +69,7 @@ type Lida = { fonte: Promise<DadosDaAgenda>; dia: string | null; dados: DadosDaA
  * carregando.
  */
 export function useLeituraDoDia(leitura: LeituraDaAgenda | undefined): SituacaoDaLeitura {
-  const [lida, setLida] = useState<Lida | null>(null)
+  const [lida, setLida] = useState<LeituraChegada | null>(null)
   const fonte = leitura?.dados
   const dia = leitura?.dia ?? null
   useEffect(() => {
@@ -70,10 +87,7 @@ export function useLeituraDoDia(leitura: LeituraDaAgenda | undefined): SituacaoD
       viva = false
     }
   }, [fonte, dia])
-  if (!fonte || !lida) return { situacao: 'carregando', dados: null }
-  if (lida.fonte === fonte) return lida.dados ? { situacao: 'pronta', dados: lida.dados } : { situacao: 'erro', dados: null }
-  if (lida.dia === dia && lida.dados) return { situacao: 'pronta', dados: lida.dados }
-  return { situacao: 'carregando', dados: null }
+  return situacaoDaLeitura(lida, fonte, dia)
 }
 
 /** "Bloquear horário" à vista: alguma coluna com pode.criar na última leitura do dia (RF-11; D11). */
