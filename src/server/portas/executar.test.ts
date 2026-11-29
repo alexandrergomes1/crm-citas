@@ -289,6 +289,74 @@ describe('executar · modo estudio · ordem das portas (CA-07)', () => {
   })
 })
 
+describe('executar · porta 3 · alcances para a tela (ADR 0006 · D11; plan.md §2.6)', () => {
+  const daAgenda = (permissao: string, passos: string[] = []) =>
+    definicao({ nome: 'agenda.bloqueio.criar', permissao: chave(permissao) }, passos)
+
+  it('ctx.alcances leva cada chave do módulo da ação, pela matriz do código', async () => {
+    const { conexao } = conexaoFalsa({ contexto: { ...contextoA, papel: 'profissional' } })
+    const def = daAgenda('agenda.criar')
+    const resposta = await executar(def, pedido(corpoCerto), infraFalsa(conexao, true, null))
+    expect(resposta.resultado.ok).toBe(true)
+    const [ctx] = vi.mocked(def.trabalho).mock.calls[0]!
+    expect(ctx).toMatchObject({ alcance: 'proprios' })
+    expect((ctx as { alcances: unknown }).alcances).toEqual({
+      'agenda.ver': 'proprios',
+      'agenda.criar': 'proprios',
+      'agenda.editar': 'proprios',
+      'agenda.remover': 'proprios',
+    })
+    expect(Object.isFrozen((ctx as { alcances: object }).alcances)).toBe(true)
+  })
+
+  it('chave ausente na fonte = ausente em alcances (= não pode), e a ação segue pela sua chave', async () => {
+    const { conexao } = conexaoFalsa({ contexto: { ...contextoA, papel: 'recepcao' } })
+    const fonte: FonteDeAlcance = (_s, c) => (c === 'agenda.criar' || c === 'agenda.ver' ? 'todos' : null)
+    const def = daAgenda('agenda.criar')
+    const resposta = await executar(def, pedido(corpoCerto), infraFalsa(conexao, true, fonte))
+    expect(resposta.resultado.ok).toBe(true)
+    const [ctx] = vi.mocked(def.trabalho).mock.calls[0]!
+    expect((ctx as { alcances: unknown }).alcances).toEqual({ 'agenda.ver': 'todos', 'agenda.criar': 'todos' })
+  })
+
+  it.each<[string, FonteDeAlcance]>([
+    ['lança', (_s, c) => {
+      if (c === 'agenda.remover') throw new Error('quebrou')
+      return 'todos'
+    }],
+    ['devolve valor estranho', (_s, c) => (c === 'agenda.remover' ? ('sim' as never) : 'todos')],
+  ])('fonte que %s numa chave que não é a da ação → só essa ausente, a ação segue', async (_nome, fonte) => {
+    const { conexao, passos } = conexaoFalsa()
+    const def = daAgenda('agenda.criar', passos)
+    const resposta = await executar(def, pedido(corpoCerto), infraFalsa(conexao, true, fonte))
+    expect(resposta.resultado.ok).toBe(true)
+    expect(passos).toContain('trabalho')
+    const [ctx] = vi.mocked(def.trabalho).mock.calls[0]!
+    const { alcances } = ctx as { alcances: Record<string, unknown> }
+    expect(alcances).toEqual({ 'agenda.ver': 'todos', 'agenda.criar': 'todos', 'agenda.editar': 'todos' })
+    expect('agenda.remover' in alcances).toBe(false)
+  })
+
+  it('fonte que lança na chave da ação → sem_permissao (a falha fechada da porta 3 não muda)', async () => {
+    const { conexao, passos } = conexaoFalsa()
+    const fonte: FonteDeAlcance = (_s, c) => {
+      if (c === 'agenda.criar') throw new Error('quebrou')
+      return 'todos'
+    }
+    const resposta = await executar(daAgenda('agenda.criar', passos), pedido(corpoCerto), infraFalsa(conexao, true, fonte))
+    expect(resposta.resultado).toEqual({ ok: false, codigo: 'sem_permissao' })
+    expect(passos).not.toContain('trabalho')
+  })
+
+  it('só chaves do módulo da ação: chave do catálogo de teste não puxa as da agenda', async () => {
+    const { conexao } = conexaoFalsa()
+    const def = definicao()
+    await executar(def, pedido(corpoCerto), infraFalsa(conexao))
+    const [ctx] = vi.mocked(def.trabalho).mock.calls[0]!
+    expect((ctx as { alcances: unknown }).alcances).toEqual({ 'teste.criar': 'todos' })
+  })
+})
+
 describe('executar · porta 4 (CA-08)', () => {
   const casos: [string, unknown][] = [
     ['campo a mais', { titulo: 'ok', orgId: ORG_A }],

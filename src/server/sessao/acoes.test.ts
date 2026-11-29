@@ -311,7 +311,7 @@ describe('sessao.ler', () => {
       { pedidoId: PEDIDO, idiomaDoNavegador: 'es', sessao: null, inicial: null, conexao } as never,
       {},
     )
-    expect(lido).toEqual({ comSessao: false, comEstudio: false, idioma: 'es', inicial: null })
+    expect(lido).toEqual({ comSessao: false, comEstudio: false, orgId: null, idioma: 'es', inicial: null })
     expect(conexao.quemE).not.toHaveBeenCalled()
   })
 
@@ -327,7 +327,7 @@ describe('sessao.ler', () => {
       } as never,
       {},
     )
-    expect(lido).toEqual({ comSessao: true, comEstudio: true, idioma: 'en', inicial: 'P' })
+    expect(lido).toEqual({ comSessao: true, comEstudio: true, orgId: ORG_A, idioma: 'en', inicial: 'P' })
     expect(conexao.quemE).not.toHaveBeenCalled()
   })
 
@@ -337,18 +337,36 @@ describe('sessao.ler', () => {
       { pedidoId: PEDIDO, idiomaDoNavegador: 'pt', sessao: contexto(), inicial: null, conexao } as never,
       {},
     )
-    expect(lido).toEqual({ comSessao: true, comEstudio: false, idioma: 'pt', inicial: null })
+    expect(lido).toEqual({ comSessao: true, comEstudio: false, orgId: null, idioma: 'pt', inicial: null })
     expect(conexao.quemE).not.toHaveBeenCalled()
   })
 
-  it('a resposta não leva o e-mail nem outro campo além dos quatro (AGENTS.md §6)', async () => {
+  it('a resposta não leva o e-mail nem outro campo além dos cinco (AGENTS.md §6; ADR 0006 · D10)', async () => {
     const { conexao } = conexaoFalsa()
     const lido = await definicao('sessao.ler').trabalho(
       { pedidoId: PEDIDO, idiomaDoNavegador: 'pt', sessao: contexto({ orgId: ORG_A }), inicial: 'P', conexao } as never,
       {},
     )
-    expect(Object.keys(lido as object).sort()).toEqual(['comEstudio', 'comSessao', 'idioma', 'inicial'])
+    expect(Object.keys(lido as object).sort()).toEqual(['comEstudio', 'comSessao', 'idioma', 'inicial', 'orgId'])
     expect(JSON.stringify(lido)).not.toContain(PESSOA)
+  })
+
+  it('orgId: null sem sessão e sem estúdio escolhido; comEstudio nunca diverge dele (ADR 0006 · D10)', async () => {
+    const casos = [
+      { sessao: null, orgId: null },
+      { sessao: contexto(), orgId: null },
+      { sessao: contexto({ orgId: ORG_A, papel: 'dona' }), orgId: ORG_A },
+      { sessao: contexto({ orgId: ORG_B, papel: 'recepcao' }), orgId: ORG_B },
+    ]
+    for (const caso of casos) {
+      const { conexao } = conexaoFalsa()
+      const lido = (await definicao('sessao.ler').trabalho(
+        { pedidoId: PEDIDO, idiomaDoNavegador: 'pt', sessao: caso.sessao, inicial: null, conexao } as never,
+        {},
+      )) as { orgId: string | null; comEstudio: boolean }
+      expect(lido.orgId).toBe(caso.orgId)
+      expect(lido.comEstudio).toBe(lido.orgId !== null)
+    }
   })
 })
 

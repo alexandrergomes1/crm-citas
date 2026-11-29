@@ -124,12 +124,15 @@ export const entrar = acaoPost.handler(
 )
 
 /**
- * O que a tela sabe da sessão. Único traço pessoal: a inicial do e-mail para a bolinha Sua conta (DESIGN.md §8b),
- * nunca o e-mail inteiro (AGENTS.md §6). `null` sem sessão ou quando o token não traz e-mail.
+ * O que a tela sabe da sessão. A inicial do e-mail, para a bolinha Sua conta (DESIGN.md §8b), é o único traço pessoal,
+ * nunca o e-mail inteiro (AGENTS.md §6); `null` sem sessão ou quando o token não traz e-mail. `orgId` é o identificador
+ * do estúdio escolhido, sem dado pessoal, que a tela manda como `estudioDaTela` (contexto da rota, nunca na URL;
+ * ADR 0006 · D10); `null` sem sessão ou sem estúdio escolhido. `comEstudio` é derivado dele.
  */
 export type SessaoLida = {
   readonly comSessao: boolean
   readonly comEstudio: boolean
+  readonly orgId: string | null
   readonly idioma: Idioma
   readonly inicial: string | null
 }
@@ -137,9 +140,12 @@ export type SessaoLida = {
 /** Trabalho de `sessao.ler`, sem framework, para o teste de unidade. */
 export async function trabalhoDeLerSessao(ctx: ContextoOpcional): Promise<SessaoLida> {
   // A inicial vem da leitura do token da porta 1, entregue no contexto (o token não é lido de novo; nada se guarda).
+  const orgId = ctx.sessao?.orgId ?? null
   return {
     comSessao: ctx.sessao !== null,
-    comEstudio: ctx.sessao?.orgId != null,
+    // Derivado de orgId (ADR 0006 · D10): os dois nunca divergem.
+    comEstudio: orgId !== null,
+    orgId,
     idioma: ctx.sessao?.idioma ?? ctx.idiomaDoNavegador,
     inicial: ctx.sessao === null ? null : ctx.inicial,
   }
