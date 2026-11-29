@@ -229,9 +229,9 @@ test('hora atual: linha do agora em --id, faixa alargada pelo "agora" e rolagem 
 
 test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusado e excluir com "Desfazer" (CA-05, CA-09, CA-15)', async ({ page }, info) => {
   await abrir(page, info, 'agDona', '2031-01-10')
-  // Toque no horário vazio da coluna da Ana às 10:00: menu com "10:00 · Ana Prado"
-  await tocarNaColuna(page, 0, '10:00')
-  await bloquearNoVazio(page, info, '10:00 · Ana Prado')
+  // Toque no horário vazio da coluna da Ana às 15:00 (fora das 09:00–13:00 do estado vazio): menu com "15:00 · Ana Prado"
+  await tocarNaColuna(page, 0, '15:00')
+  await bloquearNoVazio(page, info, '15:00 · Ana Prado')
   const p = painel(page)
   // Só seletor de horários, sem campo de digitar hora (CA-15)
   await expect(p.locator('input[type="time"]')).toHaveCount(0)
@@ -240,37 +240,37 @@ test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusa
   await expect(p.getByLabel('Profissional')).toHaveValue(/.+/)
   await expect(p.getByLabel('Profissional').locator('option:checked')).toHaveText('Ana Prado')
   // Nasce com 1 h (RN-10)
-  await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 10:00')
-  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 11:00')
+  await expect(campoHora(p, 'Início')).toHaveAccessibleName('Início 15:00')
+  await expect(campoHora(p, 'Fim')).toHaveAccessibleName('Fim 16:00')
   // Atalho de motivo (RF-22)
   await p.getByRole('group', { name: 'Preencher o motivo' }).getByRole('button', { name: 'Almoço' }).click()
   await expect(p.getByLabel('Motivo', { exact: true })).toHaveValue('Almoço')
   await salvar(page)
   await expect(p).toBeHidden()
   await expect(aviso(page)).toContainText('Bloqueio salvo')
-  const cartao = page.getByRole('button', { name: 'Bloqueio · Almoço 10:00–11:00' })
+  const cartao = page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:00' })
   await expect(cartao).toBeVisible()
   expect(page.url()).not.toContain('Almo')
 
-  // Alterar: Fim 11:30
+  // Alterar: Fim 16:30
   await cartao.click()
   await expect(p).toBeVisible()
-  await escolherHora(p, 'Fim', '11:30')
+  await escolherHora(p, 'Fim', '16:30')
   await salvar(page)
   await expect(p).toBeHidden()
-  await expect(page.getByRole('button', { name: 'Bloqueio · Almoço 10:00–11:30' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:30' })).toBeVisible()
 
-  // Conflito: outro bloqueio da Ana às 11:00 é recusado, e a tela diz por quê
+  // Conflito: outro bloqueio da Ana às 16:00 é recusado, e a tela diz por quê
   const novo = await bloquearSemHora(page, info)
   await novo.getByLabel('Profissional').selectOption({ label: 'Ana Prado' })
-  await escolherHora(novo, 'Início', '11:00')
+  await escolherHora(novo, 'Início', '16:00')
   await salvar(page)
   await expect(novo.getByRole('alert')).toHaveText('Já há um bloqueio ou agendamento neste horário. Escolha outro horário.')
   await novo.getByRole('button', { name: 'Cancelar' }).click()
   await expect(novo).toBeHidden()
 
   // Excluir pelo ⋮, janelinha só com o título (E71·2·A), aviso com "Desfazer"
-  await page.getByRole('button', { name: 'Bloqueio · Almoço 10:00–11:30' }).click()
+  await page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:30' }).click()
   await p.getByRole('button', { name: 'Opções' }).click()
   await p.getByRole('menuitem', { name: 'Excluir' }).click()
   const janelinha = page.getByRole('dialog', { name: 'Excluir este bloqueio?' })
@@ -281,9 +281,9 @@ test('criar pelo horário vazio (seletor, 1 h, atalho), alterar, conflito recusa
   await expect(page.getByRole('button', { name: /^Bloqueio · Almoço/ })).toHaveCount(0)
   await aviso(page).getByRole('button', { name: 'Desfazer' }).click()
   await expect(aviso(page)).toContainText('Bloqueio salvo')
-  await expect(page.getByRole('button', { name: 'Bloqueio · Almoço 10:00–11:30' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:30' })).toBeVisible()
   if (!ehCelular(info)) {
-    await page.getByRole('button', { name: 'Bloqueio · Almoço 10:00–11:30' }).click()
+    await page.getByRole('button', { name: 'Bloqueio · Almoço 15:00–16:30' }).click()
     await expect(p).toBeVisible()
     await capturar(page, info, 'agenda-bloqueio-aberto')
     await p.getByRole('button', { name: 'Cancelar' }).click()
