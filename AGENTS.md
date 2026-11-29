@@ -1,6 +1,6 @@
 # AGENTS.md · regras de trabalho do crm-citas
 
-> **Aprovado pelo dono em 27/11/2026 (E7); mudança aprovada em 28/11/2026 (E66).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
+> **Aprovado pelo dono em 27/11/2026 (E7); mudanças aprovadas em 28/11/2026 (E66 e E73).** Vale para qualquer IA (Claude Code, Cursor, Codex) e qualquer pessoa.
 > Este arquivo não guarda estado nem histórico. Mudança só com aprovação do dono, registrada em `docs/decisoes/`.
 
 ## 1. O projeto
@@ -98,6 +98,15 @@ autorização do dono → merge. Detalhe: `docs/guias/processo-sdd.md`.
 - **Nunca mandar lista ou documento longo para o dono ler.** O detalhe fica no arquivo; a mensagem resume.
 - Toda vez que parar esperando o dono, avisa no celular em uma linha, sem dado pessoal, pelo meio de aviso da
   ferramenta em uso; sem ele, diz ao dono em uma linha que não pôde avisar.
+- **Conversa grande (E73).** A conversa conta como grande no que vier primeiro: a ferramenta resumiu a conversa ou
+  avisou que a memória está perto do limite, ou um PR foi juntado nesta conversa; se a IA não vê o aviso da
+  ferramenta, vale só o PR juntado. O Gerente de projeto confere a cada parada e a cada entrega. Com o sinal, a IA
+  termina só o passo atual, com commit, e o Gerente avisa o dono e propõe conversa nova. Antes do prompt, o
+  Documentador revê a conversa contra os arquivos e o que faltar é gravado; depois, o Gerente revê esse fechamento,
+  e com "Bloqueia" o prompt não sai. O prompt e a branch de início ficam gravados antes em `docs/STATUS.md`
+  §Como continuar e vão numa mensagem só, no molde "Troca de conversa": bloco de copiar, com
+  `Branch de início: <branch>` na primeira linha. Se o dono pede a troca, vale o mesmo, sem o aviso. Só o dono
+  troca e abre a conversa nova.
 - Pedido para o dono fazer algo: link, cliques e nomes exatos.
 
 ## 8. Branches e merge

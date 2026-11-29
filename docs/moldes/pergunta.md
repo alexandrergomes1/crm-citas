@@ -1,7 +1,7 @@
 # Molde de mensagem ao dono
 
-> Aprovado pelo dono em 27/11/2026 (E9). Ajustes da revisão aprovados em 27/11/2026 (E12·2). Mudança aprovada em
-> 28/11/2026 (E66), escrita pelo Analista de requisitos.
+> Aprovado pelo dono em 27/11/2026 (E9). Ajustes da revisão aprovados em 27/11/2026 (E12·2). Mudanças aprovadas em
+> 28/11/2026 (E66 e E73), escritas pelo Analista de requisitos.
 > Escrito por: Gerente de projeto · Revisado por: Gerente de projeto (outra instância, que não escreveu) ·
 > Norma: Scrum Guide e Kanban. Regra: `AGENTS.md` §7. Vale para toda parada em que a IA espera o dono.
 
@@ -71,6 +71,41 @@
 - **Risco e como voltar atrás** · **Recomendação.** · **Responda:** "[código] publicar".
 - **Só para informar:** o resto, se houver.
 
+## Troca de conversa
+**[Código] · Trocar de conversa** (fala o Gerente de projeto · norma Kanban) · regra: `AGENTS.md` §7, "Conversa grande"
+- **Só sai quando** (regra; não vai na mensagem): o Documentador reviu a conversa, o que faltava foi gravado, o prompt está gravado em
+  `docs/STATUS.md` §Como continuar numa conversa nova e o Gerente de projeto deu "Aprovado" ao fechamento. Com
+  "Bloqueia", não sai.
+- **Uma parada só** (regra; não vai na mensagem; E73·3·A): aviso, resultado da revisão e prompt pronto na mesma mensagem.
+- **▶ PRECISA DE VOCÊ:** copiar o prompt e abrir a conversa nova, ou responder "[Código] continuar aqui".
+- **O que é:** o sinal que apareceu (a ferramenta resumiu a conversa, avisou que a memória está perto do limite, ou
+  um PR foi juntado nesta conversa). O trabalho parou no fim do passo atual, com commit (E73·2·A).
+- **Revisão da conversa:** uma linha: [N] falas conferidas, [M] faltavam e foram gravadas, [P] pendências suas, com
+  o link clicável do arquivo em `docs/auditorias/conversas/`.
+- **Prompt**, num bloco de copiar, igual letra por letra ao gravado em `docs/STATUS.md`, com no mínimo:
+  ```text
+  Branch de início: <branch>
+  Repositório: alexandrergomes1/crm-citas
+
+  Leia antes de tudo: <arquivos>.
+  Valem as regras: <regras>.
+  Próximo passo: <o passo exato>. Pendente: <o que está pendente, ou "nada">.
+
+  O que é meu vai numa mensagem só, no molde.
+  Nada se copia do projeto antigo sem a minha autorização item por item.
+  Nada se junta, nada se publica, banco só local.
+  ```
+- O prompt **não leva** segredo (senha, chave, token) nem dado pessoal ou de saúde.
+- A branch de início existe no GitHub e tem o commit da revisão e do `docs/STATUS.md`. A `previas` só serve se
+  nenhum registro do fechamento estiver esperando merge.
+- **Opções:** **[Código]·A** trocar → você copia o prompt e abre a conversa nova; só você abre, a IA não abre ·
+  **[Código]·B** continuar aqui → a conversa segue e o sinal é conferido de novo na próxima parada.
+- **Recomendo [A]:** o motivo (o sinal que apareceu e o risco de o resumo perder detalhe).
+- **Revisado por:** Gerente de projeto, o veredito ("Aprovado") e o link clicável do relatório.
+- **Como voltar atrás:** a conversa antiga continua aberta; dá para voltar a ela.
+- **Responda:** abra a conversa nova com o prompt, ou "[Código] continuar aqui".
+- Sai com o aviso no celular (regras de toda mensagem). Depois, **Só para informar**.
+
 ## Proibido
 - Mais de uma mensagem por parada; mais de 3 dúvidas por spec.
 - Perguntar o que já foi respondido, sem o dono reabrir.
@@ -79,3 +114,5 @@
 - Mensagem só com códigos (ex.: "E64·A?"), sem dizer o que é e o que muda.
 - Caminho de arquivo solto, sem link clicável, para o dono ler.
 - Mensagem sem o bloco "▶ PRECISA DE VOCÊ" ou "▶ Nada para você" no começo.
+- Prompt de troca de conversa fora de um bloco de copiar, sem `Branch de início:` na primeira linha ou diferente do
+  gravado em `docs/STATUS.md`.
