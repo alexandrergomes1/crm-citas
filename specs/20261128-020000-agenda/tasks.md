@@ -30,6 +30,10 @@
 - **Regra de tempo do dono, E74 (28/11/2026):** hora de parede fixa, todo dia com 24 h e 96 horários, `timestamp
   without time zone`, `tsrange`, fuso só para "hoje" e "agora" (`plan.md` §3.1, §4.3, §5; ADR 0006). T0c fechada; T3,
   T5, T7, T8, T10, T14, T16, T21 e T22b reescritas; saem os dias de 23 e 25 h, a 2ª passagem e Santiago.
+- **Ressalvas da 4ª rodada do Revisor de código e ADR 0007 (29/11/2026):** T7 com `hourCycle: 'h23'` e o
+  `sem-data-local.test.ts`; T8 e T15 com a janela de `dia` e Início e o Fim até 2100-01-01T00:00; T14 com a conversão do
+  texto do `timestamp` e a leitura `inicio >= dia and inicio < dia + 1`; T17 com a ida e volta e o 23:45–24:00; T18 com
+  a linha da lista de blocos do `i18n.test.ts`.
 - Só os arquivos do `plan.md` §10. Cada tarefa termina com `pnpm typecheck`, `pnpm lint` e `pnpm test`; mais
   `pnpm db:test` se mexeu em `supabase/` ou na matriz, `pnpm test:integracao` se mexeu em servidor ou dados e
   `pnpm test:e2e` se mexeu em tela. Commits pequenos, Conventional Commits, citando a spec. Nada no banco remoto
@@ -83,12 +87,14 @@
   (8 linhas, resposta ao lado) e `matriz.test.ts` (com o caso explícito `profissional × agenda.ver → proprios`, citando a
   ordem de 28/11 e a E58·A; ADR 0021); `supabase/matriz/matriz.test.ts` verde com a linha nova do `110_`.
 - [ ] **T7** · `tipos.ts` (`HoraLocal`), `dia.ts` + `dia.test.ts` (RN-01 com todo dia de 24 h em hora de parede, também
-  29/03/2026 e 25/10/2026; RN-02; `posicaoDoAgora` da RF-14; `hojeEAgoraNoFuso` como o único uso de `Intl`, com os
-  casos do `plan.md` §5.2; E74).
+  29/03/2026 e 25/10/2026; `posicaoDoAgora` da RF-14; `hojeEAgoraNoFuso` como o único uso de `Intl`, com
+  `hourCycle: 'h23'` e os casos do `plan.md` §5.2; **`sem-data-local.test.ts`**, que falha se o domínio usar `new Date(`,
+  `Date.parse` ou métodos locais; E74; a RN-02 não vale para bloqueio).
 - [ ] **T8** · `horarios.ts` + `horarios.test.ts` (RN-09, RN-10: **96 horários** de 15 em 15 min em todo dia, cada hora
   uma vez, também nos dias de troca de horário, mais a borda 24:00 só para o Fim (E71·4·B, E74); `estaNoPasso`;
   `fimSugerido` = Início + 1 h em hora de parede, parando às 24:00; `inicioPadrao` da RF-23 (E72·1·A; D20: 10:00:00 e
-  10:00:30 → 10:15; 23:50 → 23:45, Fim 24:00; outro dia → 08:00); janela 2000-01-01 a 2099-12-31; ADR 0006 · D15). O
+  10:00:30 → 10:15; 23:50 → 23:45, Fim 24:00; outro dia → 08:00); janela: `dia` e Início de 2000-01-01 a 2099-12-31, Fim até 2100-01-01T00:00, com o
+  caso 23:45–24:00 de 31/12/2099; ADR 0006 · D15). O
   teste de todos os fusos com deslocamento múltiplo de 15 min sai (não há UTC na regra).
 - [ ] **T9** · `bloqueio.ts` + teste (RN-03, RN-04, passo; encostar; Cancelado e Ausência; alterar ignora o próprio).
 - [ ] **T10** · `grade.ts` + teste (RN-05, RN-06, RN-08, RN-11, contador; no máximo 3 lado a lado e o "+N";
@@ -105,25 +111,29 @@
   `alcanceDaSessao`; `executar.test.ts`: ausente = não pode, fonte que lança numa chave que não é a da ação → só essa
   ausente e a ação segue); `orgId` em `SessaoLida` (`acoes.ts` com `comEstudio` derivado de `orgId` e o comentário novo;
   `acoes.test.ts`: lista exata de chaves, `orgId` nulo sem sessão e sem estúdio; `tests/integracao/entrar.test.ts`,
-  `SEM_SESSAO` em `__root.tsx`).
+  `SEM_SESSAO` em `__root.tsx`); em `src/server/portas/molde.test.ts`, só o caso "chave fora do catálogo" troca
+  `agenda.remover` (chave de verdade depois da T6) por `agenda.exportar`, que não existe no catálogo (`plan.md` §5.3, §10).
 - [ ] **T14** · `src/data/agenda/{colunas,bloqueios}.ts` (colunas com `nome_exibicao`; com `proprios`, só a própria;
   colunas com teto de 200, `limit 201`; bloqueios só da lista permitida montada no servidor, com `in.(...)`, nunca
-  `not.in` com a lista do navegador, por sobreposição em hora de parede com o piso `inicioDoDia`, `order by inicio, id`, `limit 501`;
-  `inicio`/`fim` enviados e lidos como texto sem fuso, sem `Date`; criar sem `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
+  `not.in` com a lista do navegador, `inicio >= dia 00:00 and inicio < dia seguinte 00:00`, `order by inicio, id`, `limit 501` (ADR
+  0007 · D9); a conversão de ida e volta mora aqui: envia `AAAA-MM-DDTHH:MM:00`, lê o texto com segundos do PostgREST
+  (`"2026-10-25T01:00:00"`) e corta para `AAAA-MM-DDTHH:MM`, sem `Date`; criar sem `org_id` nem `criado_por`); o Engenheiro de dados confere as consultas e o plano de consulta.
 - [ ] **T15** · `src/server/agenda/esquemas.ts` e `ler-dia.ts` + teste (`agenda.ver`, `grava: false`; `{ dia?,
-  escondidas }` com no máximo 200 `uuid`, ignorada com M ≤ 1 (R6); teto de 200 colunas; janela de datas; CA-04; CA-13: só a própria coluna com `proprios`; colunas
+  escondidas }` com no máximo 200 `uuid`, ignorada com M ≤ 1 (R6); teto de 200 colunas; janela de `dia`; CA-04; CA-13: só a própria coluna com `proprios`; colunas
   escondidas não pedidas ao banco; coluna só com `id`, `nome`, `pode`; item sem `criado_por`; ≤ 2 leituras contadas pelo
   `fetch` falso de `criarCliente`).
 - [ ] **T16** · `src/server/agenda/bloqueios.ts` + teste (três ações; só `ctx.alcance` autoriza, com caso de `alcances`
   divergente; outra pessoa ou mover entre colunas → `sem_permissao`; hora com deslocamento
-  ou `Z`, fora do passo, fora da janela ou de outro dia → `entrada_invalida` sem ir ao banco, ao criar e ao alterar
+  ou `Z`, fora do passo, Início fora de 2000–2099, Fim depois de 2100-01-01T00:00 ou de outro dia → `entrada_invalida` sem ir ao banco, ao criar e ao alterar
   (CA-15; ADR 0006 · D15); `2026-10-25T01:00` gravado e lido igual (E74); ≤ 1 leitura + 1 gravação contadas; `23P01` → `conflito`; CA-09).
 - [ ] **T17** · `tests/integracao/agenda.test.ts` (CA-03, CA-04, CA-13, CA-15; "é coluna" igual em `ehColuna` e no
-  banco, ADR 0006 · D8) com o banco local.
+  banco, ADR 0006 · D8; ida e volta de `2026-10-25T01:00` e o bloqueio 23:45–24:00 que não aparece no dia seguinte,
+  D3) com o banco local.
 
 ## Fase 5 · Telas (Engenheiro de software; fontes: spec e `DESIGN.md`, nunca a ficha)
 - [ ] **T18** · Blocos `agenda` (com os 5 atalhos de motivo e os nomes do `DESIGN.md` §7b) e `navegacao` (Adicionar,
-  Novo agendamento, Bloquear horário, itens da barra) em `src/app/i18n/{pt,es,en}.ts`; `i18n.test.ts` verde. Textos da
+  Novo agendamento, Bloquear horário, itens da barra) em `src/app/i18n/{pt,es,en}.ts`; em `i18n.test.ts` muda **só a linha da lista de blocos** (ganha `agenda` e
+  `navegacao`; `plan.md` §10), e o teste fica verde. Textos da
   T0b ("Sem nome", aviso do teto) quando o Designer os gravar no `DESIGN.md` §7b.
 - [ ] **T19** · Peças do `DESIGN.md` §7b em `src/app/ui/` (`plan.md` §5.6; ADR 0006 · D12): `grade-agenda` (faixa,
   cabeçalho de coluna, cartões, "+N", aviso do teto, linha do agora em `--id`, horário vazio escolhido), `seletor-data`,
