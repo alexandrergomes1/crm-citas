@@ -25,6 +25,7 @@ const quadros = [
   'RC-20 · Bolinha e Sua conta',
   'RC-21 · Linha do tempo',
   'RC-22 · Resumo de valores',
+  'Agenda · + Adicionar ▾',
   'Agenda · Grade do dia',
   'Agenda · Data',
   'Agenda · Lista de horários',
@@ -189,6 +190,29 @@ test('RC-5 · botão do meio: só o ícone, nome "Adicionar" no leitor, abre a f
     expect((await daBarra.innerText()).trim()).toBe('')
     await expect(barra.getByText('Agendar')).toHaveCount(0)
   }
+})
+
+test('Agenda · + Adicionar ▾: gatilho preto e "Novo agendamento" em desenvolvimento', async ({ page }) => {
+  const q = quadro(page, 'Agenda · + Adicionar ▾')
+  const gatilho = q.getByRole('button', { name: 'Adicionar', exact: true })
+  const ink = await page.evaluate(() => {
+    const el = document.createElement('span')
+    el.style.color = getComputedStyle(document.documentElement).getPropertyValue('--ink')
+    document.body.append(el)
+    const cor = getComputedStyle(el).color
+    el.remove()
+    return cor
+  })
+  expect(await gatilho.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(ink)
+  await gatilho.click()
+  const menu = page.getByRole('menu', { name: 'Adicionar' })
+  await expect(menu.getByRole('menuitem')).toHaveText([/^Novo agendamento em desenvolvimento$/, 'Bloquear horário'])
+  const novo = menu.getByRole('menuitem', { name: /Novo agendamento/ })
+  await expect(novo).toHaveAttribute('aria-disabled', 'true')
+  await novo.click({ force: true })
+  await expect(menu).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(gatilho).toBeFocused()
 })
 
 test('Agenda · peças do DESIGN.md §7b: medidas, teclado e nomes', async ({ page }) => {

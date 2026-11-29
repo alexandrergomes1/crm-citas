@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { Contador } from './contador'
 import { Botao, BotaoIcone } from './botao'
-import { MenuAcoesLinha } from './camadas'
+import { MenuAcoes, MenuAcoesLinha } from './camadas'
 import { StatusIcone, Status, status } from './etiqueta-status'
 import { Seletor } from './seletor'
 import { EstadoVazio } from './estados'
@@ -351,5 +351,36 @@ describe('Agenda · data, horários, campo só leitura, atalho e lupa (DESIGN.md
     expect(html).toContain('ds-botao-icone--esmaecido')
     expect(html).toContain('aria-disabled="true"')
     expect(html).not.toMatch(/ disabled=""/)
+  })
+})
+
+describe('MenuAcoes estendido (plan.md §5.6, D12): gatilho preto e item "em desenvolvimento"', () => {
+  const itens = [
+    { id: 'novoAgendamento', rotulo: 'Novo agendamento', emDesenvolvimento: true },
+    { id: 'bloquearHorario', rotulo: 'Bloquear horário' },
+  ]
+  const html = renderToString(
+    <MenuAcoes nome="Adicionar" gatilho="principal" icone="plus" itens={itens} notaEmDesenvolvimento="em desenvolvimento" />,
+  )
+
+  it('o gatilho do "+ Adicionar ▾" é o botão preto, com o + e o ▾, no padrão Menu Button', () => {
+    expect(html).toMatch(/<button[^>]*class="ds-botao ds-botao--principal"[^>]*aria-haspopup="menu"|aria-haspopup="menu"[^>]*class="ds-botao ds-botao--principal"/)
+    expect(html).toContain('lucide-plus')
+    expect(html).toContain('lucide-chevron-down')
+  })
+
+  it('o item que ainda não existe: aria-disabled, nome esmaecido e a nota, com espaço no texto', () => {
+    expect(html).toMatch(
+      /role="menuitem" tabindex="-1" aria-disabled="true" class="ds-menu__item ds-menu__item--em-desenvolvimento"><span class="ds-menu__rotulo">Novo agendamento<\/span> <span class="ds-menu__nota">em desenvolvimento<\/span>/,
+    )
+    expect(html).toMatch(/role="menuitem" tabindex="-1" class="ds-menu__item">Bloquear horário</)
+  })
+
+  it('o claro continua igual; o item atual leva o check', () => {
+    const claro = renderToString(
+      <MenuAcoes nome="Dia" gatilho="botao" icone="calendar-range" itens={[{ id: 'dia', rotulo: 'Dia', atual: true }]} />,
+    )
+    expect(claro).toContain('ds-botao ds-botao--claro')
+    expect(claro).toMatch(/ds-menu__rotulo">Dia<\/span><svg[^>]*lucide-check/)
   })
 })

@@ -54,6 +54,34 @@
   color: var(--danger);
 }
 
+/* Item que ainda não existe: nome esmaecido 60 %, "em desenvolvimento" legível ao lado (DESIGN.md §8);
+   item atual com o check à direita (DESIGN.md §5) */
+.ds-menu__rotulo {
+  flex: 1;
+}
+
+.ds-menu__nota {
+  margin-left: var(--sp-12);
+  font-size: var(--fs-13);
+  color: var(--ink2);
+}
+
+.ds-menu__item .ds-ic {
+  margin-left: var(--sp-12);
+}
+
+.ds-menu__item--em-desenvolvimento {
+  cursor: not-allowed;
+}
+
+.ds-menu__item--em-desenvolvimento .ds-menu__rotulo {
+  opacity: var(--opac-desativado);
+}
+
+.ds-menu__item--em-desenvolvimento:hover {
+  background: transparent;
+}
+
 /* <dialog>: a tela de trás não conta (sem cor de fundo extra: o DESIGN.md não define uma) */
 .ds-camada {
   flex-direction: column;
