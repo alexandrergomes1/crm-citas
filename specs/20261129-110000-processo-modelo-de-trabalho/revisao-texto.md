@@ -218,3 +218,27 @@ Depois da correção, eu confiro de novo só K1 a K8 (E16·2).
   desta branch ou da pasta principal (plano §10).
 - O texto do Painel do dono (artefato): não abri.
 - O molde e os papéis como texto: a revisão é do Gerente (e do Documentador, no `gerente-projeto.md`).
+
+### Documentador · gerente-projeto.md · rodada 2
+
+Papel: Documentador · Norma: Diátaxis · rodada 2 · 29/11/2026 · commit revisado `b3fe990` (último commit do arquivo:
+`412cf0e`). Conferi de novo D1 a D4 com `git diff c9b062c b3fe990 -- .claude/agents/gerente-projeto.md`.
+
+**Veredito: Libera.**
+
+| # | Rodada 1 | Rodada 2 |
+|---|---|---|
+| D1 | só o relatório de design antes da ficha | **fechado:** l. 12, "que os relatórios da 5 e da 5b estão gravados antes do M2" = guia l. 43 |
+| D2 | sem o Revisor de código na 5b com lista de peças | **fechado:** l. 12, "(os revisores do tipo; com lista de peças, também o Revisor de código)" = guia l. 41, Assumption 13 |
+| D3 | sem "ou o pedido literal do dono" | **fechado:** l. 3 e l. 12, "o primeiro item livre da fila ou o pedido literal do dono (`AGENTS.md` §5 …)" |
+| D4 | `description` sem a etapa 9 e sem o relatório próprio | **fechado:** l. 3, "9 (texto)" e "grava o próprio relatório" |
+
+O commit só mexe nessas duas linhas do arquivo; o resto é o da rodada 1, já conferido.
+
+**Observação (não é ressalva):** "Nunca: escolhe tarefa fora da fila" (l. 3 e l. 13) fica ao lado de "ou o pedido
+literal do dono". Não contradiz o `AGENTS.md` §5, porque seguir o pedido literal não é escolher; se o Arquiteto quiser
+deixar à prova de leitura errada: "fora da fila ou do pedido literal do dono".
+
+**Não verificado**
+- Se o agente carregado nas sessões é o desta branch.
+- O `revisor-codigo.md`, que também mudou no `412cf0e` (não é desta revisão).
